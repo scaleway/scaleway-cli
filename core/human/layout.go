@@ -58,11 +58,7 @@ func (l Layout) Resolve(data any) ([]Block, error) {
 		return singleCell(str), nil
 	}
 
-	for {
-		if value.Kind() != reflect.Pointer {
-			break
-		}
-
+	for value.Kind() == reflect.Pointer {
 		if value.IsNil() {
 			return singleCell("-"), nil
 		}

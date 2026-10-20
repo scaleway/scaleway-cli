@@ -159,9 +159,9 @@ func imageListBuilder(c *core.Command) *core.Command {
 					return nil, err
 				}
 
-				newCustomImage.Image.RootVolume.Size = blockVolume.Size
+				newCustomImage.RootVolume.Size = blockVolume.Size
 			}
-			newCustomImage.Volumes = append(newCustomImage.Volumes, newCustomImage.Image.RootVolume)
+			newCustomImage.Volumes = append(newCustomImage.Volumes, newCustomImage.RootVolume)
 
 			// Sort keys so extra volumes render in a deterministic order (map
 			// iteration order is random).
