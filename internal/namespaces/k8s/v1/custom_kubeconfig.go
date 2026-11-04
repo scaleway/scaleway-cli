@@ -13,6 +13,7 @@ import (
 	"github.com/ghodss/yaml"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	api "github.com/scaleway/scaleway-cli/v2/internal/namespaces/k8s/v1/types"
+	"github.com/scaleway/scaleway-sdk-go/api/k8s/v1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
 
@@ -26,9 +27,17 @@ func k8sKubeconfigCommand() *core.Command {
 
 type authMethods string
 
+func kubeconfigEndpointEnums() []string {
+	sdkEffects := k8s.GetClusterKubeConfigRequestEndpoint("").Values()
+	enums := make([]string, len(sdkEffects))
+	for i, v := range sdkEffects {
+		enums[i] = v.String()
+	}
+
+	return enums
+}
+
 const (
-	// Deprecated: authMethodLegacy uses the legacy admin token in the kubeconfig
-	authMethodLegacy = authMethods("legacy")
 	// authMethodCLI uses the scaleway-cli as credential provider in the kubeconfig
 	authMethodCLI = authMethods("cli")
 	// authMethodCopyCLIToken copies the scw_secret_key used for the command to the kubeconfig
@@ -45,7 +54,6 @@ var (
 	enumAuthMethods = []string{
 		string(authMethodCLI),
 		string(authMethodCopyCLIToken),
-		string(authMethodLegacy),
 	}
 
 	// defaultAuthMethod is the default choice
@@ -102,8 +110,6 @@ func generateNamedAuthInfo(ctx context.Context, method authMethods) (*api.NamedA
 		return generateTokenNamedAuthInfo(ctx)
 	case authMethodCLI:
 		return generateCLINamedAuthInfo(ctx)
-	case authMethodLegacy:
-		return nil, errors.New("legacy method is not handled by generateNamedAuthInfo")
 	}
 
 	return nil, fmt.Errorf("unknown auth method: %s", method)

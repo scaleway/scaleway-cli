@@ -8,6 +8,7 @@ import (
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/k8s/v1"
 	api "github.com/scaleway/scaleway-cli/v2/internal/namespaces/k8s/v1/types"
+	k8sSDK "github.com/scaleway/scaleway-sdk-go/api/k8s/v1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -281,30 +282,6 @@ func Test_GetKubeconfig(t *testing.T) {
 	}))
 
 	////
-	// Legacy use case
-	////
-	t.Run("legacy", core.Test(&core.TestConfig{
-		Commands: k8s.GetCommands(),
-		Cmd:      "scw k8s kubeconfig get {{ ." + clusterMetaKey + ".ID }} auth-method=legacy",
-		BeforeFunc: core.BeforeFuncCombine(
-			createCluster("get-kubeconfig-legacy", true),
-			fetchClusterKubeconfigMetadata(false),
-		),
-		Check: core.TestCheckCombine(
-			core.TestCheckGolden(),
-			core.TestCheckExitCode(0),
-			func(t *testing.T, ctx *core.CheckFuncCtx) {
-				t.Helper()
-
-				config, err := yaml.Marshal(ctx.Meta["Kubeconfig"].(api.Config))
-				require.NoError(t, err)
-				assert.Equal(t, ctx.Result.(string), string(config))
-			},
-		),
-		AfterFunc: deleteCluster(),
-	}))
-
-	////
 	// Copy token use case: current token of the cli is copied to the kubeconfig
 	////
 	t.Run("copy_cli_token", core.Test(&core.TestConfig{
@@ -393,6 +370,65 @@ func Test_GetKubeconfig(t *testing.T) {
 					},
 				}
 				assert.Equal(t, validNamedContext, cliKubeconfig.Contexts[0])
+			},
+		),
+		AfterFunc: deleteCluster(),
+	}))
+
+	////
+	// VPC endpoint use case: the kubeconfig must point to the VPC endpoint of the apiserver
+	////
+	t.Run("vpc_endpoint", core.Test(&core.TestConfig{
+		Commands: k8s.GetCommands(),
+		BeforeFunc: core.BeforeFuncCombine(
+			createCluster("get-kubeconfig-vpc-endpoint", true),
+			fetchClusterKubeconfigMetadataWithEndpoint(
+				true,
+				k8sSDK.GetClusterKubeConfigRequestEndpointVpc,
+			),
+		),
+		Cmd: "scw k8s kubeconfig get {{ ." + clusterMetaKey + ".ID }} endpoint=vpc",
+		OverrideEnv: map[string]string{
+			scw.ScwAccessKeyEnv: "", // Hide keys in test env
+			scw.ScwSecretKeyEnv: "", // Hide keys in test env
+		},
+		Check: core.TestCheckCombine(
+			core.TestCheckGolden(),
+			core.TestCheckExitCode(0),
+			func(t *testing.T, ctx *core.CheckFuncCtx) {
+				t.Helper()
+
+				var cliKubeconfig api.Config
+				err := yaml.Unmarshal([]byte(ctx.Result.(string)), &cliKubeconfig)
+				require.NoError(t, err)
+
+				require.Lenf(t, cliKubeconfig.Clusters, 1,
+					"expected 1 cluster, got %d", len(cliKubeconfig.Clusters))
+
+				// the apiserver address must be the one returned by the API for the vpc endpoint
+				vpcKubeconfig := ctx.Meta[kubeconfigMetaKey].(api.Config)
+				require.Len(t, vpcKubeconfig.Clusters, 1)
+				assert.Equal(t,
+					vpcKubeconfig.Clusters[0].Cluster.Server,
+					cliKubeconfig.Clusters[0].Cluster.Server,
+				)
+
+				// and must differ from the public endpoint
+				cluster := ctx.Meta[clusterMetaKey].(*k8sSDK.Cluster)
+				assert.NotEqual(t,
+					cluster.ClusterURL,
+					cliKubeconfig.Clusters[0].Cluster.Server,
+					"expected vpc endpoint to differ from public cluster url",
+				)
+
+				// auth method is still the default one (cli)
+				require.Len(t, cliKubeconfig.AuthInfos, 1)
+				require.NotNil(t, cliKubeconfig.AuthInfos[0].AuthInfo.Exec)
+				assert.Equal(t, "scw", cliKubeconfig.AuthInfos[0].AuthInfo.Exec.Command)
+				assert.Equal(t,
+					[]string{"k8s", "exec-credential"},
+					cliKubeconfig.AuthInfos[0].AuthInfo.Exec.Args,
+				)
 			},
 		),
 		AfterFunc: deleteCluster(),
