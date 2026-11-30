@@ -8,37 +8,40 @@ USAGE:
   scw instance server <command>
 
 AVAILABLE COMMANDS:
-  attach-filesystem    Attach a filesystem volume to an Instance
-  attach-ip            Attach an IP to a server
-  attach-volume        Attach a volume to an Instance
-  backup               Backup server
-  cockpit              Open the Cockpit Grafana dashboard for this server
-  console              Connect to the serial console of an instance
-  create               Create server
-  delete               Delete server
-  detach-filesystem    Detach a filesystem volume from an Instance
-  detach-ip            Detach an IP from a server
-  detach-volume        Detach a volume from an Instance
-  enable-routed-ip     Migrate server to IP mobility
-  get                  Get an Instance
-  get-compatible-types List compatible Instance types
-  get-rdp-password     Get your server rdp password and decrypt it using your ssh key
-  list                 List all Instances
-  list-actions         List Instance actions
-  pause                Pause an Instance
-  reboot               Reboot an Instance
-  ssh                  SSH into a server
-  start                Start an Instance
+  attach-filesystem                Attach a filesystem volume to an Instance
+  attach-ip                        Attach an IP to a server
+  attach-private-network-interface Attach a private network interface to an Instance
+  attach-volume                    Attach a volume to an Instance
+  backup                           Backup server
+  cockpit                          Open the Cockpit Grafana dashboard for this server
+  console                          Connect to the serial console of an instance
+  create                           Create server
+  delete                           Delete server
+  detach-filesystem                Detach a filesystem volume from an Instance
+  detach-ip                        Detach an IP from a server
+  detach-private-network-interface Detach a private network interface from an Instance
+  detach-volume                    Detach a volume from an Instance
+  enable-routed-ip                 Migrate server to IP mobility
+  get                              Get an Instance
+  get-compatible-types             List compatible Instance types
+  get-rdp-password                 Get your server rdp password and decrypt it using your ssh key
+  list                             List all Instances
+  list-actions                     List Instance actions
+  pause                            Pause an Instance
+  reboot                           Reboot an Instance
+  set-default-ip                   Set default IP for an Instance
+  ssh                              SSH into a server
+  start                            Start an Instance
   start-spot           Start an Instance as Spot
-  stop                 Stop an Instance
-  stop-and-delete      Stop and delete an Instance
-  update               Update an Instance
-  action               Perform a raw API action on a server (Deprecated)
-  standby              Put server in standby mode (Deprecated)
-  terminate            Terminate server (Deprecated)
+  stop                             Stop an Instance
+  stop-and-delete                  Stop and delete an Instance
+  update                           Update an Instance
+  action                           Perform a raw API action on a server (Deprecated)
+  standby                          Put server in standby mode (Deprecated)
+  terminate                        Terminate server (Deprecated)
 
 WORKFLOW COMMANDS:
-  wait                 Wait for server to reach a stable state
+  wait                             Wait for server to reach a stable state
 
 FLAGS:
   -h, --help[=true|false]                help for server

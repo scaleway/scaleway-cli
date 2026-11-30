@@ -20,6 +20,7 @@ import (
 // - Merge handwritten commands
 func GetCommands() *core.Commands {
 	cmds := core.NewCommands(
+		instanceRoot(),
 		instancePlacementGroup(),
 		instancePrivateNetworkInterface(),
 		instanceSecurityGroup(),
@@ -48,6 +49,21 @@ func GetCommands() *core.Commands {
 		instanceSecurityGroupSetRules(),
 		instanceSecurityGroupUpdateRule(),
 		instanceSecurityGroupDeleteRules(),
+		instanceServer(),
+		instanceServerList(),
+		instanceServerCreate(),
+		instanceServerGet(),
+		instanceServerUpdate(),
+		instanceServerDelete(),
+		instanceServerAttachVolume(),
+		instanceServerDetachVolume(),
+		instanceServerAttachFilesystem(),
+		instanceServerDetachFilesystem(),
+		instanceServerAttachIP(),
+		instanceServerDetachIP(),
+		instanceServerSetDefaultIP(),
+		instanceServerAttachPrivateNetworkInterface(),
+		instanceServerDetachPrivateNetworkInterface(),
 		instanceServerStart(),
 		instanceServerReboot(),
 		instanceServerPause(),
@@ -224,6 +240,14 @@ func GetCommands() *core.Commands {
 		instance.ServerPrivateNetworkInterfaceStatusDeleteError:   {Color: color.FgRed},
 		instance.ServerPrivateNetworkInterfaceStatusUnknownStatus: {Color: color.Faint},
 	})
+
+	cmds.MustFind("instance").Groups = []string{"compute"}
+
+	cmds.MustFind("instance", "server", "create").Override(serverCreateBuilder)
+	cmds.MustFind("instance", "server", "list").Override(serverListBuilder)
+	cmds.MustFind("instance", "server", "get").Override(serverGetBuilder)
+	cmds.MustFind("instance", "server", "update").Override(serverUpdateBuilder)
+	cmds.MustFind("instance", "server", "delete").Override(serverDeleteBuilder)
 
 	cmds.MustFind("instance", "server", "start").Override(serverStartBuilder)
 	cmds.MustFind("instance", "server", "reboot").Override(serverRebootBuilder)
