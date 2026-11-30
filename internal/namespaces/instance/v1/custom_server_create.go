@@ -50,12 +50,13 @@ type instanceCreateServerRequest struct {
 
 func serverCreateCommand() *core.Command {
 	return &core.Command{
-		Short:     `Create server`,
-		Long:      `Create an instance server.`,
-		Namespace: "instance",
-		Verb:      "create",
-		Resource:  "server",
-		ArgsType:  reflect.TypeFor[instanceCreateServerRequest](),
+		Short:      `Create server`,
+		Long:       `Create an instance server.`,
+		Namespace:  "instance",
+		Verb:       "create",
+		Resource:   "server",
+		APIVersion: "v1",
+		ArgsType:   reflect.TypeFor[instanceCreateServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:             "image",

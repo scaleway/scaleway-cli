@@ -177,6 +177,12 @@ func ExtractEnv(ctx context.Context, envKey string) string {
 	return os.Getenv(envKey)
 }
 
+// ExtractInstanceV2Enabled reports whether the instance v2alpha1 commands should run.
+// Opt-in via SCW_ENABLE_INSTANCE_V2="true"; anything else keeps v1.
+func ExtractInstanceV2Enabled(ctx context.Context) bool {
+	return ExtractEnv(ctx, cliConfig.ScwEnableInstanceV2Env) == "true"
+}
+
 func ExtractUserHomeDir(ctx context.Context) string {
 	return ExtractEnv(ctx, "HOME")
 }
