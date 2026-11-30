@@ -15,7 +15,7 @@ import (
 	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/core/human"
-	block "github.com/scaleway/scaleway-sdk-go/api/block/v1alpha1"
+	block "github.com/scaleway/scaleway-sdk-go/api/block/v1"
 	"github.com/scaleway/scaleway-sdk-go/api/instance/v1"
 	"github.com/scaleway/scaleway-sdk-go/api/vpc/v2"
 	"github.com/scaleway/scaleway-sdk-go/logger"
@@ -771,51 +771,6 @@ func serverDetachIPCommand() *core.Command {
 		Examples: []*core.Example{
 			{
 				Short:    "Detach IP from a given server",
-				ArgsJSON: `{"server_id": "11111111-1111-1111-1111-111111111111"}`,
-			},
-		},
-	}
-}
-
-type serverWaitRequest struct {
-	Zone     scw.Zone
-	ServerID string
-	Timeout  time.Duration
-}
-
-func serverWaitCommand() *core.Command {
-	return &core.Command{
-		Short:     `Wait for server to reach a stable state`,
-		Long:      `Wait for server to reach a stable state. This is similar to using --wait flag on other action commands, but without requiring a new action on the server.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "wait",
-		Groups:    []string{"workflow"},
-		ArgsType:  reflect.TypeFor[serverWaitRequest](),
-		Run: func(ctx context.Context, argsI any) (i any, err error) {
-			args := argsI.(*serverWaitRequest)
-
-			return instance.NewAPI(core.ExtractClient(ctx)).
-				WaitForServer(&instance.WaitForServerRequest{
-					Zone:          args.Zone,
-					ServerID:      args.ServerID,
-					Timeout:       new(args.Timeout),
-					RetryInterval: core.DefaultRetryInterval,
-				})
-		},
-		ArgSpecs: core.ArgSpecs{
-			core.WaitTimeoutArgSpec(serverActionTimeout),
-			{
-				Name:       "server-id",
-				Short:      `ID of the server affected by the action.`,
-				Required:   true,
-				Positional: true,
-			},
-			core.ZoneArgSpec((*instance.API)(nil).Zones()...),
-		},
-		Examples: []*core.Example{
-			{
-				Short:    "Wait for a server to reach a stable state",
 				ArgsJSON: `{"server_id": "11111111-1111-1111-1111-111111111111"}`,
 			},
 		},
