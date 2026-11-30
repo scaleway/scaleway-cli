@@ -21,6 +21,11 @@ type Command struct {
 	// Verb is the 3rd command level. Verbs are nested in a resource. (e.g scw instance server list)
 	Verb string
 
+	// APIVersion marks which API version a command targets (e.g. "v1", "v2alpha1").
+	// When several commands share a path (same namespace/resource/verb), the active one is
+	// picked at execution time. Empty = unversioned.
+	APIVersion string
+
 	// Short documentation.
 	Short string
 
