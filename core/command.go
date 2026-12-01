@@ -262,6 +262,10 @@ func (c *Command) IsIdempotent() bool {
 	return false
 }
 
+func (c *Command) GetAPIVersion() string {
+	return c.APIVersion
+}
+
 // get a signature to sort commands
 func (c *Command) signature() string {
 	return c.Namespace + " " + c.Resource + " " + c.Verb + " " + c.Short

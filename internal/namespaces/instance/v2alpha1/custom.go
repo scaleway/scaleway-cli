@@ -184,6 +184,11 @@ func GetCommands() *core.Commands {
 	cmds.MustFind("instance", "server", "update").Override(serverUpdateBuilder)
 	cmds.MustFind("instance", "server", "delete").Override(serverDeleteBuilder)
 
+	cmds.MustFind("instance", "server", "attach-ip").Override(serverAttachIPBuilder)
+	cmds.MustFind("instance", "server", "detach-ip").Override(serverDetachIPBuilder)
+	cmds.MustFind("instance", "server", "attach-volume").Override(serverAttachVolumeBuilder)
+	cmds.MustFind("instance", "server", "detach-volume").Override(serverDetachVolumeBuilder)
+
 	cmds.MustFind("instance", "server", "start").Override(serverStartBuilder)
 	cmds.MustFind("instance", "server", "reboot").Override(serverRebootBuilder)
 	cmds.MustFind("instance", "server", "pause").Override(serverPauseBuilder)

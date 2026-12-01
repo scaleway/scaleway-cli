@@ -127,6 +127,119 @@ func serverMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) {
 // Builders
 //
 
+type customCreateServerRequest struct {
+	*instance.CreateServerRequest
+	SecurityGroupID *string
+	// CloudInit
+}
+
+func serverCreateBuilder(c *core.Command) *core.Command {
+	c.ArgSpecs.GetByName("name").Default = core.RandomValueGenerator("srv")
+	c.APIVersion = "v2alpha1"
+
+	c.ArgSpecs.GetByName("public-network-interface.security-group-id").Name = "security-group-id"
+
+	c.ArgsType = reflect.TypeFor[customCreateServerRequest]()
+
+	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+		args := argsI.(*customCreateServerRequest)
+		req := args.CreateServerRequest
+
+		if args.SecurityGroupID != nil {
+			req.PublicNetworkInterface = &instance.CreateServerRequestPublicNetworkInterface{
+				SecurityGroupID: args.SecurityGroupID,
+			}
+		}
+
+		return runner(ctx, req)
+	}
+
+	return c
+}
+
+func serverListBuilder(c *core.Command) *core.Command {
+	c.APIVersion = "v2alpha1"
+
+	return c
+}
+
+func serverGetBuilder(c *core.Command) *core.Command {
+	c.ArgSpecs.GetByName("server-id").Positional = true
+	c.APIVersion = "v2alpha1"
+
+	return c
+}
+
+func serverUpdateBuilder(c *core.Command) *core.Command {
+	c.ArgSpecs.GetByName("server-id").Positional = true
+	c.APIVersion = "v2alpha1"
+
+	// c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+	//	return runner(ctx, argsI)
+	//}
+	return c
+}
+
+func serverDeleteBuilder(c *core.Command) *core.Command {
+	c.ArgSpecs.GetByName("server-id").Positional = true
+	c.APIVersion = "v2alpha1"
+
+	// c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+	//	return runner(ctx, argsI)
+	//}
+
+	return c
+}
+
+func serverAttachIPBuilder(c *core.Command) *core.Command {
+	c.ArgSpecs.GetByName("server-id").Positional = true
+	c.APIVersion = "v2alpha1"
+
+	// c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+	//	return runner(ctx, argsI)
+	//}
+
+	return c
+}
+
+func serverDetachIPBuilder(c *core.Command) *core.Command {
+	c.ArgSpecs.GetByName("server-id").Positional = true
+	c.APIVersion = "v2alpha1"
+
+	// c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+	//	return runner(ctx, argsI)
+	//}
+
+	return c
+}
+
+func serverAttachVolumeBuilder(c *core.Command) *core.Command {
+	c.ArgSpecs.GetByName("server-id").Positional = true
+	c.APIVersion = "v2alpha1"
+
+	// c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+	//	return runner(ctx, argsI)
+	//}
+
+	return c
+}
+
+func serverDetachVolumeBuilder(c *core.Command) *core.Command {
+	c.ArgSpecs.GetByName("server-id").Positional = true
+	c.APIVersion = "v2alpha1"
+
+	// c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+	//	return runner(ctx, argsI)
+	//}
+
+	return c
+}
+
+type ServerWithWarningsResponse struct {
+	*instance.Server
+	Warnings []string
+}
+
 func serverStartSpotBuilder(c *core.Command) *core.Command {
 	c.ArgSpecs.GetByName("server-id").Positional = true
 	c.WaitFunc = func(ctx context.Context, _, respI any) (any, error) {

@@ -165,22 +165,15 @@ func selectCommandVariant(ctx context.Context, variants []*Command) *Command {
 
 	v2Enabled := ExtractInstanceV2Enabled(ctx)
 	for _, c := range variants {
-		if isV2APIVersion(c.APIVersion) == v2Enabled {
+		version := c.GetAPIVersion()
+		if v2Enabled && strings.HasPrefix(version, "v2") {
+			return c
+		} else if !v2Enabled && (version == "" || version == "v1") {
 			return c
 		}
 	}
 
 	return variants[0]
-}
-
-// isV2APIVersion reports whether an APIVersion value targets the v2 line of an API.
-func isV2APIVersion(apiVersion string) bool {
-	if apiVersion == "" {
-		return false
-	}
-
-	// "v2" and "v2alpha1" are v2, "v1" and "" are v1.
-	return strings.HasPrefix(apiVersion, "v2")
 }
 
 func run(
