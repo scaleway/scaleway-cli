@@ -4662,6 +4662,8 @@ func instanceVolumeTypeList() *core.Command {
 				scw.ZonePlWaw2,
 				scw.ZonePlWaw3,
 				scw.ZoneItMil1,
+				scw.ZoneItMil2,
+				scw.ZoneItMil3,
 			),
 		},
 		Run: func(ctx context.Context, args any) (i any, e error) {
@@ -4767,6 +4769,8 @@ func instanceVolumeList() *core.Command {
 				scw.ZonePlWaw2,
 				scw.ZonePlWaw3,
 				scw.ZoneItMil1,
+				scw.ZoneItMil2,
+				scw.ZoneItMil3,
 			),
 		},
 		Run: func(ctx context.Context, args any) (i any, e error) {
@@ -4852,6 +4856,8 @@ func instanceVolumeCreate() *core.Command {
 				scw.ZonePlWaw2,
 				scw.ZonePlWaw3,
 				scw.ZoneItMil1,
+				scw.ZoneItMil2,
+				scw.ZoneItMil3,
 			),
 		},
 		Run: func(ctx context.Context, args any) (i any, e error) {
@@ -4903,6 +4909,8 @@ func instanceVolumeGet() *core.Command {
 				scw.ZonePlWaw2,
 				scw.ZonePlWaw3,
 				scw.ZoneItMil1,
+				scw.ZoneItMil2,
+				scw.ZoneItMil3,
 			),
 		},
 		Run: func(ctx context.Context, args any) (i any, e error) {
@@ -4971,6 +4979,8 @@ func instanceVolumeUpdate() *core.Command {
 				scw.ZonePlWaw2,
 				scw.ZonePlWaw3,
 				scw.ZoneItMil1,
+				scw.ZoneItMil2,
+				scw.ZoneItMil3,
 			),
 		},
 		Run: func(ctx context.Context, args any) (i any, e error) {
@@ -5026,6 +5036,8 @@ func instanceVolumeDelete() *core.Command {
 				scw.ZonePlWaw2,
 				scw.ZonePlWaw3,
 				scw.ZoneItMil1,
+				scw.ZoneItMil2,
+				scw.ZoneItMil3,
 			),
 		},
 		Run: func(ctx context.Context, args any) (i any, e error) {
@@ -5129,6 +5141,8 @@ func instanceSnapshotList() *core.Command {
 				scw.ZonePlWaw2,
 				scw.ZonePlWaw3,
 				scw.ZoneItMil1,
+				scw.ZoneItMil2,
+				scw.ZoneItMil3,
 			),
 		},
 		Run: func(ctx context.Context, args any) (i any, e error) {
@@ -5202,6 +5216,8 @@ func instanceSnapshotCreate() *core.Command {
 				scw.ZonePlWaw2,
 				scw.ZonePlWaw3,
 				scw.ZoneItMil1,
+				scw.ZoneItMil2,
+				scw.ZoneItMil3,
 			),
 		},
 		Run: func(ctx context.Context, args any) (i any, e error) {
@@ -5257,6 +5273,8 @@ func instanceSnapshotGet() *core.Command {
 				scw.ZonePlWaw2,
 				scw.ZonePlWaw3,
 				scw.ZoneItMil1,
+				scw.ZoneItMil2,
+				scw.ZoneItMil3,
 			),
 		},
 		Run: func(ctx context.Context, args any) (i any, e error) {
@@ -5329,6 +5347,8 @@ func instanceSnapshotUpdate() *core.Command {
 				scw.ZonePlWaw2,
 				scw.ZonePlWaw3,
 				scw.ZoneItMil1,
+				scw.ZoneItMil2,
+				scw.ZoneItMil3,
 			),
 		},
 		Run: func(ctx context.Context, args any) (i any, e error) {
@@ -5376,6 +5396,8 @@ func instanceSnapshotDelete() *core.Command {
 				scw.ZonePlWaw2,
 				scw.ZonePlWaw3,
 				scw.ZoneItMil1,
+				scw.ZoneItMil2,
+				scw.ZoneItMil3,
 			),
 		},
 		Run: func(ctx context.Context, args any) (i any, e error) {
@@ -5474,6 +5496,8 @@ func instanceSnapshotImportFromObjectStorage() *core.Command {
 				scw.ZonePlWaw2,
 				scw.ZonePlWaw3,
 				scw.ZoneItMil1,
+				scw.ZoneItMil2,
+				scw.ZoneItMil3,
 			),
 		},
 		Run: func(ctx context.Context, args any) (i any, e error) {
@@ -5535,6 +5559,8 @@ func instanceSnapshotExportToObjectStorage() *core.Command {
 				scw.ZonePlWaw2,
 				scw.ZonePlWaw3,
 				scw.ZoneItMil1,
+				scw.ZoneItMil2,
+				scw.ZoneItMil3,
 			),
 		},
 		Run: func(ctx context.Context, args any) (i any, e error) {
