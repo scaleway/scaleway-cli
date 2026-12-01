@@ -190,7 +190,6 @@ scw instance server create image=ubuntu_focal ip=$ip`,
 			Sections: []*core.ViewSection{
 				{
 					FieldName:   "Warnings",
-					Title:       "Warnings",
 					HideIfEmpty: true,
 				},
 			},
