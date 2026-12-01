@@ -238,7 +238,7 @@ Available variables:
 				return nil, err
 			}
 
-			cmd := connect.Command(cmdArgs[0], cmdArgs[1:]...) //nolint:gosec
+			cmd := connect.Command(cmdArgs[0], cmdArgs[1:]...)
 			exitCode, err := connect.ExecCmd(ctx, cmd)
 			if err != nil {
 				return nil, err
