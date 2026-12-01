@@ -16,15 +16,28 @@ import (
 
 type customCreateServerRequest struct {
 	*instance.CreateServerRequest
-	SecurityGroupID *string
+	SecurityGroupID   *string
+	RootVolume        string
+	AdditionalVolumes []string
+	Image             string
 	// CloudInit
 }
 
 func serverCreateBuilder(c *core.Command) *core.Command {
-	c.ArgSpecs.GetByName("name").Default = core.RandomValueGenerator("srv")
 	c.APIVersion = "v2alpha1"
 
+	c.ArgSpecs.GetByName("name").Default = core.RandomValueGenerator("srv")
+
 	c.ArgSpecs.GetByName("public-network-interface.security-group-id").Name = "security-group-id"
+
+	c.ArgSpecs.AddBefore("volumes.{index}.volume-type", &core.ArgSpec{
+		Name:  "root-volume",
+		Short: "Local root volume of the server",
+	})
+	c.ArgSpecs.AddBefore("volumes.{index}.volume-type", &core.ArgSpec{
+		Name:  "additional-volumes.{index}",
+		Short: "Additional local and block volumes attached to your server",
+	})
 
 	c.ArgsType = reflect.TypeFor[customCreateServerRequest]()
 
@@ -32,14 +45,27 @@ func serverCreateBuilder(c *core.Command) *core.Command {
 		args := argsI.(*customCreateServerRequest)
 		req := args.CreateServerRequest
 
+		volumes, warnings, err := buildCreateServerVolumesRequest(ctx, args)
+		if err != nil {
+			return nil, err
+		}
+		req.Volumes = volumes
+
 		if args.SecurityGroupID != nil {
 			req.PublicNetworkInterface = &instance.CreateServerRequestPublicNetworkInterface{
 				SecurityGroupID: args.SecurityGroupID,
 			}
 		}
 
-		return runner(ctx, req)
+		server, err := runner(ctx, req)
+
+		return &ServerWithWarningsResponse{
+			Server:   server.(*instance.Server),
+			Warnings: warnings,
+		}, err
 	}
+
+	c.WaitFunc = serverWaitFunc
 
 	return c
 }
@@ -208,12 +234,15 @@ func serverWaitFunc(ctx context.Context, argsI, respI any) (any, error) {
 		}
 	}
 
-	resp := respI.(*instance.Server)
+	server, ok := respI.(*instance.Server)
+	if !ok {
+		server = respI.(*ServerWithWarningsResponse).Server
+	}
 
 	return waitForServer(
 		ctx,
-		resp.ID,
-		resp.Zone,
+		server.ID,
+		server.Zone,
 		timeout,
 		retryInterval,
 	)

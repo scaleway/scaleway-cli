@@ -1,0 +1,123 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 256
+        host: api.scaleway.com
+        body: '{"project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-boring-banzai","tags":null,"server_type":"DEV1-S","volumes":[{"volume_type":"l_ssd","new_volume":{"name":"cli-srv-vol-reverent-villani","tags":null,"size":20000000000,"perf_iops":null}}]}'
+        headers:
+            Content-Type:
+                - application/json
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/servers
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 901
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/servers/f59414e3-20d6-4c69-9926-94decf7f5074","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","id":"f59414e3-20d6-4c69-9926-94decf7f5074","name":"cli-srv-boring-banzai","tags":[],"server_type":"DEV1-S","status":"stopped","volumes":[{"id":"f397c95a-6c4f-42b8-bf94-10555942e05b","volume_type":"l_ssd"}],"filesystems":[],"architecture":"x86_64","created_at":"2026-12-01T16:58:37.563418Z","updated_at":"2026-12-01T16:58:37.563418Z","private_network_interfaces":[],"rescue_mode":false,"status_detail":"","public_network_interface":{"status":"available","mac_address":"de:00:00:52:c5:34","security_group_id":"da505169-540e-4c2b-b0da-c854139224e0","ips":[],"dns":"f59414e3-20d6-4c69-9926-94decf7f5074.pub.instances.scw.cloud"},"runtime_info":{"spot":false,"physical_host_id":""},"maintenance_info":{"description":"","planned_start_at":null},"zone":"fr-par-1"}'
+        headers:
+            Content-Length:
+                - "901"
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 01 Dec 2026 16:58:37 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - dca28fe4-48cf-4a0d-a159-99f3f7bdf227
+        status: 200 OK
+        code: 200
+        duration: 344.850056ms
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/metadata
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 59
+        body: '{"platform":"external","partition":"scw","domain":"scw.eu"}'
+        headers:
+            Content-Length:
+                - "59"
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 01 Dec 2026 16:58:37 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - c4c7f7a0-027c-4307-b85d-3eb7218b18b1
+        status: 200 OK
+        code: 200
+        duration: 10.532238ms
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 168
+        host: api.scaleway.com
+        body: '{"project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-snap-dreamy-bartik","tags":null,"base_volume_id":"f397c95a-6c4f-42b8-bf94-10555942e05b","public":false}'
+        headers:
+            Content-Type:
+                - application/json
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/snapshots
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 175
+        body: '{"details":[{"argument_name":"","help_message":"cannot create a RO disk from an empty disk","reason":"constraint"}],"message":"invalid argument(s)","type":"invalid_arguments"}'
+        headers:
+            Content-Length:
+                - "175"
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 01 Dec 2026 16:58:37 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 27dd9863-1ecf-4234-a2f0-f6002949d153
+        status: 400 Bad Request
+        code: 400
+        duration: 136.329599ms
