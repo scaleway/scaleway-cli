@@ -5,123 +5,10 @@ import (
 	"reflect"
 	"time"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
-
-//
-// Marshalers
-//
-
-var serverStatusMarshalSpecs = human.EnumMarshalSpecs{
-	instance.ServerStatusStarted:       &human.EnumMarshalSpec{Attribute: color.FgGreen},
-	instance.ServerStatusStarting:      &human.EnumMarshalSpec{Attribute: color.FgBlue},
-	instance.ServerStatusStopping:      &human.EnumMarshalSpec{Attribute: color.FgBlue},
-	instance.ServerStatusPausing:       &human.EnumMarshalSpec{Attribute: color.FgBlue},
-	instance.ServerStatusRebooting:     &human.EnumMarshalSpec{Attribute: color.FgBlue},
-	instance.ServerStatusLocked:        &human.EnumMarshalSpec{Attribute: color.FgRed},
-	instance.ServerStatusStopped:       &human.EnumMarshalSpec{Attribute: color.Faint},
-	instance.ServerStatusPaused:        &human.EnumMarshalSpec{Attribute: color.Faint},
-	instance.ServerStatusUnknownStatus: &human.EnumMarshalSpec{Attribute: color.Faint},
-}
-
-var serverPublicNetworkInterfaceStatusMarshalSpecs = human.EnumMarshalSpecs{
-	instance.ServerPublicNetworkInterfaceStatusAvailable: &human.EnumMarshalSpec{
-		Attribute: color.FgGreen,
-	},
-	instance.ServerPublicNetworkInterfaceStatusSyncing: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-	},
-	instance.ServerPublicNetworkInterfaceStatusUnknownStatus: &human.EnumMarshalSpec{
-		Attribute: color.Faint,
-	},
-}
-
-var serverPrivateNetworkInterfaceStatusMarshalSpecs = human.EnumMarshalSpecs{
-	instance.ServerPrivateNetworkInterfaceStatusAvailable: &human.EnumMarshalSpec{
-		Attribute: color.FgGreen,
-	},
-	instance.ServerPrivateNetworkInterfaceStatusAttaching: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-	},
-	instance.ServerPrivateNetworkInterfaceStatusDetaching: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-	},
-	instance.ServerPrivateNetworkInterfaceStatusSyncing: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-	},
-	instance.ServerPrivateNetworkInterfaceStatusDeleting: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-	},
-	instance.ServerPrivateNetworkInterfaceStatusDetachError: &human.EnumMarshalSpec{
-		Attribute: color.FgRed,
-	},
-	instance.ServerPrivateNetworkInterfaceStatusDeleteError: &human.EnumMarshalSpec{
-		Attribute: color.FgRed,
-	},
-	instance.ServerPrivateNetworkInterfaceStatusUnknownStatus: &human.EnumMarshalSpec{
-		Attribute: color.Faint,
-	},
-}
-
-// serverMarshalerFunc marshals a v2 instance.Server
-func serverMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) {
-	type tmp instance.Server
-	server := tmp(i.(instance.Server))
-
-	opt.Sections = []*human.MarshalSection{
-		{
-			FieldName: "Volumes",
-			Title:     "Volumes",
-		},
-		{
-			FieldName: "PublicNetworkInterface",
-			Title:     "Public Network Interface",
-		},
-		{
-			FieldName:   "PrivateNetworkInterfaces",
-			Title:       "Private Network Interfaces",
-			HideIfEmpty: true,
-		},
-		{
-			FieldName:   "Filesystems",
-			Title:       "Server Filesystems",
-			HideIfEmpty: true,
-		},
-		{
-			FieldName:   "Tags",
-			Title:       "Tags",
-			HideIfEmpty: true,
-		},
-		{
-			FieldName: "RuntimeInfo",
-			Title:     "Runtime Info",
-		},
-	}
-
-	// Replace empty lists by nil for HideIfEmpty to properly detect them
-	if len(server.PrivateNetworkInterfaces) == 0 {
-		server.PrivateNetworkInterfaces = nil
-	}
-
-	if len(server.Filesystems) == 0 {
-		server.Filesystems = nil
-	}
-
-	if len(server.Tags) == 0 {
-		server.Tags = nil
-	}
-
-	str, err := human.Marshal(server, opt)
-	if err != nil {
-		return "", err
-	}
-
-	return str, nil
-}
 
 //
 // Builders
@@ -129,15 +16,28 @@ func serverMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) {
 
 type customCreateServerRequest struct {
 	*instance.CreateServerRequest
-	SecurityGroupID *string
+	SecurityGroupID   *string
+	RootVolume        string
+	AdditionalVolumes []string
+	Image             string
 	// CloudInit
 }
 
 func serverCreateBuilder(c *core.Command) *core.Command {
-	c.ArgSpecs.GetByName("name").Default = core.RandomValueGenerator("srv")
 	c.APIVersion = "v2alpha1"
 
+	c.ArgSpecs.GetByName("name").Default = core.RandomValueGenerator("srv")
+
 	c.ArgSpecs.GetByName("public-network-interface.security-group-id").Name = "security-group-id"
+
+	c.ArgSpecs.AddBefore("volumes.{index}.volume-type", &core.ArgSpec{
+		Name:  "root-volume",
+		Short: "Local root volume of the server",
+	})
+	c.ArgSpecs.AddBefore("volumes.{index}.volume-type", &core.ArgSpec{
+		Name:  "additional-volumes.{index}",
+		Short: "Additional local and block volumes attached to your server",
+	})
 
 	c.ArgsType = reflect.TypeFor[customCreateServerRequest]()
 
@@ -145,14 +45,27 @@ func serverCreateBuilder(c *core.Command) *core.Command {
 		args := argsI.(*customCreateServerRequest)
 		req := args.CreateServerRequest
 
+		volumes, warnings, err := buildCreateServerVolumesRequest(ctx, args)
+		if err != nil {
+			return nil, err
+		}
+		req.Volumes = volumes
+
 		if args.SecurityGroupID != nil {
 			req.PublicNetworkInterface = &instance.CreateServerRequestPublicNetworkInterface{
 				SecurityGroupID: args.SecurityGroupID,
 			}
 		}
 
-		return runner(ctx, req)
+		server, err := runner(ctx, req)
+
+		return &ServerWithWarningsResponse{
+			Server:   server.(*instance.Server),
+			Warnings: warnings,
+		}, err
 	}
+
+	c.WaitFunc = serverWaitFunc
 
 	return c
 }
@@ -321,12 +234,15 @@ func serverWaitFunc(ctx context.Context, argsI, respI any) (any, error) {
 		}
 	}
 
-	resp := respI.(*instance.Server)
+	server, ok := respI.(*instance.Server)
+	if !ok {
+		server = respI.(*ServerWithWarningsResponse).Server
+	}
 
 	return waitForServer(
 		ctx,
-		resp.ID,
-		resp.Zone,
+		server.ID,
+		server.Zone,
 		timeout,
 		retryInterval,
 	)
