@@ -7,7 +7,6 @@ import (
 	"io"
 	"net/url"
 	"os"
-	"os/exec"
 	"reflect"
 	"sync"
 
@@ -239,8 +238,8 @@ Available variables:
 				return nil, err
 			}
 
-			cmd := exec.Command(cmdArgs[0], cmdArgs[1:]...) //nolint:gosec
-			exitCode, err := core.ExecCmd(ctx, cmd)
+			cmd := connect.Command(cmdArgs[0], cmdArgs[1:]...) //nolint:gosec
+			exitCode, err := connect.ExecCmd(ctx, cmd)
 			if err != nil {
 				return nil, err
 			}
