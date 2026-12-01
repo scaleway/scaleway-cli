@@ -262,14 +262,14 @@ scw edge-services dns-stage create [arg=value ...]
 
 **Arguments:**
 
-| Name             | Description                                                                                                | Argument Specifications |
-|------------------|------------------------------------------------------------------------------------------------------------|-------------------------|
-| fqdns.{index}    | Custom Fully Qualified Domain Name to be configured (only 1 FQDN can be setup for now)                     |                         |
-| tls-stage-id     | TLS stage ID the DNS stage will be linked to                                                               |                         |
-| cache-stage-id   | Cache stage ID the DNS stage will be linked to                                                             |                         |
-| backend-stage-id | Backend stage ID the DNS stage will be linked to                                                           |                         |
-| pipeline-id      | Pipeline ID the DNS stage belongs to                                                                       | Required                |
-| wildcard-domain  | Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work) |                         |
+| Name             | Description                                                                                                                                       | Argument Specifications |
+|------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------|
+| fqdns.{index}    | Custom Fully Qualified Domain Name to be configured (only 1 FQDN can be setup for now)                                                            |                         |
+| tls-stage-id     | TLS stage ID the DNS stage will be linked to                                                                                                      |                         |
+| cache-stage-id   | Cache stage ID the DNS stage will be linked to                                                                                                    |                         |
+| backend-stage-id | Backend stage ID the DNS stage will be linked to                                                                                                  |                         |
+| pipeline-id      | Pipeline ID the DNS stage belongs to                                                                                                              | Required                |
+| wildcard-domain  | Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above |                         |
 
 
 
@@ -345,14 +345,14 @@ scw edge-services dns-stage update <dns-stage-id ...> [arg=value ...]
 
 **Arguments:**
 
-| Name             | Description                                                                                                | Argument Specifications |
-|------------------|------------------------------------------------------------------------------------------------------------|-------------------------|
-| dns-stage-id     | ID of the DNS stage to update                                                                              | Required                |
-| fqdns.{index}    | Custom Fully Qualified Domain Name to be configured (only 1 FQDN can be setup for now)                     |                         |
-| tls-stage-id     | TLS stage ID the DNS stage will be linked to                                                               |                         |
-| cache-stage-id   | Cache stage ID the DNS stage will be linked to                                                             |                         |
-| backend-stage-id | Backend stage ID the DNS stage will be linked to                                                           |                         |
-| wildcard-domain  | Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work) |                         |
+| Name             | Description                                                                                                                                       | Argument Specifications |
+|------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------|
+| dns-stage-id     | ID of the DNS stage to update                                                                                                                     | Required                |
+| fqdns.{index}    | Custom Fully Qualified Domain Name to be configured (only 1 FQDN can be setup for now)                                                            |                         |
+| tls-stage-id     | TLS stage ID the DNS stage will be linked to                                                                                                      |                         |
+| cache-stage-id   | Cache stage ID the DNS stage will be linked to                                                                                                    |                         |
+| backend-stage-id | Backend stage ID the DNS stage will be linked to                                                                                                  |                         |
+| wildcard-domain  | Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above |                         |
 
 
 
