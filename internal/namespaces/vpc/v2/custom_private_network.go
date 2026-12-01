@@ -4,7 +4,6 @@ import (
 	"context"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
 	applesilicon "github.com/scaleway/scaleway-sdk-go/api/applesilicon/v1alpha1"
 	"github.com/scaleway/scaleway-sdk-go/api/baremetal/v1"
 	inference "github.com/scaleway/scaleway-sdk-go/api/inference/v1"
@@ -20,27 +19,6 @@ import (
 	"github.com/scaleway/scaleway-sdk-go/scw"
 	"golang.org/x/sync/errgroup"
 )
-
-func privateNetworkMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) {
-	type tmp vpc.PrivateNetwork
-	pn := tmp(i.(vpc.PrivateNetwork))
-
-	// Sections
-	opt.Sections = []*human.MarshalSection{
-		{
-			FieldName:   "Subnets",
-			Title:       "Subnets",
-			HideIfEmpty: true,
-		},
-	}
-
-	str, err := human.Marshal(pn, opt)
-	if err != nil {
-		return "", err
-	}
-
-	return str, nil
-}
 
 func privateNetworkGetBuilder(c *core.Command) *core.Command {
 	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
@@ -192,22 +170,18 @@ func privateNetworkGetBuilder(c *core.Command) *core.Command {
 		Sections: []*core.ViewSection{
 			{
 				FieldName:   "Subnets",
-				Title:       "Subnets",
 				HideIfEmpty: true,
 			},
 			{
 				FieldName:   "InstanceServers",
-				Title:       "Instance Servers",
 				HideIfEmpty: true,
 			},
 			{
 				FieldName:   "BaremetalServers",
-				Title:       "Baremetal Servers",
 				HideIfEmpty: true,
 			},
 			{
 				FieldName:   "K8sClusters",
-				Title:       "K8s Clusters",
 				HideIfEmpty: true,
 			},
 			{
@@ -217,12 +191,10 @@ func privateNetworkGetBuilder(c *core.Command) *core.Command {
 			},
 			{
 				FieldName:   "RdbInstances",
-				Title:       "Rdb Instances",
 				HideIfEmpty: true,
 			},
 			{
 				FieldName:   "RedisClusters",
-				Title:       "Redis Clusters",
 				HideIfEmpty: true,
 			},
 			{
@@ -247,7 +219,6 @@ func privateNetworkGetBuilder(c *core.Command) *core.Command {
 			},
 			{
 				FieldName:   "InferenceDeployments",
-				Title:       "Inference Deployments",
 				HideIfEmpty: true,
 			},
 		},
