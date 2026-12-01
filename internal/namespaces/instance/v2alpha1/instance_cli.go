@@ -4852,6 +4852,8 @@ func instanceVolumeCreate() *core.Command {
 				scw.ZonePlWaw2,
 				scw.ZonePlWaw3,
 				scw.ZoneItMil1,
+				scw.ZoneItMil2,
+				scw.ZoneItMil3,
 			),
 		},
 		Run: func(ctx context.Context, args any) (i any, e error) {
