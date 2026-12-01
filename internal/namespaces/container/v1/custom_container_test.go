@@ -9,8 +9,44 @@ import (
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/registry/v1"
 	"github.com/scaleway/scaleway-cli/v2/internal/testhelpers"
 	containerSDK "github.com/scaleway/scaleway-sdk-go/api/container/v1"
+	"github.com/scaleway/scaleway-sdk-go/scw"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
+
+func Test_ParseMemoryLimitBytes(t *testing.T) {
+	tests := []struct {
+		name    string
+		input   string
+		want    scw.Size
+		wantErr bool
+	}{
+		{name: "raw bytes", input: "268435456", want: 268435456},
+		{name: "zero", input: "0", want: 0},
+		{name: "megabyte unit", input: "512mb", want: 512000000},
+		{name: "megabyte short unit", input: "512m", want: 512000000},
+		{name: "mebibyte unit", input: "512mib", want: 536870912},
+		{name: "gigabyte short unit", input: "1G", want: 1000000000},
+		{name: "gigabyte long unit", input: "1GB", want: 1000000000},
+		{name: "lowercase long unit", input: "2gb", want: 2000000000},
+		{name: "fractional gigabyte", input: "0.256g", want: 256000000},
+		{name: "negative rejected", input: "-1", wantErr: true},
+		{name: "garbage rejected", input: "abc", wantErr: true},
+		{name: "empty rejected", input: "", wantErr: true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := container.ParseMemoryLimitBytes(tt.input)
+			if tt.wantErr {
+				require.Error(t, err)
+
+				return
+			}
+			require.NoError(t, err)
+			assert.Equal(t, tt.want, got)
+		})
+	}
+}
 
 func createNamespace(metaKey string) core.BeforeFunc {
 	return core.ExecStoreBeforeCmd(

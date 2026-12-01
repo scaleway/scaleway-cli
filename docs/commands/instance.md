@@ -527,7 +527,7 @@ scw instance placement-group create [arg=value ...]
 |--------------|--------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | project-id   | Project ID to use. If none is passed the default project ID will be used |                                                                                                                                                                                 |
 | name         | Name of the placement group                                              | Default: `<generated>`                                                                                                                                                          |
-| policy-type  | Policy type of the placement group                                       | Default: `max_availability`<br />One of: `unknown_policy_type`, `low_latency`, `max_availability`                                                                               |
+| policy-type  | Policy type of the placement group                                       | Default: `max_availability`<br />One of: `unknown_policy_type`, `low_latency`, `max_availability`, `max_availability_enforced`                                                  |
 | tags.{index} | Tags of the placement group                                              |                                                                                                                                                                                 |
 | zone         | Zone to target. If none is passed will use default zone from the config  | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
@@ -759,7 +759,7 @@ scw instance placement-group update <placement-group-id ...> [arg=value ...]
 |--------------------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | placement-group-id | UUID of the placement group                                             | Required                                                                                                                                                                        |
 | name               | Name of the placement group                                             |                                                                                                                                                                                 |
-| policy-type        | Policy type of the placement group                                      | One of: `unknown_policy_type`, `low_latency`, `max_availability`                                                                                                                |
+| policy-type        | Policy type of the placement group                                      | One of: `unknown_policy_type`, `low_latency`, `max_availability`, `max_availability_enforced`                                                                                   |
 | tags.{index}       | Tags of the placement group                                             |                                                                                                                                                                                 |
 | zone               | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
@@ -1418,7 +1418,7 @@ Update the properties of a rule from a specified security group.
 **Usage:**
 
 ```shell
-scw instance security-group update-rule [arg=value ...]
+scw instance security-group update-rule <security-group-rule-id ...> [arg=value ...]
 ```
 
 
@@ -1914,9 +1914,9 @@ scw instance server get-compatible-types <server-id ...> [arg=value ...]
 
 | Name       | Description                                                             | Argument Specifications                                                                                                                                                         |
 |------------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| page-token |                                                                         |                                                                                                                                                                                 |
-| page-size  |                                                                         |                                                                                                                                                                                 |
-| server-id  |                                                                         | Required                                                                                                                                                                        |
+| page-token | Token for pagination                                                    |                                                                                                                                                                                 |
+| page-size  | Number of server types to return per page                               |                                                                                                                                                                                 |
+| server-id  | ID of the server                                                        | Required                                                                                                                                                                        |
 | zone       | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
 
@@ -2030,9 +2030,44 @@ scw instance server list-actions [arg=value ...]
 
 
 
-### Reboot server
+### Pause an Instance
+
+Pause a running Instance.
+
+**Usage:**
+
+```shell
+scw instance server pause <server-id ...> [arg=value ...]
+```
 
 
+**Arguments:**
+
+| Name      | Description                                                             | Argument Specifications                                                                                                                                                         |
+|-----------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| server-id | ID of the server to pause                                               | Required                                                                                                                                                                        |
+| zone      | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
+
+
+**Examples:**
+
+
+Pause a server in the default zone with a given id
+```shell
+scw instance server pause 11111111-1111-1111-1111-111111111111
+```
+
+Pause a server in fr-par-1 zone with a given id
+```shell
+scw instance server pause 11111111-1111-1111-1111-111111111111 zone=fr-par-1
+```
+
+
+
+
+### Reboot an Instance
+
+Reboot a running or paused Instance.
 
 **Usage:**
 
@@ -2043,10 +2078,10 @@ scw instance server reboot <server-id ...> [arg=value ...]
 
 **Arguments:**
 
-| Name      | Description                                                             | Argument Specifications                                                                                                                                 |
-|-----------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| server-id | ID of the server affected by the action.                                | Required                                                                                                                                                |
-| zone      | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1` |
+| Name      | Description                                                             | Argument Specifications                                                                                                                                                         |
+|-----------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| server-id | ID of the server to reboot                                              | Required                                                                                                                                                                        |
+| zone      | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
 
 **Examples:**
@@ -2123,9 +2158,9 @@ scw instance server standby 11111111-1111-1111-1111-111111111111 zone=fr-par-1
 
 
 
-### Power on server
+### Start an Instance
 
-
+Start a stopped or paused Instance.
 
 **Usage:**
 
@@ -2136,10 +2171,10 @@ scw instance server start <server-id ...> [arg=value ...]
 
 **Arguments:**
 
-| Name      | Description                                                             | Argument Specifications                                                                                                                                 |
-|-----------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| server-id | ID of the server affected by the action.                                | Required                                                                                                                                                |
-| zone      | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1` |
+| Name      | Description                                                             | Argument Specifications                                                                                                                                                         |
+|-----------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| server-id | ID of the server to start                                               | Required                                                                                                                                                                        |
+| zone      | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
 
 **Examples:**
@@ -2158,9 +2193,30 @@ scw instance server start 11111111-1111-1111-1111-111111111111 zone=fr-par-1
 
 
 
-### Power off server
+### Start an Instance as Spot
+
+Spot instances are billed at a discount compared to regular instances. However, they can be interrupted
+at any time.
+
+**Usage:**
+
+```shell
+scw instance server start-spot <server-id ...> [arg=value ...]
+```
 
 
+**Arguments:**
+
+| Name      | Description                                                             | Argument Specifications                                                                                                                                                         |
+|-----------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| server-id | ID of the server to start as spot instance                              | Required                                                                                                                                                                        |
+| zone      | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
+
+
+
+### Stop an Instance
+
+Stop a running or paused Instance.
 
 **Usage:**
 
@@ -2171,10 +2227,10 @@ scw instance server stop <server-id ...> [arg=value ...]
 
 **Arguments:**
 
-| Name      | Description                                                             | Argument Specifications                                                                                                                                 |
-|-----------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| server-id | ID of the server affected by the action.                                | Required                                                                                                                                                |
-| zone      | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1` |
+| Name      | Description                                                             | Argument Specifications                                                                                                                                                         |
+|-----------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| server-id | ID of the server to stop                                                | Required                                                                                                                                                                        |
+| zone      | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
 
 **Examples:**
@@ -2188,6 +2244,47 @@ scw instance server stop 11111111-1111-1111-1111-111111111111
 Stop a server in fr-par-1 zone with a given id
 ```shell
 scw instance server stop 11111111-1111-1111-1111-111111111111 zone=fr-par-1
+```
+
+
+
+
+### Stop and delete an Instance
+
+Stop and delete a running or paused Instance.
+
+**Usage:**
+
+```shell
+scw instance server stop-and-delete <server-id ...> [arg=value ...]
+```
+
+
+**Arguments:**
+
+| Name                           | Description                                                             | Argument Specifications                                                                                                                                                         |
+|--------------------------------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| server-id                      | ID of the server to stop and delete                                     | Required                                                                                                                                                                        |
+| delete-all-ips                 | Whether to delete all IPs attached to the server                        |                                                                                                                                                                                 |
+| delete-ip-ids.{index}          | List of IP IDs to delete                                                |                                                                                                                                                                                 |
+| delete-all-volumes             | Whether to delete all volumes attached to the server                    |                                                                                                                                                                                 |
+| delete-volume-ids.{index}      | List of volume IDs to delete                                            |                                                                                                                                                                                 |
+| keep-all-private-nics          | Whether to keep all private network interfaces                          |                                                                                                                                                                                 |
+| delete-private-nic-ids.{index} | List of private network interface IDs to delete                         |                                                                                                                                                                                 |
+| zone                           | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
+
+
+**Examples:**
+
+
+Stop and delete a server in the default zone with a given id
+```shell
+scw instance server stop-and-delete 11111111-1111-1111-1111-111111111111
+```
+
+Stop and delete a server in fr-par-1 zone with a given id
+```shell
+scw instance server stop-and-delete 11111111-1111-1111-1111-111111111111 zone=fr-par-1
 ```
 
 
@@ -2323,11 +2420,11 @@ scw instance server wait <server-id ...> [arg=value ...]
 
 **Arguments:**
 
-| Name      | Description                                                             | Argument Specifications                                                                                                                                 |
-|-----------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| timeout   | Timeout of the wait                                                     | Default: `10m0s`                                                                                                                                        |
-| server-id | ID of the server affected by the action.                                | Required                                                                                                                                                |
-| zone      | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1` |
+| Name      | Description                                                             | Argument Specifications                                                                                                                                                         |
+|-----------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| timeout   | Timeout of the wait                                                     | Default: `10m0s`                                                                                                                                                                |
+| server-id | ID of the server affected by the action.                                | Required                                                                                                                                                                        |
+| zone      | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
 
 **Examples:**

@@ -43,6 +43,12 @@ func GetCommands() *core.Commands {
 		instanceSecurityGroupSetRules(),
 		instanceSecurityGroupUpdateRule(),
 		instanceSecurityGroupDeleteRules(),
+		instanceServerStart(),
+		instanceServerReboot(),
+		instanceServerPause(),
+		instanceServerStop(),
+		instanceServerStopAndDelete(),
+		instanceServerStartSpot(),
 		instanceServerGetCompatibleTypes(),
 		instanceServerTypeList(),
 		instanceSnapshotList(),
@@ -135,6 +141,34 @@ func GetCommands() *core.Commands {
 	cmds.Merge(core.NewCommands(
 		securityGroupClearCommand(),
 		securityGroupEditCommand(),
+	))
+
+	//
+	// Server
+	//
+	human.RegisterMarshalerFunc(instanceSDK.Server{}, serverMarshalerFunc)
+	human.RegisterMarshalerFunc(
+		instanceSDK.ServerStatus(""),
+		human.EnumMarshalFunc(serverStatusMarshalSpecs),
+	)
+	human.RegisterMarshalerFunc(
+		instanceSDK.ServerPublicNetworkInterfaceStatus(""),
+		human.EnumMarshalFunc(serverPublicNetworkInterfaceStatusMarshalSpecs),
+	)
+	human.RegisterMarshalerFunc(
+		instanceSDK.ServerPrivateNetworkInterfaceStatus(""),
+		human.EnumMarshalFunc(serverPrivateNetworkInterfaceStatusMarshalSpecs),
+	)
+
+	cmds.MustFind("instance", "server", "start").Override(serverStartBuilder)
+	cmds.MustFind("instance", "server", "reboot").Override(serverRebootBuilder)
+	cmds.MustFind("instance", "server", "pause").Override(serverPauseBuilder)
+	cmds.MustFind("instance", "server", "stop").Override(serverStopBuilder)
+	cmds.MustFind("instance", "server", "stop-and-delete").Override(serverStopAndDeleteBuilder)
+	cmds.MustFind("instance", "server", "start-spot").Override(serverStartSpotBuilder)
+
+	cmds.Merge(core.NewCommands(
+		serverWaitCommand(),
 	))
 
 	//

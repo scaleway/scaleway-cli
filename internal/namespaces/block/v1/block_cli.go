@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-sdk-go/api/block/v1alpha1"
+	"github.com/scaleway/scaleway-sdk-go/api/block/v1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
 
@@ -172,6 +172,27 @@ func blockVolumeList() *core.Command {
 				Positional: false,
 			},
 			{
+				Name:       "include-deleted",
+				Short:      `Display deleted volumes not erased yet`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+			},
+			{
+				Name:       "volume-type",
+				Short:      `Filter by volume type`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+			},
+			{
+				Name:       "volume-ids.{index}",
+				Short:      `Filter by volume IDs`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+			},
+			{
 				Name:       "organization-id",
 				Short:      `Filter by Organization ID`,
 				Required:   false,
@@ -265,6 +286,13 @@ To create a volume from an existing snapshot, specify ` + "`" + `from_snapshot` 
 			{
 				Name:       "tags.{index}",
 				Short:      `List of tags assigned to the volume`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+			},
+			{
+				Name:       "kms-key-id",
+				Short:      `UUID of the KMS key used to protect the volume's encryption`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
@@ -512,6 +540,13 @@ func blockSnapshotList() *core.Command {
 				Positional: false,
 			},
 			{
+				Name:       "include-deleted",
+				Short:      `Display deleted snapshots not erased yet`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+			},
+			{
 				Name:       "organization-id",
 				Short:      `Filter by Organization ID`,
 				Required:   false,
@@ -627,6 +662,13 @@ If your volume is in a transient state, you need to wait until the end of the cu
 			{
 				Name:       "tags.{index}",
 				Short:      `List of tags assigned to the snapshot`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+			},
+			{
+				Name:       "public",
+				Short:      `Public snapshots can be used by anyone to create a volume from.`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
@@ -865,6 +907,13 @@ func blockSnapshotUpdate() *core.Command {
 			{
 				Name:       "tags.{index}",
 				Short:      `List of tags assigned to the snapshot`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+			},
+			{
+				Name:       "public",
+				Short:      `Public snapshots can be used by anyone to create a volume from.`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,

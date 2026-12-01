@@ -135,6 +135,9 @@ type ExecFuncCtx struct {
 	Client *scw.Client
 }
 
+// OverrideExecFunc receives the prepared os/exec command before it starts.
+type OverrideExecFunc func(cmd *exec.Cmd) (exitCode int, err error)
+
 type OverrideExecTestFunc func(ctx *ExecFuncCtx, cmd *exec.Cmd) (exitCode int, err error)
 
 type BeforeFuncCtx struct {
@@ -317,7 +320,7 @@ var foldersUsingVCRv4 = []string{
 	"internal/namespaces/applesilicon/v1alpha1",
 	"internal/namespaces/autoscaling/v1alpha2",
 	"internal/namespaces/baremetal/v1",
-	"internal/namespaces/block/v1alpha1",
+	"internal/namespaces/block/v1",
 	"internal/namespaces/config",
 	"internal/namespaces/container/v1",
 	"internal/namespaces/domain/v2beta1",

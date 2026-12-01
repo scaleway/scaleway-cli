@@ -577,7 +577,7 @@ func edgeServicesDNSStageCreate() *core.Command {
 			},
 			{
 				Name:       "wildcard-domain",
-				Short:      `Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work)`,
+				Short:      `Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
@@ -670,7 +670,7 @@ func edgeServicesDNSStageUpdate() *core.Command {
 			},
 			{
 				Name:       "wildcard-domain",
-				Short:      `Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work)`,
+				Short:      `Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
