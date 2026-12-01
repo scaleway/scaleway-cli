@@ -89,18 +89,8 @@ func serverCreateCommand() *core.Command {
 			},
 			{
 				Name:    "ip",
-				Short:   `Either an IP, an IP ID, ('new', 'ipv4', 'ipv6' or 'both') to create new IPs, 'dynamic' to use a dynamic IP or 'none' for no public IP`,
+				Short:   `Either an IP, an IP ID, ('new', 'ipv4', 'ipv6' or 'both') to create new IPs, 'dynamic' to use a dynamic IP or 'none' for no public IP (new | ipv4 | ipv6 | both | dynamic | none | <id> | <address>)`,
 				Default: core.DefaultValueSetter("new"),
-				EnumValues: []string{
-					"new",
-					"ipv4",
-					"ipv6",
-					"both",
-					"dynamic",
-					"none",
-					"<id>",
-					"<address>",
-				},
 			},
 			{
 				Name:    "dynamic-ip-required",
