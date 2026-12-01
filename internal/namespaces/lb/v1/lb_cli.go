@@ -512,7 +512,7 @@ func lbLBDelete() *core.Command {
 			},
 			{
 				Name:       "release-ip",
-				Short:      `Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers`,
+				Short:      `Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers. This flag only works for Flexible IPs; IPAM IPs are only detached regardless.`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
