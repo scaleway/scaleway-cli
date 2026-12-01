@@ -1,103 +1,103 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
 Current Server Type:
-NAME    HOURLY PRICE  SUPPORTED STORAGE  CPU  GPU  RAM      ARCH    BANDWIDTH  AVAILABILITY  MAX FILE SYSTEMS
-DEV1-S  € 0.008976    Local, Block       2    0    2.0 GiB  x86_64  200 MB     available     0
+NAME    HOURLY PRICE  SUPPORTED STORAGE  CPU  GPU  RAM      ARCH    BANDWIDTH  AVAILABILITY  SPOT AVAILABILITY     MAX FILE SYSTEMS
+DEV1-S  € 0.008976    Local, Block       2    0    2.0 GiB  x86_64  200 MB     available     unknown_availability  0
 
 Compatible Server Types:
-NAME                 HOURLY PRICE   SUPPORTED STORAGE  CPU  GPU  RAM      ARCH    BANDWIDTH  AVAILABILITY  MAX FILE SYSTEMS
-PLAY2-NANO           € 0.02754      Block              2    0    4.0 GiB  x86_64  200 MB     low_stock     0
-PLAY2-PICO           € 0.01428      Block              1    0    2.0 GiB  x86_64  100 MB     low_stock     0
-PLAY2-MICRO          € 0.05508      Block              4    0    8.0 GiB  x86_64  400 MB     low_stock     0
-BASIC3-X2C-4G        € 0.039449     Block              2    0    4.0 GiB  x86_64  350 MB     available     1
-BASIC3-X2C-8G        € 0.059225     Block              2    0    8.0 GiB  x86_64  350 MB     available     1
-BASIC3-X4C-8G        € 0.079001     Block              4    0    8.0 GiB  x86_64  700 MB     available     1
-BASIC3-X4C-16G       € 0.11845      Block              4    0    16 GiB   x86_64  700 MB     available     2
-BASIC3-X6C-12G       € 0.1356       Block              6    0    12 GiB   x86_64  1.1 GB     available     2
-BASIC3-X6C-24G       € 0.1553       Block              6    0    24 GiB   x86_64  1.1 GB     available     2
-BASIC3-X8C-16G       € 0.177675     Block              8    0    16 GiB   x86_64  1.5 GB     available     2
-BASIC3-X8C-32G       € 0.236797     Block              8    0    32 GiB   x86_64  1.5 GB     available     4
-BASIC3-X12C-24G      € 0.2711       Block              12   0    24 GiB   x86_64  2.3 GB     available     4
-BASIC3-X12C-48G      € 0.3104       Block              12   0    48 GiB   x86_64  2.3 GB     available     4
-BASIC3-X16C-32G      € 0.355247     Block              16   0    32 GiB   x86_64  3.0 GB     available     4
-BASIC3-X16C-64G      € 0.473285     Block              16   0    64 GiB   x86_64  3.0 GB     available     8
-COMPUTE3-X2C-4G      € 0.0585       Block              2    0    4.0 GiB  x86_64  500 MB     available     1
-COMPUTE3-X4C-8G      € 0.117        Block              4    0    8.0 GiB  x86_64  1.0 GB     available     2
-COMPUTE3-X6C-12G     € 0.1756       Block              6    0    12 GiB   x86_64  1.5 GB     available     3
-COMPUTE3-X8C-16G     € 0.2341       Block              8    0    16 GiB   x86_64  2.0 GB     available     4
-COMPUTE3-X12C-24G    € 0.3511       Block              12   0    24 GiB   x86_64  4.0 GB     low_stock     4
-COMPUTE3-X16C-32G    € 0.4682       Block              16   0    32 GiB   x86_64  4.0 GB     low_stock     4
-COMPUTE3-X24C-48G    € 0.7022       Block              24   0    48 GiB   x86_64  6.0 GB     out_of_stock  4
-COMPUTE3-X32C-64G    € 0.9363       Block              32   0    64 GiB   x86_64  8.0 GB     out_of_stock  8
-COMPUTE3-X48C-96G    € 1.397        Block              48   0    96 GiB   x86_64  16 GB      out_of_stock  8
-COMPUTE3-X64C-128G   € 1.8726       Block              64   0    128 GiB  x86_64  16 GB      out_of_stock  8
-COMPUTE3-X96C-192G   € 2.794        Block              96   0    192 GiB  x86_64  16 GB      out_of_stock  8
-DEV1-M               € 0.020196     Local, Block       3    0    4.0 GiB  x86_64  300 MB     available     0
-DEV1-L               € 0.04284      Local, Block       4    0    8.0 GiB  x86_64  400 MB     available     0
-DEV1-XL              € 0.065075999  Local, Block       4    0    12 GiB   x86_64  500 MB     available     0
-GP1-XS               € 0.09282      Local, Block       4    0    16 GiB   x86_64  500 MB     available     0
-GP1-S                € 0.19074      Local, Block       8    0    32 GiB   x86_64  800 MB     available     0
-GP1-M                € 0.38352      Local, Block       16   0    64 GiB   x86_64  1.5 GB     available     0
-GP1-L                € 0.77418      Local, Block       32   0    128 GiB  x86_64  5.0 GB     available     0
-GP1-XL               € 1.67382      Local, Block       48   0    256 GiB  x86_64  10 GB      available     0
-MEMORY3-X2C-16G      € 0.1133       Block              2    0    16 GiB   x86_64  500 MB     available     1
-MEMORY3-X4C-32G      € 0.2266       Block              4    0    32 GiB   x86_64  1.0 GB     available     2
-MEMORY3-X6C-48G      € 0.3399       Block              6    0    48 GiB   x86_64  1.5 GB     available     3
-MEMORY3-X8C-64G      € 0.4532       Block              8    0    64 GiB   x86_64  2.0 GB     available     4
-MEMORY3-X12C-96G     € 0.6798       Block              12   0    96 GiB   x86_64  4.0 GB     available     4
-MEMORY3-X16C-128G    € 0.9064       Block              16   0    128 GiB  x86_64  4.0 GB     available     4
-MEMORY3-X24C-192G    € 1.3596       Block              24   0    192 GiB  x86_64  6.0 GB     out_of_stock  6
-MEMORY3-X32C-256G    € 1.8128       Block              32   0    256 GiB  x86_64  8.0 GB     out_of_stock  8
-MEMORY3-X48C-384G    € 2.717        Block              48   0    384 GiB  x86_64  16 GB      out_of_stock  8
-POP2-2C-8G           € 0.0735       Block              2    0    8.0 GiB  x86_64  400 MB     low_stock     1
-POP2-4C-16G          € 0.147        Block              4    0    16 GiB   x86_64  800 MB     low_stock     1
-POP2-6C-24G          € 0.2205       Block              6    0    24 GiB   x86_64  1.2 GB     low_stock     1
-POP2-8C-32G          € 0.29         Block              8    0    32 GiB   x86_64  1.6 GB     low_stock     2
-POP2-12C-48G         € 0.435        Block              12   0    48 GiB   x86_64  2.4 GB     out_of_stock  3
-POP2-16C-64G         € 0.59         Block              16   0    64 GiB   x86_64  3.2 GB     out_of_stock  4
-POP2-24C-96G         € 0.885        Block              24   0    96 GiB   x86_64  4.8 GB     out_of_stock  6
-POP2-32C-128G        € 1.18         Block              32   0    128 GiB  x86_64  6.4 GB     out_of_stock  8
-POP2-48C-192G        € 1.77         Block              48   0    192 GiB  x86_64  9.6 GB     out_of_stock  12
-POP2-64C-256G        € 2.35         Block              64   0    256 GiB  x86_64  13 GB      out_of_stock  16
-POP2-HC-2C-4G        € 0.0532       Block              2    0    4.0 GiB  x86_64  400 MB     low_stock     1
-POP2-HC-4C-8G        € 0.1064       Block              4    0    8.0 GiB  x86_64  800 MB     low_stock     1
-POP2-HC-6C-12G       € 0.1596       Block              6    0    12 GiB   x86_64  1.2 GB     low_stock     1
-POP2-HC-8C-16G       € 0.2128       Block              8    0    16 GiB   x86_64  1.6 GB     low_stock     2
-POP2-HC-12C-24G      € 0.3192       Block              12   0    24 GiB   x86_64  2.4 GB     out_of_stock  3
-POP2-HC-16C-32G      € 0.4256       Block              16   0    32 GiB   x86_64  3.2 GB     out_of_stock  4
-POP2-HC-24C-48G      € 0.6384       Block              24   0    48 GiB   x86_64  4.8 GB     out_of_stock  6
-POP2-HC-32C-64G      € 0.8512       Block              32   0    64 GiB   x86_64  6.4 GB     out_of_stock  8
-POP2-HC-48C-96G      € 1.27         Block              48   0    96 GiB   x86_64  9.6 GB     out_of_stock  12
-POP2-HC-64C-128G     € 1.7024       Block              64   0    128 GiB  x86_64  13 GB      out_of_stock  16
-POP2-HM-2C-16G       € 0.103        Block              2    0    16 GiB   x86_64  400 MB     low_stock     2
-POP2-HM-4C-32G       € 0.206        Block              4    0    32 GiB   x86_64  800 MB     low_stock     1
-POP2-HM-6C-48G       € 0.309        Block              6    0    48 GiB   x86_64  1.2 GB     low_stock     1
-POP2-HM-8C-64G       € 0.412        Block              8    0    64 GiB   x86_64  1.6 GB     low_stock     2
-POP2-HM-12C-96G      € 0.618        Block              12   0    96 GiB   x86_64  2.4 GB     out_of_stock  3
-POP2-HM-16C-128G     € 0.824        Block              16   0    128 GiB  x86_64  3.2 GB     out_of_stock  4
-POP2-HM-24C-192G     € 1.236        Block              24   0    192 GiB  x86_64  4.8 GB     out_of_stock  6
-POP2-HM-32C-256G     € 1.648        Block              32   0    256 GiB  x86_64  6.4 GB     out_of_stock  8
-POP2-HM-48C-384G     € 2.47         Block              48   0    384 GiB  x86_64  9.6 GB     out_of_stock  12
-POP2-HM-64C-512G     € 3.296        Block              64   0    512 GiB  x86_64  13 GB      out_of_stock  16
-POP2-HN-3            € 0.2554       Block              2    0    4.0 GiB  x86_64  3.0 GB     available     1
-POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x86_64  10 GB      available     1
-POP2-HN-5            € 0.4524       Block              4    0    8.0 GiB  x86_64  5.0 GB     available     1
-PRO2-XXS             € 0.0561       Block              2    0    8.0 GiB  x86_64  350 MB     low_stock     0
-PRO2-XS              € 0.1122       Block              4    0    16 GiB   x86_64  700 MB     low_stock     0
-PRO2-S               € 0.22338      Block              8    0    32 GiB   x86_64  1.5 GB     low_stock     0
-PRO2-M               € 0.44676      Block              16   0    64 GiB   x86_64  3.0 GB     out_of_stock  0
-PRO2-L               € 0.89454      Block              32   0    128 GiB  x86_64  6.0 GB     out_of_stock  0
-STANDARD3-X2C-8G     € 0.0809       Block              2    0    8.0 GiB  x86_64  500 MB     available     1
-STANDARD3-X4C-16G    € 0.1617       Block              4    0    16 GiB   x86_64  1.0 GB     available     2
-STANDARD3-X6C-24G    € 0.2345       Block              6    0    24 GiB   x86_64  1.5 GB     available     3
-STANDARD3-X8C-32G    € 0.319        Block              8    0    32 GiB   x86_64  2.0 GB     available     4
-STANDARD3-X12C-48G   € 0.4626       Block              12   0    48 GiB   x86_64  4.0 GB     low_stock     4
-STANDARD3-X16C-64G   € 0.649        Block              16   0    64 GiB   x86_64  4.0 GB     low_stock     4
-STANDARD3-X24C-96G   € 0.9411       Block              24   0    96 GiB   x86_64  6.0 GB     out_of_stock  6
-STANDARD3-X32C-128G  € 1.298        Block              32   0    128 GiB  x86_64  8.0 GB     out_of_stock  8
-STANDARD3-X48C-192G  € 1.947        Block              48   0    192 GiB  x86_64  16 GB      out_of_stock  8
-STANDARD3-X64C-256G  € 2.585        Block              64   0    256 GiB  x86_64  16 GB      out_of_stock  8
-STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_64  100 MB     out_of_stock  0
+NAME                 HOURLY PRICE   SUPPORTED STORAGE  CPU  GPU  RAM      ARCH    BANDWIDTH  AVAILABILITY  SPOT AVAILABILITY     MAX FILE SYSTEMS
+PLAY2-NANO           € 0.02754      Block              2    0    4.0 GiB  x86_64  200 MB     available     unknown_availability  0
+PLAY2-PICO           € 0.01428      Block              1    0    2.0 GiB  x86_64  100 MB     available     unknown_availability  0
+PLAY2-MICRO          € 0.05508      Block              4    0    8.0 GiB  x86_64  400 MB     available     unknown_availability  0
+BASIC3-X2C-4G        € 0.039449     Block              2    0    4.0 GiB  x86_64  350 MB     low_stock     unknown_availability  1
+BASIC3-X2C-8G        € 0.059225     Block              2    0    8.0 GiB  x86_64  350 MB     low_stock     unknown_availability  1
+BASIC3-X4C-8G        € 0.079001     Block              4    0    8.0 GiB  x86_64  700 MB     out_of_stock  unknown_availability  1
+BASIC3-X4C-16G       € 0.11845      Block              4    0    16 GiB   x86_64  700 MB     out_of_stock  unknown_availability  2
+BASIC3-X6C-12G       € 0.1356       Block              6    0    12 GiB   x86_64  1.1 GB     out_of_stock  unknown_availability  2
+BASIC3-X6C-24G       € 0.1553       Block              6    0    24 GiB   x86_64  1.1 GB     out_of_stock  unknown_availability  2
+BASIC3-X8C-16G       € 0.177675     Block              8    0    16 GiB   x86_64  1.5 GB     out_of_stock  unknown_availability  2
+BASIC3-X8C-32G       € 0.236797     Block              8    0    32 GiB   x86_64  1.5 GB     out_of_stock  unknown_availability  4
+BASIC3-X12C-24G      € 0.2711       Block              12   0    24 GiB   x86_64  2.3 GB     out_of_stock  unknown_availability  4
+BASIC3-X12C-48G      € 0.3104       Block              12   0    48 GiB   x86_64  2.3 GB     out_of_stock  unknown_availability  4
+BASIC3-X16C-32G      € 0.355247     Block              16   0    32 GiB   x86_64  3.0 GB     out_of_stock  unknown_availability  4
+BASIC3-X16C-64G      € 0.473285     Block              16   0    64 GiB   x86_64  3.0 GB     out_of_stock  unknown_availability  8
+COMPUTE3-X2C-4G      € 0.0585       Block              2    0    4.0 GiB  x86_64  500 MB     available     unknown_availability  1
+COMPUTE3-X4C-8G      € 0.117        Block              4    0    8.0 GiB  x86_64  1.0 GB     available     unknown_availability  2
+COMPUTE3-X6C-12G     € 0.1756       Block              6    0    12 GiB   x86_64  1.5 GB     available     unknown_availability  3
+COMPUTE3-X8C-16G     € 0.2341       Block              8    0    16 GiB   x86_64  2.0 GB     available     unknown_availability  4
+COMPUTE3-X12C-24G    € 0.3511       Block              12   0    24 GiB   x86_64  4.0 GB     available     unknown_availability  4
+COMPUTE3-X16C-32G    € 0.4682       Block              16   0    32 GiB   x86_64  4.0 GB     low_stock     unknown_availability  4
+COMPUTE3-X24C-48G    € 0.7022       Block              24   0    48 GiB   x86_64  6.0 GB     low_stock     unknown_availability  4
+COMPUTE3-X32C-64G    € 0.9363       Block              32   0    64 GiB   x86_64  8.0 GB     low_stock     unknown_availability  8
+COMPUTE3-X48C-96G    € 1.397        Block              48   0    96 GiB   x86_64  16 GB      low_stock     unknown_availability  8
+COMPUTE3-X64C-128G   € 1.8726       Block              64   0    128 GiB  x86_64  16 GB      low_stock     unknown_availability  8
+COMPUTE3-X96C-192G   € 2.794        Block              96   0    192 GiB  x86_64  16 GB      out_of_stock  unknown_availability  8
+DEV1-M               € 0.020196     Local, Block       3    0    4.0 GiB  x86_64  300 MB     available     unknown_availability  0
+DEV1-L               € 0.04284      Local, Block       4    0    8.0 GiB  x86_64  400 MB     available     unknown_availability  0
+DEV1-XL              € 0.065075999  Local, Block       4    0    12 GiB   x86_64  500 MB     available     unknown_availability  0
+GP1-XS               € 0.09282      Local, Block       4    0    16 GiB   x86_64  500 MB     available     unknown_availability  0
+GP1-S                € 0.19074      Local, Block       8    0    32 GiB   x86_64  800 MB     available     unknown_availability  0
+GP1-M                € 0.38352      Local, Block       16   0    64 GiB   x86_64  1.5 GB     available     unknown_availability  0
+GP1-L                € 0.77418      Local, Block       32   0    128 GiB  x86_64  5.0 GB     available     unknown_availability  0
+GP1-XL               € 1.67382      Local, Block       48   0    256 GiB  x86_64  10 GB      available     unknown_availability  0
+MEMORY3-X2C-16G      € 0.1133       Block              2    0    16 GiB   x86_64  500 MB     available     unknown_availability  1
+MEMORY3-X4C-32G      € 0.2266       Block              4    0    32 GiB   x86_64  1.0 GB     available     unknown_availability  2
+MEMORY3-X6C-48G      € 0.3399       Block              6    0    48 GiB   x86_64  1.5 GB     available     unknown_availability  3
+MEMORY3-X8C-64G      € 0.4532       Block              8    0    64 GiB   x86_64  2.0 GB     available     unknown_availability  4
+MEMORY3-X12C-96G     € 0.6798       Block              12   0    96 GiB   x86_64  4.0 GB     available     unknown_availability  4
+MEMORY3-X16C-128G    € 0.9064       Block              16   0    128 GiB  x86_64  4.0 GB     available     unknown_availability  4
+MEMORY3-X24C-192G    € 1.3596       Block              24   0    192 GiB  x86_64  6.0 GB     low_stock     unknown_availability  6
+MEMORY3-X32C-256G    € 1.8128       Block              32   0    256 GiB  x86_64  8.0 GB     low_stock     unknown_availability  8
+MEMORY3-X48C-384G    € 2.717        Block              48   0    384 GiB  x86_64  16 GB      out_of_stock  unknown_availability  8
+POP2-2C-8G           € 0.0735       Block              2    0    8.0 GiB  x86_64  400 MB     low_stock     unknown_availability  1
+POP2-4C-16G          € 0.147        Block              4    0    16 GiB   x86_64  800 MB     low_stock     unknown_availability  1
+POP2-6C-24G          € 0.2205       Block              6    0    24 GiB   x86_64  1.2 GB     out_of_stock  unknown_availability  1
+POP2-8C-32G          € 0.29         Block              8    0    32 GiB   x86_64  1.6 GB     out_of_stock  unknown_availability  2
+POP2-12C-48G         € 0.435        Block              12   0    48 GiB   x86_64  2.4 GB     out_of_stock  unknown_availability  3
+POP2-16C-64G         € 0.59         Block              16   0    64 GiB   x86_64  3.2 GB     out_of_stock  unknown_availability  4
+POP2-24C-96G         € 0.885        Block              24   0    96 GiB   x86_64  4.8 GB     out_of_stock  unknown_availability  6
+POP2-32C-128G        € 1.18         Block              32   0    128 GiB  x86_64  6.4 GB     out_of_stock  unknown_availability  8
+POP2-48C-192G        € 1.77         Block              48   0    192 GiB  x86_64  9.6 GB     out_of_stock  unknown_availability  12
+POP2-64C-256G        € 2.35         Block              64   0    256 GiB  x86_64  13 GB      out_of_stock  unknown_availability  16
+POP2-HC-2C-4G        € 0.0532       Block              2    0    4.0 GiB  x86_64  400 MB     low_stock     unknown_availability  1
+POP2-HC-4C-8G        € 0.1064       Block              4    0    8.0 GiB  x86_64  800 MB     low_stock     unknown_availability  1
+POP2-HC-6C-12G       € 0.1596       Block              6    0    12 GiB   x86_64  1.2 GB     out_of_stock  unknown_availability  1
+POP2-HC-8C-16G       € 0.2128       Block              8    0    16 GiB   x86_64  1.6 GB     out_of_stock  unknown_availability  2
+POP2-HC-12C-24G      € 0.3192       Block              12   0    24 GiB   x86_64  2.4 GB     out_of_stock  unknown_availability  3
+POP2-HC-16C-32G      € 0.4256       Block              16   0    32 GiB   x86_64  3.2 GB     out_of_stock  unknown_availability  4
+POP2-HC-24C-48G      € 0.6384       Block              24   0    48 GiB   x86_64  4.8 GB     out_of_stock  unknown_availability  6
+POP2-HC-32C-64G      € 0.8512       Block              32   0    64 GiB   x86_64  6.4 GB     out_of_stock  unknown_availability  8
+POP2-HC-48C-96G      € 1.27         Block              48   0    96 GiB   x86_64  9.6 GB     out_of_stock  unknown_availability  12
+POP2-HC-64C-128G     € 1.7024       Block              64   0    128 GiB  x86_64  13 GB      out_of_stock  unknown_availability  16
+POP2-HM-2C-16G       € 0.103        Block              2    0    16 GiB   x86_64  400 MB     low_stock     unknown_availability  2
+POP2-HM-4C-32G       € 0.206        Block              4    0    32 GiB   x86_64  800 MB     low_stock     unknown_availability  1
+POP2-HM-6C-48G       € 0.309        Block              6    0    48 GiB   x86_64  1.2 GB     out_of_stock  unknown_availability  1
+POP2-HM-8C-64G       € 0.412        Block              8    0    64 GiB   x86_64  1.6 GB     out_of_stock  unknown_availability  2
+POP2-HM-12C-96G      € 0.618        Block              12   0    96 GiB   x86_64  2.4 GB     out_of_stock  unknown_availability  3
+POP2-HM-16C-128G     € 0.824        Block              16   0    128 GiB  x86_64  3.2 GB     out_of_stock  unknown_availability  4
+POP2-HM-24C-192G     € 1.236        Block              24   0    192 GiB  x86_64  4.8 GB     out_of_stock  unknown_availability  6
+POP2-HM-32C-256G     € 1.648        Block              32   0    256 GiB  x86_64  6.4 GB     out_of_stock  unknown_availability  8
+POP2-HM-48C-384G     € 2.47         Block              48   0    384 GiB  x86_64  9.6 GB     out_of_stock  unknown_availability  12
+POP2-HM-64C-512G     € 3.296        Block              64   0    512 GiB  x86_64  13 GB      out_of_stock  unknown_availability  16
+POP2-HN-3            € 0.2554       Block              2    0    4.0 GiB  x86_64  3.0 GB     available     unknown_availability  1
+POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x86_64  10 GB      low_stock     unknown_availability  1
+POP2-HN-5            € 0.4524       Block              4    0    8.0 GiB  x86_64  5.0 GB     low_stock     unknown_availability  1
+PRO2-XXS             € 0.0561       Block              2    0    8.0 GiB  x86_64  350 MB     low_stock     unknown_availability  0
+PRO2-XS              € 0.1122       Block              4    0    16 GiB   x86_64  700 MB     low_stock     unknown_availability  0
+PRO2-S               € 0.22338      Block              8    0    32 GiB   x86_64  1.5 GB     out_of_stock  unknown_availability  0
+PRO2-M               € 0.44676      Block              16   0    64 GiB   x86_64  3.0 GB     out_of_stock  unknown_availability  0
+PRO2-L               € 0.89454      Block              32   0    128 GiB  x86_64  6.0 GB     out_of_stock  unknown_availability  0
+STANDARD3-X2C-8G     € 0.0809       Block              2    0    8.0 GiB  x86_64  500 MB     available     unknown_availability  1
+STANDARD3-X4C-16G    € 0.1617       Block              4    0    16 GiB   x86_64  1.0 GB     available     unknown_availability  2
+STANDARD3-X6C-24G    € 0.2345       Block              6    0    24 GiB   x86_64  1.5 GB     available     unknown_availability  3
+STANDARD3-X8C-32G    € 0.319        Block              8    0    32 GiB   x86_64  2.0 GB     low_stock     unknown_availability  4
+STANDARD3-X12C-48G   € 0.4626       Block              12   0    48 GiB   x86_64  4.0 GB     low_stock     unknown_availability  4
+STANDARD3-X16C-64G   € 0.649        Block              16   0    64 GiB   x86_64  4.0 GB     low_stock     unknown_availability  4
+STANDARD3-X24C-96G   € 0.9411       Block              24   0    96 GiB   x86_64  6.0 GB     low_stock     unknown_availability  6
+STANDARD3-X32C-128G  € 1.298        Block              32   0    128 GiB  x86_64  8.0 GB     low_stock     unknown_availability  8
+STANDARD3-X48C-192G  € 1.947        Block              48   0    192 GiB  x86_64  16 GB      low_stock     unknown_availability  8
+STANDARD3-X64C-256G  € 2.585        Block              64   0    256 GiB  x86_64  16 GB      out_of_stock  unknown_availability  8
+STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_64  100 MB     out_of_stock  unknown_availability  0
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
   "CurrentServerType": [
@@ -116,6 +116,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 200000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 0
     }
   ],
@@ -134,7 +135,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 4294967296,
       "arch": "x86_64",
       "bandwidth": 200000000,
-      "availability": "low_stock",
+      "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 0
     },
     {
@@ -151,7 +153,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 2147483648,
       "arch": "x86_64",
       "bandwidth": 100000000,
-      "availability": "low_stock",
+      "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 0
     },
     {
@@ -168,7 +171,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 8589934592,
       "arch": "x86_64",
       "bandwidth": 400000000,
-      "availability": "low_stock",
+      "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 0
     },
     {
@@ -185,7 +189,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 4294967296,
       "arch": "x86_64",
       "bandwidth": 350000000,
-      "availability": "available",
+      "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 1
     },
     {
@@ -202,7 +207,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 8589934592,
       "arch": "x86_64",
       "bandwidth": 350000000,
-      "availability": "available",
+      "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 1
     },
     {
@@ -219,7 +225,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 8589934592,
       "arch": "x86_64",
       "bandwidth": 700000000,
-      "availability": "available",
+      "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 1
     },
     {
@@ -236,7 +243,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 17179869184,
       "arch": "x86_64",
       "bandwidth": 700000000,
-      "availability": "available",
+      "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 2
     },
     {
@@ -253,7 +261,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 12884901888,
       "arch": "x86_64",
       "bandwidth": 1050000000,
-      "availability": "available",
+      "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 2
     },
     {
@@ -270,7 +279,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 25769803776,
       "arch": "x86_64",
       "bandwidth": 1050000000,
-      "availability": "available",
+      "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 2
     },
     {
@@ -287,7 +297,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 17179869184,
       "arch": "x86_64",
       "bandwidth": 1500000000,
-      "availability": "available",
+      "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 2
     },
     {
@@ -304,7 +315,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 34359738368,
       "arch": "x86_64",
       "bandwidth": 1500000000,
-      "availability": "available",
+      "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 4
     },
     {
@@ -321,7 +333,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 25769803776,
       "arch": "x86_64",
       "bandwidth": 2250000000,
-      "availability": "available",
+      "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 4
     },
     {
@@ -338,7 +351,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 51539607552,
       "arch": "x86_64",
       "bandwidth": 2250000000,
-      "availability": "available",
+      "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 4
     },
     {
@@ -355,7 +369,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 34359738368,
       "arch": "x86_64",
       "bandwidth": 3000000000,
-      "availability": "available",
+      "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 4
     },
     {
@@ -372,7 +387,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 68719476736,
       "arch": "x86_64",
       "bandwidth": 3000000000,
-      "availability": "available",
+      "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 8
     },
     {
@@ -390,6 +406,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 500000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 1
     },
     {
@@ -407,6 +424,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 1000000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 2
     },
     {
@@ -424,6 +442,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 1500000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 3
     },
     {
@@ -441,6 +460,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 2000000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 4
     },
     {
@@ -457,7 +477,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 25769803776,
       "arch": "x86_64",
       "bandwidth": 4000000000,
-      "availability": "low_stock",
+      "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 4
     },
     {
@@ -475,6 +496,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 4000000000,
       "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 4
     },
     {
@@ -491,7 +513,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 51539607552,
       "arch": "x86_64",
       "bandwidth": 6000000000,
-      "availability": "out_of_stock",
+      "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 4
     },
     {
@@ -508,7 +531,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 68719476736,
       "arch": "x86_64",
       "bandwidth": 8000000000,
-      "availability": "out_of_stock",
+      "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 8
     },
     {
@@ -525,7 +549,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 103079215104,
       "arch": "x86_64",
       "bandwidth": 16000000000,
-      "availability": "out_of_stock",
+      "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 8
     },
     {
@@ -542,7 +567,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 137438953472,
       "arch": "x86_64",
       "bandwidth": 16000000000,
-      "availability": "out_of_stock",
+      "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 8
     },
     {
@@ -560,6 +586,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 16000000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 8
     },
     {
@@ -577,6 +604,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 300000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 0
     },
     {
@@ -594,6 +622,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 400000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 0
     },
     {
@@ -611,6 +640,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 500000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 0
     },
     {
@@ -628,6 +658,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 500000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 0
     },
     {
@@ -645,6 +676,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 800000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 0
     },
     {
@@ -662,6 +694,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 1500000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 0
     },
     {
@@ -679,6 +712,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 5000000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 0
     },
     {
@@ -696,6 +730,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 10000000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 0
     },
     {
@@ -713,6 +748,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 500000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 1
     },
     {
@@ -730,6 +766,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 1000000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 2
     },
     {
@@ -747,6 +784,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 1500000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 3
     },
     {
@@ -764,6 +802,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 2000000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 4
     },
     {
@@ -781,6 +820,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 4000000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 4
     },
     {
@@ -798,6 +838,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 4000000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 4
     },
     {
@@ -814,7 +855,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 206158430208,
       "arch": "x86_64",
       "bandwidth": 6000000000,
-      "availability": "out_of_stock",
+      "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 6
     },
     {
@@ -831,7 +873,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 274877906944,
       "arch": "x86_64",
       "bandwidth": 8000000000,
-      "availability": "out_of_stock",
+      "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 8
     },
     {
@@ -849,6 +892,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 16000000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 8
     },
     {
@@ -866,6 +910,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 400000000,
       "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 1
     },
     {
@@ -883,6 +928,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 800000000,
       "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 1
     },
     {
@@ -899,7 +945,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 25769803776,
       "arch": "x86_64",
       "bandwidth": 1200000000,
-      "availability": "low_stock",
+      "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 1
     },
     {
@@ -916,7 +963,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 34359738368,
       "arch": "x86_64",
       "bandwidth": 1600000000,
-      "availability": "low_stock",
+      "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 2
     },
     {
@@ -934,6 +982,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 2400000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 3
     },
     {
@@ -951,6 +1000,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 3200000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 4
     },
     {
@@ -968,6 +1018,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 4800000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 6
     },
     {
@@ -985,6 +1036,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 6400000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 8
     },
     {
@@ -1002,6 +1054,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 9600000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 12
     },
     {
@@ -1019,6 +1072,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 12800000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 16
     },
     {
@@ -1036,6 +1090,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 400000000,
       "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 1
     },
     {
@@ -1053,6 +1108,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 800000000,
       "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 1
     },
     {
@@ -1069,7 +1125,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 12884901888,
       "arch": "x86_64",
       "bandwidth": 1200000000,
-      "availability": "low_stock",
+      "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 1
     },
     {
@@ -1086,7 +1143,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 17179869184,
       "arch": "x86_64",
       "bandwidth": 1600000000,
-      "availability": "low_stock",
+      "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 2
     },
     {
@@ -1104,6 +1162,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 2400000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 3
     },
     {
@@ -1121,6 +1180,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 3200000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 4
     },
     {
@@ -1138,6 +1198,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 4800000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 6
     },
     {
@@ -1155,6 +1216,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 6400000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 8
     },
     {
@@ -1172,6 +1234,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 9600000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 12
     },
     {
@@ -1189,6 +1252,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 12800000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 16
     },
     {
@@ -1206,6 +1270,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 400000000,
       "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 2
     },
     {
@@ -1223,6 +1288,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 800000000,
       "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 1
     },
     {
@@ -1239,7 +1305,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 51539607552,
       "arch": "x86_64",
       "bandwidth": 1200000000,
-      "availability": "low_stock",
+      "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 1
     },
     {
@@ -1256,7 +1323,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 68719476736,
       "arch": "x86_64",
       "bandwidth": 1600000000,
-      "availability": "low_stock",
+      "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 2
     },
     {
@@ -1274,6 +1342,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 2400000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 3
     },
     {
@@ -1291,6 +1360,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 3200000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 4
     },
     {
@@ -1308,6 +1378,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 4800000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 6
     },
     {
@@ -1325,6 +1396,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 6400000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 8
     },
     {
@@ -1342,6 +1414,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 9600000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 12
     },
     {
@@ -1359,6 +1432,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 12800000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 16
     },
     {
@@ -1376,6 +1450,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 3000000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 1
     },
     {
@@ -1392,7 +1467,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 8589934592,
       "arch": "x86_64",
       "bandwidth": 10000000000,
-      "availability": "available",
+      "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 1
     },
     {
@@ -1409,7 +1485,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 8589934592,
       "arch": "x86_64",
       "bandwidth": 5000000000,
-      "availability": "available",
+      "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 1
     },
     {
@@ -1427,6 +1504,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 350000000,
       "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 0
     },
     {
@@ -1444,6 +1522,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 700000000,
       "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 0
     },
     {
@@ -1460,7 +1539,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 34359738368,
       "arch": "x86_64",
       "bandwidth": 1500000000,
-      "availability": "low_stock",
+      "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 0
     },
     {
@@ -1478,6 +1558,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 3000000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 0
     },
     {
@@ -1495,6 +1576,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 6000000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 0
     },
     {
@@ -1512,6 +1594,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 500000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 1
     },
     {
@@ -1529,6 +1612,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 1000000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 2
     },
     {
@@ -1546,6 +1630,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 1500000000,
       "availability": "available",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 3
     },
     {
@@ -1562,7 +1647,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 34359738368,
       "arch": "x86_64",
       "bandwidth": 2000000000,
-      "availability": "available",
+      "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 4
     },
     {
@@ -1580,6 +1666,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 4000000000,
       "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 4
     },
     {
@@ -1597,6 +1684,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 4000000000,
       "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 4
     },
     {
@@ -1613,7 +1701,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 103079215104,
       "arch": "x86_64",
       "bandwidth": 6000000000,
-      "availability": "out_of_stock",
+      "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 6
     },
     {
@@ -1630,7 +1719,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 137438953472,
       "arch": "x86_64",
       "bandwidth": 8000000000,
-      "availability": "out_of_stock",
+      "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 8
     },
     {
@@ -1647,7 +1737,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "ram": 206158430208,
       "arch": "x86_64",
       "bandwidth": 16000000000,
-      "availability": "out_of_stock",
+      "availability": "low_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 8
     },
     {
@@ -1665,6 +1756,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 16000000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 8
     },
     {
@@ -1682,6 +1774,7 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "arch": "x86_64",
       "bandwidth": 100000000,
       "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
       "max_file_systems": 0
     }
   ]

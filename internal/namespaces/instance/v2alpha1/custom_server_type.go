@@ -50,6 +50,7 @@ func serverTypesListMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) 
 		Arch             string
 		Bandwidth        scw.Size
 		Availability     instance.ServerTypeAvailability
+		SpotAvailability instance.ServerTypeAvailability
 		MaxFileSystems   *uint32
 	}
 
@@ -67,6 +68,7 @@ func serverTypesListMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) 
 			Bandwidth:        serverType.Bandwidth,
 			Availability:     serverType.Availability,
 			MaxFileSystems:   serverType.MaxFileSystems,
+			SpotAvailability: serverType.SpotAvailability,
 		})
 	}
 
@@ -88,6 +90,7 @@ type customServerType struct {
 	Arch               string                          `json:"arch"`
 	Bandwidth          scw.Size                        `json:"bandwidth"`
 	Availability       instance.ServerTypeAvailability `json:"availability"`
+	SpotAvailability   instance.ServerTypeAvailability `json:"spot_availability"`
 	MaxFileSystems     *uint32                         `json:"max_file_systems"`
 }
 
@@ -218,6 +221,7 @@ func (s *customServerType) setInstanceProperties(instanceServerType *instance.Se
 	s.MaxFileSystems = new(instanceServerType.Limits.FileSystemCount)
 	s.LocalVolumeMaxSize = instanceServerType.Limits.LSSDSize
 	s.Availability = instanceServerType.Availability
+	s.SpotAvailability = instanceServerType.SpotInfo.Availability
 }
 
 func getCompatibleTypesBuilder(c *core.Command) *core.Command {
