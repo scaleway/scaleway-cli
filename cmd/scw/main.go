@@ -40,15 +40,6 @@ var (
 	userAgentPrefix = "scaleway-cli"
 )
 
-// isTelemetryEnabled reports whether the user's Scaleway config explicitly enables telemetry.
-func isTelemetryEnabled() bool {
-	cfg, err := scw.LoadConfig()
-	if err != nil || cfg.SendTelemetry == nil {
-		return false
-	}
-	return *cfg.SendTelemetry
-}
-
 // cleanup does the recover
 // If name change, must be reported in internal/sentry
 func cleanup(buildInfo *core.BuildInfo) {
@@ -58,7 +49,7 @@ func cleanup(buildInfo *core.BuildInfo) {
 		fmt.Println("stacktrace from panic: \n" + string(debug.Stack()))
 
 		// This will send an anonymous report on Scaleway's sentry.
-		if buildInfo.IsRelease() && isTelemetryEnabled() {
+		if buildInfo.IsRelease() && sentry.IsTelemetryEnabled() {
 			sentry.RecoverPanicAndSendReport(buildInfo.Tags(), buildInfo.Version.String(), err)
 		}
 	}
