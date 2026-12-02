@@ -43,10 +43,7 @@ func Test_CreateUser(t *testing.T) {
 			fetchLatestEngine("PostgreSQL"),
 			createInstance("{{.latestEngine}}"),
 		),
-		Cmd: fmt.Sprintf(
-			"scw rdb user create instance-id={{ $.Instance.Instance.ID }} name=%s",
-			name,
-		),
+		Cmd: "scw rdb user create instance-id={{ $.Instance.Instance.ID }} name=" + name,
 		// do not check the golden as the password generated locally and on CI will necessarily be different
 		Check:     core.TestCheckExitCode(0),
 		AfterFunc: deleteInstance(),

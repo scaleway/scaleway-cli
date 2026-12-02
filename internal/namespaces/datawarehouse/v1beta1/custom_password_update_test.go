@@ -1,4 +1,4 @@
-package datawarehouse
+package datawarehouse_test
 
 import (
 	"context"
@@ -6,13 +6,13 @@ import (
 	"testing"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
+	warehouse "github.com/scaleway/scaleway-cli/v2/internal/namespaces/datawarehouse/v1beta1"
 	datawarehouse "github.com/scaleway/scaleway-sdk-go/api/datawarehouse/v1beta1"
-	"github.com/scaleway/scaleway-sdk-go/scw"
 	"github.com/stretchr/testify/require"
 )
 
 func TestUserUpdatePassword(t *testing.T) {
-	command := userUpdateBuilder(&core.Command{
+	command := warehouse.UserUpdateBuilder(&core.Command{
 		ArgSpecs: core.ArgSpecs{{Name: "password"}},
 		Run: func(_ context.Context, args any) (any, error) {
 			return json.Marshal(args)
@@ -25,11 +25,12 @@ func TestUserUpdatePassword(t *testing.T) {
 		want     string
 	}{
 		{name: "omitted", want: `{}`},
-		{name: "empty", password: scw.StringPtr(""), want: `{}`},
-		{name: "provided", password: scw.StringPtr("example"), want: `{"password":"example"}`},
+		{name: "empty", password: new(""), want: `{}`},
+		{name: "provided", password: new("example"), want: `{"password":"example"}`},
 	} {
 		t.Run(test.name, func(t *testing.T) {
-			output, err := command.Run(t.Context(), &datawarehouse.UpdateUserRequest{Password: test.password})
+			request := &datawarehouse.UpdateUserRequest{Password: test.password}
+			output, err := command.Run(t.Context(), request)
 			require.NoError(t, err)
 			require.JSONEq(t, test.want, string(output.([]byte)))
 		})

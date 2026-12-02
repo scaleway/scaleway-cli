@@ -26,7 +26,8 @@ func deploymentCreateBuilder(c *core.Command) *core.Command {
 		api := searchdb.NewAPI(core.ExtractClient(ctx))
 		req := argsI.(*searchdb.CreateDeploymentRequest)
 
-		generated := req.UserName != nil && *req.UserName != "" && (req.Password == nil || *req.Password == "")
+		generated := req.UserName != nil && *req.UserName != "" &&
+			(req.Password == nil || *req.Password == "")
 		if generated {
 			password, err := passwordgenerator.ResolvePtr(req.Password)
 			if err != nil {

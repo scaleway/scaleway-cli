@@ -85,7 +85,11 @@ func Test_CreateInstance(t *testing.T) {
 				}
 				require.NoError(t, json.Unmarshal(ctx.Stdout, &output))
 				require.Len(t, output.Password, 21)
-				require.True(t, output.Password == result.Password, "stdout must contain the generated password")
+				require.True(
+					t,
+					output.Password == result.Password,
+					"stdout must contain the generated password",
+				)
 				checkEndpoints(t, ctx.Client, result.Instance, []string{publicEndpoint})
 			},
 		),

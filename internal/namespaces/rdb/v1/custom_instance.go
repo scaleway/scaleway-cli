@@ -337,7 +337,9 @@ func instanceCreateBuilder(c *core.Command) *core.Command {
 		generated := createInstanceRequest.Password == ""
 		var err error
 		createInstanceRequest.NodeType = strings.ToLower(createInstanceRequest.NodeType)
-		createInstanceRequest.Password, err = passwordgenerator.Resolve(createInstanceRequest.Password)
+		createInstanceRequest.Password, err = passwordgenerator.Resolve(
+			createInstanceRequest.Password,
+		)
 		if err != nil {
 			return nil, err
 		}
