@@ -19,7 +19,7 @@ func Test_PasswordGenerator(t *testing.T) {
 	t.Run("Create instance", core.Test(&core.TestConfig{
 		Commands: mongodb.GetCommands(),
 		Cmd: fmt.Sprintf(
-			"scw mongodb instance create --wait name=cli-pwd-gen-create node-type=%s version=%s user-name=%s generate-password=true endpoints.0.public-network={}",
+			"scw mongodb instance create --wait name=cli-pwd-gen-create node-type=%s version=%s user-name=%s endpoints.0.public-network={}",
 			mongodbNodeType,
 			mongodbVersion,
 			mongodbUser,

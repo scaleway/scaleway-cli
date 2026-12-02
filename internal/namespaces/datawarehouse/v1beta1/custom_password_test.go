@@ -17,7 +17,7 @@ func Test_PasswordGenerator(t *testing.T) {
 	t.Run("Create deployment", core.Test(&core.TestConfig{
 		Commands: datawarehouse.GetCommands(),
 		Cmd: fmt.Sprintf(
-			"scw datawarehouse deployment create name=cli-pwd-gen-create version=%s replica-count=1 cpu-min=2 cpu-max=4 ram-per-cpu=4 generate-password=true endpoints.0.public={}",
+			"scw datawarehouse deployment create name=cli-pwd-gen-create version=%s replica-count=1 cpu-min=2 cpu-max=4 ram-per-cpu=4 endpoints.0.public={}",
 			dwhVersion,
 		),
 		Check: core.TestCheckCombine(

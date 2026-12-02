@@ -2,7 +2,6 @@ package mongodb
 
 import (
 	"context"
-	"reflect"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/passwordgenerator"
@@ -16,23 +15,15 @@ type UserResult struct {
 }
 
 func userCreateBuilder(c *core.Command) *core.Command {
-	type mongodbCreateUserRequestCustom struct {
-		*mongodb.CreateUserRequest
-		GeneratePassword bool
-	}
-
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(true))
-	c.ArgSpecs.GetByName("password").Required = false
-	c.ArgsType = reflect.TypeFor[mongodbCreateUserRequestCustom]()
+	passwordgenerator.ConfigureArg(c.ArgSpecs.GetByName("password"))
 
 	c.Run = func(ctx context.Context, argsI any) (any, error) {
 		api := mongodb.NewAPI(core.ExtractClient(ctx))
-		customRequest := argsI.(*mongodbCreateUserRequestCustom)
-		req := customRequest.CreateUserRequest
+		req := argsI.(*mongodb.CreateUserRequest)
 
-		generated := customRequest.GeneratePassword && req.Password == ""
+		generated := req.Password == ""
 		var err error
-		req.Password, err = passwordgenerator.Resolve(customRequest.GeneratePassword, req.Password)
+		req.Password, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -45,43 +36,6 @@ func userCreateBuilder(c *core.Command) *core.Command {
 		result := UserResult{User: user}
 		if generated {
 			result.Password = req.Password
-		}
-
-		return result, nil
-	}
-
-	return c
-}
-
-func userUpdateBuilder(c *core.Command) *core.Command {
-	type mongodbUpdateUserRequestCustom struct {
-		*mongodb.UpdateUserRequest
-		GeneratePassword bool
-	}
-
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(false))
-	c.ArgsType = reflect.TypeFor[mongodbUpdateUserRequestCustom]()
-
-	c.Run = func(ctx context.Context, argsI any) (any, error) {
-		api := mongodb.NewAPI(core.ExtractClient(ctx))
-		customRequest := argsI.(*mongodbUpdateUserRequestCustom)
-		req := customRequest.UpdateUserRequest
-
-		generated := customRequest.GeneratePassword && (req.Password == nil || *req.Password == "")
-		password, err := passwordgenerator.ResolvePtr(customRequest.GeneratePassword, req.Password)
-		if err != nil {
-			return nil, err
-		}
-		req.Password = password
-
-		user, err := api.UpdateUser(req, scw.WithContext(ctx))
-		if err != nil {
-			return nil, err
-		}
-
-		result := UserResult{User: user}
-		if generated {
-			result.Password = *password
 		}
 
 		return result, nil

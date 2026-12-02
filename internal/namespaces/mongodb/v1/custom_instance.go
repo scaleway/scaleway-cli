@@ -53,11 +53,6 @@ var instanceStatusMarshalSpecs = human.EnumMarshalSpecs{
 	},
 }
 
-type mongodbCreateInstanceRequestCustom struct {
-	*mongodb.CreateInstanceRequest
-	GeneratePassword bool
-}
-
 type CreateInstanceResult struct {
 	*mongodb.Instance
 	Password string `json:"password,omitempty"`
@@ -69,9 +64,7 @@ func instanceCreateBuilder(c *core.Command) *core.Command {
 	c.ArgSpecs.GetByName("volume.size-bytes").Default = core.DefaultValueSetter("5GB")
 	c.ArgSpecs.GetByName("volume.type").Default = core.DefaultValueSetter("sbs_5k")
 	c.ArgSpecs.GetByName("node-type").AutoCompleteFunc = autoCompleteNodeType
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(true))
-	c.ArgSpecs.GetByName("password").Required = false
-	c.ArgsType = reflect.TypeFor[mongodbCreateInstanceRequestCustom]()
+	passwordgenerator.ConfigureArg(c.ArgSpecs.GetByName("password"))
 
 	c.WaitFunc = func(ctx context.Context, _, respI any) (any, error) {
 		prev := respI.(CreateInstanceResult)
@@ -92,12 +85,11 @@ func instanceCreateBuilder(c *core.Command) *core.Command {
 
 	c.Run = func(ctx context.Context, argsI any) (any, error) {
 		api := mongodb.NewAPI(core.ExtractClient(ctx))
-		customRequest := argsI.(*mongodbCreateInstanceRequestCustom)
-		req := customRequest.CreateInstanceRequest
+		req := argsI.(*mongodb.CreateInstanceRequest)
 
-		generated := customRequest.GeneratePassword && req.Password == ""
+		generated := req.Password == ""
 		var err error
-		req.Password, err = passwordgenerator.Resolve(customRequest.GeneratePassword, req.Password)
+		req.Password, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -139,8 +131,6 @@ func autoCompleteNodeType(
 	region := scw.Region("")
 	switch req := request.(type) {
 	case *mongodb.CreateInstanceRequest:
-		region = req.Region
-	case *mongodbCreateInstanceRequestCustom:
 		region = req.Region
 	case *mongodb.UpgradeInstanceRequest:
 		region = req.Region

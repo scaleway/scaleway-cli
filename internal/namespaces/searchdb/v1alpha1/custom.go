@@ -86,7 +86,6 @@ func GetCommands() *core.Commands {
 
 	cmds.MustFind("searchdb", "deployment", "create").Override(deploymentCreateBuilder)
 	cmds.MustFind("searchdb", "user", "create").Override(userCreateBuilder)
-	cmds.MustFind("searchdb", "user", "update").Override(userUpdateBuilder)
 
 	return cmds
 }

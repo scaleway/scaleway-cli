@@ -36,8 +36,7 @@ type redisEndpointSpecCustom struct {
 
 type CreateClusterRequestCustom struct {
 	*redis.CreateClusterRequest
-	Endpoints        []*redisEndpointSpecCustom `json:"endpoints"`
-	GeneratePassword bool
+	Endpoints []*redisEndpointSpecCustom `json:"endpoints"`
 }
 
 type ClusterResult struct {
@@ -52,8 +51,7 @@ func clusterCreateBuilder(c *core.Command) *core.Command {
 		Required: false,
 		Default:  core.DefaultValueSetter("false"),
 	})
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(true))
-	c.ArgSpecs.GetByName("password").Required = false
+	passwordgenerator.ConfigureArg(c.ArgSpecs.GetByName("password"))
 
 	c.ArgsType = reflect.TypeFor[CreateClusterRequestCustom]()
 
@@ -93,12 +91,9 @@ func clusterCreateBuilder(c *core.Command) *core.Command {
 			createClusterRequest.Version = latestVersion
 		}
 
-		generated := customRequest.GeneratePassword && createClusterRequest.Password == ""
+		generated := createClusterRequest.Password == ""
 		var err error
-		createClusterRequest.Password, err = passwordgenerator.Resolve(
-			customRequest.GeneratePassword,
-			createClusterRequest.Password,
-		)
+		createClusterRequest.Password, err = passwordgenerator.Resolve(createClusterRequest.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -140,43 +135,6 @@ func clusterCreateBuilder(c *core.Command) *core.Command {
 		result := ClusterResult{Cluster: cluster}
 		if generated {
 			result.Password = createClusterRequest.Password
-		}
-
-		return result, nil
-	}
-
-	return c
-}
-
-func clusterUpdateBuilder(c *core.Command) *core.Command {
-	type redisUpdateClusterRequestCustom struct {
-		*redis.UpdateClusterRequest
-		GeneratePassword bool
-	}
-
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(false))
-	c.ArgsType = reflect.TypeFor[redisUpdateClusterRequestCustom]()
-
-	c.Run = func(ctx context.Context, argsI any) (any, error) {
-		api := redis.NewAPI(core.ExtractClient(ctx))
-		customRequest := argsI.(*redisUpdateClusterRequestCustom)
-		req := customRequest.UpdateClusterRequest
-
-		generated := customRequest.GeneratePassword && (req.Password == nil || *req.Password == "")
-		password, err := passwordgenerator.ResolvePtr(customRequest.GeneratePassword, req.Password)
-		if err != nil {
-			return nil, err
-		}
-		req.Password = password
-
-		cluster, err := api.UpdateCluster(req, scw.WithContext(ctx))
-		if err != nil {
-			return nil, err
-		}
-
-		result := ClusterResult{Cluster: cluster}
-		if generated {
-			result.Password = *password
 		}
 
 		return result, nil

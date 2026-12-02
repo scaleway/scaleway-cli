@@ -2,7 +2,6 @@ package datawarehouse
 
 import (
 	"context"
-	"reflect"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/passwordgenerator"
@@ -21,23 +20,15 @@ type UserResult struct {
 }
 
 func deploymentCreateBuilder(c *core.Command) *core.Command {
-	type createDeploymentRequestCustom struct {
-		*datawarehouse.CreateDeploymentRequest
-		GeneratePassword bool
-	}
-
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(true))
-	c.ArgSpecs.GetByName("password").Required = false
-	c.ArgsType = reflect.TypeFor[createDeploymentRequestCustom]()
+	passwordgenerator.ConfigureArg(c.ArgSpecs.GetByName("password"))
 
 	c.Run = func(ctx context.Context, argsI any) (any, error) {
 		api := datawarehouse.NewAPI(core.ExtractClient(ctx))
-		customRequest := argsI.(*createDeploymentRequestCustom)
-		req := customRequest.CreateDeploymentRequest
+		req := argsI.(*datawarehouse.CreateDeploymentRequest)
 
-		generated := customRequest.GeneratePassword && req.Password == ""
+		generated := req.Password == ""
 		var err error
-		req.Password, err = passwordgenerator.Resolve(customRequest.GeneratePassword, req.Password)
+		req.Password, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -59,23 +50,15 @@ func deploymentCreateBuilder(c *core.Command) *core.Command {
 }
 
 func userCreateBuilder(c *core.Command) *core.Command {
-	type createUserRequestCustom struct {
-		*datawarehouse.CreateUserRequest
-		GeneratePassword bool
-	}
-
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(true))
-	c.ArgSpecs.GetByName("password").Required = false
-	c.ArgsType = reflect.TypeFor[createUserRequestCustom]()
+	passwordgenerator.ConfigureArg(c.ArgSpecs.GetByName("password"))
 
 	c.Run = func(ctx context.Context, argsI any) (any, error) {
 		api := datawarehouse.NewAPI(core.ExtractClient(ctx))
-		customRequest := argsI.(*createUserRequestCustom)
-		req := customRequest.CreateUserRequest
+		req := argsI.(*datawarehouse.CreateUserRequest)
 
-		generated := customRequest.GeneratePassword && req.Password == ""
+		generated := req.Password == ""
 		var err error
-		req.Password, err = passwordgenerator.Resolve(customRequest.GeneratePassword, req.Password)
+		req.Password, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -97,37 +80,16 @@ func userCreateBuilder(c *core.Command) *core.Command {
 }
 
 func userUpdateBuilder(c *core.Command) *core.Command {
-	type updateUserRequestCustom struct {
-		*datawarehouse.UpdateUserRequest
-		GeneratePassword bool
-	}
+	c.ArgSpecs.GetByName("password").Short += ". Leave empty to keep the current password."
 
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(false))
-	c.ArgsType = reflect.TypeFor[updateUserRequestCustom]()
-
-	c.Run = func(ctx context.Context, argsI any) (any, error) {
-		api := datawarehouse.NewAPI(core.ExtractClient(ctx))
-		customRequest := argsI.(*updateUserRequestCustom)
-		req := customRequest.UpdateUserRequest
-
-		generated := customRequest.GeneratePassword && (req.Password == nil || *req.Password == "")
-		password, err := passwordgenerator.ResolvePtr(customRequest.GeneratePassword, req.Password)
-		if err != nil {
-			return nil, err
-		}
-		req.Password = password
-
-		user, err := api.UpdateUser(req, scw.WithContext(ctx))
-		if err != nil {
-			return nil, err
+	run := c.Run
+	c.Run = func(ctx context.Context, args any) (any, error) {
+		req := args.(*datawarehouse.UpdateUserRequest)
+		if req.Password != nil && *req.Password == "" {
+			req.Password = nil
 		}
 
-		result := UserResult{User: user}
-		if generated {
-			result.Password = *password
-		}
-
-		return result, nil
+		return run(ctx, req)
 	}
 
 	return c

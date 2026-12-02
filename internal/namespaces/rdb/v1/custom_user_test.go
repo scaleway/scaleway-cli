@@ -44,7 +44,7 @@ func Test_CreateUser(t *testing.T) {
 			createInstance("{{.latestEngine}}"),
 		),
 		Cmd: fmt.Sprintf(
-			"scw rdb user create instance-id={{ $.Instance.Instance.ID }} name=%s generate-password=true",
+			"scw rdb user create instance-id={{ $.Instance.Instance.ID }} name=%s",
 			name,
 		),
 		// do not check the golden as the password generated locally and on CI will necessarily be different
@@ -72,28 +72,6 @@ func Test_UpdateUser(t *testing.T) {
 			name,
 		),
 		Check:     core.TestCheckGolden(),
-		AfterFunc: deleteInstance(),
-	}))
-
-	t.Run("With password generator", core.Test(&core.TestConfig{
-		Commands: rdb.GetCommands(),
-		BeforeFunc: core.BeforeFuncCombine(
-			fetchLatestEngine("PostgreSQL"),
-			createInstance("{{.latestEngine}}"),
-			core.ExecBeforeCmd(
-				fmt.Sprintf(
-					"scw rdb user create instance-id={{ $.Instance.Instance.ID }} name=%s password=%s",
-					name,
-					password,
-				),
-			),
-		),
-		Cmd: fmt.Sprintf(
-			"scw rdb user update instance-id={{ $.Instance.Instance.ID }} name=%s generate-password=true is-admin=true",
-			name,
-		),
-		// do not check the golden as the password generated locally and on CI will necessarily be different
-		Check:     core.TestCheckExitCode(0),
 		AfterFunc: deleteInstance(),
 	}))
 }

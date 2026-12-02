@@ -26,7 +26,6 @@ func GetCommands() *core.Commands {
 
 	cmds.MustFind("mongodb", "instance", "create").Override(instanceCreateBuilder)
 	cmds.MustFind("mongodb", "user", "create").Override(userCreateBuilder)
-	cmds.MustFind("mongodb", "user", "update").Override(userUpdateBuilder)
 
 	cmds.Merge(core.NewCommands(
 		instanceWaitCommand(),

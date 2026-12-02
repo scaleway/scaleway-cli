@@ -2,7 +2,6 @@ package searchdb
 
 import (
 	"context"
-	"reflect"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/passwordgenerator"
@@ -21,25 +20,20 @@ type UserResult struct {
 }
 
 func deploymentCreateBuilder(c *core.Command) *core.Command {
-	type createDeploymentRequestCustom struct {
-		*searchdb.CreateDeploymentRequest
-		GeneratePassword bool
-	}
-
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(false))
-	c.ArgsType = reflect.TypeFor[createDeploymentRequestCustom]()
+	c.ArgSpecs.GetByName("password").Short += ". Leave empty to generate a password when user-name is set."
 
 	c.Run = func(ctx context.Context, argsI any) (any, error) {
 		api := searchdb.NewAPI(core.ExtractClient(ctx))
-		customRequest := argsI.(*createDeploymentRequestCustom)
-		req := customRequest.CreateDeploymentRequest
+		req := argsI.(*searchdb.CreateDeploymentRequest)
 
-		generated := customRequest.GeneratePassword && (req.Password == nil || *req.Password == "")
-		password, err := passwordgenerator.ResolvePtr(customRequest.GeneratePassword, req.Password)
-		if err != nil {
-			return nil, err
+		generated := req.UserName != nil && *req.UserName != "" && (req.Password == nil || *req.Password == "")
+		if generated {
+			password, err := passwordgenerator.ResolvePtr(req.Password)
+			if err != nil {
+				return nil, err
+			}
+			req.Password = password
 		}
-		req.Password = password
 
 		deployment, err := api.CreateDeployment(req, scw.WithContext(ctx))
 		if err != nil {
@@ -48,7 +42,7 @@ func deploymentCreateBuilder(c *core.Command) *core.Command {
 
 		result := CreateDeploymentResult{Deployment: deployment}
 		if generated {
-			result.Password = *password
+			result.Password = *req.Password
 		}
 
 		return result, nil
@@ -58,23 +52,15 @@ func deploymentCreateBuilder(c *core.Command) *core.Command {
 }
 
 func userCreateBuilder(c *core.Command) *core.Command {
-	type createUserRequestCustom struct {
-		*searchdb.CreateUserRequest
-		GeneratePassword bool
-	}
-
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(true))
-	c.ArgSpecs.GetByName("password").Required = false
-	c.ArgsType = reflect.TypeFor[createUserRequestCustom]()
+	passwordgenerator.ConfigureArg(c.ArgSpecs.GetByName("password"))
 
 	c.Run = func(ctx context.Context, argsI any) (any, error) {
 		api := searchdb.NewAPI(core.ExtractClient(ctx))
-		customRequest := argsI.(*createUserRequestCustom)
-		req := customRequest.CreateUserRequest
+		req := argsI.(*searchdb.CreateUserRequest)
 
-		generated := customRequest.GeneratePassword && req.Password == ""
+		generated := req.Password == ""
 		var err error
-		req.Password, err = passwordgenerator.Resolve(customRequest.GeneratePassword, req.Password)
+		req.Password, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -87,43 +73,6 @@ func userCreateBuilder(c *core.Command) *core.Command {
 		result := UserResult{User: user}
 		if generated {
 			result.Password = req.Password
-		}
-
-		return result, nil
-	}
-
-	return c
-}
-
-func userUpdateBuilder(c *core.Command) *core.Command {
-	type updateUserRequestCustom struct {
-		*searchdb.UpdateUserRequest
-		GeneratePassword bool
-	}
-
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(false))
-	c.ArgsType = reflect.TypeFor[updateUserRequestCustom]()
-
-	c.Run = func(ctx context.Context, argsI any) (any, error) {
-		api := searchdb.NewAPI(core.ExtractClient(ctx))
-		customRequest := argsI.(*updateUserRequestCustom)
-		req := customRequest.UpdateUserRequest
-
-		generated := customRequest.GeneratePassword && (req.Password == nil || *req.Password == "")
-		password, err := passwordgenerator.ResolvePtr(customRequest.GeneratePassword, req.Password)
-		if err != nil {
-			return nil, err
-		}
-		req.Password = password
-
-		user, err := api.UpdateUser(req, scw.WithContext(ctx))
-		if err != nil {
-			return nil, err
-		}
-
-		result := UserResult{User: user}
-		if generated {
-			result.Password = *password
 		}
 
 		return result, nil

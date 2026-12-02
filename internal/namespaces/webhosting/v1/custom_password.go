@@ -2,7 +2,6 @@ package webhosting
 
 import (
 	"context"
-	"reflect"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/passwordgenerator"
@@ -11,27 +10,20 @@ import (
 )
 
 func databaseUserCreateBuilder(c *core.Command) *core.Command {
-	type requestCustom struct {
-		*webhosting.DatabaseAPICreateDatabaseUserRequest
-		GeneratePassword bool
-	}
 	type responseCustom struct {
 		*webhosting.DatabaseUser
 		Password string `json:"password,omitempty"`
 	}
 
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(true))
-	c.ArgSpecs.GetByName("password").Required = false
-	c.ArgsType = reflect.TypeFor[requestCustom]()
+	passwordgenerator.ConfigureArg(c.ArgSpecs.GetByName("password"))
 
 	c.Run = func(ctx context.Context, argsI any) (any, error) {
 		api := webhosting.NewDatabaseAPI(core.ExtractClient(ctx))
-		customRequest := argsI.(*requestCustom)
-		req := customRequest.DatabaseAPICreateDatabaseUserRequest
+		req := argsI.(*webhosting.DatabaseAPICreateDatabaseUserRequest)
 
-		generated := customRequest.GeneratePassword && req.Password == ""
+		generated := req.Password == ""
 		var err error
-		req.Password, err = passwordgenerator.Resolve(customRequest.GeneratePassword, req.Password)
+		req.Password, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -53,27 +45,20 @@ func databaseUserCreateBuilder(c *core.Command) *core.Command {
 }
 
 func databaseUserChangePasswordBuilder(c *core.Command) *core.Command {
-	type requestCustom struct {
-		*webhosting.DatabaseAPIChangeDatabaseUserPasswordRequest
-		GeneratePassword bool
-	}
 	type responseCustom struct {
 		*webhosting.DatabaseUser
 		Password string `json:"password,omitempty"`
 	}
 
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(true))
-	c.ArgSpecs.GetByName("password").Required = false
-	c.ArgsType = reflect.TypeFor[requestCustom]()
+	passwordgenerator.ConfigureArg(c.ArgSpecs.GetByName("password"))
 
 	c.Run = func(ctx context.Context, argsI any) (any, error) {
 		api := webhosting.NewDatabaseAPI(core.ExtractClient(ctx))
-		customRequest := argsI.(*requestCustom)
-		req := customRequest.DatabaseAPIChangeDatabaseUserPasswordRequest
+		req := argsI.(*webhosting.DatabaseAPIChangeDatabaseUserPasswordRequest)
 
-		generated := customRequest.GeneratePassword && req.Password == ""
+		generated := req.Password == ""
 		var err error
-		req.Password, err = passwordgenerator.Resolve(customRequest.GeneratePassword, req.Password)
+		req.Password, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -95,27 +80,20 @@ func databaseUserChangePasswordBuilder(c *core.Command) *core.Command {
 }
 
 func ftpAccountCreateBuilder(c *core.Command) *core.Command {
-	type requestCustom struct {
-		*webhosting.FtpAccountAPICreateFtpAccountRequest
-		GeneratePassword bool
-	}
 	type responseCustom struct {
 		*webhosting.FtpAccount
 		Password string `json:"password,omitempty"`
 	}
 
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(true))
-	c.ArgSpecs.GetByName("password").Required = false
-	c.ArgsType = reflect.TypeFor[requestCustom]()
+	passwordgenerator.ConfigureArg(c.ArgSpecs.GetByName("password"))
 
 	c.Run = func(ctx context.Context, argsI any) (any, error) {
 		api := webhosting.NewFtpAccountAPI(core.ExtractClient(ctx))
-		customRequest := argsI.(*requestCustom)
-		req := customRequest.FtpAccountAPICreateFtpAccountRequest
+		req := argsI.(*webhosting.FtpAccountAPICreateFtpAccountRequest)
 
-		generated := customRequest.GeneratePassword && req.Password == ""
+		generated := req.Password == ""
 		var err error
-		req.Password, err = passwordgenerator.Resolve(customRequest.GeneratePassword, req.Password)
+		req.Password, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -137,27 +115,20 @@ func ftpAccountCreateBuilder(c *core.Command) *core.Command {
 }
 
 func mailAccountCreateBuilder(c *core.Command) *core.Command {
-	type requestCustom struct {
-		*webhosting.MailAccountAPICreateMailAccountRequest
-		GeneratePassword bool
-	}
 	type responseCustom struct {
 		*webhosting.MailAccount
 		Password string `json:"password,omitempty"`
 	}
 
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(true))
-	c.ArgSpecs.GetByName("password").Required = false
-	c.ArgsType = reflect.TypeFor[requestCustom]()
+	passwordgenerator.ConfigureArg(c.ArgSpecs.GetByName("password"))
 
 	c.Run = func(ctx context.Context, argsI any) (any, error) {
 		api := webhosting.NewMailAccountAPI(core.ExtractClient(ctx))
-		customRequest := argsI.(*requestCustom)
-		req := customRequest.MailAccountAPICreateMailAccountRequest
+		req := argsI.(*webhosting.MailAccountAPICreateMailAccountRequest)
 
-		generated := customRequest.GeneratePassword && req.Password == ""
+		generated := req.Password == ""
 		var err error
-		req.Password, err = passwordgenerator.Resolve(customRequest.GeneratePassword, req.Password)
+		req.Password, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -179,27 +150,20 @@ func mailAccountCreateBuilder(c *core.Command) *core.Command {
 }
 
 func mailAccountChangePasswordBuilder(c *core.Command) *core.Command {
-	type requestCustom struct {
-		*webhosting.MailAccountAPIChangeMailAccountPasswordRequest
-		GeneratePassword bool
-	}
 	type responseCustom struct {
 		*webhosting.MailAccount
 		Password string `json:"password,omitempty"`
 	}
 
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(true))
-	c.ArgSpecs.GetByName("password").Required = false
-	c.ArgsType = reflect.TypeFor[requestCustom]()
+	passwordgenerator.ConfigureArg(c.ArgSpecs.GetByName("password"))
 
 	c.Run = func(ctx context.Context, argsI any) (any, error) {
 		api := webhosting.NewMailAccountAPI(core.ExtractClient(ctx))
-		customRequest := argsI.(*requestCustom)
-		req := customRequest.MailAccountAPIChangeMailAccountPasswordRequest
+		req := argsI.(*webhosting.MailAccountAPIChangeMailAccountPasswordRequest)
 
-		generated := customRequest.GeneratePassword && req.Password == ""
+		generated := req.Password == ""
 		var err error
-		req.Password, err = passwordgenerator.Resolve(customRequest.GeneratePassword, req.Password)
+		req.Password, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}

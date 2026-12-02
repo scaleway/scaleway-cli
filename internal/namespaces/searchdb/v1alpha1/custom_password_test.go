@@ -21,7 +21,7 @@ func Test_PasswordGenerator(t *testing.T) {
 	t.Run("Create deployment", core.Test(&core.TestConfig{
 		Commands: searchdb.GetCommands(),
 		Cmd: fmt.Sprintf(
-			"scw searchdb deployment create name=cli-pwd-gen-create node-type=%s node-count=1 version=%s user-name=%s generate-password=true volume.type=sbs_5k volume.size-bytes=5GB endpoints.0.public={}",
+			"scw searchdb deployment create name=cli-pwd-gen-create node-type=%s node-count=1 version=%s user-name=%s volume.type=sbs_5k volume.size-bytes=5GB endpoints.0.public={}",
 			searchdbNodeType,
 			searchdbVersion,
 			searchdbUser,

@@ -87,13 +87,12 @@ type serverWaitRequest struct {
 
 type CreateInstanceResult struct {
 	*rdbSDK.Instance
-	Password string `json:"password"`
+	Password string `json:"password,omitempty"`
 }
 
 type rdbCreateInstanceRequestCustom struct {
 	*rdbSDK.CreateInstanceRequest
-	InitEndpoints    []*rdbEndpointSpecCustom `json:"init-endpoints"`
-	GeneratePassword bool
+	InitEndpoints []*rdbEndpointSpecCustom `json:"init-endpoints"`
 }
 
 func createInstanceResultMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) {
@@ -117,6 +116,10 @@ func createInstanceResultMarshalerFunc(i any, opt *human.MarshalOpt) (string, er
 	instanceStr, err := human.Marshal(instanceResult.Instance, opt)
 	if err != nil {
 		return "", err
+	}
+
+	if instanceResult.Password == "" {
+		return instanceStr, nil
 	}
 
 	return strings.Join([]string{
@@ -297,8 +300,7 @@ func instanceCreateBuilder(c *core.Command) *core.Command {
 		Required:   false,
 		OneOfGroup: "config",
 	})
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(true))
-	c.ArgSpecs.GetByName("password").Required = false
+	passwordgenerator.ConfigureArg(c.ArgSpecs.GetByName("password"))
 	c.ArgSpecs.GetByName("node-type").Default = core.DefaultValueSetter("DB-DEV-S")
 	c.ArgSpecs.GetByName("node-type").AutoCompleteFunc = autoCompleteNodeType
 	c.ArgSpecs.GetByName("engine").AutoCompleteFunc = autoCompleteDatabaseEngines
@@ -332,12 +334,10 @@ func instanceCreateBuilder(c *core.Command) *core.Command {
 		customRequest := argsI.(*rdbCreateInstanceRequestCustom)
 		createInstanceRequest := customRequest.CreateInstanceRequest
 
+		generated := createInstanceRequest.Password == ""
 		var err error
 		createInstanceRequest.NodeType = strings.ToLower(createInstanceRequest.NodeType)
-		createInstanceRequest.Password, err = passwordgenerator.Resolve(
-			customRequest.GeneratePassword,
-			createInstanceRequest.Password,
-		)
+		createInstanceRequest.Password, err = passwordgenerator.Resolve(createInstanceRequest.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -349,14 +349,14 @@ func instanceCreateBuilder(c *core.Command) *core.Command {
 			return nil, err
 		}
 
-		instance, err := api.CreateInstance(createInstanceRequest)
+		instance, err := api.CreateInstance(createInstanceRequest, scw.WithContext(ctx))
 		if err != nil {
 			return nil, err
 		}
 
-		result := CreateInstanceResult{
-			Instance: instance,
-			Password: createInstanceRequest.Password,
+		result := CreateInstanceResult{Instance: instance}
+		if generated {
+			result.Password = createInstanceRequest.Password
 		}
 
 		return result, nil

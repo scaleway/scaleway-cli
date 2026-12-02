@@ -35,7 +35,7 @@ func Test_PasswordGenerator(t *testing.T) {
 			},
 		),
 		Cmd: "scw redis cluster create --wait name=cli-pwd-gen2 version=" + redisTestVersion +
-			" node-type=RED1-micro user-name=admin generate-password=true",
+			" node-type=RED1-micro user-name=admin",
 		Check: core.TestCheckCombine(
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {

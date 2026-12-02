@@ -2,42 +2,31 @@ package passwordgenerator
 
 import "github.com/scaleway/scaleway-cli/v2/core"
 
-const defaultLength = 21
+// ConfigureArg documents automatic generation for a required API password.
+func ConfigureArg(arg *core.ArgSpec) {
+	arg.Required = false
+	arg.Short += ". Leave empty to generate a password."
+}
 
 // Generate returns a 21-character password (mixed case, digits, symbols).
 func Generate() (string, error) {
 	return GeneratePassword(defaultLength, 1, 1, 1, 1)
 }
 
-// ArgSpec returns the shared generate-password CLI flag.
-func ArgSpec(defaultEnabled bool) *core.ArgSpec {
-	defaultValue := "false"
-	if defaultEnabled {
-		defaultValue = "true"
-	}
+const defaultLength = 21
 
-	return &core.ArgSpec{
-		Name:    "generate-password",
-		Short:   `Will generate a 21 character-length password that contains a mix of upper/lower case letters, numbers and special symbols`,
-		Default: core.DefaultValueSetter(defaultValue),
-	}
-}
-
-// Resolve returns password, generating one when generate is set and password is empty.
-func Resolve(generate bool, password string) (string, error) {
-	if !generate || password != "" {
+// Resolve returns password as-is when set, otherwise generates one.
+func Resolve(password string) (string, error) {
+	if password != "" {
 		return password, nil
 	}
 
 	return Generate()
 }
 
-// ResolvePtr returns password, generating one when generate is set and password is nil/empty.
-func ResolvePtr(generate bool, password *string) (*string, error) {
+// ResolvePtr returns password as-is when set, otherwise generates one.
+func ResolvePtr(password *string) (*string, error) {
 	if password != nil && *password != "" {
-		return password, nil
-	}
-	if !generate {
 		return password, nil
 	}
 

@@ -89,23 +89,16 @@ func userListBuilder(c *core.Command) *core.Command {
 }
 
 func userCreateBuilder(c *core.Command) *core.Command {
-	type rdbCreateUserRequestCustom struct {
-		*rdb.CreateUserRequest
-		GeneratePassword bool
-	}
-
 	type rdbCreateUserResponseCustom struct {
 		*rdb.User
 		Password string `json:"password,omitempty"`
 	}
 
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(true))
-	c.ArgsType = reflect.TypeFor[rdbCreateUserRequestCustom]()
+	passwordgenerator.ConfigureArg(c.ArgSpecs.GetByName("password"))
 
 	c.Run = func(ctx context.Context, argsI any) (any, error) {
 		api := rdb.NewAPI(core.ExtractClient(ctx))
-		customRequest := argsI.(*rdbCreateUserRequestCustom)
-		req := customRequest.CreateUserRequest
+		req := argsI.(*rdb.CreateUserRequest)
 
 		if req.Name != "" {
 			users, err := api.ListUsers(&rdb.ListUsersRequest{
@@ -118,9 +111,9 @@ func userCreateBuilder(c *core.Command) *core.Command {
 			}
 		}
 
-		generated := customRequest.GeneratePassword && req.Password == ""
+		generated := req.Password == ""
 		var err error
-		req.Password, err = passwordgenerator.Resolve(customRequest.GeneratePassword, req.Password)
+		req.Password, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -133,50 +126,6 @@ func userCreateBuilder(c *core.Command) *core.Command {
 		result := rdbCreateUserResponseCustom{User: user}
 		if generated {
 			result.Password = req.Password
-		}
-
-		return result, nil
-	}
-
-	return c
-}
-
-func userUpdateBuilder(c *core.Command) *core.Command {
-	type rdbUpdateUserRequestCustom struct {
-		*rdb.UpdateUserRequest
-		GeneratePassword bool
-	}
-
-	type rdbUpdateUserResponseCustom struct {
-		*rdb.User
-		Password string `json:"password,omitempty"`
-	}
-
-	c.ArgSpecs.AddBefore("password", passwordgenerator.ArgSpec(true))
-	c.ArgsType = reflect.TypeFor[rdbUpdateUserRequestCustom]()
-
-	c.Run = func(ctx context.Context, argsI any) (any, error) {
-		api := rdb.NewAPI(core.ExtractClient(ctx))
-		customRequest := argsI.(*rdbUpdateUserRequestCustom)
-		updateUserRequest := customRequest.UpdateUserRequest
-
-		generated := customRequest.GeneratePassword && customRequest.Password == nil
-		if generated {
-			pwd, err := passwordgenerator.Generate()
-			if err != nil {
-				return nil, err
-			}
-			updateUserRequest.Password = &pwd
-		}
-
-		user, err := api.UpdateUser(updateUserRequest, scw.WithContext(ctx))
-		if err != nil {
-			return nil, err
-		}
-
-		result := rdbUpdateUserResponseCustom{User: user}
-		if generated {
-			result.Password = *updateUserRequest.Password
 		}
 
 		return result, nil
