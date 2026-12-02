@@ -2,7 +2,6 @@ package k8s_test
 
 import (
 	"errors"
-	"os"
 	"os/exec"
 	"path/filepath"
 	"slices"
@@ -88,7 +87,7 @@ func Test_ClusterConnect(t *testing.T) {
 			func(t *testing.T, _ *core.CheckFuncCtx) {
 				t.Helper()
 
-				pattern := filepath.Join(os.TempDir(), "scw-k8s-kubeconfig-*.yaml")
+				pattern := filepath.Join(t.TempDir(), "scw-k8s-kubeconfig-*.yaml")
 				leftovers, err := filepath.Glob(pattern)
 				require.NoError(t, err)
 
