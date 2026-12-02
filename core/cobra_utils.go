@@ -9,6 +9,7 @@ import (
 
 	"github.com/scaleway/scaleway-cli/v2/internal/args"
 	"github.com/scaleway/scaleway-cli/v2/internal/sentry"
+	"github.com/scaleway/scaleway-sdk-go/logger"
 	"github.com/spf13/cobra"
 )
 
@@ -22,6 +23,13 @@ func cobraRun(cmd *Command) func(*cobra.Command, []string) error {
 
 		meta := ExtractMeta(ctx)
 		meta.command = cmd
+		if meta.Logger.ShouldLog(logger.LogLevelDebug) {
+			meta.Logger.Debugf(
+				"running: %s %q\n",
+				cmd.GetCommandLine(meta.BinaryName),
+				redactArgs(cmd.ArgSpecs, rawArgsStr),
+			)
+		}
 
 		// Check if --list-sub-commands flag is set
 		listSubCommandsFlag, err := cobraCmd.PersistentFlags().GetBool("list-sub-commands")
