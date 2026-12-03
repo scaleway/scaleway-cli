@@ -91,9 +91,9 @@ func clusterCreateBuilder(c *core.Command) *core.Command {
 			createClusterRequest.Version = latestVersion
 		}
 
-		generated := createClusterRequest.Password == ""
+		var generated bool
 		var err error
-		createClusterRequest.Password, err = passwordgenerator.Resolve(
+		createClusterRequest.Password, generated, err = passwordgenerator.Resolve(
 			createClusterRequest.Password,
 		)
 		if err != nil {

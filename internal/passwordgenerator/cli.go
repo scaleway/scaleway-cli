@@ -15,25 +15,27 @@ func Generate() (string, error) {
 
 const defaultLength = 21
 
-// Resolve returns password as-is when set, otherwise generates one.
-func Resolve(password string) (string, error) {
+// Resolve returns password as-is when set, otherwise generates one. The boolean reports successful generation.
+func Resolve(password string) (string, bool, error) {
 	if password != "" {
-		return password, nil
+		return password, false, nil
 	}
 
-	return Generate()
+	pwd, err := Generate()
+
+	return pwd, err == nil, err
 }
 
-// ResolvePtr returns password as-is when set, otherwise generates one.
-func ResolvePtr(password *string) (*string, error) {
+// ResolvePtr returns password as-is when set, otherwise generates one. The boolean reports successful generation.
+func ResolvePtr(password *string) (*string, bool, error) {
 	if password != nil && *password != "" {
-		return password, nil
+		return password, false, nil
 	}
 
 	pwd, err := Generate()
 	if err != nil {
-		return nil, err
+		return nil, false, err
 	}
 
-	return &pwd, nil
+	return &pwd, true, nil
 }

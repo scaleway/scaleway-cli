@@ -26,14 +26,13 @@ func deploymentCreateBuilder(c *core.Command) *core.Command {
 		api := searchdb.NewAPI(core.ExtractClient(ctx))
 		req := argsI.(*searchdb.CreateDeploymentRequest)
 
-		generated := req.UserName != nil && *req.UserName != "" &&
-			(req.Password == nil || *req.Password == "")
-		if generated {
-			password, err := passwordgenerator.ResolvePtr(req.Password)
+		var generated bool
+		if req.UserName != nil && *req.UserName != "" {
+			var err error
+			req.Password, generated, err = passwordgenerator.ResolvePtr(req.Password)
 			if err != nil {
 				return nil, err
 			}
-			req.Password = password
 		}
 
 		deployment, err := api.CreateDeployment(req, scw.WithContext(ctx))
@@ -59,9 +58,9 @@ func userCreateBuilder(c *core.Command) *core.Command {
 		api := searchdb.NewAPI(core.ExtractClient(ctx))
 		req := argsI.(*searchdb.CreateUserRequest)
 
-		generated := req.Password == ""
+		var generated bool
 		var err error
-		req.Password, err = passwordgenerator.Resolve(req.Password)
+		req.Password, generated, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}

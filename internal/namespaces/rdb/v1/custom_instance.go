@@ -124,7 +124,7 @@ func createInstanceResultMarshalerFunc(i any, opt *human.MarshalOpt) (string, er
 
 	return strings.Join([]string{
 		instanceStr,
-		terminal.Style("Password: ", color.Bold) + "\n" + instanceResult.Password,
+		terminal.Style("Password:", color.Bold) + "\n" + instanceResult.Password,
 	}, "\n\n"), nil
 }
 
@@ -334,10 +334,9 @@ func instanceCreateBuilder(c *core.Command) *core.Command {
 		customRequest := argsI.(*rdbCreateInstanceRequestCustom)
 		createInstanceRequest := customRequest.CreateInstanceRequest
 
-		generated := createInstanceRequest.Password == ""
 		var err error
 		createInstanceRequest.NodeType = strings.ToLower(createInstanceRequest.NodeType)
-		createInstanceRequest.Password, err = passwordgenerator.Resolve(
+		createInstanceRequest.Password, _, err = passwordgenerator.Resolve(
 			createInstanceRequest.Password,
 		)
 		if err != nil {
@@ -356,12 +355,10 @@ func instanceCreateBuilder(c *core.Command) *core.Command {
 			return nil, err
 		}
 
-		result := CreateInstanceResult{Instance: instance}
-		if generated {
-			result.Password = createInstanceRequest.Password
-		}
-
-		return result, nil
+		return CreateInstanceResult{
+			Instance: instance,
+			Password: createInstanceRequest.Password,
+		}, nil
 	}
 
 	// Waiting for API to accept uppercase node-type

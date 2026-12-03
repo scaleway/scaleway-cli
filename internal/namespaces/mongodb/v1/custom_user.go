@@ -21,9 +21,9 @@ func userCreateBuilder(c *core.Command) *core.Command {
 		api := mongodb.NewAPI(core.ExtractClient(ctx))
 		req := argsI.(*mongodb.CreateUserRequest)
 
-		generated := req.Password == ""
+		var generated bool
 		var err error
-		req.Password, err = passwordgenerator.Resolve(req.Password)
+		req.Password, generated, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}

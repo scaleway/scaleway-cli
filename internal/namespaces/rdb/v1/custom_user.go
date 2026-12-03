@@ -111,9 +111,9 @@ func userCreateBuilder(c *core.Command) *core.Command {
 			}
 		}
 
-		generated := req.Password == ""
+		var generated bool
 		var err error
-		req.Password, err = passwordgenerator.Resolve(req.Password)
+		req.Password, generated, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}

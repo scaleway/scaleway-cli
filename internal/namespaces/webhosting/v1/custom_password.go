@@ -21,9 +21,9 @@ func databaseUserCreateBuilder(c *core.Command) *core.Command {
 		api := webhosting.NewDatabaseAPI(core.ExtractClient(ctx))
 		req := argsI.(*webhosting.DatabaseAPICreateDatabaseUserRequest)
 
-		generated := req.Password == ""
+		var generated bool
 		var err error
-		req.Password, err = passwordgenerator.Resolve(req.Password)
+		req.Password, generated, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -56,9 +56,9 @@ func databaseUserChangePasswordBuilder(c *core.Command) *core.Command {
 		api := webhosting.NewDatabaseAPI(core.ExtractClient(ctx))
 		req := argsI.(*webhosting.DatabaseAPIChangeDatabaseUserPasswordRequest)
 
-		generated := req.Password == ""
+		var generated bool
 		var err error
-		req.Password, err = passwordgenerator.Resolve(req.Password)
+		req.Password, generated, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -91,9 +91,9 @@ func ftpAccountCreateBuilder(c *core.Command) *core.Command {
 		api := webhosting.NewFtpAccountAPI(core.ExtractClient(ctx))
 		req := argsI.(*webhosting.FtpAccountAPICreateFtpAccountRequest)
 
-		generated := req.Password == ""
+		var generated bool
 		var err error
-		req.Password, err = passwordgenerator.Resolve(req.Password)
+		req.Password, generated, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -126,9 +126,9 @@ func mailAccountCreateBuilder(c *core.Command) *core.Command {
 		api := webhosting.NewMailAccountAPI(core.ExtractClient(ctx))
 		req := argsI.(*webhosting.MailAccountAPICreateMailAccountRequest)
 
-		generated := req.Password == ""
+		var generated bool
 		var err error
-		req.Password, err = passwordgenerator.Resolve(req.Password)
+		req.Password, generated, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -161,9 +161,9 @@ func mailAccountChangePasswordBuilder(c *core.Command) *core.Command {
 		api := webhosting.NewMailAccountAPI(core.ExtractClient(ctx))
 		req := argsI.(*webhosting.MailAccountAPIChangeMailAccountPasswordRequest)
 
-		generated := req.Password == ""
+		var generated bool
 		var err error
-		req.Password, err = passwordgenerator.Resolve(req.Password)
+		req.Password, generated, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}

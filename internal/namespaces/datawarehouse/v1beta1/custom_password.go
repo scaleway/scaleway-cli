@@ -26,9 +26,9 @@ func deploymentCreateBuilder(c *core.Command) *core.Command {
 		api := datawarehouse.NewAPI(core.ExtractClient(ctx))
 		req := argsI.(*datawarehouse.CreateDeploymentRequest)
 
-		generated := req.Password == ""
+		var generated bool
 		var err error
-		req.Password, err = passwordgenerator.Resolve(req.Password)
+		req.Password, generated, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -56,9 +56,9 @@ func userCreateBuilder(c *core.Command) *core.Command {
 		api := datawarehouse.NewAPI(core.ExtractClient(ctx))
 		req := argsI.(*datawarehouse.CreateUserRequest)
 
-		generated := req.Password == ""
+		var generated bool
 		var err error
-		req.Password, err = passwordgenerator.Resolve(req.Password)
+		req.Password, generated, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}
