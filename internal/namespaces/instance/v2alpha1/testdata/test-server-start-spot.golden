@@ -1,17 +1,18 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID            17c21580-4af1-45ad-b589-f50ba7dbb817
-Srn           srn://instance.scw.eu/zones/pl-waw-3/servers/17c21580-4af1-45ad-b589-f50ba7dbb817
-Name          cli-srv-hardcore-greider
-ProjectID     fa1e3217-dc80-42ac-85c3-3f034b78b552
-ServerType    POP2-2C-8G
-Status        started
-Architecture  x86_64
-CreatedAt     few seconds ago
-UpdatedAt     few seconds ago
-RescueMode    false
-StatusDetail  booting kernel
-Zone          pl-waw-3
+ID                           17c21580-4af1-45ad-b589-f50ba7dbb817
+Srn                          srn://instance.scw.eu/zones/pl-waw-3/servers/17c21580-4af1-45ad-b589-f50ba7dbb817
+Name                         cli-srv-hardcore-greider
+ProjectID                    fa1e3217-dc80-42ac-85c3-3f034b78b552
+ServerType                   POP2-2C-8G
+Status                       started
+Architecture                 x86_64
+CreatedAt                    few seconds ago
+UpdatedAt                    few seconds ago
+RescueMode                   false
+StatusDetail                 booting kernel
+Zone                         pl-waw-3
+MaintenanceInfo.Description  -
 
 Volumes:
 ID                                    VOLUME TYPE
@@ -63,5 +64,9 @@ PhysicalHostID  c558c495-ea05-4c02-a103-6a33ccf64f99
   "runtime_info": {
     "spot": true,
     "physical_host_id": "c558c495-ea05-4c02-a103-6a33ccf64f99"
+  },
+  "maintenance_info": {
+    "description": "",
+    "planned_start_at": null
   }
 }
