@@ -23,6 +23,8 @@ func cobraRun(cmd *Command) func(*cobra.Command, []string) error {
 
 		meta := ExtractMeta(ctx)
 		meta.command = cmd
+		// Debugf already guards on the log level; this explicit check only avoids
+		// the redactArgs cost on every command when debug is off.
 		if meta.Logger.ShouldLog(logger.LogLevelDebug) {
 			meta.Logger.Debugf(
 				"running: %s %q\n",
