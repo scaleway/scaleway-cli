@@ -2,130 +2,347 @@ package instance
 
 import (
 	"context"
+	"fmt"
 	"reflect"
+	"strings"
 	"time"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
 
 //
-// Marshalers
-//
-
-var serverStatusMarshalSpecs = human.EnumMarshalSpecs{
-	instance.ServerStatusStarted:       &human.EnumMarshalSpec{Attribute: color.FgGreen},
-	instance.ServerStatusStarting:      &human.EnumMarshalSpec{Attribute: color.FgBlue},
-	instance.ServerStatusStopping:      &human.EnumMarshalSpec{Attribute: color.FgBlue},
-	instance.ServerStatusPausing:       &human.EnumMarshalSpec{Attribute: color.FgBlue},
-	instance.ServerStatusRebooting:     &human.EnumMarshalSpec{Attribute: color.FgBlue},
-	instance.ServerStatusLocked:        &human.EnumMarshalSpec{Attribute: color.FgRed},
-	instance.ServerStatusStopped:       &human.EnumMarshalSpec{Attribute: color.Faint},
-	instance.ServerStatusPaused:        &human.EnumMarshalSpec{Attribute: color.Faint},
-	instance.ServerStatusUnknownStatus: &human.EnumMarshalSpec{Attribute: color.Faint},
-}
-
-var serverPublicNetworkInterfaceStatusMarshalSpecs = human.EnumMarshalSpecs{
-	instance.ServerPublicNetworkInterfaceStatusAvailable: &human.EnumMarshalSpec{
-		Attribute: color.FgGreen,
-	},
-	instance.ServerPublicNetworkInterfaceStatusSyncing: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-	},
-	instance.ServerPublicNetworkInterfaceStatusUnknownStatus: &human.EnumMarshalSpec{
-		Attribute: color.Faint,
-	},
-}
-
-var serverPrivateNetworkInterfaceStatusMarshalSpecs = human.EnumMarshalSpecs{
-	instance.ServerPrivateNetworkInterfaceStatusAvailable: &human.EnumMarshalSpec{
-		Attribute: color.FgGreen,
-	},
-	instance.ServerPrivateNetworkInterfaceStatusAttaching: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-	},
-	instance.ServerPrivateNetworkInterfaceStatusDetaching: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-	},
-	instance.ServerPrivateNetworkInterfaceStatusSyncing: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-	},
-	instance.ServerPrivateNetworkInterfaceStatusDeleting: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-	},
-	instance.ServerPrivateNetworkInterfaceStatusDetachError: &human.EnumMarshalSpec{
-		Attribute: color.FgRed,
-	},
-	instance.ServerPrivateNetworkInterfaceStatusDeleteError: &human.EnumMarshalSpec{
-		Attribute: color.FgRed,
-	},
-	instance.ServerPrivateNetworkInterfaceStatusUnknownStatus: &human.EnumMarshalSpec{
-		Attribute: color.Faint,
-	},
-}
-
-// serverMarshalerFunc marshals a v2 instance.Server
-func serverMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) {
-	type tmp instance.Server
-	server := tmp(i.(instance.Server))
-
-	opt.Sections = []*human.MarshalSection{
-		{
-			FieldName: "Volumes",
-			Title:     "Volumes",
-		},
-		{
-			FieldName: "PublicNetworkInterface",
-			Title:     "Public Network Interface",
-		},
-		{
-			FieldName:   "PrivateNetworkInterfaces",
-			Title:       "Private Network Interfaces",
-			HideIfEmpty: true,
-		},
-		{
-			FieldName:   "Filesystems",
-			Title:       "Server Filesystems",
-			HideIfEmpty: true,
-		},
-		{
-			FieldName:   "Tags",
-			Title:       "Tags",
-			HideIfEmpty: true,
-		},
-		{
-			FieldName: "RuntimeInfo",
-			Title:     "Runtime Info",
-		},
-	}
-
-	// Replace empty lists by nil for HideIfEmpty to properly detect them
-	if len(server.PrivateNetworkInterfaces) == 0 {
-		server.PrivateNetworkInterfaces = nil
-	}
-
-	if len(server.Filesystems) == 0 {
-		server.Filesystems = nil
-	}
-
-	if len(server.Tags) == 0 {
-		server.Tags = nil
-	}
-
-	str, err := human.Marshal(server, opt)
-	if err != nil {
-		return "", err
-	}
-
-	return str, nil
-}
-
-//
 // Builders
 //
+
+type customCreateServerRequest struct {
+	*instance.CreateServerRequest
+	SecurityGroupID   *string
+	RootVolume        string
+	AdditionalVolumes []string
+	Image             string
+	// IP string
+	// CloudInit
+}
+
+func serverCreateBuilder(c *core.Command) *core.Command {
+	c.APIVersion = "v2alpha1"
+
+	c.ArgSpecs.GetByName("name").Default = core.RandomValueGenerator("srv")
+
+	c.ArgSpecs.GetByName("public-network-interface.security-group-id").Name = "security-group-id"
+
+	c.ArgSpecs.AddBefore("volumes.{index}.volume-type", &core.ArgSpec{
+		Name:  "root-volume",
+		Short: "Local root volume of the server",
+	})
+	c.ArgSpecs.AddBefore("volumes.{index}.volume-type", &core.ArgSpec{
+		Name:  "additional-volumes.{index}",
+		Short: "Additional local and block volumes attached to your server",
+	})
+
+	c.ArgsType = reflect.TypeFor[customCreateServerRequest]()
+
+	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+		args := argsI.(*customCreateServerRequest)
+		req := args.CreateServerRequest
+
+		volumes, warnings, err := buildCreateServerVolumesRequest(ctx, args)
+		if err != nil {
+			return nil, err
+		}
+		req.Volumes = volumes
+
+		if args.SecurityGroupID != nil {
+			req.PublicNetworkInterface = &instance.CreateServerRequestPublicNetworkInterface{
+				SecurityGroupID: args.SecurityGroupID,
+			}
+		}
+
+		server, err := runner(ctx, req)
+
+		return &ServerWithWarningsResponse{
+			Server:   server.(*instance.Server),
+			Warnings: warnings,
+		}, err
+	}
+
+	c.WaitFunc = serverWaitFunc
+
+	return c
+}
+
+func serverListBuilder(c *core.Command) *core.Command {
+	c.APIVersion = "v2alpha1"
+
+	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (i any, err error) {
+		rawResp, err := runner(ctx, argsI)
+		if err != nil {
+			return rawResp, err
+		}
+
+		serverList, ok := rawResp.(*instance.ListServersResponse)
+		if !ok {
+			return rawResp, fmt.Errorf(
+				"expected response of type instance.ListServersResponse, got %T",
+				rawResp,
+			)
+		}
+
+		return serverList.Servers, nil
+	}
+
+	c.View = &core.View{
+		Fields: []*core.ViewField{
+			{Label: "ID", FieldName: "ID"},
+			{Label: "NAME", FieldName: "Name"},
+			{Label: "SERVER TYPE", FieldName: "ServerType"},
+			{Label: "STATUS", FieldName: "Status"},
+			{Label: "ARCH", FieldName: "Architecture"},
+			{Label: "TAGS", FieldName: "Tags"},
+			{Label: "ZONE", FieldName: "Zone"},
+			{Label: "PLACEMENT GROUP ID", FieldName: "PlacementGroupID"},
+			{Label: "PROJECT ID", FieldName: "ProjectID"},
+			{Label: "CREATED AT", FieldName: "CreatedAt"},
+			{Label: "UPDATED AT", FieldName: "UpdatedAt"},
+			{Label: "SRN", FieldName: "Srn"},
+		},
+	}
+
+	return c
+}
+
+type CustomGetServerResponse struct {
+	*customServer
+	Image                    customImage `json:"image"`
+	Volumes                  []*customVolume
+	PublicNetworkInterface   *customPubNetworkInterface    `json:"public_network_interface"`
+	PrivateNetworkInterfaces []*customPrivNetworkInterface `json:"private_network_interfaces"`
+	Warnings                 []string                      `json:"warnings"`
+}
+
+func serverGetBuilder(c *core.Command) *core.Command {
+	c.APIVersion = "v2alpha1"
+
+	c.ArgSpecs.GetByName("server-id").Positional = true
+	c.ArgSpecs.GetPositionalArg().AutoCompleteFunc = autocompleteServerID
+
+	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+		rawResp, err := runner(ctx, argsI)
+		if err != nil {
+			return rawResp, err
+		}
+		server := rawResp.(*instance.Server)
+
+		// Build custom Volumes
+		volumes, err := buildCustomVolumes(ctx, server)
+		if err != nil {
+			return nil, err
+		}
+
+		// Build custom Public Network Interfaces
+		pubNetwork := &customPubNetworkInterface{}
+		if server.PublicNetworkInterface != nil {
+			pubNetwork.MacAddress = server.PublicNetworkInterface.MacAddress
+			pubNetwork.SecurityGroupID = server.PublicNetworkInterface.SecurityGroupID
+			pubNetwork.DNS = server.PublicNetworkInterface.DNS
+			pubNetwork.Status = server.PublicNetworkInterface.Status
+		}
+
+		// Build custom Private Network Interfaces
+		pnis, err := buildCustomPrivateNetworkInterfaces(ctx, server)
+		if err != nil {
+			return nil, err
+		}
+
+		// Add warning if server-type is deprecated
+		warnings := warnIfServerTypeIsDeprecated(ctx, server)
+
+		// Infer image name from root volume name
+		image := customImage{
+			Name: strings.TrimSuffix(volumes[0].Name, "sbs_volume_0"),
+		}
+
+		return &CustomGetServerResponse{
+			customServerFromInstanceServer(server),
+			image,
+			volumes,
+			pubNetwork,
+			pnis,
+			warnings,
+		}, nil
+	}
+
+	c.View = &core.View{
+		Sections: []*core.ViewSection{
+			{FieldName: "Image", Title: "Server Image (deprecated)"},
+			{FieldName: "Volumes", Title: "Volumes"},
+			{FieldName: "PublicNetworkInterface", Title: "Public Network Interface"},
+			{FieldName: "PublicIPs", Title: "Public IPs"},
+			{FieldName: "PrivateNetworkInterfaces", Title: "Private Network Interfaces"},
+			{FieldName: "Filesystems", Title: "Server Filesystems", HideIfEmpty: true},
+			{FieldName: "Tags", Title: "Tags", HideIfEmpty: true},
+			{FieldName: "RuntimeInfo", Title: "Runtime Info"},
+			{FieldName: "Warnings", Title: "Warnings", HideIfEmpty: true},
+		},
+	}
+
+	return c
+}
+
+func serverUpdateBuilder(c *core.Command) *core.Command {
+	c.APIVersion = "v2alpha1"
+
+	c.ArgSpecs.GetByName("server-id").Positional = true
+	c.ArgSpecs.GetPositionalArg().AutoCompleteFunc = autocompleteServerID
+
+	// c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+	//	return runner(ctx, argsI)
+	//}
+	return c
+}
+
+func serverDeleteBuilder(c *core.Command) *core.Command {
+	c.APIVersion = "v2alpha1"
+
+	type customDeleteServerRequest struct {
+		*instance.DeleteServerRequest
+		WithVolumes withVolumes
+	}
+
+	c.ArgSpecs.GetByName("server-id").Positional = true
+	c.ArgSpecs.GetPositionalArg().AutoCompleteFunc = autocompleteServerID
+
+	c.ArgSpecs.AddBefore("delete-all-volumes", &core.ArgSpec{
+		Name:    "with-volumes",
+		Short:   "Delete the volumes attached to the server",
+		Default: core.DefaultValueSetter("all"),
+		EnumValues: []string{
+			string(withVolumesNone),
+			string(withVolumesLocal),
+			string(withVolumesBlock),
+			string(withVolumesRoot),
+			string(withVolumesAll),
+		},
+	})
+	c.ArgSpecs.GetByName("delete-all-volumes").OneOfGroup = "VolumeDeletion"
+	c.ArgSpecs.GetByName("delete-volume-ids.{index}").OneOfGroup = "VolumeDeletion"
+	c.ArgSpecs.GetByName("with-volumes").OneOfGroup = "VolumeDeletion"
+
+	c.ArgSpecs.GetByName("delete-all-ips").Default = core.DefaultValueSetter("false")
+
+	c.ArgsType = reflect.TypeFor[customDeleteServerRequest]()
+
+	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+		args := argsI.(*customDeleteServerRequest)
+		req := args.DeleteServerRequest
+		instanceVolumesToDelete := []string(nil)
+
+		server, err := instance.NewAPI(core.ExtractClient(ctx)).
+			GetServer(&instance.GetServerRequest{
+				Zone:     req.Zone,
+				ServerID: req.ServerID,
+			}, scw.WithContext(ctx))
+		if err != nil {
+			return nil, err
+		}
+
+		// Build a list of the server's volumes filtered by type
+		volumesByType := make(map[instance.ServerVolumeVolumeType][]string, len(server.Volumes))
+		for i, volume := range server.Volumes {
+			volumesByType[volume.VolumeType] = append(volumesByType[volume.VolumeType], volume.ID)
+			if args.WithVolumes == withVolumesRoot && i == 0 {
+				break
+			}
+		}
+
+		// Delete block volumes here if needed
+		if args.WithVolumes == withVolumesBlock || args.WithVolumes == withVolumesAll {
+			blockVolumes := volumesByType[instance.ServerVolumeVolumeTypeSbs]
+			for _, blockVolumeID := range blockVolumes {
+				err = deleteBlockVolume(ctx, blockVolumeID, server.ID, server.Zone)
+				if err != nil {
+					return nil, err
+				}
+			}
+		}
+
+		// Mark local volumes for deletion if needed
+		if args.WithVolumes == withVolumesLocal || args.WithVolumes == withVolumesAll {
+			localVolumes := volumesByType[instance.ServerVolumeVolumeTypeLSSD]
+			for _, localVolumeID := range localVolumes {
+				instanceVolumesToDelete = append(instanceVolumesToDelete, localVolumeID)
+			}
+		}
+
+		// Mark scratch volumes for deletion if needed
+		if args.WithVolumes == withVolumesAll {
+			scratchVolumes := volumesByType[instance.ServerVolumeVolumeTypeScratch]
+			for _, scratchVolumeID := range scratchVolumes {
+				instanceVolumesToDelete = append(instanceVolumesToDelete, scratchVolumeID)
+			}
+		}
+
+		req.DeleteVolumeIDs = &instanceVolumesToDelete
+
+		return runner(ctx, req)
+	}
+
+	return c
+}
+
+func serverAttachIPBuilder(c *core.Command) *core.Command {
+	c.APIVersion = "v2alpha1"
+
+	c.ArgSpecs.GetByName("server-id").Positional = true
+	c.ArgSpecs.GetPositionalArg().AutoCompleteFunc = autocompleteServerID
+
+	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+		return runner(ctx, argsI)
+	}
+
+	return c
+}
+
+func serverDetachIPBuilder(c *core.Command) *core.Command {
+	c.APIVersion = "v2alpha1"
+
+	c.ArgSpecs.GetPositionalArg().AutoCompleteFunc = autocompleteServerID
+
+	// c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+	//	return runner(ctx, argsI)
+	//}
+
+	return c
+}
+
+func serverAttachVolumeBuilder(c *core.Command) *core.Command {
+	c.APIVersion = "v2alpha1"
+
+	c.ArgSpecs.GetByName("volume-type").Required = true
+	c.ArgSpecs.GetByName("volume-id").Required = true
+
+	return c
+}
+
+func serverDetachVolumeBuilder(c *core.Command) *core.Command {
+	c.APIVersion = "v2alpha1"
+
+	c.ArgSpecs.GetByName("server-id").Positional = true
+	c.ArgSpecs.GetPositionalArg().AutoCompleteFunc = autocompleteServerID
+
+	// c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+	//	return runner(ctx, argsI)
+	//}
+
+	return c
+}
+
+type ServerWithWarningsResponse struct {
+	*instance.Server
+	Warnings []string
+}
 
 func serverStartSpotBuilder(c *core.Command) *core.Command {
 	c.ArgSpecs.GetByName("server-id").Positional = true
@@ -208,12 +425,15 @@ func serverWaitFunc(ctx context.Context, argsI, respI any) (any, error) {
 		}
 	}
 
-	resp := respI.(*instance.Server)
+	server, ok := respI.(*instance.Server)
+	if !ok {
+		server = respI.(*ServerWithWarningsResponse).Server
+	}
 
 	return waitForServer(
 		ctx,
-		resp.ID,
-		resp.Zone,
+		server.ID,
+		server.Zone,
 		timeout,
 		retryInterval,
 	)

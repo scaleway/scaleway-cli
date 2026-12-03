@@ -5,11 +5,13 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 
 	"github.com/scaleway/scaleway-cli/v2/commands"
 	"github.com/scaleway/scaleway-cli/v2/core"
+	"github.com/scaleway/scaleway-cli/v2/internal/config"
 )
 
 func Test_MainUsage(t *testing.T) {
@@ -41,6 +43,15 @@ func Test_AllUsage(t *testing.T) {
 		t.Run(commandLine+" usage", core.Test(&core.TestConfig{
 			Commands: commands.GetCommands(context.Background()),
 			Cmd:      "scw " + commandLine + " -h",
+			// Commands that exist in multiple API versions (e.g. instance server
+			// create in v1 and v2alpha1) are enumerated once per variant. Force the
+			// active version so each variant's golden shows its own documentation,
+			// independent of the ambient SCW_ENABLE_INSTANCE_V2 value.
+			OverrideEnv: map[string]string{
+				config.ScwEnableInstanceV2Env: strconv.FormatBool(
+					strings.HasPrefix(cmd.GetAPIVersion(), "v2"),
+				),
+			},
 			Check: core.TestCheckCombine(
 				core.TestCheckExitCode(0),
 				core.TestCheckGoldenAndReplacePatterns(core.GoldenReplacement{
