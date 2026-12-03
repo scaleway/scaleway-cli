@@ -11,6 +11,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"text/template"
 
 	"github.com/c-bata/go-prompt"
 	"github.com/fatih/color"
@@ -322,7 +323,7 @@ func shellExecutor(rootCmd *cobra.Command, printer *Printer, meta *Meta) func(s 
 		autoCompleteCache.Update(meta.command.Namespace)
 
 		printErr := printer.Print(meta.result, meta.command.getHumanMarshalerOpt())
-		if printErr != nil {
+		if _, reported := printErr.(template.ExecError); printErr != nil && !reported {
 			_, _ = fmt.Fprintln(os.Stderr, printErr)
 		}
 	}

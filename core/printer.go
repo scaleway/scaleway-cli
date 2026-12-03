@@ -190,6 +190,9 @@ func (p *Printer) Print(data any, opt *human.MarshalOpt) error {
 		err = p.printYAML(data)
 	case PrinterTypeTemplate:
 		err = p.printTemplate(data)
+		if _, ok := err.(template.ExecError); ok {
+			return err // printTemplate already reported the execution failure.
+		}
 	default:
 		err = fmt.Errorf("unknown format: %s", p.printerType)
 	}
@@ -379,7 +382,7 @@ func (p *Printer) printTemplate(data any) error {
 			elemValue := dataValue.Index(i)
 			err := p.template.Execute(writer, elemValue)
 			if err != nil {
-				return p.printHuman(&CliError{
+				printErr := p.printHuman(&CliError{
 					Err:     err,
 					Message: "templating error",
 					Hint: "Acceptable values are:\n  - " + strings.Join(
@@ -387,6 +390,11 @@ func (p *Printer) printTemplate(data any) error {
 						"\n  - ",
 					),
 				}, nil)
+				if _, ok := err.(template.ExecError); ok {
+					return err
+				}
+
+				return printErr
 			}
 			_, err = writer.Write([]byte{'\n'})
 			if err != nil {
@@ -396,6 +404,10 @@ func (p *Printer) printTemplate(data any) error {
 	default:
 		err := p.template.Execute(writer, data)
 		if err != nil {
+			if _, ok := err.(template.ExecError); ok {
+				_, _ = fmt.Fprintln(p.stderr, err)
+			}
+
 			return err
 		}
 		_, err = writer.Write([]byte{'\n'})

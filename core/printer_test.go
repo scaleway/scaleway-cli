@@ -1,12 +1,23 @@
 package core_test
 
 import (
+	"bytes"
 	"context"
+	"io"
 	"reflect"
+	"strings"
 	"testing"
+	"text/template"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
+	"github.com/stretchr/testify/assert"
 )
+
+type failingStderr struct{}
+
+func (failingStderr) Write([]byte) (int, error) {
+	return 0, io.ErrClosedPipe
+}
 
 func Test_CorePrinter(t *testing.T) {
 	type Human struct {
@@ -161,8 +172,9 @@ func Test_TemplatePrinter(t *testing.T) {
 
 	commands := core.NewCommands(
 		&core.Command{
-			Namespace: "get",
-			ArgsType:  reflect.TypeOf(struct{}{}),
+			Namespace:            "get",
+			AllowAnonymousClient: true,
+			ArgsType:             reflect.TypeOf(struct{}{}),
 			Run: func(_ context.Context, _ any) (any, error) {
 				return Human{
 					ID:   "111111111-111111111",
@@ -171,8 +183,9 @@ func Test_TemplatePrinter(t *testing.T) {
 			},
 		},
 		&core.Command{
-			Namespace: "list",
-			ArgsType:  reflect.TypeOf(struct{}{}),
+			Namespace:            "list",
+			AllowAnonymousClient: true,
+			ArgsType:             reflect.TypeOf(struct{}{}),
 			Run: func(_ context.Context, _ any) (any, error) {
 				return []*Human{
 					{ID: "111111111-111111111", Name: "David Copperfield"},
@@ -206,6 +219,20 @@ func Test_TemplatePrinter(t *testing.T) {
 		Check: core.TestCheckGolden(),
 	}))
 
+	t.Run("template-simple-with-options-unknown-column", core.Test(&core.TestConfig{
+		Commands: commands,
+		Args: []string{
+			"scw", "get", "-o", "{{`template=prefix{{ .Unknown }}`}}",
+		},
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(1),
+			core.TestCheckStdout("prefix"),
+			func(t *testing.T, ctx *core.CheckFuncCtx) {
+				assert.Equal(t, 1, strings.Count(string(ctx.Stderr), "can't evaluate field Unknown"))
+			},
+		),
+	}))
+
 	t.Run("template-list-without-option", core.Test(&core.TestConfig{
 		Commands: commands,
 		Args: []string{
@@ -227,9 +254,15 @@ func Test_TemplatePrinter(t *testing.T) {
 		Commands: commands,
 		Args: []string{
 			// We escape this sequence because there is already golang template rendering on commands in core.Test
-			"scw", "list", "-o", "{{`template={{ .Unknown }}`}}",
+			"scw", "list", "-o", "{{`template=prefix{{ .Unknown }}`}}",
 		},
-		Check: core.TestCheckGolden(),
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(1),
+			core.TestCheckStdout("prefix"),
+			func(t *testing.T, ctx *core.CheckFuncCtx) {
+				assert.Equal(t, "Templating error\n\nHint:\nAcceptable values are:\n  - ID\n  - Name\n", string(ctx.Stderr))
+			},
+		),
 	}))
 
 	t.Run("nil-slice", core.Test(&core.TestConfig{
@@ -239,4 +272,23 @@ func Test_TemplatePrinter(t *testing.T) {
 		},
 		Check: core.TestCheckGolden(),
 	}))
+
+	for _, command := range []string{"get", "list"} {
+		t.Run(command+"-with-unwritable-stderr", func(t *testing.T) {
+			var stdout bytes.Buffer
+			exitCode, _, err := core.Bootstrap(t.Context(), &core.BootstrapConfig{
+				Args:             []string{"scw", command, "-o", "template=prefix{{ .Unknown }}"},
+				Commands:         commands,
+				BuildInfo:        &core.BuildInfo{},
+				Stdout:           &stdout,
+				Stderr:           failingStderr{},
+				DisableTelemetry: true,
+				DisableAliases:   true,
+				OverrideEnv:      map[string]string{"HOME": t.TempDir()},
+			})
+			assert.Equal(t, "prefix", stdout.String())
+			assert.Equal(t, 1, exitCode)
+			assert.ErrorAs(t, err, new(template.ExecError))
+		})
+	}
 }
