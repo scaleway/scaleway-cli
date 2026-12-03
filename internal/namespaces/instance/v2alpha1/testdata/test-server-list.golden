@@ -1,0 +1,178 @@
+🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
+🟩🟩🟩 STDOUT️ 🟩🟩🟩️
+ID                                    NAME                      SERVER TYPE      ARCH    STATUS   TAGS                      ZONE      PLACEMENT GROUP ID  PROJECT ID                            CREATED AT       UPDATED AT       SRN
+178acce4-e503-4165-bf48-576eb2239769  cli-srv-awesome-bartik    DEV1-M           x86_64  stopped  []                        fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/178acce4-e503-4165-bf48-576eb2239769
+c6aaa033-b01a-4df8-a9f7-af5e16d403d2  cli-srv-reverent-dewdney  DEV1-S           x86_64  stopped  []                        fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/c6aaa033-b01a-4df8-a9f7-af5e16d403d2
+f7d86e40-ac2a-44e9-881e-db09b3157dcd  cli-srv-nifty-hypatia     DEV1-S           x86_64  stopped  []                        fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/f7d86e40-ac2a-44e9-881e-db09b3157dcd
+ec845569-2864-44ca-b2ce-6410ca7aef54  cli-test-server-create    DEV1-S           x86_64  stopped  [cli-test server-create]  fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/ec845569-2864-44ca-b2ce-6410ca7aef54
+d8391c20-2c9e-483f-b751-280f33c1ed1c  cli-test-server-create    DEV1-S           x86_64  stopped  [cli-test server-create]  fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/d8391c20-2c9e-483f-b751-280f33c1ed1c
+776bfca8-cc52-4c10-a7b2-2ff56586ccf5  cli-test-server-create    DEV1-S           x86_64  stopped  [cli-test server-create]  fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/776bfca8-cc52-4c10-a7b2-2ff56586ccf5
+0eafa008-841a-45ae-aaac-d0d67de2e47b  cli-test-server-create    DEV1-S           x86_64  stopped  [cli-test server-create]  fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/0eafa008-841a-45ae-aaac-d0d67de2e47b
+addd5194-37f4-4300-b6d7-922722880f00  cli-srv-cranky-clarke     MEMORY3-X2C-16G  x86_64  stopped  []                        fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/addd5194-37f4-4300-b6d7-922722880f00
+b50ae124-d314-4585-b345-d3c6c41f7ca8  cli-srv-vigilant-shannon  MEMORY3-X2C-16G  x86_64  stopped  []                        fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/b50ae124-d314-4585-b345-d3c6c41f7ca8
+81b50db9-ce33-4864-90dd-768ba0d7b3f0  cli-srv-stoic-elgamal     DEV1-S           x86_64  stopped  []                        fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/81b50db9-ce33-4864-90dd-768ba0d7b3f0
+🟩🟩🟩 JSON STDOUT 🟩🟩🟩
+[
+  {
+    "id": "178acce4-e503-4165-bf48-576eb2239769",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/178acce4-e503-4165-bf48-576eb2239769",
+    "name": "cli-srv-awesome-bartik",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-M",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "c6aaa033-b01a-4df8-a9f7-af5e16d403d2",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/c6aaa033-b01a-4df8-a9f7-af5e16d403d2",
+    "name": "cli-srv-reverent-dewdney",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "f7d86e40-ac2a-44e9-881e-db09b3157dcd",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/f7d86e40-ac2a-44e9-881e-db09b3157dcd",
+    "name": "cli-srv-nifty-hypatia",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "ec845569-2864-44ca-b2ce-6410ca7aef54",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/ec845569-2864-44ca-b2ce-6410ca7aef54",
+    "name": "cli-test-server-create",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [
+      "cli-test",
+      "server-create"
+    ],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "d8391c20-2c9e-483f-b751-280f33c1ed1c",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/d8391c20-2c9e-483f-b751-280f33c1ed1c",
+    "name": "cli-test-server-create",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [
+      "cli-test",
+      "server-create"
+    ],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "776bfca8-cc52-4c10-a7b2-2ff56586ccf5",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/776bfca8-cc52-4c10-a7b2-2ff56586ccf5",
+    "name": "cli-test-server-create",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [
+      "cli-test",
+      "server-create"
+    ],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "0eafa008-841a-45ae-aaac-d0d67de2e47b",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/0eafa008-841a-45ae-aaac-d0d67de2e47b",
+    "name": "cli-test-server-create",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [
+      "cli-test",
+      "server-create"
+    ],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "addd5194-37f4-4300-b6d7-922722880f00",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/addd5194-37f4-4300-b6d7-922722880f00",
+    "name": "cli-srv-cranky-clarke",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "MEMORY3-X2C-16G",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "b50ae124-d314-4585-b345-d3c6c41f7ca8",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/b50ae124-d314-4585-b345-d3c6c41f7ca8",
+    "name": "cli-srv-vigilant-shannon",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "MEMORY3-X2C-16G",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "81b50db9-ce33-4864-90dd-768ba0d7b3f0",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/81b50db9-ce33-4864-90dd-768ba0d7b3f0",
+    "name": "cli-srv-stoic-elgamal",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  }
+]

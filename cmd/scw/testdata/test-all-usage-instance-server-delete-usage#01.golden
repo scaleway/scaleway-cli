@@ -6,11 +6,13 @@ USAGE:
   scw instance server delete <server-id ...> [arg=value ...]
 
 ARGS:
-  server-id                          ID of the server to delete
-  [delete-all-ips]                   Whether to delete all IPs attached to the server
-  [delete-ip-ids.{index}]            List of IP IDs to delete
-  [delete-all-volumes]               Whether to delete all volumes attached to the server. Deletion of SBS volumes is not supported yet.
-  [delete-volume-ids.{index}]        List of volume IDs to delete. Deletion of SBS volumes is not supported yet.
+  server-id                 ID of the server to delete
+  [delete-all-ips=false]    Whether to delete all IPs attached to the server
+  [delete-ip-ids.{index}]   List of IP IDs to delete
+  VolumeDeletion (one of):
+    [with-volumes=all]               Delete the volumes attached to the server (none | local | block | root | all)
+    [delete-all-volumes]             Whether to delete all volumes attached to the server. Deletion of SBS volumes is not supported yet.
+    [delete-volume-ids.{index}]      List of volume IDs to delete. Deletion of SBS volumes is not supported yet.
   [keep-all-private-nics]            Whether to keep all private network interfaces
   [delete-private-nic-ids.{index}]   List of private network interface IDs to delete
   [zone=fr-par-1]                    Zone to target. If none is passed will use default zone from the config (fr-par-1 | fr-par-2 | fr-par-3 | nl-ams-1 | nl-ams-2 | nl-ams-3 | pl-waw-1 | pl-waw-2 | pl-waw-3 | it-mil-1 | it-mil-2 | it-mil-3)

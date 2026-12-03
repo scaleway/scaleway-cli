@@ -2,7 +2,9 @@ package instance
 
 import (
 	"context"
+	"fmt"
 	"reflect"
+	"strings"
 	"time"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
@@ -20,6 +22,7 @@ type customCreateServerRequest struct {
 	RootVolume        string
 	AdditionalVolumes []string
 	Image             string
+	// IP string
 	// CloudInit
 }
 
@@ -73,19 +76,126 @@ func serverCreateBuilder(c *core.Command) *core.Command {
 func serverListBuilder(c *core.Command) *core.Command {
 	c.APIVersion = "v2alpha1"
 
+	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (i any, err error) {
+		rawResp, err := runner(ctx, argsI)
+		if err != nil {
+			return rawResp, err
+		}
+
+		serverList, ok := rawResp.(*instance.ListServersResponse)
+		if !ok {
+			return rawResp, fmt.Errorf(
+				"expected response of type instance.ListServersResponse, got %T",
+				rawResp,
+			)
+		}
+
+		return serverList.Servers, nil
+	}
+
+	c.View = &core.View{
+		Fields: []*core.ViewField{
+			{Label: "ID", FieldName: "ID"},
+			{Label: "NAME", FieldName: "Name"},
+			{Label: "SERVER TYPE", FieldName: "ServerType"},
+			{Label: "STATUS", FieldName: "Status"},
+			{Label: "ARCH", FieldName: "Architecture"},
+			{Label: "TAGS", FieldName: "Tags"},
+			{Label: "ZONE", FieldName: "Zone"},
+			{Label: "PLACEMENT GROUP ID", FieldName: "PlacementGroupID"},
+			{Label: "PROJECT ID", FieldName: "ProjectID"},
+			{Label: "CREATED AT", FieldName: "CreatedAt"},
+			{Label: "UPDATED AT", FieldName: "UpdatedAt"},
+			{Label: "SRN", FieldName: "Srn"},
+		},
+	}
+
 	return c
 }
 
+type CustomGetServerResponse struct {
+	*customServer
+	Image                    customImage `json:"image"`
+	Volumes                  []*customVolume
+	PublicNetworkInterface   *customPubNetworkInterface    `json:"public_network_interface"`
+	PrivateNetworkInterfaces []*customPrivNetworkInterface `json:"private_network_interfaces"`
+	Warnings                 []string                      `json:"warnings"`
+}
+
 func serverGetBuilder(c *core.Command) *core.Command {
-	c.ArgSpecs.GetByName("server-id").Positional = true
 	c.APIVersion = "v2alpha1"
+
+	c.ArgSpecs.GetByName("server-id").Positional = true
+	c.ArgSpecs.GetPositionalArg().AutoCompleteFunc = autocompleteServerID
+
+	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+		rawResp, err := runner(ctx, argsI)
+		if err != nil {
+			return rawResp, err
+		}
+		server := rawResp.(*instance.Server)
+
+		// Build custom Volumes
+		volumes, err := buildCustomVolumes(ctx, server)
+		if err != nil {
+			return nil, err
+		}
+
+		// Build custom Public Network Interfaces
+		pubNetwork := &customPubNetworkInterface{}
+		if server.PublicNetworkInterface != nil {
+			pubNetwork.MacAddress = server.PublicNetworkInterface.MacAddress
+			pubNetwork.SecurityGroupID = server.PublicNetworkInterface.SecurityGroupID
+			pubNetwork.DNS = server.PublicNetworkInterface.DNS
+			pubNetwork.Status = server.PublicNetworkInterface.Status
+		}
+
+		// Build custom Private Network Interfaces
+		pnis, err := buildCustomPrivateNetworkInterfaces(ctx, server)
+		if err != nil {
+			return nil, err
+		}
+
+		// Add warning if server-type is deprecated
+		warnings := warnIfServerTypeIsDeprecated(ctx, server)
+
+		// Infer image name from root volume name
+		image := customImage{
+			Name: strings.TrimSuffix(volumes[0].Name, "sbs_volume_0"),
+		}
+
+		return &CustomGetServerResponse{
+			customServerFromInstanceServer(server),
+			image,
+			volumes,
+			pubNetwork,
+			pnis,
+			warnings,
+		}, nil
+	}
+
+	c.View = &core.View{
+		Sections: []*core.ViewSection{
+			{FieldName: "Image", Title: "Server Image (deprecated)"},
+			{FieldName: "Volumes", Title: "Volumes"},
+			{FieldName: "PublicNetworkInterface", Title: "Public Network Interface"},
+			{FieldName: "PublicIPs", Title: "Public IPs"},
+			{FieldName: "PrivateNetworkInterfaces", Title: "Private Network Interfaces"},
+			{FieldName: "Filesystems", Title: "Server Filesystems", HideIfEmpty: true},
+			{FieldName: "Tags", Title: "Tags", HideIfEmpty: true},
+			{FieldName: "RuntimeInfo", Title: "Runtime Info"},
+			{FieldName: "Warnings", Title: "Warnings", HideIfEmpty: true},
+		},
+	}
 
 	return c
 }
 
 func serverUpdateBuilder(c *core.Command) *core.Command {
-	c.ArgSpecs.GetByName("server-id").Positional = true
 	c.APIVersion = "v2alpha1"
+
+	c.ArgSpecs.GetByName("server-id").Positional = true
+	c.ArgSpecs.GetPositionalArg().AutoCompleteFunc = autocompleteServerID
 
 	// c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
 	//	return runner(ctx, argsI)
@@ -94,30 +204,111 @@ func serverUpdateBuilder(c *core.Command) *core.Command {
 }
 
 func serverDeleteBuilder(c *core.Command) *core.Command {
-	c.ArgSpecs.GetByName("server-id").Positional = true
 	c.APIVersion = "v2alpha1"
 
-	// c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
-	//	return runner(ctx, argsI)
-	//}
+	type customDeleteServerRequest struct {
+		*instance.DeleteServerRequest
+		WithVolumes withVolumes
+	}
+
+	c.ArgSpecs.GetByName("server-id").Positional = true
+	c.ArgSpecs.GetPositionalArg().AutoCompleteFunc = autocompleteServerID
+
+	c.ArgSpecs.AddBefore("delete-all-volumes", &core.ArgSpec{
+		Name:    "with-volumes",
+		Short:   "Delete the volumes attached to the server",
+		Default: core.DefaultValueSetter("all"),
+		EnumValues: []string{
+			string(withVolumesNone),
+			string(withVolumesLocal),
+			string(withVolumesBlock),
+			string(withVolumesRoot),
+			string(withVolumesAll),
+		},
+	})
+	c.ArgSpecs.GetByName("delete-all-volumes").OneOfGroup = "VolumeDeletion"
+	c.ArgSpecs.GetByName("delete-volume-ids.{index}").OneOfGroup = "VolumeDeletion"
+	c.ArgSpecs.GetByName("with-volumes").OneOfGroup = "VolumeDeletion"
+
+	c.ArgSpecs.GetByName("delete-all-ips").Default = core.DefaultValueSetter("false")
+
+	c.ArgsType = reflect.TypeFor[customDeleteServerRequest]()
+
+	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+		args := argsI.(*customDeleteServerRequest)
+		req := args.DeleteServerRequest
+		instanceVolumesToDelete := []string(nil)
+
+		server, err := instance.NewAPI(core.ExtractClient(ctx)).
+			GetServer(&instance.GetServerRequest{
+				Zone:     req.Zone,
+				ServerID: req.ServerID,
+			}, scw.WithContext(ctx))
+		if err != nil {
+			return nil, err
+		}
+
+		// Build a list of the server's volumes filtered by type
+		volumesByType := make(map[instance.ServerVolumeVolumeType][]string, len(server.Volumes))
+		for i, volume := range server.Volumes {
+			volumesByType[volume.VolumeType] = append(volumesByType[volume.VolumeType], volume.ID)
+			if args.WithVolumes == withVolumesRoot && i == 0 {
+				break
+			}
+		}
+
+		// Delete block volumes here if needed
+		if args.WithVolumes == withVolumesBlock || args.WithVolumes == withVolumesAll {
+			blockVolumes := volumesByType[instance.ServerVolumeVolumeTypeSbs]
+			for _, blockVolumeID := range blockVolumes {
+				err = deleteBlockVolume(ctx, blockVolumeID, server.ID, server.Zone)
+				if err != nil {
+					return nil, err
+				}
+			}
+		}
+
+		// Mark local volumes for deletion if needed
+		if args.WithVolumes == withVolumesLocal || args.WithVolumes == withVolumesAll {
+			localVolumes := volumesByType[instance.ServerVolumeVolumeTypeLSSD]
+			for _, localVolumeID := range localVolumes {
+				instanceVolumesToDelete = append(instanceVolumesToDelete, localVolumeID)
+			}
+		}
+
+		// Mark scratch volumes for deletion if needed
+		if args.WithVolumes == withVolumesAll {
+			scratchVolumes := volumesByType[instance.ServerVolumeVolumeTypeScratch]
+			for _, scratchVolumeID := range scratchVolumes {
+				instanceVolumesToDelete = append(instanceVolumesToDelete, scratchVolumeID)
+			}
+		}
+
+		req.DeleteVolumeIDs = &instanceVolumesToDelete
+
+		return runner(ctx, req)
+	}
 
 	return c
 }
 
 func serverAttachIPBuilder(c *core.Command) *core.Command {
-	c.ArgSpecs.GetByName("server-id").Positional = true
 	c.APIVersion = "v2alpha1"
 
-	// c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
-	//	return runner(ctx, argsI)
-	//}
+	c.ArgSpecs.GetByName("server-id").Positional = true
+	c.ArgSpecs.GetPositionalArg().AutoCompleteFunc = autocompleteServerID
+
+	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+		return runner(ctx, argsI)
+	}
 
 	return c
 }
 
 func serverDetachIPBuilder(c *core.Command) *core.Command {
-	c.ArgSpecs.GetByName("server-id").Positional = true
 	c.APIVersion = "v2alpha1"
+
+	c.ArgSpecs.GetPositionalArg().AutoCompleteFunc = autocompleteServerID
 
 	// c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
 	//	return runner(ctx, argsI)
@@ -127,19 +318,19 @@ func serverDetachIPBuilder(c *core.Command) *core.Command {
 }
 
 func serverAttachVolumeBuilder(c *core.Command) *core.Command {
-	c.ArgSpecs.GetByName("server-id").Positional = true
 	c.APIVersion = "v2alpha1"
 
-	// c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
-	//	return runner(ctx, argsI)
-	//}
+	c.ArgSpecs.GetByName("volume-type").Required = true
+	c.ArgSpecs.GetByName("volume-id").Required = true
 
 	return c
 }
 
 func serverDetachVolumeBuilder(c *core.Command) *core.Command {
-	c.ArgSpecs.GetByName("server-id").Positional = true
 	c.APIVersion = "v2alpha1"
+
+	c.ArgSpecs.GetByName("server-id").Positional = true
+	c.ArgSpecs.GetPositionalArg().AutoCompleteFunc = autocompleteServerID
 
 	// c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
 	//	return runner(ctx, argsI)

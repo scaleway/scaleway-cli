@@ -12,6 +12,8 @@ ARGS:
   [server-type]                                                Type of the server
   [placement-group-id]                                         ID of the placement group the server belongs to
   [dedicated-pool-id]                                          ID of the Dedicated Pool this server belongs to
+  [root-volume]                                                Local root volume of the server
+  [additional-volumes.{index}]                                 Additional local and block volumes attached to your server
   [volumes.{index}.volume-type]                                Type of the volume (unknown_volume_type | l_ssd | sbs | scratch)
   [volumes.{index}.volume-id]                                  ID of the volume to attach
   [volumes.{index}.new-volume.name]                            Name of the volume
@@ -30,6 +32,7 @@ ARGS:
 FLAGS:
   -h, --help[=true|false]                help for create
       --list-sub-commands[=true|false]   List all subcommands
+  -w, --wait[=true|false]                wait until the server is ready
 
 GLOBAL FLAGS:
   -B, --beta[=true|false]         Enable beta mode
