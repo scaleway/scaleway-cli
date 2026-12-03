@@ -57,6 +57,20 @@ func testServerCommand(params string) string {
 	return baseCommand + params
 }
 
+// testServerCommandV2 returns a command that creates a server according to the parameters,
+// or by default a DEV1-S with the latest ubuntu
+func testServerCommandV2(params string) string {
+	baseCommand := "scw instance server create "
+	if !strings.Contains(params, "image=") {
+		baseCommand += "image=" + testImageLabelLatest + " "
+	}
+	if !strings.Contains(params, "type=") {
+		baseCommand += "server-type=DEV1-S "
+	}
+
+	return baseCommand + params
+}
+
 func getServerFromMeta(meta core.TestMetadata, metaKey string) *instanceSDKV1.Server {
 	switch resp := meta[metaKey].(type) {
 	case *instanceSDKV1.Server:

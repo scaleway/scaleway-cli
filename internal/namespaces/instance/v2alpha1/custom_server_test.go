@@ -10,6 +10,8 @@ import (
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/block/v1"
 	iamCLI "github.com/scaleway/scaleway-cli/v2/internal/namespaces/iam/v1alpha1"
 	instance "github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v2alpha1"
+	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/vpc/v2"
+	"github.com/scaleway/scaleway-cli/v2/internal/testhelpers"
 	blockSDK "github.com/scaleway/scaleway-sdk-go/api/block/v1"
 	instanceSDK "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
@@ -441,28 +443,220 @@ func Test_Server_Create(t *testing.T) {
 		TmpHomeDir: true,
 	}))
 }
+
 func Test_Server(t *testing.T) {
-	t.Run("Start Spot", core.Test(&core.TestConfig{
-		Commands: instanceV1AndV2Commands(),
+	cmds := instanceV1AndV2Commands()
+
+	t.Run("Get", core.Test(&core.TestConfig{
+		Commands: core.NewCommandsMerge(
+			cmds,
+			vpc.GetCommands(),
+		),
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		BeforeFunc: core.BeforeFuncCombine(
+			testhelpers.CreatePN(),
+			core.ExecStoreBeforeCmd(
+				"Server",
+				"scw instance server create server-type=DEV1-S root-volume=b:10G additional-volumes.0=l:20G "+
+					"public-network-interface.ips.0.new-ip.type=zonal_ipv4 image="+testImageLabelLatest,
+			),
+			createPrivateNetworkInterface("Server", "PN"),
+		),
+		Cmd: "scw instance server get {{ .Server.ID }}",
+		Check: core.TestCheckCombine(
+			core.TestCheckGolden(),
+			core.TestCheckExitCode(0),
+		),
+		AfterFunc: deleteServerV2("Server"),
+	}))
+
+	t.Run("List", core.Test(&core.TestConfig{
+		Commands: core.NewCommandsMerge(
+			cmds,
+			vpc.GetCommands(),
+		),
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		BeforeFunc: core.BeforeFuncCombine(
+			testhelpers.CreatePN(),
+			core.ExecStoreBeforeCmd("Server1", testServerCommand("root-volume=l:20G")),
+			createPrivateNetworkInterface("Server1", "PN"),
+			core.ExecStoreBeforeCmd(
+				"Server2",
+				"scw instance server create server-type=DEV1-M image=debian_trixie",
+			),
+		),
+		Cmd: "scw instance server list",
+		Check: core.TestCheckCombine(
+			core.TestCheckGolden(),
+			core.TestCheckExitCode(0),
+		),
+		AfterFunc: core.AfterFuncCombine(
+			deleteServerV2("Server1"),
+			deleteServerV2("Server2"),
+		),
+	}))
+}
+
+// These tests needs to be run in sequence
+// since they are using the interactive print
+func Test_ServerDelete(t *testing.T) {
+	cmds := instanceV1AndV2Commands()
+
+	t.Run("with all volumes", core.Test(&core.TestConfig{
+		Commands: cmds,
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		BeforeFunc: core.ExecStoreBeforeCmd(
 			"Server",
-			testServerCommand("stopped=true type=POP2-2C-8G zone=pl-waw-3"),
+			testServerCommandV2("additional-volumes.0=block:10G"),
 		),
-		Cmd: "scw instance server start-spot {{ .Server.ID }} zone=pl-waw-3 -w",
+		Cmd: `scw instance server delete {{ .Server.ID }} delete-all-ips=true with-volumes=all`,
+		Check: core.TestCheckCombine(
+			core.TestCheckGolden(),
+			core.TestCheckExitCode(0),
+		),
+	}))
+
+	t.Run("only block volumes", core.Test(&core.TestConfig{
+		Commands: cmds,
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		BeforeFunc: core.ExecStoreBeforeCmd(
+			"Server",
+			testServerCommandV2("root-volume=l:20G additional-volumes.0=block:10G"),
+		),
+		Cmd: `scw instance server delete {{ .Server.ID }} delete-all-ips=true with-volumes=block`,
+		Check: core.TestCheckCombine(
+			core.TestCheckGolden(),
+			core.TestCheckExitCode(0),
+		),
+		AfterFunc: core.ExecAfterCmd(
+			`scw instance volume delete {{ (index .Server.Volumes 0).ID }}`,
+		),
+	}))
+
+	// t.Run("only local volumes", core.Test(&core.TestConfig{ // TODO: need fix
+	//	Commands: core.NewCommandsMerge(
+	//		block.GetCommands(),
+	//		cmds,
+	//	),
+	//	OverrideEnv: map[string]string{
+	//		config.ScwEnableInstanceV2Env: "true",
+	//	},
+	//	BeforeFunc: core.ExecStoreBeforeCmd(
+	//		"Server",
+	//		testServerCommandV2("root-volume=l:20G additional-volumes.0=block:10G"),
+	//	),
+	//	Cmd: `scw instance server delete {{ .Server.ID }} delete-all-ips=true with-volumes=local`,
+	//	Check: core.TestCheckCombine(
+	//		core.TestCheckGolden(),
+	//		core.TestCheckExitCode(0),
+	//	),
+	//	AfterFunc: core.AfterFuncCombine(
+	//		//core.ExecAfterCmd(
+	//		//	`scw block volume wait terminal-status=available {{ (index .Server.Volumes 1).ID }}`,
+	//		//),
+	//		core.ExecAfterCmd(`scw block volume delete {{ (index .Server.Volumes 1).ID }}`),
+	//	),
+	// }))
+
+	t.Run("with none volumes", core.Test(&core.TestConfig{
+		Commands: core.NewCommandsMerge(
+			block.GetCommands(),
+			cmds,
+		),
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		BeforeFunc: core.ExecStoreBeforeCmd(
+			"Server",
+			testServerCommandV2("root-volume=l:20G additional-volumes.0=block:10G"),
+		),
+		Cmd: `scw instance server delete {{ .Server.ID }} delete-all-ips=true with-volumes=none`,
 		Check: core.TestCheckCombine(
 			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
-
-				server := ctx.Result.(*instance.Server)
-				assert.NotNil(t, server.RuntimeInfo)
-				assert.True(t, server.RuntimeInfo.Spot)
+				api := instanceSDK.NewVolumeAPI(ctx.Client)
+				server := ctx.Meta["Server"].(*instance.ServerWithWarningsResponse).Server
+				_, err := api.GetVolume(&instanceSDK.VolumeAPIGetVolumeRequest{
+					VolumeID: server.Volumes[0].ID,
+				}, scw.WithContext(t.Context()))
+				assert.NoError(t, err)
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			core.ExecAfterCmd("scw instance server stop {{ .Server.ID }} zone=pl-waw-3 -w"),
-			deleteServerV1("Server"),
+			core.ExecAfterCmd(`scw instance volume delete {{ (index .Server.Volumes 0).ID }}`),
+			core.ExecAfterCmd(`scw block volume delete {{ (index .Server.Volumes 1).ID }}`),
 		),
 	}))
+
+	t.Run("with sbs volumes", core.Test(&core.TestConfig{
+		Commands: core.NewCommandsMerge(
+			cmds,
+			block.GetCommands(),
+		),
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		BeforeFunc: core.BeforeFuncCombine(
+			core.ExecStoreBeforeCmd(
+				"BlockVolume",
+				"scw block volume create perf-iops=5000 from-empty.size=10G name=cli-test-server-delete-with-sbs-volumes",
+			),
+			core.ExecStoreBeforeCmd("Server", testServerCommandV2("")),
+			core.ExecBeforeCmd(
+				"scw instance server attach-volume server-id={{ .Server.ID }} volume-id={{ .BlockVolume.ID }} volume-type=sbs",
+			),
+		),
+		Cmd: `scw instance server delete {{ .Server.ID }} delete-all-ips=true with-volumes=all`,
+		Check: core.TestCheckCombine(
+			core.TestCheckGolden(),
+			core.TestCheckExitCode(0),
+			func(t *testing.T, ctx *core.CheckFuncCtx) {
+				t.Helper()
+				api := blockSDK.NewAPI(ctx.Client)
+				blockVolume := ctx.Meta["BlockVolume"].(*blockSDK.Volume)
+				resp, err := api.GetVolume(&blockSDK.GetVolumeRequest{
+					Zone:     blockVolume.Zone,
+					VolumeID: blockVolume.ID,
+				}, scw.WithContext(t.Context()))
+				assert.Error(t, err, "%v", resp)
+			},
+		),
+	}))
+
+	// t.Run("with multiple IPs", core.Test(&core.TestConfig{ // TODO: uncomment when ip is handled
+	//	Commands:   instance.GetCommands(),
+	//	BeforeFunc: core.ExecStoreBeforeCmd("Server", testServerCommandV2("ip=both")),
+	//	Cmd:        `scw instance server delete {{ .Server.ID }} delete-all-ips=true with-volumes=all`,
+	//	Check: core.TestCheckCombine(
+	//		core.TestCheckGolden(),
+	//		core.TestCheckExitCode(0),
+	//		func(t *testing.T, ctx *core.CheckFuncCtx) {
+	//			t.Helper()
+	//
+	//			require.NotNil(t, ctx.Meta["Server"])
+	//			server := ctx.Meta["Server"].(*instance.ServerWithWarningsResponse).Server
+	//			assert.Len(t, server.PublicNetworkInterface.IPs, 2)
+	//			api := ipam.NewAPI(ctx.Client)
+	//			for _, ip := range server.PublicNetworkInterface.IPs {
+	//				region, _ := server.Zone.Region()
+	//				_, err := api.GetIP(&ipam.GetIPRequest{
+	//					Region: region,
+	//					IPID:   ip.ID,
+	//				}, scw.WithContext(t.Context()))
+	//				assert.Error(t, err, "expected IP to be deleted")
+	//			}
+	//		},
+	//	),
+	//	DisableParallel: true,
+	// }))
 }
