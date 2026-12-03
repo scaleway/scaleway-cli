@@ -1,18 +1,20 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                                    Full Name                                                                        Size    Visibility         Status  Created At       Updated At
-39689dbc-d7ec-4b62-bb92-084343c75bbe  rg.fr-par.scw.cloud/cli-public-namespace-5864301630716047962/visibility_public   762 kB  public             ready   few seconds ago  few seconds ago
-3353c2af-5132-41b7-8d3c-ca730864c54e  rg.fr-par.scw.cloud/cli-public-namespace-5864301630716047962/visibility_private  757 kB  private            ready   few seconds ago  few seconds ago
-ed289e7f-96bf-48dc-9843-a1521347c2c5  rg.fr-par.scw.cloud/cli-public-namespace-5864301630716047962/visibility_inherit  729 kB  public (inherit)   ready   few seconds ago  few seconds ago
-e401f76d-ab2b-4f24-ba24-e32aa41d27f6  rg.fr-par.scw.cloud/cli-private-namespace-150322579116438200/visibility_public   725 kB  private (inherit)  ready   few seconds ago  few seconds ago
-decb85a8-f022-4d1c-acb8-223077353249  rg.fr-par.scw.cloud/cli-private-namespace-150322579116438200/visibility_private  717 kB  private (inherit)  ready   few seconds ago  few seconds ago
-1648c7f3-9dd6-4d80-98a9-b05e5fd083bd  rg.fr-par.scw.cloud/cli-private-namespace-150322579116438200/visibility_inherit  701 kB  private (inherit)  ready   few seconds ago  few seconds ago
+ID                                    Full Name                                                                          Size    Visibility         Status  Created At       Updated At
+f632e87d-47a2-48b1-9da0-a3d6fb26ba4b  rg.fr-par.scw.cloud/cli-public-namespace-17959192491546158863/visibility_public    762 kB  public             ready   few seconds ago  few seconds ago
+2d03fa67-e120-4a1b-a11e-2395c9962f99  rg.fr-par.scw.cloud/cli-public-namespace-17959192491546158863/visibility_private   757 kB  private            ready   few seconds ago  few seconds ago
+cb00fa7f-872d-4892-9af1-12daf33de31a  rg.fr-par.scw.cloud/cli-public-namespace-17959192491546158863/visibility_inherit   729 kB  public (inherit)   ready   few seconds ago  few seconds ago
+24d5f23f-3be1-4864-a098-be731a659552  rg.fr-par.scw.cloud/cli-private-namespace-13162112170558141378/visibility_public   725 kB  private (inherit)  ready   few seconds ago  few seconds ago
+b7d56a5c-129f-40a2-a925-e19cebab78f0  rg.fr-par.scw.cloud/cli-private-namespace-13162112170558141378/visibility_private  717 kB  private (inherit)  ready   few seconds ago  few seconds ago
+4b498cde-f448-43e5-aca5-6c8a6ddc10ba  rg.fr-par.scw.cloud/cli-private-namespace-13162112170558141378/visibility_inherit  701 kB  private (inherit)  ready   few seconds ago  few seconds ago
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 [
   {
-    "id": "39689dbc-d7ec-4b62-bb92-084343c75bbe",
+    "srn": "",
+    "region": "",
+    "id": "f632e87d-47a2-48b1-9da0-a3d6fb26ba4b",
     "name": "visibility_public",
-    "namespace_id": "512366a6-fa42-48c7-8dda-2144daf97141",
+    "namespace_id": "7bc42497-8d83-4a27-93ad-ea04a604af61",
     "status": "ready",
     "status_message": "",
     "visibility": "public",
@@ -22,12 +24,14 @@ decb85a8-f022-4d1c-acb8-223077353249  rg.fr-par.scw.cloud/cli-private-namespace-
     "tags": [
       "latest"
     ],
-    "FullName": "rg.fr-par.scw.cloud/cli-public-namespace-5864301630716047962/visibility_public"
+    "FullName": "rg.fr-par.scw.cloud/cli-public-namespace-17959192491546158863/visibility_public"
   },
   {
-    "id": "3353c2af-5132-41b7-8d3c-ca730864c54e",
+    "srn": "",
+    "region": "",
+    "id": "2d03fa67-e120-4a1b-a11e-2395c9962f99",
     "name": "visibility_private",
-    "namespace_id": "512366a6-fa42-48c7-8dda-2144daf97141",
+    "namespace_id": "7bc42497-8d83-4a27-93ad-ea04a604af61",
     "status": "ready",
     "status_message": "",
     "visibility": "private",
@@ -37,12 +41,14 @@ decb85a8-f022-4d1c-acb8-223077353249  rg.fr-par.scw.cloud/cli-private-namespace-
     "tags": [
       "latest"
     ],
-    "FullName": "rg.fr-par.scw.cloud/cli-public-namespace-5864301630716047962/visibility_private"
+    "FullName": "rg.fr-par.scw.cloud/cli-public-namespace-17959192491546158863/visibility_private"
   },
   {
-    "id": "ed289e7f-96bf-48dc-9843-a1521347c2c5",
+    "srn": "",
+    "region": "",
+    "id": "cb00fa7f-872d-4892-9af1-12daf33de31a",
     "name": "visibility_inherit",
-    "namespace_id": "512366a6-fa42-48c7-8dda-2144daf97141",
+    "namespace_id": "7bc42497-8d83-4a27-93ad-ea04a604af61",
     "status": "ready",
     "status_message": "",
     "visibility": "inherit",
@@ -52,12 +58,14 @@ decb85a8-f022-4d1c-acb8-223077353249  rg.fr-par.scw.cloud/cli-private-namespace-
     "tags": [
       "latest"
     ],
-    "FullName": "rg.fr-par.scw.cloud/cli-public-namespace-5864301630716047962/visibility_inherit"
+    "FullName": "rg.fr-par.scw.cloud/cli-public-namespace-17959192491546158863/visibility_inherit"
   },
   {
-    "id": "e401f76d-ab2b-4f24-ba24-e32aa41d27f6",
+    "srn": "",
+    "region": "",
+    "id": "24d5f23f-3be1-4864-a098-be731a659552",
     "name": "visibility_public",
-    "namespace_id": "6ad33666-90c6-473b-b3af-0a7ec24a33fa",
+    "namespace_id": "98b8e776-9d82-4c32-8a43-4845006d98dc",
     "status": "ready",
     "status_message": "",
     "visibility": "inherit",
@@ -67,12 +75,14 @@ decb85a8-f022-4d1c-acb8-223077353249  rg.fr-par.scw.cloud/cli-private-namespace-
     "tags": [
       "latest"
     ],
-    "FullName": "rg.fr-par.scw.cloud/cli-private-namespace-150322579116438200/visibility_public"
+    "FullName": "rg.fr-par.scw.cloud/cli-private-namespace-13162112170558141378/visibility_public"
   },
   {
-    "id": "decb85a8-f022-4d1c-acb8-223077353249",
+    "srn": "",
+    "region": "",
+    "id": "b7d56a5c-129f-40a2-a925-e19cebab78f0",
     "name": "visibility_private",
-    "namespace_id": "6ad33666-90c6-473b-b3af-0a7ec24a33fa",
+    "namespace_id": "98b8e776-9d82-4c32-8a43-4845006d98dc",
     "status": "ready",
     "status_message": "",
     "visibility": "inherit",
@@ -82,12 +92,14 @@ decb85a8-f022-4d1c-acb8-223077353249  rg.fr-par.scw.cloud/cli-private-namespace-
     "tags": [
       "latest"
     ],
-    "FullName": "rg.fr-par.scw.cloud/cli-private-namespace-150322579116438200/visibility_private"
+    "FullName": "rg.fr-par.scw.cloud/cli-private-namespace-13162112170558141378/visibility_private"
   },
   {
-    "id": "1648c7f3-9dd6-4d80-98a9-b05e5fd083bd",
+    "srn": "",
+    "region": "",
+    "id": "4b498cde-f448-43e5-aca5-6c8a6ddc10ba",
     "name": "visibility_inherit",
-    "namespace_id": "6ad33666-90c6-473b-b3af-0a7ec24a33fa",
+    "namespace_id": "98b8e776-9d82-4c32-8a43-4845006d98dc",
     "status": "ready",
     "status_message": "",
     "visibility": "inherit",
@@ -97,6 +109,6 @@ decb85a8-f022-4d1c-acb8-223077353249  rg.fr-par.scw.cloud/cli-private-namespace-
     "tags": [
       "latest"
     ],
-    "FullName": "rg.fr-par.scw.cloud/cli-private-namespace-150322579116438200/visibility_inherit"
+    "FullName": "rg.fr-par.scw.cloud/cli-private-namespace-13162112170558141378/visibility_inherit"
   }
 ]
