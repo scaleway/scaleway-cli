@@ -28,6 +28,7 @@ func GetGeneratedCommands() *core.Commands {
 		instanceSecurityGroup(),
 		instanceUserData(),
 		instanceTemplate(),
+		instanceDedicatedPool(),
 		instanceVolumeType(),
 		instanceVolume(),
 		instanceSnapshot(),
@@ -92,6 +93,9 @@ func GetGeneratedCommands() *core.Commands {
 		instanceTemplateSetCloudInit(),
 		instanceTemplateCheck(),
 		instanceTemplateCreateServer(),
+		instanceDedicatedPoolList(),
+		instanceDedicatedPoolGet(),
+		instanceDedicatedPoolUpdate(),
 		instanceVolumeTypeList(),
 		instanceVolumeList(),
 		instanceVolumeCreate(),
@@ -215,6 +219,18 @@ A template includes specifications such as Instance type, attached volumes, secu
 Using templates allows you to standardize and automate Instance deployment across your infrastructure.`,
 		Namespace: "instance",
 		Resource:  "template",
+	}
+}
+
+func instanceDedicatedPool() *core.Command {
+	return &core.Command{
+		Short: `Dedicated Pool management commands`,
+		Long: `A Dedicated Pool is a set of physical compute hosts dedicated exclusively to your organization.
+Instances can be attached to a Dedicated Pool to run on isolated hardware that is not shared with other customers.
+
+Dedicated Pools are available on request only. To get access to this feature, contact our Sales team.`,
+		Namespace: "instance",
+		Resource:  "dedicated-pool",
 	}
 }
 
@@ -4623,6 +4639,170 @@ func instanceTemplateCreateServer() *core.Command {
 			api := instance.NewAPI(client)
 
 			return api.CreateServerFromTemplate(request, scw.WithContext(ctx))
+		},
+	}
+}
+
+func instanceDedicatedPoolList() *core.Command {
+	return &core.Command{
+		Short:     `List Dedicated Pools`,
+		Long:      `List Dedicated Pools for an organization.`,
+		Namespace: "instance",
+		Resource:  "dedicated-pool",
+		Verb:      "list",
+		// Deprecated:    false,
+		ArgsType: reflect.TypeFor[instance.ListDedicatedPoolsRequest](),
+		ArgSpecs: core.ArgSpecs{
+			{
+				Name:       "page-token",
+				Short:      `Token for pagination`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+			},
+			{
+				Name:       "page-size",
+				Short:      `Number of Dedicated Pools to return per page`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+			},
+			{
+				Name:       "order-by",
+				Short:      `Order in which to return Dedicated Pools`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+				EnumValues: []string{
+					"created_at_desc",
+					"created_at_asc",
+					"updated_at_desc",
+					"updated_at_asc",
+				},
+			},
+			core.OrganizationIDArgSpec(),
+			core.ZoneArgSpec(
+				scw.ZoneFrPar1,
+				scw.ZoneFrPar2,
+				scw.ZoneFrPar3,
+				scw.ZoneNlAms1,
+				scw.ZoneNlAms2,
+				scw.ZoneNlAms3,
+				scw.ZonePlWaw1,
+				scw.ZonePlWaw2,
+				scw.ZonePlWaw3,
+				scw.ZoneItMil1,
+				scw.ZoneItMil2,
+				scw.ZoneItMil3,
+			),
+		},
+		Run: func(ctx context.Context, args any) (i any, e error) {
+			request := args.(*instance.ListDedicatedPoolsRequest)
+
+			client := core.ExtractClient(ctx)
+			api := instance.NewAPI(client)
+
+			return api.ListDedicatedPools(request, scw.WithContext(ctx))
+		},
+	}
+}
+
+func instanceDedicatedPoolGet() *core.Command {
+	return &core.Command{
+		Short:     `Get a Dedicated Pool`,
+		Long:      `Get detailed information about a Dedicated Pool.`,
+		Namespace: "instance",
+		Resource:  "dedicated-pool",
+		Verb:      "get",
+		// Deprecated:    false,
+		ArgsType: reflect.TypeFor[instance.GetDedicatedPoolRequest](),
+		ArgSpecs: core.ArgSpecs{
+			{
+				Name:       "dedicated-pool-id",
+				Short:      `ID of the Dedicated Pool to retrieve`,
+				Required:   true,
+				Deprecated: false,
+				Positional: false,
+			},
+			core.ZoneArgSpec(
+				scw.ZoneFrPar1,
+				scw.ZoneFrPar2,
+				scw.ZoneFrPar3,
+				scw.ZoneNlAms1,
+				scw.ZoneNlAms2,
+				scw.ZoneNlAms3,
+				scw.ZonePlWaw1,
+				scw.ZonePlWaw2,
+				scw.ZonePlWaw3,
+				scw.ZoneItMil1,
+				scw.ZoneItMil2,
+				scw.ZoneItMil3,
+			),
+		},
+		Run: func(ctx context.Context, args any) (i any, e error) {
+			request := args.(*instance.GetDedicatedPoolRequest)
+
+			client := core.ExtractClient(ctx)
+			api := instance.NewAPI(client)
+
+			return api.GetDedicatedPool(request, scw.WithContext(ctx))
+		},
+	}
+}
+
+func instanceDedicatedPoolUpdate() *core.Command {
+	return &core.Command{
+		Short:     `Update a Dedicated Pool`,
+		Long:      `Update the name and tags of a Dedicated Pool.`,
+		Namespace: "instance",
+		Resource:  "dedicated-pool",
+		Verb:      "update",
+		// Deprecated:    false,
+		ArgsType: reflect.TypeFor[instance.UpdateDedicatedPoolRequest](),
+		ArgSpecs: core.ArgSpecs{
+			{
+				Name:       "dedicated-pool-id",
+				Short:      `ID of the Dedicated Pool to update`,
+				Required:   true,
+				Deprecated: false,
+				Positional: false,
+			},
+			{
+				Name:       "name",
+				Short:      `New name for the Dedicated Pool`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+			},
+			{
+				Name:       "tags.{index}",
+				Short:      `New tags for the Dedicated Pool`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+			},
+			core.ZoneArgSpec(
+				scw.ZoneFrPar1,
+				scw.ZoneFrPar2,
+				scw.ZoneFrPar3,
+				scw.ZoneNlAms1,
+				scw.ZoneNlAms2,
+				scw.ZoneNlAms3,
+				scw.ZonePlWaw1,
+				scw.ZonePlWaw2,
+				scw.ZonePlWaw3,
+				scw.ZoneItMil1,
+				scw.ZoneItMil2,
+				scw.ZoneItMil3,
+			),
+		},
+		Run: func(ctx context.Context, args any) (i any, e error) {
+			request := args.(*instance.UpdateDedicatedPoolRequest)
+
+			client := core.ExtractClient(ctx)
+			api := instance.NewAPI(client)
+
+			return api.UpdateDedicatedPool(request, scw.WithContext(ctx))
 		},
 	}
 }
