@@ -87,6 +87,7 @@ func productCatalogProductList() *core.Command {
 					"file_storage",
 					"serverless_sql_database",
 					"cockpit",
+					"support_plan",
 				},
 			},
 			{
