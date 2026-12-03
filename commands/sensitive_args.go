@@ -17,7 +17,8 @@ func markSensitiveArgs(commands *core.Commands) {
 				"runner-configuration.token", "runner-configuration.github-configuration.token",
 				"runner-configuration.gitlab-configuration.token", "nats-config.credentials-file-content",
 				"sqs-config.secret-access-key", "secret-environment-variables.{index}.value",
-				"secret-environment-variables.{key}":
+				"secret-environment-variables.{key}", "source.secret",
+				"custom-certificate-chain":
 				spec.Sensitive = true
 			case "data":
 				if cmd.Namespace == "secret" && cmd.Resource == "version" && cmd.Verb == "create" {
