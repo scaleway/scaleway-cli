@@ -93,6 +93,7 @@ type CreateInstanceResult struct {
 type rdbCreateInstanceRequestCustom struct {
 	*rdbSDK.CreateInstanceRequest
 	InitEndpoints []*rdbEndpointSpecCustom `json:"init-endpoints"`
+	PasswordFile  *string
 }
 
 func createInstanceResultMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) {
@@ -301,6 +302,7 @@ func instanceCreateBuilder(c *core.Command) *core.Command {
 		OneOfGroup: "config",
 	})
 	passwordgenerator.ConfigureArg(c.ArgSpecs.GetByName("password"))
+	addPasswordFileArg(c)
 	c.ArgSpecs.GetByName("node-type").Default = core.DefaultValueSetter("DB-DEV-S")
 	c.ArgSpecs.GetByName("node-type").AutoCompleteFunc = autoCompleteNodeType
 	c.ArgSpecs.GetByName("engine").AutoCompleteFunc = autoCompleteDatabaseEngines
@@ -334,6 +336,14 @@ func instanceCreateBuilder(c *core.Command) *core.Command {
 		customRequest := argsI.(*rdbCreateInstanceRequestCustom)
 		createInstanceRequest := customRequest.CreateInstanceRequest
 
+		if customRequest.PasswordFile != nil {
+			password, err := readPasswordFile(ctx, *customRequest.PasswordFile)
+			if err != nil {
+				return nil, err
+			}
+			createInstanceRequest.Password = password
+		}
+
 		var err error
 		createInstanceRequest.NodeType = strings.ToLower(createInstanceRequest.NodeType)
 		createInstanceRequest.Password, _, err = passwordgenerator.Resolve(
@@ -355,10 +365,13 @@ func instanceCreateBuilder(c *core.Command) *core.Command {
 			return nil, err
 		}
 
-		return CreateInstanceResult{
-			Instance: instance,
-			Password: createInstanceRequest.Password,
-		}, nil
+		result := CreateInstanceResult{Instance: instance}
+		// Preserve inline/generated password output, but never echo file or stdin input.
+		if customRequest.PasswordFile == nil {
+			result.Password = createInstanceRequest.Password
+		}
+
+		return result, nil
 	}
 
 	// Waiting for API to accept uppercase node-type

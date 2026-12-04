@@ -6,11 +6,13 @@ USAGE:
   scw rdb user create [arg=value ...]
 
 ARGS:
-  instance-id       UUID of the Database Instance in which you want to create a user
-  [name]            Name of the user you want to create
-  [password]        Password of the user you want to create. Password must be between 8 and 128 characters, contain at least one digit, one uppercase, one lowercase and one special character. Leave empty to generate a password.
-  [is-admin]        Defines whether the user will have administrative privileges
-  [region=fr-par]   Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw)
+  instance-id   UUID of the Database Instance in which you want to create a user
+  [name]        Name of the user you want to create
+  password-source (one of):
+    [password-file]   Read the password from @/path/to/file or - (stdin) without trimming. Mutually exclusive with password. Avoid debug mode
+    [password]        Password of the user you want to create. Password must be between 8 and 128 characters, contain at least one digit, one uppercase, one lowercase and one special character. Leave empty to generate a password.
+  [is-admin]          Defines whether the user will have administrative privileges
+  [region=fr-par]     Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw)
 
 FLAGS:
   -h, --help[=true|false]                help for create

@@ -6,11 +6,13 @@ USAGE:
   scw rdb user update [arg=value ...]
 
 ARGS:
-  instance-id       UUID of the Database Instance the user belongs to
-  name              Name of the database user
-  [password]        Password of the database user. Password must be between 8 and 128 characters, contain at least one digit, one uppercase, one lowercase and one special character
-  [is-admin]        Defines whether or not this user got administrative privileges
-  [region=fr-par]   Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw)
+  instance-id   UUID of the Database Instance the user belongs to
+  name          Name of the database user
+  password-source (one of):
+    [password-file]   Read the password from @/path/to/file or - (stdin) without trimming. Mutually exclusive with password. Avoid debug mode
+    [password]        Password of the database user. Password must be between 8 and 128 characters, contain at least one digit, one uppercase, one lowercase and one special character
+  [is-admin]          Defines whether or not this user got administrative privileges
+  [region=fr-par]     Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw)
 
 FLAGS:
   -h, --help[=true|false]                help for update
