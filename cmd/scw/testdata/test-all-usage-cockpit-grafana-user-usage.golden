@@ -6,10 +6,10 @@ USAGE:
   scw cockpit grafana-user <command>
 
 AVAILABLE COMMANDS:
-  create         (Deprecated) EOL 2026-01-20 (Deprecated)
-  delete         (Deprecated) EOL 2026-01-20 (Deprecated)
-  list           (Deprecated) EOL 2026-01-20 (Deprecated)
-  reset-password (Deprecated) EOL 2026-01-20 (Deprecated)
+  create         (Deprecated) EOL 2026-01-20
+  delete         (Deprecated) EOL 2026-01-20
+  list           (Deprecated) EOL 2026-01-20
+  reset-password (Deprecated) EOL 2026-01-20
 
 FLAGS:
   -h, --help[=true|false]                help for grafana-user

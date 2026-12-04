@@ -13,6 +13,7 @@ func init() {
 	// we disable cobra command sorting to position important commands at the top when looking at the usage.
 	cobra.EnableCommandSorting = false
 	cobra.AddTemplateFunc("orderCommands", orderCobraCommands)
+	cobra.AddTemplateFunc("deprecatedSummary", deprecatedSummary)
 	cobra.AddTemplateFunc("orderGroups", orderCobraGroups)
 	cobra.AddTemplateFunc("getCommandsGroups", getCobraCommandsGroups)
 }
@@ -290,7 +291,7 @@ DEPRECATED ARGS:
   {{- if or $command.IsAvailableCommand $command.Annotations.Deprecated }}
   {{- if or ($command.ContainsGroup $group.ID) (and (eq $group.ID "utility") (eq $command.Name "help")) }}
   {{ rpad $command.Name .NamePadding }}
-  {{- if $command.Annotations.Deprecated }} {{ if $command.Short }}{{ $command.Short }} (Deprecated){{ end }}
+  {{- if $command.Annotations.Deprecated }} {{ if $command.Short }}{{ deprecatedSummary $command.Short }}{{ end }}
   {{- else }} {{ if $command.Short }}{{ $command.Short }}{{ end }}
 {{- end }}
 {{- end }}
