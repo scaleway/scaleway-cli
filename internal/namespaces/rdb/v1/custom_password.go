@@ -30,6 +30,7 @@ func addPasswordFileArg(c *core.Command) {
 		if raw.Has("password-file") && raw.Has("password") {
 			return core.ArgumentConflictError("password-file", "password")
 		}
+
 		return validate(ctx, cmd, request, raw)
 	}
 }
@@ -58,5 +59,6 @@ func readPasswordFile(ctx context.Context, source string) (string, error) {
 	if len(data) == 0 {
 		return "", errors.New("password-file is empty")
 	}
+
 	return string(data), nil
 }

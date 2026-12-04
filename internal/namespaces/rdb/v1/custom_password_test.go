@@ -78,34 +78,15 @@ func TestRDBPasswordSources(t *testing.T) {
 				t.Run(tc.name, func(t *testing.T) {
 					var waited atomic.Bool
 					requests := make(chan map[string]json.RawMessage, 4)
-					api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-						w.Header().Set("Content-Type", "application/json")
-						if r.Method == http.MethodGet && strings.HasSuffix(r.URL.Path, "/users") {
-							_, _ = io.WriteString(w, `{"total_count":0,"users":[]}`)
-							return
-						}
-						if r.Method == http.MethodPost || r.Method == http.MethodPatch {
-							var request map[string]json.RawMessage
-							if err := json.NewDecoder(r.Body).Decode(&request); err != nil {
-								t.Error(err)
-								w.WriteHeader(http.StatusBadRequest)
-								return
-							}
-							select {
-							case requests <- request:
-							default:
-								t.Error("unexpected extra request")
-							}
-						}
-						if command.name == "instance create" {
-							if r.Method == http.MethodGet && strings.HasSuffix(r.URL.Path, "/"+id) {
-								waited.Store(true)
-							}
-							_, _ = fmt.Fprintf(w, `{"id":%q,"name":"test-db","region":"fr-par","status":"ready"}`, id)
-						} else {
-							_, _ = io.WriteString(w, `{"name":"test-user","is_admin":true}`)
-						}
-					}))
+					api := httptest.NewServer(
+						passwordTestHandler(
+							t,
+							command.name == "instance create",
+							id,
+							requests,
+							&waited,
+						),
+					)
 					defer api.Close()
 					client, err := scw.NewClient(
 						scw.WithAuth("SCWXXXXXXXXXXXXXXXXX", id),
@@ -163,7 +144,10 @@ func TestRDBPasswordSources(t *testing.T) {
 					generated := tc.omitted && command.name != "user update"
 					var sent string
 					if tc.omitted && !generated {
-						require.True(t, len(request["password"]) == 0 || string(request["password"]) == "null")
+						require.True(
+							t,
+							len(request["password"]) == 0 || string(request["password"]) == "null",
+						)
 					} else {
 						require.NoError(t, json.Unmarshal(request["password"], &sent))
 						if generated {
@@ -199,5 +183,50 @@ func TestRDBPasswordSources(t *testing.T) {
 				})
 			}
 		})
+	}
+}
+
+func passwordTestHandler(
+	t *testing.T,
+	instanceCreate bool,
+	id string,
+	requests chan<- map[string]json.RawMessage,
+	waited *atomic.Bool,
+) http.HandlerFunc {
+	t.Helper()
+
+	return func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		if r.Method == http.MethodGet && strings.HasSuffix(r.URL.Path, "/users") {
+			_, _ = io.WriteString(w, `{"total_count":0,"users":[]}`)
+
+			return
+		}
+		if r.Method == http.MethodPost || r.Method == http.MethodPatch {
+			var request map[string]json.RawMessage
+			if err := json.NewDecoder(r.Body).Decode(&request); err != nil {
+				t.Error(err)
+				w.WriteHeader(http.StatusBadRequest)
+
+				return
+			}
+			select {
+			case requests <- request:
+			default:
+				t.Error("unexpected extra request")
+			}
+		}
+		if instanceCreate {
+			if r.Method == http.MethodGet && strings.HasSuffix(r.URL.Path, "/"+id) {
+				waited.Store(true)
+			}
+			_, _ = fmt.Fprintf(
+				w,
+				`{"id":%q,"name":"test-db","region":"fr-par","status":"ready"}`,
+				id,
+			)
+		} else {
+			_, _ = io.WriteString(w, `{"name":"test-user","is_admin":true}`)
+		}
 	}
 }
