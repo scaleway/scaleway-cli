@@ -386,15 +386,18 @@ func countBucketObjects(
 	var size int64
 
 	// count full objects
-	objectsList, err := client.ListObjectsV2(ctx, &s3.ListObjectsV2Input{
+	paginator := s3.NewListObjectsV2Paginator(client, &s3.ListObjectsV2Input{
 		Bucket: &name,
 	})
-	if err != nil {
-		return nbObjects, nbParts, totalSize, fmt.Errorf("could not list objects: %w", err)
-	}
-	for _, object := range objectsList.Contents {
-		nbObjects++
-		size += *object.Size
+	for paginator.HasMorePages() {
+		page, err := paginator.NextPage(ctx)
+		if err != nil {
+			return 0, nbParts, totalSize, fmt.Errorf("could not list objects: %w", err)
+		}
+		for _, object := range page.Contents {
+			nbObjects++
+			size += *object.Size
+		}
 	}
 
 	// count parts
