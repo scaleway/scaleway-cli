@@ -262,8 +262,9 @@ func positionalArgHint(
 		suggestedArgs = append(suggestedArgs, hintValue)
 	}
 
-	// Suggest to use the other arguments.
-	suggestedArgs = append(suggestedArgs, otherArgs...)
+	// Suggest to use the other arguments, with sensitive values redacted so the
+	// hint never echoes a secret back to the user.
+	suggestedArgs = append(suggestedArgs, redactArgs(cmd.ArgSpecs, otherArgs)...)
 
 	suggestedCommand := append([]string{cmd.GetCommandLine(binaryName)}, suggestedArgs...)
 
