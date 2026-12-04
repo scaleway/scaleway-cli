@@ -1,6 +1,5 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-Command "terminate" is deprecated, please use 'scw instance server stop-and-delete' instead.
 Terminates a server with the given ID and all of its volumes.
 
 USAGE:
@@ -42,3 +41,5 @@ SEE ALSO:
 
   # Stop a running server
   scw instance server stop
+🟥🟥🟥 STDERR️️ 🟥🟥🟥️
+Command "terminate" is deprecated, please use 'scw instance server stop-and-delete' instead.

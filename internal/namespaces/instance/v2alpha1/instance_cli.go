@@ -286,13 +286,13 @@ l_ssd volumes can be created from snapshots.`,
 
 func instanceResourceCountsGet() *core.Command {
 	return &core.Command{
-		Short:     `Get resource counts`,
-		Long:      `Get counts of various resources (e.g. servers, volumes).`,
-		Namespace: "instance",
-		Resource:  "resource-counts",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.GetResourceCountsRequest](),
+		Short:      `Get resource counts`,
+		Long:       `Get counts of various resources (e.g. servers, volumes).`,
+		Namespace:  "instance",
+		Resource:   "resource-counts",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.GetResourceCountsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			core.OrganizationIDArgSpec(),
@@ -324,13 +324,13 @@ func instanceResourceCountsGet() *core.Command {
 
 func instanceServerList() *core.Command {
 	return &core.Command{
-		Short:     `List all Instances`,
-		Long:      `List all Instances.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.ListServersRequest](),
+		Short:      `List all Instances`,
+		Long:       `List all Instances.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.ListServersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "page-token",
@@ -465,13 +465,13 @@ func instanceServerList() *core.Command {
 
 func instanceServerCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create an Instance`,
-		Long:      `Create a new Instance of a specified server_type.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.CreateServerRequest](),
+		Short:      `Create an Instance`,
+		Long:       `Create a new Instance of a specified server_type.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.CreateServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -639,13 +639,13 @@ func instanceServerCreate() *core.Command {
 
 func instanceServerGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an Instance`,
-		Long:      `Get the details of a specified Instance.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.GetServerRequest](),
+		Short:      `Get an Instance`,
+		Long:       `Get the details of a specified Instance.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.GetServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -688,13 +688,13 @@ func instanceServerGet() *core.Command {
 
 func instanceServerUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an Instance`,
-		Long:      `Update the properties of a specified Instance information, such as name, rescue_mode, or tags.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.UpdateServerRequest](),
+		Short:      `Update an Instance`,
+		Long:       `Update the properties of a specified Instance information, such as name, rescue_mode, or tags.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.UpdateServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -815,13 +815,13 @@ func instanceServerUpdate() *core.Command {
 
 func instanceServerDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an Instance`,
-		Long:      `Delete a specified Instance.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.DeleteServerRequest](),
+		Short:      `Delete an Instance`,
+		Long:       `Delete a specified Instance.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.DeleteServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -907,13 +907,13 @@ func instanceServerDelete() *core.Command {
 
 func instanceServerGetCompatibleTypes() *core.Command {
 	return &core.Command{
-		Short:     `List compatible Instance types`,
-		Long:      `List the Instance types that a given instance could be converted to.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "get-compatible-types",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.ListServerCompatibleTypesRequest](),
+		Short:      `List compatible Instance types`,
+		Long:       `List the Instance types that a given instance could be converted to.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "get-compatible-types",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.ListServerCompatibleTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "page-token",
@@ -970,13 +970,13 @@ func instanceServerGetCompatibleTypes() *core.Command {
 
 func instanceServerTypeList() *core.Command {
 	return &core.Command{
-		Short:     `List Instance types`,
-		Long:      `List available Instance types and their technical details.`,
-		Namespace: "instance",
-		Resource:  "server-type",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.ListServerTypesRequest](),
+		Short:      `List Instance types`,
+		Long:       `List available Instance types and their technical details.`,
+		Namespace:  "instance",
+		Resource:   "server-type",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.ListServerTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "page-token",
@@ -1030,13 +1030,13 @@ func instanceServerTypeList() *core.Command {
 
 func instanceServerStart() *core.Command {
 	return &core.Command{
-		Short:     `Start an Instance`,
-		Long:      `Start a stopped or paused Instance.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "start",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.StartServerRequest](),
+		Short:      `Start an Instance`,
+		Long:       `Start a stopped or paused Instance.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "start",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.StartServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1076,11 +1076,11 @@ func instanceServerStartSpot() *core.Command {
 		Short: `Start an Instance as Spot`,
 		Long: `Spot instances are billed at a discount compared to regular instances. However, they can be interrupted
 at any time.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "start-spot",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.StartSpotServerRequest](),
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "start-spot",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.StartSpotServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1117,13 +1117,13 @@ at any time.`,
 
 func instanceServerReboot() *core.Command {
 	return &core.Command{
-		Short:     `Reboot an Instance`,
-		Long:      `Reboot a running or paused Instance.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "reboot",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.RebootServerRequest](),
+		Short:      `Reboot an Instance`,
+		Long:       `Reboot a running or paused Instance.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "reboot",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.RebootServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1160,13 +1160,13 @@ func instanceServerReboot() *core.Command {
 
 func instanceServerPause() *core.Command {
 	return &core.Command{
-		Short:     `Pause an Instance`,
-		Long:      `Pause a running Instance.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "pause",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.PauseServerRequest](),
+		Short:      `Pause an Instance`,
+		Long:       `Pause a running Instance.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "pause",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.PauseServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1203,13 +1203,13 @@ func instanceServerPause() *core.Command {
 
 func instanceServerStop() *core.Command {
 	return &core.Command{
-		Short:     `Stop an Instance`,
-		Long:      `Stop a running or paused Instance.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "stop",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.StopServerRequest](),
+		Short:      `Stop an Instance`,
+		Long:       `Stop a running or paused Instance.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "stop",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.StopServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1246,13 +1246,13 @@ func instanceServerStop() *core.Command {
 
 func instanceServerStopAndDelete() *core.Command {
 	return &core.Command{
-		Short:     `Stop and delete an Instance`,
-		Long:      `Stop and delete a running or paused Instance.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "stop-and-delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.StopAndDeleteServerRequest](),
+		Short:      `Stop and delete an Instance`,
+		Long:       `Stop and delete a running or paused Instance.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "stop-and-delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.StopAndDeleteServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1331,13 +1331,13 @@ func instanceServerStopAndDelete() *core.Command {
 
 func instanceServerAttachVolume() *core.Command {
 	return &core.Command{
-		Short:     `Attach a volume to an Instance`,
-		Long:      `Attach a l_ssd or SBS volume to an Instance.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "attach-volume",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.AttachServerVolumeRequest](),
+		Short:      `Attach a volume to an Instance`,
+		Long:       `Attach a l_ssd or SBS volume to an Instance.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "attach-volume",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.AttachServerVolumeRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1401,13 +1401,13 @@ func instanceServerAttachVolume() *core.Command {
 
 func instanceServerDetachVolume() *core.Command {
 	return &core.Command{
-		Short:     `Detach a volume from an Instance`,
-		Long:      `Detach a volume from an Instance.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "detach-volume",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.DetachServerVolumeRequest](),
+		Short:      `Detach a volume from an Instance`,
+		Long:       `Detach a volume from an Instance.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "detach-volume",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.DetachServerVolumeRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1451,13 +1451,13 @@ func instanceServerDetachVolume() *core.Command {
 
 func instanceServerAttachFilesystem() *core.Command {
 	return &core.Command{
-		Short:     `Attach a filesystem volume to an Instance`,
-		Long:      `Attach a filesystem volume to an Instance.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "attach-filesystem",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.AttachServerFileSystemRequest](),
+		Short:      `Attach a filesystem volume to an Instance`,
+		Long:       `Attach a filesystem volume to an Instance.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "attach-filesystem",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.AttachServerFileSystemRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1501,13 +1501,13 @@ func instanceServerAttachFilesystem() *core.Command {
 
 func instanceServerDetachFilesystem() *core.Command {
 	return &core.Command{
-		Short:     `Detach a filesystem volume from an Instance`,
-		Long:      `Detach a filesystem volume from an Instance.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "detach-filesystem",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.DetachServerFileSystemRequest](),
+		Short:      `Detach a filesystem volume from an Instance`,
+		Long:       `Detach a filesystem volume from an Instance.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "detach-filesystem",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.DetachServerFileSystemRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1551,13 +1551,13 @@ func instanceServerDetachFilesystem() *core.Command {
 
 func instanceServerAttachIP() *core.Command {
 	return &core.Command{
-		Short:     `Attach an IP to an Instance`,
-		Long:      `Attach an IP to an Instance.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "attach-ip",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.AttachServerIPRequest](),
+		Short:      `Attach an IP to an Instance`,
+		Long:       `Attach an IP to an Instance.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "attach-ip",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.AttachServerIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1615,13 +1615,13 @@ func instanceServerAttachIP() *core.Command {
 
 func instanceServerDetachIP() *core.Command {
 	return &core.Command{
-		Short:     `Detach an IP from an Instance`,
-		Long:      `Detach an IP from an Instance.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "detach-ip",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.DetachServerIPRequest](),
+		Short:      `Detach an IP from an Instance`,
+		Long:       `Detach an IP from an Instance.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "detach-ip",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.DetachServerIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1665,13 +1665,13 @@ func instanceServerDetachIP() *core.Command {
 
 func instanceServerSetDefaultIP() *core.Command {
 	return &core.Command{
-		Short:     `Set default IP for an Instance`,
-		Long:      `Set the default IP for an Instance.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "set-default-ip",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.SetServerDefaultIPRequest](),
+		Short:      `Set default IP for an Instance`,
+		Long:       `Set the default IP for an Instance.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "set-default-ip",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.SetServerDefaultIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1715,13 +1715,13 @@ func instanceServerSetDefaultIP() *core.Command {
 
 func instanceServerAttachPrivateNetworkInterface() *core.Command {
 	return &core.Command{
-		Short:     `Attach a private network interface to an Instance`,
-		Long:      `Attach a private network interface to an Instance.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "attach-private-network-interface",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.AttachServerPrivateNetworkInterfaceRequest](),
+		Short:      `Attach a private network interface to an Instance`,
+		Long:       `Attach a private network interface to an Instance.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "attach-private-network-interface",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.AttachServerPrivateNetworkInterfaceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1765,13 +1765,13 @@ func instanceServerAttachPrivateNetworkInterface() *core.Command {
 
 func instanceServerDetachPrivateNetworkInterface() *core.Command {
 	return &core.Command{
-		Short:     `Detach a private network interface from an Instance`,
-		Long:      `Detach a private network interface from an Instance.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "detach-private-network-interface",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.DetachServerPrivateNetworkInterfaceRequest](),
+		Short:      `Detach a private network interface from an Instance`,
+		Long:       `Detach a private network interface from an Instance.`,
+		Namespace:  "instance",
+		Resource:   "server",
+		Verb:       "detach-private-network-interface",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.DetachServerPrivateNetworkInterfaceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1815,13 +1815,13 @@ func instanceServerDetachPrivateNetworkInterface() *core.Command {
 
 func instancePrivateNetworkInterfaceList() *core.Command {
 	return &core.Command{
-		Short:     `List private network interfaces`,
-		Long:      `List all private network interfaces.`,
-		Namespace: "instance",
-		Resource:  "private-network-interface",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.ListPrivateNetworkInterfacesRequest](),
+		Short:      `List private network interfaces`,
+		Long:       `List all private network interfaces.`,
+		Namespace:  "instance",
+		Resource:   "private-network-interface",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.ListPrivateNetworkInterfacesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "page-token",
@@ -1907,13 +1907,13 @@ func instancePrivateNetworkInterfaceList() *core.Command {
 
 func instancePrivateNetworkInterfaceCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a private network interface`,
-		Long:      `Create a private network interface linked to a Private Network. It can be attached to an Instance.`,
-		Namespace: "instance",
-		Resource:  "private-network-interface",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.CreatePrivateNetworkInterfaceRequest](),
+		Short:      `Create a private network interface`,
+		Long:       `Create a private network interface linked to a Private Network. It can be attached to an Instance.`,
+		Namespace:  "instance",
+		Resource:   "private-network-interface",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.CreatePrivateNetworkInterfaceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "private-network-id",
@@ -1979,13 +1979,13 @@ func instancePrivateNetworkInterfaceCreate() *core.Command {
 
 func instancePrivateNetworkInterfaceGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a private network interface`,
-		Long:      `Get details of a specified private network interface.`,
-		Namespace: "instance",
-		Resource:  "private-network-interface",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.GetPrivateNetworkInterfaceRequest](),
+		Short:      `Get a private network interface`,
+		Long:       `Get details of a specified private network interface.`,
+		Namespace:  "instance",
+		Resource:   "private-network-interface",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.GetPrivateNetworkInterfaceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "private-network-interface-id",
@@ -2022,13 +2022,13 @@ func instancePrivateNetworkInterfaceGet() *core.Command {
 
 func instancePrivateNetworkInterfaceUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a private network interface`,
-		Long:      `Update the properties of a specified private network interface.`,
-		Namespace: "instance",
-		Resource:  "private-network-interface",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.UpdatePrivateNetworkInterfaceRequest](),
+		Short:      `Update a private network interface`,
+		Long:       `Update the properties of a specified private network interface.`,
+		Namespace:  "instance",
+		Resource:   "private-network-interface",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.UpdatePrivateNetworkInterfaceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "private-network-interface-id",
@@ -2079,13 +2079,13 @@ func instancePrivateNetworkInterfaceUpdate() *core.Command {
 
 func instancePrivateNetworkInterfaceDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a private network interface`,
-		Long:      `Delete a specified private network interface.`,
-		Namespace: "instance",
-		Resource:  "private-network-interface",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.DeletePrivateNetworkInterfaceRequest](),
+		Short:      `Delete a private network interface`,
+		Long:       `Delete a specified private network interface.`,
+		Namespace:  "instance",
+		Resource:   "private-network-interface",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.DeletePrivateNetworkInterfaceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "private-network-interface-id",
@@ -2129,13 +2129,13 @@ func instancePrivateNetworkInterfaceDelete() *core.Command {
 
 func instancePlacementGroupList() *core.Command {
 	return &core.Command{
-		Short:     `List placement groups`,
-		Long:      `List all placement groups.`,
-		Namespace: "instance",
-		Resource:  "placement-group",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.ListPlacementGroupsRequest](),
+		Short:      `List placement groups`,
+		Long:       `List all placement groups.`,
+		Namespace:  "instance",
+		Resource:   "placement-group",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.ListPlacementGroupsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "page-token",
@@ -2224,13 +2224,13 @@ func instancePlacementGroupList() *core.Command {
 
 func instancePlacementGroupCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a placement group`,
-		Long:      `Create a new placement group.`,
-		Namespace: "instance",
-		Resource:  "placement-group",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.CreatePlacementGroupRequest](),
+		Short:      `Create a placement group`,
+		Long:       `Create a new placement group.`,
+		Namespace:  "instance",
+		Resource:   "placement-group",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.CreatePlacementGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -2306,13 +2306,13 @@ func instancePlacementGroupCreate() *core.Command {
 
 func instancePlacementGroupGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a placement group`,
-		Long:      `Get a specified placement group.`,
-		Namespace: "instance",
-		Resource:  "placement-group",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.GetPlacementGroupRequest](),
+		Short:      `Get a placement group`,
+		Long:       `Get a specified placement group.`,
+		Namespace:  "instance",
+		Resource:   "placement-group",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.GetPlacementGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "placement-group-id",
@@ -2355,13 +2355,13 @@ func instancePlacementGroupGet() *core.Command {
 
 func instancePlacementGroupUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a placement group`,
-		Long:      `Update the properties of a specified placement group.`,
-		Namespace: "instance",
-		Resource:  "placement-group",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.UpdatePlacementGroupRequest](),
+		Short:      `Update a placement group`,
+		Long:       `Update the properties of a specified placement group.`,
+		Namespace:  "instance",
+		Resource:   "placement-group",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.UpdatePlacementGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "placement-group-id",
@@ -2439,13 +2439,13 @@ func instancePlacementGroupUpdate() *core.Command {
 
 func instancePlacementGroupDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a placement group`,
-		Long:      `Delete a specified placement group.`,
-		Namespace: "instance",
-		Resource:  "placement-group",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.DeletePlacementGroupRequest](),
+		Short:      `Delete a placement group`,
+		Long:       `Delete a specified placement group.`,
+		Namespace:  "instance",
+		Resource:   "placement-group",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.DeletePlacementGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "placement-group-id",
@@ -2499,13 +2499,13 @@ func instancePlacementGroupDelete() *core.Command {
 
 func instanceSecurityGroupList() *core.Command {
 	return &core.Command{
-		Short:     `List security groups`,
-		Long:      `List all security groups.`,
-		Namespace: "instance",
-		Resource:  "security-group",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.ListSecurityGroupsRequest](),
+		Short:      `List security groups`,
+		Long:       `List all security groups.`,
+		Namespace:  "instance",
+		Resource:   "security-group",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.ListSecurityGroupsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "page-token",
@@ -2584,13 +2584,13 @@ func instanceSecurityGroupList() *core.Command {
 
 func instanceSecurityGroupCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a security group`,
-		Long:      `Create a security group with a specified name and description.`,
-		Namespace: "instance",
-		Resource:  "security-group",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.CreateSecurityGroupRequest](),
+		Short:      `Create a security group`,
+		Long:       `Create a security group with a specified name and description.`,
+		Namespace:  "instance",
+		Resource:   "security-group",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.CreateSecurityGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -2687,13 +2687,13 @@ func instanceSecurityGroupCreate() *core.Command {
 
 func instanceSecurityGroupGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a security group`,
-		Long:      `Get the details of a specified security group.`,
-		Namespace: "instance",
-		Resource:  "security-group",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.GetSecurityGroupRequest](),
+		Short:      `Get a security group`,
+		Long:       `Get the details of a specified security group.`,
+		Namespace:  "instance",
+		Resource:   "security-group",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.GetSecurityGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "security-group-id",
@@ -2730,13 +2730,13 @@ func instanceSecurityGroupGet() *core.Command {
 
 func instanceSecurityGroupUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a security group`,
-		Long:      `Update the properties of a security group.`,
-		Namespace: "instance",
-		Resource:  "security-group",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.UpdateSecurityGroupRequest](),
+		Short:      `Update a security group`,
+		Long:       `Update the properties of a security group.`,
+		Namespace:  "instance",
+		Resource:   "security-group",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.UpdateSecurityGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "security-group-id",
@@ -2839,13 +2839,13 @@ func instanceSecurityGroupUpdate() *core.Command {
 
 func instanceSecurityGroupDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a security group`,
-		Long:      `Delete a specified security group.`,
-		Namespace: "instance",
-		Resource:  "security-group",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.DeleteSecurityGroupRequest](),
+		Short:      `Delete a security group`,
+		Long:       `Delete a specified security group.`,
+		Namespace:  "instance",
+		Resource:   "security-group",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.DeleteSecurityGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "security-group-id",
@@ -2889,13 +2889,13 @@ func instanceSecurityGroupDelete() *core.Command {
 
 func instanceSecurityGroupAddRules() *core.Command {
 	return &core.Command{
-		Short:     `Add rules to a security group`,
-		Long:      `Add one or more rules to a security group.`,
-		Namespace: "instance",
-		Resource:  "security-group",
-		Verb:      "add-rules",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.AddSecurityGroupRulesRequest](),
+		Short:      `Add rules to a security group`,
+		Long:       `Add one or more rules to a security group.`,
+		Namespace:  "instance",
+		Resource:   "security-group",
+		Verb:       "add-rules",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.AddSecurityGroupRulesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "security-group-id",
@@ -3020,13 +3020,13 @@ func instanceSecurityGroupAddRules() *core.Command {
 
 func instanceSecurityGroupSetRules() *core.Command {
 	return &core.Command{
-		Short:     `Set all rules of a security group`,
-		Long:      `Replace all rules of a specified security group with the provided rules.`,
-		Namespace: "instance",
-		Resource:  "security-group",
-		Verb:      "set-rules",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.SetSecurityGroupRulesRequest](),
+		Short:      `Set all rules of a security group`,
+		Long:       `Replace all rules of a specified security group with the provided rules.`,
+		Namespace:  "instance",
+		Resource:   "security-group",
+		Verb:       "set-rules",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.SetSecurityGroupRulesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "security-group-id",
@@ -3151,13 +3151,13 @@ func instanceSecurityGroupSetRules() *core.Command {
 
 func instanceSecurityGroupUpdateRule() *core.Command {
 	return &core.Command{
-		Short:     `Update a security group rule`,
-		Long:      `Update the properties of a rule from a specified security group.`,
-		Namespace: "instance",
-		Resource:  "security-group",
-		Verb:      "update-rule",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.UpdateSecurityGroupRuleRequest](),
+		Short:      `Update a security group rule`,
+		Long:       `Update the properties of a rule from a specified security group.`,
+		Namespace:  "instance",
+		Resource:   "security-group",
+		Verb:       "update-rule",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.UpdateSecurityGroupRuleRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "security-group-rule-id",
@@ -3282,13 +3282,13 @@ func instanceSecurityGroupUpdateRule() *core.Command {
 
 func instanceSecurityGroupDeleteRules() *core.Command {
 	return &core.Command{
-		Short:     `Delete rules from a security group`,
-		Long:      `Delete specified security groups.`,
-		Namespace: "instance",
-		Resource:  "security-group",
-		Verb:      "delete-rules",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.DeleteSecurityGroupRulesRequest](),
+		Short:      `Delete rules from a security group`,
+		Long:       `Delete specified security groups.`,
+		Namespace:  "instance",
+		Resource:   "security-group",
+		Verb:       "delete-rules",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.DeleteSecurityGroupRulesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "security-group-rule-ids.{index}",
@@ -3332,13 +3332,13 @@ func instanceSecurityGroupDeleteRules() *core.Command {
 
 func instanceUserDataList() *core.Command {
 	return &core.Command{
-		Short:     `List user data keys`,
-		Long:      `List all user data keys registered on a specified Instance.`,
-		Namespace: "instance",
-		Resource:  "user-data",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.ListUserDataKeysRequest](),
+		Short:      `List user data keys`,
+		Long:       `List all user data keys registered on a specified Instance.`,
+		Namespace:  "instance",
+		Resource:   "user-data",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.ListUserDataKeysRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "page-token",
@@ -3389,13 +3389,13 @@ func instanceUserDataList() *core.Command {
 
 func instanceUserDataGet() *core.Command {
 	return &core.Command{
-		Short:     `Get user data`,
-		Long:      `Get the content of a user data with a specified key on an Instance.`,
-		Namespace: "instance",
-		Resource:  "user-data",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.GetUserDataRequest](),
+		Short:      `Get user data`,
+		Long:       `Get the content of a user data with a specified key on an Instance.`,
+		Namespace:  "instance",
+		Resource:   "user-data",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.GetUserDataRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -3439,13 +3439,13 @@ func instanceUserDataGet() *core.Command {
 
 func instanceUserDataSet() *core.Command {
 	return &core.Command{
-		Short:     `Add/set user data`,
-		Long:      `Add or update a user data with a specified key on an Instance.`,
-		Namespace: "instance",
-		Resource:  "user-data",
-		Verb:      "set",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.SetUserDataRequest](),
+		Short:      `Add/set user data`,
+		Long:       `Add or update a user data with a specified key on an Instance.`,
+		Namespace:  "instance",
+		Resource:   "user-data",
+		Verb:       "set",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.SetUserDataRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -3503,13 +3503,13 @@ func instanceUserDataSet() *core.Command {
 
 func instanceUserDataDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete user data`,
-		Long:      `Delete a specified key from an Instance's user data.`,
-		Namespace: "instance",
-		Resource:  "user-data",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.DeleteUserDataRequest](),
+		Short:      `Delete user data`,
+		Long:       `Delete a specified key from an Instance's user data.`,
+		Namespace:  "instance",
+		Resource:   "user-data",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.DeleteUserDataRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -3560,13 +3560,13 @@ func instanceUserDataDelete() *core.Command {
 
 func instanceUserDataGetCloudInit() *core.Command {
 	return &core.Command{
-		Short:     `Get cloud-init user data`,
-		Long:      `Get the cloud-init configuration of a specified Instance.`,
-		Namespace: "instance",
-		Resource:  "user-data",
-		Verb:      "get-cloud-init",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.GetServerCloudInitRequest](),
+		Short:      `Get cloud-init user data`,
+		Long:       `Get the cloud-init configuration of a specified Instance.`,
+		Namespace:  "instance",
+		Resource:   "user-data",
+		Verb:       "get-cloud-init",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.GetServerCloudInitRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -3603,13 +3603,13 @@ func instanceUserDataGetCloudInit() *core.Command {
 
 func instanceUserDataSetCloudInit() *core.Command {
 	return &core.Command{
-		Short:     `Set cloud-init user data`,
-		Long:      `Set the cloud-init configuration for a specified Instance.`,
-		Namespace: "instance",
-		Resource:  "user-data",
-		Verb:      "set-cloud-init",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.SetServerCloudInitRequest](),
+		Short:      `Set cloud-init user data`,
+		Long:       `Set the cloud-init configuration for a specified Instance.`,
+		Namespace:  "instance",
+		Resource:   "user-data",
+		Verb:       "set-cloud-init",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.SetServerCloudInitRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -3660,13 +3660,13 @@ func instanceUserDataSetCloudInit() *core.Command {
 
 func instanceTemplateList() *core.Command {
 	return &core.Command{
-		Short:     `List templates`,
-		Long:      `List all available templates.`,
-		Namespace: "instance",
-		Resource:  "template",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.ListTemplatesRequest](),
+		Short:      `List templates`,
+		Long:       `List all available templates.`,
+		Namespace:  "instance",
+		Resource:   "template",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.ListTemplatesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "page-token",
@@ -3766,13 +3766,13 @@ func instanceTemplateList() *core.Command {
 
 func instanceTemplateCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a template`,
-		Long:      `Create a new template from an Instance.`,
-		Namespace: "instance",
-		Resource:  "template",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.CreateTemplateRequest](),
+		Short:      `Create a template`,
+		Long:       `Create a new template from an Instance.`,
+		Namespace:  "instance",
+		Resource:   "template",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.CreateTemplateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -3942,13 +3942,13 @@ func instanceTemplateCreate() *core.Command {
 
 func instanceTemplateGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a template`,
-		Long:      `Get details of a specified template.`,
-		Namespace: "instance",
-		Resource:  "template",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.GetTemplateRequest](),
+		Short:      `Get a template`,
+		Long:       `Get details of a specified template.`,
+		Namespace:  "instance",
+		Resource:   "template",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.GetTemplateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "template-id",
@@ -3985,13 +3985,13 @@ func instanceTemplateGet() *core.Command {
 
 func instanceTemplateUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a template`,
-		Long:      `Update the properties of a template.`,
-		Namespace: "instance",
-		Resource:  "template",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.UpdateTemplateRequest](),
+		Short:      `Update a template`,
+		Long:       `Update the properties of a template.`,
+		Namespace:  "instance",
+		Resource:   "template",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.UpdateTemplateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -4167,13 +4167,13 @@ func instanceTemplateUpdate() *core.Command {
 
 func instanceTemplateDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a template`,
-		Long:      `Delete a specified template.`,
-		Namespace: "instance",
-		Resource:  "template",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.DeleteTemplateRequest](),
+		Short:      `Delete a template`,
+		Long:       `Delete a specified template.`,
+		Namespace:  "instance",
+		Resource:   "template",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.DeleteTemplateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "template-id",
@@ -4217,13 +4217,13 @@ func instanceTemplateDelete() *core.Command {
 
 func instanceTemplateListUserDataKeys() *core.Command {
 	return &core.Command{
-		Short:     `List template user data keys`,
-		Long:      `List all user data keys of a template.`,
-		Namespace: "instance",
-		Resource:  "template",
-		Verb:      "list-user-data-keys",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.ListTemplateUserDataKeysRequest](),
+		Short:      `List template user data keys`,
+		Long:       `List all user data keys of a template.`,
+		Namespace:  "instance",
+		Resource:   "template",
+		Verb:       "list-user-data-keys",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.ListTemplateUserDataKeysRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "page-token",
@@ -4274,13 +4274,13 @@ func instanceTemplateListUserDataKeys() *core.Command {
 
 func instanceTemplateGetUserData() *core.Command {
 	return &core.Command{
-		Short:     `Get template user data`,
-		Long:      `Get a specific user data key of a template.`,
-		Namespace: "instance",
-		Resource:  "template",
-		Verb:      "get-user-data",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.GetTemplateUserDataRequest](),
+		Short:      `Get template user data`,
+		Long:       `Get a specific user data key of a template.`,
+		Namespace:  "instance",
+		Resource:   "template",
+		Verb:       "get-user-data",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.GetTemplateUserDataRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "template-id",
@@ -4324,13 +4324,13 @@ func instanceTemplateGetUserData() *core.Command {
 
 func instanceTemplateSetUserData() *core.Command {
 	return &core.Command{
-		Short:     `Set template user data`,
-		Long:      `Set a user data key of a template.`,
-		Namespace: "instance",
-		Resource:  "template",
-		Verb:      "set-user-data",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.SetTemplateUserDataRequest](),
+		Short:      `Set template user data`,
+		Long:       `Set a user data key of a template.`,
+		Namespace:  "instance",
+		Resource:   "template",
+		Verb:       "set-user-data",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.SetTemplateUserDataRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "template-id",
@@ -4388,13 +4388,13 @@ func instanceTemplateSetUserData() *core.Command {
 
 func instanceTemplateDeleteUserData() *core.Command {
 	return &core.Command{
-		Short:     `Delete template user data`,
-		Long:      `Delete a specific user data key of a template.`,
-		Namespace: "instance",
-		Resource:  "template",
-		Verb:      "delete-user-data",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.DeleteTemplateUserDataRequest](),
+		Short:      `Delete template user data`,
+		Long:       `Delete a specific user data key of a template.`,
+		Namespace:  "instance",
+		Resource:   "template",
+		Verb:       "delete-user-data",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.DeleteTemplateUserDataRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "template-id",
@@ -4445,13 +4445,13 @@ func instanceTemplateDeleteUserData() *core.Command {
 
 func instanceTemplateGetCloudInit() *core.Command {
 	return &core.Command{
-		Short:     `Get template cloud-init`,
-		Long:      `Get the cloud-init configuration of a template.`,
-		Namespace: "instance",
-		Resource:  "template",
-		Verb:      "get-cloud-init",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.GetTemplateCloudInitRequest](),
+		Short:      `Get template cloud-init`,
+		Long:       `Get the cloud-init configuration of a template.`,
+		Namespace:  "instance",
+		Resource:   "template",
+		Verb:       "get-cloud-init",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.GetTemplateCloudInitRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "template-id",
@@ -4488,13 +4488,13 @@ func instanceTemplateGetCloudInit() *core.Command {
 
 func instanceTemplateSetCloudInit() *core.Command {
 	return &core.Command{
-		Short:     `Set template cloud-init`,
-		Long:      `Set the cloud-init configuration of a template.`,
-		Namespace: "instance",
-		Resource:  "template",
-		Verb:      "set-cloud-init",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.SetTemplateCloudInitRequest](),
+		Short:      `Set template cloud-init`,
+		Long:       `Set the cloud-init configuration of a template.`,
+		Namespace:  "instance",
+		Resource:   "template",
+		Verb:       "set-cloud-init",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.SetTemplateCloudInitRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "template-id",
@@ -4545,13 +4545,13 @@ func instanceTemplateSetCloudInit() *core.Command {
 
 func instanceTemplateCheck() *core.Command {
 	return &core.Command{
-		Short:     `Check a template`,
-		Long:      `Validate that a template is usable.`,
-		Namespace: "instance",
-		Resource:  "template",
-		Verb:      "check",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.CheckTemplateRequest](),
+		Short:      `Check a template`,
+		Long:       `Validate that a template is usable.`,
+		Namespace:  "instance",
+		Resource:   "template",
+		Verb:       "check",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.CheckTemplateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "template-id",
@@ -4595,13 +4595,13 @@ func instanceTemplateCheck() *core.Command {
 
 func instanceTemplateCreateServer() *core.Command {
 	return &core.Command{
-		Short:     `Create a server from a template`,
-		Long:      `Create a new Instance using a specified template.`,
-		Namespace: "instance",
-		Resource:  "template",
-		Verb:      "create-server",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.CreateServerFromTemplateRequest](),
+		Short:      `Create a server from a template`,
+		Long:       `Create a new Instance using a specified template.`,
+		Namespace:  "instance",
+		Resource:   "template",
+		Verb:       "create-server",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.CreateServerFromTemplateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "template-id",
@@ -4645,13 +4645,13 @@ func instanceTemplateCreateServer() *core.Command {
 
 func instanceDedicatedPoolList() *core.Command {
 	return &core.Command{
-		Short:     `List Dedicated Pools`,
-		Long:      `List Dedicated Pools for an organization.`,
-		Namespace: "instance",
-		Resource:  "dedicated-pool",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.ListDedicatedPoolsRequest](),
+		Short:      `List Dedicated Pools`,
+		Long:       `List Dedicated Pools for an organization.`,
+		Namespace:  "instance",
+		Resource:   "dedicated-pool",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.ListDedicatedPoolsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "page-token",
@@ -4709,13 +4709,13 @@ func instanceDedicatedPoolList() *core.Command {
 
 func instanceDedicatedPoolGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a Dedicated Pool`,
-		Long:      `Get detailed information about a Dedicated Pool.`,
-		Namespace: "instance",
-		Resource:  "dedicated-pool",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.GetDedicatedPoolRequest](),
+		Short:      `Get a Dedicated Pool`,
+		Long:       `Get detailed information about a Dedicated Pool.`,
+		Namespace:  "instance",
+		Resource:   "dedicated-pool",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.GetDedicatedPoolRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dedicated-pool-id",
@@ -4752,13 +4752,13 @@ func instanceDedicatedPoolGet() *core.Command {
 
 func instanceDedicatedPoolUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a Dedicated Pool`,
-		Long:      `Update the name and tags of a Dedicated Pool.`,
-		Namespace: "instance",
-		Resource:  "dedicated-pool",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.UpdateDedicatedPoolRequest](),
+		Short:      `Update a Dedicated Pool`,
+		Long:       `Update the name and tags of a Dedicated Pool.`,
+		Namespace:  "instance",
+		Resource:   "dedicated-pool",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.UpdateDedicatedPoolRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dedicated-pool-id",
@@ -4809,13 +4809,13 @@ func instanceDedicatedPoolUpdate() *core.Command {
 
 func instanceVolumeTypeList() *core.Command {
 	return &core.Command{
-		Short:     `List volume types`,
-		Long:      `List all volume types and their technical details.`,
-		Namespace: "instance",
-		Resource:  "volume-type",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.VolumeAPIListVolumeTypesRequest](),
+		Short:      `List volume types`,
+		Long:       `List all volume types and their technical details.`,
+		Namespace:  "instance",
+		Resource:   "volume-type",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.VolumeAPIListVolumeTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "page-token",
@@ -4869,13 +4869,13 @@ func instanceVolumeTypeList() *core.Command {
 
 func instanceVolumeList() *core.Command {
 	return &core.Command{
-		Short:     `List volumes`,
-		Long:      `List volumes.`,
-		Namespace: "instance",
-		Resource:  "volume",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.VolumeAPIListVolumesRequest](),
+		Short:      `List volumes`,
+		Long:       `List volumes.`,
+		Namespace:  "instance",
+		Resource:   "volume",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.VolumeAPIListVolumesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "page-token",
@@ -4976,13 +4976,13 @@ func instanceVolumeList() *core.Command {
 
 func instanceVolumeCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a volume`,
-		Long:      `Create a volume of a specified type.`,
-		Namespace: "instance",
-		Resource:  "volume",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.VolumeAPICreateVolumeRequest](),
+		Short:      `Create a volume`,
+		Long:       `Create a volume of a specified type.`,
+		Namespace:  "instance",
+		Resource:   "volume",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.VolumeAPICreateVolumeRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -5063,13 +5063,13 @@ func instanceVolumeCreate() *core.Command {
 
 func instanceVolumeGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a volume`,
-		Long:      `Get a specified volume.`,
-		Namespace: "instance",
-		Resource:  "volume",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.VolumeAPIGetVolumeRequest](),
+		Short:      `Get a volume`,
+		Long:       `Get a specified volume.`,
+		Namespace:  "instance",
+		Resource:   "volume",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.VolumeAPIGetVolumeRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "volume-id",
@@ -5112,13 +5112,13 @@ func instanceVolumeGet() *core.Command {
 
 func instanceVolumeUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a volume`,
-		Long:      `Update the properties of a specified volume.`,
-		Namespace: "instance",
-		Resource:  "volume",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.VolumeAPIUpdateVolumeRequest](),
+		Short:      `Update a volume`,
+		Long:       `Update the properties of a specified volume.`,
+		Namespace:  "instance",
+		Resource:   "volume",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.VolumeAPIUpdateVolumeRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "volume-id",
@@ -5190,13 +5190,13 @@ func instanceVolumeUpdate() *core.Command {
 
 func instanceVolumeDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a volume`,
-		Long:      `Delete a specified volume.`,
-		Namespace: "instance",
-		Resource:  "volume",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.VolumeAPIDeleteVolumeRequest](),
+		Short:      `Delete a volume`,
+		Long:       `Delete a specified volume.`,
+		Namespace:  "instance",
+		Resource:   "volume",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.VolumeAPIDeleteVolumeRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "volume-id",
@@ -5246,13 +5246,13 @@ func instanceVolumeDelete() *core.Command {
 
 func instanceSnapshotList() *core.Command {
 	return &core.Command{
-		Short:     `List snapshots`,
-		Long:      `List all snapshots of an Organization.`,
-		Namespace: "instance",
-		Resource:  "snapshot",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.VolumeAPIListSnapshotsRequest](),
+		Short:      `List snapshots`,
+		Long:       `List all snapshots of an Organization.`,
+		Namespace:  "instance",
+		Resource:   "snapshot",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.VolumeAPIListSnapshotsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "page-token",
@@ -5348,13 +5348,13 @@ func instanceSnapshotList() *core.Command {
 
 func instanceSnapshotCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a snapshot from a specified volume`,
-		Long:      `Create a snapshot from a specified l_ssd volume.`,
-		Namespace: "instance",
-		Resource:  "snapshot",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.VolumeAPICreateSnapshotRequest](),
+		Short:      `Create a snapshot from a specified volume`,
+		Long:       `Create a snapshot from a specified l_ssd volume.`,
+		Namespace:  "instance",
+		Resource:   "snapshot",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.VolumeAPICreateSnapshotRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -5427,13 +5427,13 @@ func instanceSnapshotCreate() *core.Command {
 
 func instanceSnapshotGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a snapshot`,
-		Long:      `Get details of a specified snapshot.`,
-		Namespace: "instance",
-		Resource:  "snapshot",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.VolumeAPIGetSnapshotRequest](),
+		Short:      `Get a snapshot`,
+		Long:       `Get details of a specified snapshot.`,
+		Namespace:  "instance",
+		Resource:   "snapshot",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.VolumeAPIGetSnapshotRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "snapshot-id",
@@ -5480,13 +5480,13 @@ func instanceSnapshotGet() *core.Command {
 
 func instanceSnapshotUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a snapshot`,
-		Long:      `Update the properties of a snapshot.`,
-		Namespace: "instance",
-		Resource:  "snapshot",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.VolumeAPIUpdateSnapshotRequest](),
+		Short:      `Update a snapshot`,
+		Long:       `Update the properties of a snapshot.`,
+		Namespace:  "instance",
+		Resource:   "snapshot",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.VolumeAPIUpdateSnapshotRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "snapshot-id",
@@ -5550,13 +5550,13 @@ func instanceSnapshotUpdate() *core.Command {
 
 func instanceSnapshotDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a snapshot`,
-		Long:      `Delete a specified snapshot.`,
-		Namespace: "instance",
-		Resource:  "snapshot",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.VolumeAPIDeleteSnapshotRequest](),
+		Short:      `Delete a snapshot`,
+		Long:       `Delete a specified snapshot.`,
+		Namespace:  "instance",
+		Resource:   "snapshot",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.VolumeAPIDeleteSnapshotRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "snapshot-id",
@@ -5610,13 +5610,13 @@ func instanceSnapshotDelete() *core.Command {
 
 func instanceSnapshotImportFromObjectStorage() *core.Command {
 	return &core.Command{
-		Short:     `Import a snapshot from Object Storage`,
-		Long:      `Import a snapshot from a QCOW2 file stored in Object Storage.`,
-		Namespace: "instance",
-		Resource:  "snapshot",
-		Verb:      "import-from-object-storage",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.VolumeAPIImportSnapshotFromObjectStorageRequest](),
+		Short:      `Import a snapshot from Object Storage`,
+		Long:       `Import a snapshot from a QCOW2 file stored in Object Storage.`,
+		Namespace:  "instance",
+		Resource:   "snapshot",
+		Verb:       "import-from-object-storage",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.VolumeAPIImportSnapshotFromObjectStorageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -5699,13 +5699,13 @@ func instanceSnapshotImportFromObjectStorage() *core.Command {
 
 func instanceSnapshotExportToObjectStorage() *core.Command {
 	return &core.Command{
-		Short:     `Export a snapshot to Object Storage`,
-		Long:      `Export a snapshot to a specified Object Storage bucket in the same region.`,
-		Namespace: "instance",
-		Resource:  "snapshot",
-		Verb:      "export-to-object-storage",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[instance.VolumeAPIExportSnapshotToObjectStorageRequest](),
+		Short:      `Export a snapshot to Object Storage`,
+		Long:       `Export a snapshot to a specified Object Storage bucket in the same region.`,
+		Namespace:  "instance",
+		Resource:   "snapshot",
+		Verb:       "export-to-object-storage",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.VolumeAPIExportSnapshotToObjectStorageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "snapshot-id",

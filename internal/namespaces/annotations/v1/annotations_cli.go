@@ -87,13 +87,13 @@ func annotationsKeyValue() *core.Command {
 
 func annotationsKeyCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create an annotation key.`,
-		Long:      `Create an annotation key.`,
-		Namespace: "annotations",
-		Resource:  "key",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[annotations.CreateKeyRequest](),
+		Short:      `Create an annotation key.`,
+		Long:       `Create an annotation key.`,
+		Namespace:  "annotations",
+		Resource:   "key",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[annotations.CreateKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -124,13 +124,13 @@ func annotationsKeyCreate() *core.Command {
 
 func annotationsKeyList() *core.Command {
 	return &core.Command{
-		Short:     `List all keys, sorted alphabetically by name.`,
-		Long:      `List all keys, sorted alphabetically by name.`,
-		Namespace: "annotations",
-		Resource:  "key",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[annotations.ListKeysRequest](),
+		Short:      `List all keys, sorted alphabetically by name.`,
+		Long:       `List all keys, sorted alphabetically by name.`,
+		Namespace:  "annotations",
+		Resource:   "key",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[annotations.ListKeysRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.OrganizationIDArgSpec(),
 		},
@@ -152,13 +152,13 @@ func annotationsKeyList() *core.Command {
 
 func annotationsKeyGet() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve a specific key.`,
-		Long:      `Retrieve a specific key.`,
-		Namespace: "annotations",
-		Resource:  "key",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[annotations.GetKeyRequest](),
+		Short:      `Retrieve a specific key.`,
+		Long:       `Retrieve a specific key.`,
+		Namespace:  "annotations",
+		Resource:   "key",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[annotations.GetKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "key-id",
@@ -181,13 +181,13 @@ func annotationsKeyGet() *core.Command {
 
 func annotationsKeyUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update name or description. All associated resources will immediately display the new name.`,
-		Long:      `Update name or description. All associated resources will immediately display the new name.`,
-		Namespace: "annotations",
-		Resource:  "key",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[annotations.UpdateKeyRequest](),
+		Short:      `Update name or description. All associated resources will immediately display the new name.`,
+		Long:       `Update name or description. All associated resources will immediately display the new name.`,
+		Namespace:  "annotations",
+		Resource:   "key",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[annotations.UpdateKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "key-id",
@@ -224,13 +224,13 @@ func annotationsKeyUpdate() *core.Command {
 
 func annotationsKeyDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a key definition. Fails if the key has any associated values.`,
-		Long:      `Delete a key definition. Fails if the key has any associated values.`,
-		Namespace: "annotations",
-		Resource:  "key",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[annotations.DeleteKeyRequest](),
+		Short:      `Delete a key definition. Fails if the key has any associated values.`,
+		Long:       `Delete a key definition. Fails if the key has any associated values.`,
+		Namespace:  "annotations",
+		Resource:   "key",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[annotations.DeleteKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "key-id",
@@ -260,13 +260,13 @@ func annotationsKeyDelete() *core.Command {
 
 func annotationsValueCreate() *core.Command {
 	return &core.Command{
-		Short:     `Add a value definition to a key.`,
-		Long:      `Add a value definition to a key.`,
-		Namespace: "annotations",
-		Resource:  "value",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[annotations.CreateValueRequest](),
+		Short:      `Add a value definition to a key.`,
+		Long:       `Add a value definition to a key.`,
+		Namespace:  "annotations",
+		Resource:   "value",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[annotations.CreateValueRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "key-id",
@@ -303,13 +303,13 @@ func annotationsValueCreate() *core.Command {
 
 func annotationsValueList() *core.Command {
 	return &core.Command{
-		Short:     `List all values, sorted alphabetically by name.`,
-		Long:      `List all values, sorted alphabetically by name.`,
-		Namespace: "annotations",
-		Resource:  "value",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[annotations.ListValuesRequest](),
+		Short:      `List all values, sorted alphabetically by name.`,
+		Long:       `List all values, sorted alphabetically by name.`,
+		Namespace:  "annotations",
+		Resource:   "value",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[annotations.ListValuesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "key-id",
@@ -338,13 +338,13 @@ func annotationsValueList() *core.Command {
 
 func annotationsValueGet() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve a specific value.`,
-		Long:      `Retrieve a specific value.`,
-		Namespace: "annotations",
-		Resource:  "value",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[annotations.GetValueRequest](),
+		Short:      `Retrieve a specific value.`,
+		Long:       `Retrieve a specific value.`,
+		Namespace:  "annotations",
+		Resource:   "value",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[annotations.GetValueRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "value-id",
@@ -367,13 +367,13 @@ func annotationsValueGet() *core.Command {
 
 func annotationsValueUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update name or description.`,
-		Long:      `Update name or description.`,
-		Namespace: "annotations",
-		Resource:  "value",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[annotations.UpdateValueRequest](),
+		Short:      `Update name or description.`,
+		Long:       `Update name or description.`,
+		Namespace:  "annotations",
+		Resource:   "value",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[annotations.UpdateValueRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "value-id",
@@ -410,13 +410,13 @@ func annotationsValueUpdate() *core.Command {
 
 func annotationsValueDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a value definition. Fails if the value is currently bound to any resource.`,
-		Long:      `Delete a value definition. Fails if the value is currently bound to any resource.`,
-		Namespace: "annotations",
-		Resource:  "value",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[annotations.DeleteValueRequest](),
+		Short:      `Delete a value definition. Fails if the value is currently bound to any resource.`,
+		Long:       `Delete a value definition. Fails if the value is currently bound to any resource.`,
+		Namespace:  "annotations",
+		Resource:   "value",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[annotations.DeleteValueRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "value-id",
@@ -446,13 +446,13 @@ func annotationsValueDelete() *core.Command {
 
 func annotationsKeyValueList() *core.Command {
 	return &core.Command{
-		Short:     `List all keys and values for an organization, sorted alphabetically by key name and value name.`,
-		Long:      `List all keys and values for an organization, sorted alphabetically by key name and value name.`,
-		Namespace: "annotations",
-		Resource:  "key-value",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[annotations.ListAllKeysAndValuesRequest](),
+		Short:      `List all keys and values for an organization, sorted alphabetically by key name and value name.`,
+		Long:       `List all keys and values for an organization, sorted alphabetically by key name and value name.`,
+		Namespace:  "annotations",
+		Resource:   "key-value",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[annotations.ListAllKeysAndValuesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.OrganizationIDArgSpec(),
 		},
@@ -469,13 +469,13 @@ func annotationsKeyValueList() *core.Command {
 
 func annotationsBindingCreate() *core.Command {
 	return &core.Command{
-		Short:     `Attach a value to a resource. Fails if the resource already has a value for this key.`,
-		Long:      `Attach a value to a resource. Fails if the resource already has a value for this key.`,
-		Namespace: "annotations",
-		Resource:  "binding",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[annotations.CreateBindingRequest](),
+		Short:      `Attach a value to a resource. Fails if the resource already has a value for this key.`,
+		Long:       `Attach a value to a resource. Fails if the resource already has a value for this key.`,
+		Namespace:  "annotations",
+		Resource:   "binding",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[annotations.CreateBindingRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "target-srn",
@@ -505,13 +505,13 @@ func annotationsBindingCreate() *core.Command {
 
 func annotationsBindingList() *core.Command {
 	return &core.Command{
-		Short:     `List all bindings, or filter by Scaleway Resource Name or value ID. Response order by ID.`,
-		Long:      `List all bindings, or filter by Scaleway Resource Name or value ID. Response order by ID.`,
-		Namespace: "annotations",
-		Resource:  "binding",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[annotations.ListBindingsRequest](),
+		Short:      `List all bindings, or filter by Scaleway Resource Name or value ID. Response order by ID.`,
+		Long:       `List all bindings, or filter by Scaleway Resource Name or value ID. Response order by ID.`,
+		Namespace:  "annotations",
+		Resource:   "binding",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[annotations.ListBindingsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "target-srn",
@@ -547,13 +547,13 @@ func annotationsBindingList() *core.Command {
 
 func annotationsBindingDelete() *core.Command {
 	return &core.Command{
-		Short:     `Detach an annotation from a resource.`,
-		Long:      `Detach an annotation from a resource.`,
-		Namespace: "annotations",
-		Resource:  "binding",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[annotations.DeleteBindingRequest](),
+		Short:      `Detach an annotation from a resource.`,
+		Long:       `Detach an annotation from a resource.`,
+		Namespace:  "annotations",
+		Resource:   "binding",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[annotations.DeleteBindingRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "binding-id",
