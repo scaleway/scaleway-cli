@@ -89,16 +89,31 @@ func userListBuilder(c *core.Command) *core.Command {
 }
 
 func userCreateBuilder(c *core.Command) *core.Command {
+	type createUserRequest struct {
+		*rdb.CreateUserRequest
+		PasswordFile *string
+	}
+
 	type rdbCreateUserResponseCustom struct {
 		*rdb.User
 		Password string `json:"password,omitempty"`
 	}
 
 	passwordgenerator.ConfigureArg(c.ArgSpecs.GetByName("password"))
+	addPasswordFileArg(c)
+	c.ArgsType = reflect.TypeFor[createUserRequest]()
 
 	c.Run = func(ctx context.Context, argsI any) (any, error) {
 		api := rdb.NewAPI(core.ExtractClient(ctx))
-		req := argsI.(*rdb.CreateUserRequest)
+		customRequest := argsI.(*createUserRequest)
+		req := customRequest.CreateUserRequest
+		if customRequest.PasswordFile != nil {
+			password, err := readPasswordFile(ctx, *customRequest.PasswordFile)
+			if err != nil {
+				return nil, err
+			}
+			req.Password = password
+		}
 
 		if req.Name != "" {
 			users, err := api.ListUsers(&rdb.ListUsersRequest{
@@ -129,6 +144,32 @@ func userCreateBuilder(c *core.Command) *core.Command {
 		}
 
 		return result, nil
+	}
+
+	return c
+}
+
+func userUpdateBuilder(c *core.Command) *core.Command {
+	type updateUserRequest struct {
+		*rdb.UpdateUserRequest
+		PasswordFile *string
+	}
+
+	addPasswordFileArg(c)
+	c.ArgsType = reflect.TypeFor[updateUserRequest]()
+	run := c.Run
+	c.Run = func(ctx context.Context, argsI any) (any, error) {
+		customRequest := argsI.(*updateUserRequest)
+		req := customRequest.UpdateUserRequest
+		if customRequest.PasswordFile != nil {
+			password, err := readPasswordFile(ctx, *customRequest.PasswordFile)
+			if err != nil {
+				return nil, err
+			}
+			req.Password = &password
+		}
+
+		return run(ctx, req)
 	}
 
 	return c
