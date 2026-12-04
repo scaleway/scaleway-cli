@@ -8,7 +8,7 @@ USAGE:
 ARGS:
   deployment-id     UUID of the deployment
   name              Name of the user
-  [password]        New password for the user
+  [password]        New password for the user. Leave empty to keep the current password.
   [is-admin]        Updates the user administrator permissions
   [region=fr-par]   Region to target. If none is passed will use default region from the config (fr-par)
 

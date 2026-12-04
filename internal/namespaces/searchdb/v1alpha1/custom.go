@@ -84,5 +84,8 @@ func GetCommands() *core.Commands {
 		human.EnumMarshalFunc(nodeStatusMarshalSpecs),
 	)
 
+	cmds.MustFind("searchdb", "deployment", "create").Override(deploymentCreateBuilder)
+	cmds.MustFind("searchdb", "user", "create").Override(userCreateBuilder)
+
 	return cmds
 }

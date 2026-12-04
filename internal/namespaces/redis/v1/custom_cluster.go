@@ -11,6 +11,7 @@ import (
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/core/human"
+	"github.com/scaleway/scaleway-cli/v2/internal/passwordgenerator"
 	"github.com/scaleway/scaleway-cli/v2/internal/semver"
 	"github.com/scaleway/scaleway-sdk-go/api/redis/v1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
@@ -38,6 +39,11 @@ type CreateClusterRequestCustom struct {
 	Endpoints []*redisEndpointSpecCustom `json:"endpoints"`
 }
 
+type ClusterResult struct {
+	*redis.Cluster
+	Password string `json:"password,omitempty"`
+}
+
 func clusterCreateBuilder(c *core.Command) *core.Command {
 	c.ArgSpecs.AddBefore("endpoints.{index}.private-network.id", &core.ArgSpec{
 		Name:     "endpoints.{index}.private-network.enable-ipam",
@@ -45,6 +51,7 @@ func clusterCreateBuilder(c *core.Command) *core.Command {
 		Required: false,
 		Default:  core.DefaultValueSetter("false"),
 	})
+	passwordgenerator.ConfigureArg(c.ArgSpecs.GetByName("password"))
 
 	c.ArgsType = reflect.TypeFor[CreateClusterRequestCustom]()
 
@@ -54,9 +61,10 @@ func clusterCreateBuilder(c *core.Command) *core.Command {
 
 	c.WaitFunc = func(ctx context.Context, _, respI any) (any, error) {
 		api := redis.NewAPI(core.ExtractClient(ctx))
+		prev := respI.(ClusterResult)
 		cluster, err := api.WaitForCluster(&redis.WaitForClusterRequest{
-			ClusterID:     respI.(*redis.Cluster).ID,
-			Zone:          respI.(*redis.Cluster).Zone,
+			ClusterID:     prev.ID,
+			Zone:          prev.Zone,
 			Timeout:       new(redisActionTimeout),
 			RetryInterval: core.DefaultRetryInterval,
 		})
@@ -64,7 +72,7 @@ func clusterCreateBuilder(c *core.Command) *core.Command {
 			return nil, err
 		}
 
-		return cluster, nil
+		return ClusterResult{Cluster: cluster, Password: prev.Password}, nil
 	}
 
 	c.Run = func(ctx context.Context, argsI any) (any, error) {
@@ -81,6 +89,15 @@ func clusterCreateBuilder(c *core.Command) *core.Command {
 				return nil, err
 			}
 			createClusterRequest.Version = latestVersion
+		}
+
+		var generated bool
+		var err error
+		createClusterRequest.Password, generated, err = passwordgenerator.Resolve(
+			createClusterRequest.Password,
+		)
+		if err != nil {
+			return nil, err
 		}
 
 		if len(customRequest.Endpoints) == 0 {
@@ -112,12 +129,17 @@ func clusterCreateBuilder(c *core.Command) *core.Command {
 			}
 		}
 
-		cluster, err := api.CreateCluster(createClusterRequest)
+		cluster, err := api.CreateCluster(createClusterRequest, scw.WithContext(ctx))
 		if err != nil {
 			return nil, err
 		}
 
-		return cluster, nil
+		result := ClusterResult{Cluster: cluster}
+		if generated {
+			result.Password = createClusterRequest.Password
+		}
+
+		return result, nil
 	}
 
 	return c
@@ -254,6 +276,19 @@ func redisClusterGetMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) 
 	}
 
 	return str, nil
+}
+
+func clusterResultMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) {
+	result := i.(ClusterResult)
+	str, err := redisClusterGetMarshalerFunc(*result.Cluster, opt)
+	if err != nil {
+		return "", err
+	}
+	if result.Password == "" {
+		return str, nil
+	}
+
+	return str + "\nPassword  " + result.Password, nil
 }
 
 var completeClusterCache *redis.Cluster

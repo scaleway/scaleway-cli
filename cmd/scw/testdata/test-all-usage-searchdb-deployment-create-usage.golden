@@ -12,7 +12,7 @@ ARGS:
   [node-count]                                             Number of nodes.
   [node-type]                                              Node type
   [user-name]                                              Username for the deployment user
-  [password]                                               Password for the deployment user
+  [password]                                               Password for the deployment user. Leave empty to generate a password when user-name is set.
   [volume.type]                                            Define the type of the Volume (unknown_type | sbs_5k | sbs_15k)
   [volume.size-bytes]                                      Define the size of the Volume
   [endpoints.{index}.public]                               

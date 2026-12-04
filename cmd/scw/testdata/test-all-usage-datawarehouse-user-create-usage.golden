@@ -8,7 +8,7 @@ USAGE:
 ARGS:
   deployment-id     UUID of the deployment
   [name]            Name of the user
-  [password]        Password for the user
+  [password]        Password for the user. Leave empty to generate a password.
   [is-admin]        Indicates if the user is an administrator
   [region=fr-par]   Region to target. If none is passed will use default region from the config (fr-par)
 
