@@ -473,6 +473,17 @@ func needsUpgrade(req *rdbSDK.UpgradeInstanceRequest, instance *rdbSDK.Instance)
 		return true
 	}
 
+	if req.HighAvailabilityMode != nil &&
+		*req.HighAvailabilityMode != rdbSDK.HighAvailabilityModeUnknownHighAvailabilityMode &&
+		*req.HighAvailabilityMode != instance.HighAvailabilityMode {
+		return true
+	}
+
+	if req.EnableEncryption != nil && *req.EnableEncryption &&
+		(instance.Encryption == nil || !instance.Encryption.Enabled) {
+		return true
+	}
+
 	if instance.Volume != nil {
 		if req.VolumeType != nil && *req.VolumeType != instance.Volume.Type {
 			return true
