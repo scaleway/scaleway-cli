@@ -84,13 +84,13 @@ func autoscalingAlerts() *core.Command {
 
 func autoscalingGroupList() *core.Command {
 	return &core.Command{
-		Short:     `List autoscaling groups`,
-		Long:      `List all autoscaling groups in a project.`,
-		Namespace: "autoscaling",
-		Resource:  "group",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[autoscaling.ListGroupsRequest](),
+		Short:      `List autoscaling groups`,
+		Long:       `List all autoscaling groups in a project.`,
+		Namespace:  "autoscaling",
+		Resource:   "group",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[autoscaling.ListGroupsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -177,11 +177,11 @@ func autoscalingGroupGet() *core.Command {
 		Short: `Get an autoscaling group`,
 		Long: `Get details of a specified autoscaling group including its
 configuration, current size, and status.`,
-		Namespace: "autoscaling",
-		Resource:  "group",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[autoscaling.GetGroupRequest](),
+		Namespace:  "autoscaling",
+		Resource:   "group",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[autoscaling.GetGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -228,11 +228,11 @@ func autoscalingGroupCreate() *core.Command {
 		Long: `Create a new autoscaling group with the specified configuration
 including template, scaling policy, and optional load balancer
 settings.`,
-		Namespace: "autoscaling",
-		Resource:  "group",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[autoscaling.CreateGroupRequest](),
+		Namespace:  "autoscaling",
+		Resource:   "group",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[autoscaling.CreateGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -400,11 +400,11 @@ func autoscalingGroupRefresh() *core.Command {
 		Short: `Refresh an autoscaling group`,
 		Long: `This will replace all the instances of the group.
 Its main use case is applying changes if the instance template has been updated.`,
-		Namespace: "autoscaling",
-		Resource:  "group",
-		Verb:      "refresh",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[autoscaling.RefreshGroupRequest](),
+		Namespace:  "autoscaling",
+		Resource:   "group",
+		Verb:       "refresh",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[autoscaling.RefreshGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -449,11 +449,11 @@ func autoscalingGroupUpdate() *core.Command {
 		Short: `Update an autoscaling group`,
 		Long: `Update the configuration of a specified autoscaling group including
 name, tags, template, scaling policy, and load balancer settings.`,
-		Namespace: "autoscaling",
-		Resource:  "group",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[autoscaling.UpdateGroupRequest](),
+		Namespace:  "autoscaling",
+		Resource:   "group",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[autoscaling.UpdateGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -631,11 +631,11 @@ func autoscalingGroupDelete() *core.Command {
 		Short: `Delete an autoscaling group`,
 		Long: `Delete a specified autoscaling group and all its associated
 resources.`,
-		Namespace: "autoscaling",
-		Resource:  "group",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[autoscaling.DeleteGroupRequest](),
+		Namespace:  "autoscaling",
+		Resource:   "group",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[autoscaling.DeleteGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -681,11 +681,11 @@ func autoscalingLogsList() *core.Command {
 		Short: `List autoscaling group logs`,
 		Long: `List logs for a specified autoscaling group to view scaling events
 and activities.`,
-		Namespace: "autoscaling",
-		Resource:  "logs",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[autoscaling.ListLogsRequest](),
+		Namespace:  "autoscaling",
+		Resource:   "logs",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[autoscaling.ListLogsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -751,13 +751,13 @@ and activities.`,
 
 func autoscalingServersList() *core.Command {
 	return &core.Command{
-		Short:     `List autoscaling group servers`,
-		Long:      `List all Instances belonging to a specified autoscaling group.`,
-		Namespace: "autoscaling",
-		Resource:  "servers",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[autoscaling.ListServersRequest](),
+		Short:      `List autoscaling group servers`,
+		Long:       `List all Instances belonging to a specified autoscaling group.`,
+		Namespace:  "autoscaling",
+		Resource:   "servers",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[autoscaling.ListServersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -811,13 +811,13 @@ func autoscalingServersList() *core.Command {
 
 func autoscalingAlertsList() *core.Command {
 	return &core.Command{
-		Short:     `List autoscaling group alerts`,
-		Long:      `List active and historical alerts for a specified autoscaling group.`,
-		Namespace: "autoscaling",
-		Resource:  "alerts",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[autoscaling.ListAlertsRequest](),
+		Short:      `List autoscaling group alerts`,
+		Long:       `List active and historical alerts for a specified autoscaling group.`,
+		Namespace:  "autoscaling",
+		Resource:   "alerts",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[autoscaling.ListAlertsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",

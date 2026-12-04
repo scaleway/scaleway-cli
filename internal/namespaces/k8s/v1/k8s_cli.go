@@ -128,13 +128,13 @@ func k8sACL() *core.Command {
 
 func k8sClusterList() *core.Command {
 	return &core.Command{
-		Short:     `List Clusters`,
-		Long:      `List all existing Kubernetes clusters in a specific region.`,
-		Namespace: "k8s",
-		Resource:  "cluster",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.ListClustersRequest](),
+		Short:      `List Clusters`,
+		Long:       `List all existing Kubernetes clusters in a specific region.`,
+		Namespace:  "k8s",
+		Resource:   "cluster",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.ListClustersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -296,13 +296,13 @@ func k8sClusterList() *core.Command {
 
 func k8sClusterCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new Cluster`,
-		Long:      `Create a new Kubernetes cluster in a Scaleway region.`,
-		Namespace: "k8s",
-		Resource:  "cluster",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.CreateClusterRequest](),
+		Short:      `Create a new Cluster`,
+		Long:       `Create a new Kubernetes cluster in a Scaleway region.`,
+		Namespace:  "k8s",
+		Resource:   "cluster",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.CreateClusterRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -829,13 +829,13 @@ func k8sClusterCreate() *core.Command {
 
 func k8sClusterGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a Cluster`,
-		Long:      `Retrieve information about a specific Kubernetes cluster.`,
-		Namespace: "k8s",
-		Resource:  "cluster",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.GetClusterRequest](),
+		Short:      `Get a Cluster`,
+		Long:       `Retrieve information about a specific Kubernetes cluster.`,
+		Namespace:  "k8s",
+		Resource:   "cluster",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.GetClusterRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -870,13 +870,13 @@ func k8sClusterGet() *core.Command {
 
 func k8sClusterUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a Cluster`,
-		Long:      `Update information on a specific Kubernetes cluster. You can update details such as its name, description, tags and configuration. To upgrade a cluster, you will need to use the dedicated endpoint.`,
-		Namespace: "k8s",
-		Resource:  "cluster",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.UpdateClusterRequest](),
+		Short:      `Update a Cluster`,
+		Long:       `Update information on a specific Kubernetes cluster. You can update details such as its name, description, tags and configuration. To upgrade a cluster, you will need to use the dedicated endpoint.`,
+		Namespace:  "k8s",
+		Resource:   "cluster",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.UpdateClusterRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -1133,13 +1133,13 @@ func k8sClusterUpdate() *core.Command {
 
 func k8sClusterDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a Cluster`,
-		Long:      `Delete a specific Kubernetes cluster and all its associated pools and nodes, and possibly its associated Load Balancers or Block Volumes.`,
-		Namespace: "k8s",
-		Resource:  "cluster",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.DeleteClusterRequest](),
+		Short:      `Delete a Cluster`,
+		Long:       `Delete a specific Kubernetes cluster and all its associated pools and nodes, and possibly its associated Load Balancers or Block Volumes.`,
+		Namespace:  "k8s",
+		Resource:   "cluster",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.DeleteClusterRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -1185,13 +1185,13 @@ func k8sClusterDelete() *core.Command {
 
 func k8sClusterUpgrade() *core.Command {
 	return &core.Command{
-		Short:     `Upgrade a Cluster`,
-		Long:      `Upgrade a specific Kubernetes cluster and possibly its associated pools to a specific and supported Kubernetes version.`,
-		Namespace: "k8s",
-		Resource:  "cluster",
-		Verb:      "upgrade",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.UpgradeClusterRequest](),
+		Short:      `Upgrade a Cluster`,
+		Long:       `Upgrade a specific Kubernetes cluster and possibly its associated pools to a specific and supported Kubernetes version.`,
+		Namespace:  "k8s",
+		Resource:   "cluster",
+		Verb:       "upgrade",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.UpgradeClusterRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -1244,13 +1244,13 @@ func k8sClusterUpgrade() *core.Command {
 
 func k8sClusterSetType() *core.Command {
 	return &core.Command{
-		Short:     `Change the Cluster type`,
-		Long:      `Change the type of a specific Kubernetes cluster. To see the possible values you can enter for the ` + "`" + `type` + "`" + ` field, [list available cluster types](#list-available-cluster-types-for-a-cluster).`,
-		Namespace: "k8s",
-		Resource:  "cluster",
-		Verb:      "set-type",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.SetClusterTypeRequest](),
+		Short:      `Change the Cluster type`,
+		Long:       `Change the type of a specific Kubernetes cluster. To see the possible values you can enter for the ` + "`" + `type` + "`" + ` field, [list available cluster types](#list-available-cluster-types-for-a-cluster).`,
+		Namespace:  "k8s",
+		Resource:   "cluster",
+		Verb:       "set-type",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.SetClusterTypeRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -1292,13 +1292,13 @@ func k8sClusterSetType() *core.Command {
 
 func k8sClusterListAvailableVersions() *core.Command {
 	return &core.Command{
-		Short:     `List available versions for a Cluster`,
-		Long:      `List the versions that a specific Kubernetes cluster is allowed to upgrade to. Results will include every patch version greater than the current patch, as well as one minor version ahead of the current version. Any upgrade skipping a minor version will not work.`,
-		Namespace: "k8s",
-		Resource:  "cluster",
-		Verb:      "list-available-versions",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.ListClusterAvailableVersionsRequest](),
+		Short:      `List available versions for a Cluster`,
+		Long:       `List the versions that a specific Kubernetes cluster is allowed to upgrade to. Results will include every patch version greater than the current patch, as well as one minor version ahead of the current version. Any upgrade skipping a minor version will not work.`,
+		Namespace:  "k8s",
+		Resource:   "cluster",
+		Verb:       "list-available-versions",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.ListClusterAvailableVersionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -1341,13 +1341,13 @@ func k8sClusterListAvailableVersions() *core.Command {
 
 func k8sClusterListAvailableTypes() *core.Command {
 	return &core.Command{
-		Short:     `List available cluster types for a cluster`,
-		Long:      `List the cluster types that a specific Kubernetes cluster is allowed to switch to.`,
-		Namespace: "k8s",
-		Resource:  "cluster",
-		Verb:      "list-available-types",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.ListClusterAvailableTypesRequest](),
+		Short:      `List available cluster types for a cluster`,
+		Long:       `List the cluster types that a specific Kubernetes cluster is allowed to switch to.`,
+		Namespace:  "k8s",
+		Resource:   "cluster",
+		Verb:       "list-available-types",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.ListClusterAvailableTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -1414,13 +1414,13 @@ func k8sClusterListAvailableTypes() *core.Command {
 
 func k8sClusterResetAdminToken() *core.Command {
 	return &core.Command{
-		Short:     `Reset the admin token of a Cluster`,
-		Long:      `Reset the admin token for a specific Kubernetes cluster. This will revoke the old admin token (which will not be usable afterwards) and create a new one. Note that you will need to download the kubeconfig again to keep interacting with the cluster.`,
-		Namespace: "k8s",
-		Resource:  "cluster",
-		Verb:      "reset-admin-token",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.ResetClusterAdminTokenRequest](),
+		Short:      `Reset the admin token of a Cluster`,
+		Long:       `Reset the admin token for a specific Kubernetes cluster. This will revoke the old admin token (which will not be usable afterwards) and create a new one. Note that you will need to download the kubeconfig again to keep interacting with the cluster.`,
+		Namespace:  "k8s",
+		Resource:   "cluster",
+		Verb:       "reset-admin-token",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.ResetClusterAdminTokenRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -1462,13 +1462,13 @@ func k8sClusterResetAdminToken() *core.Command {
 
 func k8sACLList() *core.Command {
 	return &core.Command{
-		Short:     `List ACLs`,
-		Long:      `List ACLs for a specific cluster.`,
-		Namespace: "k8s",
-		Resource:  "acl",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.ListClusterACLRulesRequest](),
+		Short:      `List ACLs`,
+		Long:       `List ACLs for a specific cluster.`,
+		Namespace:  "k8s",
+		Resource:   "acl",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.ListClusterACLRulesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -1507,13 +1507,13 @@ func k8sACLList() *core.Command {
 
 func k8sACLAdd() *core.Command {
 	return &core.Command{
-		Short:     `Add new ACLs`,
-		Long:      `Add new ACL rules for a specific cluster.`,
-		Namespace: "k8s",
-		Resource:  "acl",
-		Verb:      "add",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.AddClusterACLRulesRequest](),
+		Short:      `Add new ACLs`,
+		Long:       `Add new ACL rules for a specific cluster.`,
+		Namespace:  "k8s",
+		Resource:   "acl",
+		Verb:       "add",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.AddClusterACLRulesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -1563,13 +1563,13 @@ func k8sACLAdd() *core.Command {
 
 func k8sACLSet() *core.Command {
 	return &core.Command{
-		Short:     `Set new ACLs`,
-		Long:      `Set new ACL rules for a specific cluster.`,
-		Namespace: "k8s",
-		Resource:  "acl",
-		Verb:      "set",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.SetClusterACLRulesRequest](),
+		Short:      `Set new ACLs`,
+		Long:       `Set new ACL rules for a specific cluster.`,
+		Namespace:  "k8s",
+		Resource:   "acl",
+		Verb:       "set",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.SetClusterACLRulesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -1619,13 +1619,13 @@ func k8sACLSet() *core.Command {
 
 func k8sACLDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an existing ACL`,
-		Long:      `Delete an existing ACL.`,
-		Namespace: "k8s",
-		Resource:  "acl",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.DeleteACLRuleRequest](),
+		Short:      `Delete an existing ACL`,
+		Long:       `Delete an existing ACL.`,
+		Namespace:  "k8s",
+		Resource:   "acl",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.DeleteACLRuleRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "acl-id",
@@ -1661,13 +1661,13 @@ func k8sACLDelete() *core.Command {
 
 func k8sPoolList() *core.Command {
 	return &core.Command{
-		Short:     `List Pools in a Cluster`,
-		Long:      `List all the existing pools for a specific Kubernetes cluster.`,
-		Namespace: "k8s",
-		Resource:  "pool",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.ListPoolsRequest](),
+		Short:      `List Pools in a Cluster`,
+		Long:       `List all the existing pools for a specific Kubernetes cluster.`,
+		Namespace:  "k8s",
+		Resource:   "pool",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.ListPoolsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -1811,13 +1811,13 @@ func k8sPoolList() *core.Command {
 
 func k8sPoolCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new Pool in a Cluster`,
-		Long:      `Create a new pool in a specific Kubernetes cluster.`,
-		Namespace: "k8s",
-		Resource:  "pool",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.CreatePoolRequest](),
+		Short:      `Create a new Pool in a Cluster`,
+		Long:       `Create a new pool in a specific Kubernetes cluster.`,
+		Namespace:  "k8s",
+		Resource:   "pool",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.CreatePoolRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -2078,13 +2078,13 @@ func k8sPoolCreate() *core.Command {
 
 func k8sPoolGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a Pool in a Cluster`,
-		Long:      `Retrieve details about a specific pool in a Kubernetes cluster.`,
-		Namespace: "k8s",
-		Resource:  "pool",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.GetPoolRequest](),
+		Short:      `Get a Pool in a Cluster`,
+		Long:       `Retrieve details about a specific pool in a Kubernetes cluster.`,
+		Namespace:  "k8s",
+		Resource:   "pool",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.GetPoolRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "pool-id",
@@ -2122,11 +2122,11 @@ func k8sPoolUpgrade() *core.Command {
 		Short: `Upgrade a Pool in a Cluster`,
 		Long: `Upgrade the Kubernetes version of a specific pool. Note that it only works if the targeted version matches the cluster's version.
 This will drain and replace the nodes in that pool.`,
-		Namespace: "k8s",
-		Resource:  "pool",
-		Verb:      "upgrade",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.UpgradePoolRequest](),
+		Namespace:  "k8s",
+		Resource:   "pool",
+		Verb:       "upgrade",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.UpgradePoolRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "pool-id",
@@ -2168,13 +2168,13 @@ This will drain and replace the nodes in that pool.`,
 
 func k8sPoolUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a Pool in a Cluster`,
-		Long:      `Update the attributes of a specific pool, such as its desired size, autoscaling settings, and tags. To upgrade a pool, you will need to use the dedicated endpoint.`,
-		Namespace: "k8s",
-		Resource:  "pool",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.UpdatePoolRequest](),
+		Short:      `Update a Pool in a Cluster`,
+		Long:       `Update the attributes of a specific pool, such as its desired size, autoscaling settings, and tags. To upgrade a pool, you will need to use the dedicated endpoint.`,
+		Namespace:  "k8s",
+		Resource:   "pool",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.UpdatePoolRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "pool-id",
@@ -2298,13 +2298,13 @@ func k8sPoolUpdate() *core.Command {
 
 func k8sPoolDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a Pool in a Cluster`,
-		Long:      `Delete a specific pool from a cluster. Note that all the pool's nodes will also be deleted.`,
-		Namespace: "k8s",
-		Resource:  "pool",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.DeletePoolRequest](),
+		Short:      `Delete a Pool in a Cluster`,
+		Long:       `Delete a specific pool from a cluster. Note that all the pool's nodes will also be deleted.`,
+		Namespace:  "k8s",
+		Resource:   "pool",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.DeletePoolRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "pool-id",
@@ -2342,11 +2342,11 @@ func k8sPoolGetUserdata() *core.Command {
 		Short: `Get a pool related user data`,
 		Long: `Retrieve specific user data content for a given pool.
 Tip: add ` + "`" + `?dl=1` + "`" + ` at the end of the URL to directly retrieve the base64 decoded content of your user data.`,
-		Namespace: "k8s",
-		Resource:  "pool",
-		Verb:      "get-userdata",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.GetUserDataRequest](),
+		Namespace:  "k8s",
+		Resource:   "pool",
+		Verb:       "get-userdata",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.GetUserDataRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "pool-id",
@@ -2388,13 +2388,13 @@ Tip: add ` + "`" + `?dl=1` + "`" + ` at the end of the URL to directly retrieve 
 
 func k8sPoolListUserdata() *core.Command {
 	return &core.Command{
-		Short:     `List all user data related to a given pool.`,
-		Long:      `This list only the user data key and not the content.`,
-		Namespace: "k8s",
-		Resource:  "pool",
-		Verb:      "list-userdata",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.ListUserDataRequest](),
+		Short:      `List all user data related to a given pool.`,
+		Long:       `This list only the user data key and not the content.`,
+		Namespace:  "k8s",
+		Resource:   "pool",
+		Verb:       "list-userdata",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.ListUserDataRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "pool-id",
@@ -2429,13 +2429,13 @@ func k8sPoolListUserdata() *core.Command {
 
 func k8sNodeList() *core.Command {
 	return &core.Command{
-		Short:     `List Nodes in a Cluster`,
-		Long:      `List all the existing nodes for a specific Kubernetes cluster.`,
-		Namespace: "k8s",
-		Resource:  "node",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.ListNodesRequest](),
+		Short:      `List Nodes in a Cluster`,
+		Long:       `List all the existing nodes for a specific Kubernetes cluster.`,
+		Namespace:  "k8s",
+		Resource:   "node",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.ListNodesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -2568,13 +2568,13 @@ func k8sNodeList() *core.Command {
 
 func k8sNodeGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a Node in a Cluster`,
-		Long:      `Retrieve details about a specific Kubernetes Node.`,
-		Namespace: "k8s",
-		Resource:  "node",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.GetNodeRequest](),
+		Short:      `Get a Node in a Cluster`,
+		Long:       `Retrieve details about a specific Kubernetes Node.`,
+		Namespace:  "k8s",
+		Resource:   "node",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.GetNodeRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "node-id",
@@ -2609,13 +2609,13 @@ func k8sNodeGet() *core.Command {
 
 func k8sNodeReplace() *core.Command {
 	return &core.Command{
-		Short:     `Replace a Node in a Cluster`,
-		Long:      `Replace a specific Node. The node will first be drained and pods will be rescheduled onto another node. Note that when there is not enough space to reschedule all the pods (such as in a one-node cluster, or with specific constraints), disruption of your applications may occur.`,
-		Namespace: "k8s",
-		Resource:  "node",
-		Verb:      "replace",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.ReplaceNodeRequest](),
+		Short:      `Replace a Node in a Cluster`,
+		Long:       `Replace a specific Node. The node will first be drained and pods will be rescheduled onto another node. Note that when there is not enough space to reschedule all the pods (such as in a one-node cluster, or with specific constraints), disruption of your applications may occur.`,
+		Namespace:  "k8s",
+		Resource:   "node",
+		Verb:       "replace",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.ReplaceNodeRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "node-id",
@@ -2650,13 +2650,13 @@ func k8sNodeReplace() *core.Command {
 
 func k8sNodeReboot() *core.Command {
 	return &core.Command{
-		Short:     `Reboot a Node in a Cluster`,
-		Long:      `Reboot a specific Node. The node will first be drained and pods will be rescheduled onto another node. Note that when there is not enough space to reschedule all the pods (such as in a one-node cluster, or with specific constraints), disruption of your applications may occur.`,
-		Namespace: "k8s",
-		Resource:  "node",
-		Verb:      "reboot",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.RebootNodeRequest](),
+		Short:      `Reboot a Node in a Cluster`,
+		Long:       `Reboot a specific Node. The node will first be drained and pods will be rescheduled onto another node. Note that when there is not enough space to reschedule all the pods (such as in a one-node cluster, or with specific constraints), disruption of your applications may occur.`,
+		Namespace:  "k8s",
+		Resource:   "node",
+		Verb:       "reboot",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.RebootNodeRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "node-id",
@@ -2691,13 +2691,13 @@ func k8sNodeReboot() *core.Command {
 
 func k8sNodeDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a Node in a Cluster`,
-		Long:      `Delete a specific Node. Pool size is reduced by 1. The node will first be drained and pods will be rescheduled onto another node. Note that when there is not enough space to reschedule all the pods (such as in a one-node cluster, or with specific constraints), disruption of your applications may occur.`,
-		Namespace: "k8s",
-		Resource:  "node",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.DeleteNodeRequest](),
+		Short:      `Delete a Node in a Cluster`,
+		Long:       `Delete a specific Node. Pool size is reduced by 1. The node will first be drained and pods will be rescheduled onto another node. Note that when there is not enough space to reschedule all the pods (such as in a one-node cluster, or with specific constraints), disruption of your applications may occur.`,
+		Namespace:  "k8s",
+		Resource:   "node",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.DeleteNodeRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "node-id",
@@ -2743,13 +2743,13 @@ func k8sNodeDelete() *core.Command {
 
 func k8sVersionList() *core.Command {
 	return &core.Command{
-		Short:     `List all available Versions`,
-		Long:      `List all available versions for the creation of a new Kubernetes cluster.`,
-		Namespace: "k8s",
-		Resource:  "version",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.ListVersionsRequest](),
+		Short:      `List all available Versions`,
+		Long:       `List all available versions for the creation of a new Kubernetes cluster.`,
+		Namespace:  "k8s",
+		Resource:   "version",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.ListVersionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.RegionArgSpec(
 				scw.RegionFrPar,
@@ -2794,13 +2794,13 @@ func k8sVersionList() *core.Command {
 
 func k8sVersionGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a Version`,
-		Long:      `Retrieve a specific Kubernetes version and its details.`,
-		Namespace: "k8s",
-		Resource:  "version",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.GetVersionRequest](),
+		Short:      `Get a Version`,
+		Long:       `Retrieve a specific Kubernetes version and its details.`,
+		Namespace:  "k8s",
+		Resource:   "version",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.GetVersionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "version-name",
@@ -2835,13 +2835,13 @@ func k8sVersionGet() *core.Command {
 
 func k8sClusterTypeList() *core.Command {
 	return &core.Command{
-		Short:     `List cluster types`,
-		Long:      `List available cluster types and their technical details.`,
-		Namespace: "k8s",
-		Resource:  "cluster-type",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[k8s.ListClusterTypesRequest](),
+		Short:      `List cluster types`,
+		Long:       `List available cluster types and their technical details.`,
+		Namespace:  "k8s",
+		Resource:   "cluster-type",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[k8s.ListClusterTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.RegionArgSpec(
 				scw.RegionFrPar,

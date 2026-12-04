@@ -76,13 +76,13 @@ func workflowsRun() *core.Command {
 
 func workflowsDefinitionCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new workflow definition in a specified Project`,
-		Long:      `Create a new workflow definition in a specified Project.`,
-		Namespace: "workflows",
-		Resource:  "definition",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataorchestrator.CreateWorkflowDefinitionRequest](),
+		Short:      `Create a new workflow definition in a specified Project`,
+		Long:       `Create a new workflow definition in a specified Project.`,
+		Namespace:  "workflows",
+		Resource:   "definition",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataorchestrator.CreateWorkflowDefinitionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -172,13 +172,13 @@ func workflowsDefinitionCreate() *core.Command {
 
 func workflowsDefinitionGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a workflow definition by its unique identifier`,
-		Long:      `Get a workflow definition by its unique identifier.`,
-		Namespace: "workflows",
-		Resource:  "definition",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataorchestrator.GetWorkflowDefinitionRequest](),
+		Short:      `Get a workflow definition by its unique identifier`,
+		Long:       `Get a workflow definition by its unique identifier.`,
+		Namespace:  "workflows",
+		Resource:   "definition",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataorchestrator.GetWorkflowDefinitionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "workflow-definition-id",
@@ -202,13 +202,13 @@ func workflowsDefinitionGet() *core.Command {
 
 func workflowsDefinitionList() *core.Command {
 	return &core.Command{
-		Short:     `List all your workflow definitions with filters`,
-		Long:      `List all your workflow definitions with filters.`,
-		Namespace: "workflows",
-		Resource:  "definition",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataorchestrator.ListWorkflowDefinitionsRequest](),
+		Short:      `List all your workflow definitions with filters`,
+		Long:       `List all your workflow definitions with filters.`,
+		Namespace:  "workflows",
+		Resource:   "definition",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataorchestrator.ListWorkflowDefinitionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -301,13 +301,13 @@ func workflowsDefinitionList() *core.Command {
 
 func workflowsDefinitionUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an existing workflow definition by its unique identifier`,
-		Long:      `Update an existing workflow definition by its unique identifier.`,
-		Namespace: "workflows",
-		Resource:  "definition",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataorchestrator.UpdateWorkflowDefinitionRequest](),
+		Short:      `Update an existing workflow definition by its unique identifier`,
+		Long:       `Update an existing workflow definition by its unique identifier.`,
+		Namespace:  "workflows",
+		Resource:   "definition",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataorchestrator.UpdateWorkflowDefinitionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "workflow-definition-id",
@@ -384,13 +384,13 @@ func workflowsDefinitionUpdate() *core.Command {
 
 func workflowsDefinitionDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an existing workflow definition by its unique identifier`,
-		Long:      `Delete an existing workflow definition by its unique identifier.`,
-		Namespace: "workflows",
-		Resource:  "definition",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataorchestrator.DeleteWorkflowDefinitionRequest](),
+		Short:      `Delete an existing workflow definition by its unique identifier`,
+		Long:       `Delete an existing workflow definition by its unique identifier.`,
+		Namespace:  "workflows",
+		Resource:   "definition",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataorchestrator.DeleteWorkflowDefinitionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "workflow-definition-id",
@@ -421,13 +421,13 @@ func workflowsDefinitionDelete() *core.Command {
 
 func workflowsVersionUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an existing workflow version by its unique identifier`,
-		Long:      `Update an existing workflow version by its unique identifier.`,
-		Namespace: "workflows",
-		Resource:  "version",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataorchestrator.UpdateWorkflowVersionRequest](),
+		Short:      `Update an existing workflow version by its unique identifier`,
+		Long:       `Update an existing workflow version by its unique identifier.`,
+		Namespace:  "workflows",
+		Resource:   "version",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataorchestrator.UpdateWorkflowVersionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "workflow-version-id",
@@ -472,13 +472,13 @@ func workflowsVersionUpdate() *core.Command {
 
 func workflowsDefinitionStart() *core.Command {
 	return &core.Command{
-		Short:     `Run an existing workflow definition using its unique identifier and create a new workflow run`,
-		Long:      `Run an existing workflow definition using its unique identifier and create a new workflow run.`,
-		Namespace: "workflows",
-		Resource:  "definition",
-		Verb:      "start",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataorchestrator.StartWorkflowDefinitionRequest](),
+		Short:      `Run an existing workflow definition using its unique identifier and create a new workflow run`,
+		Long:       `Run an existing workflow definition using its unique identifier and create a new workflow run.`,
+		Namespace:  "workflows",
+		Resource:   "definition",
+		Verb:       "start",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataorchestrator.StartWorkflowDefinitionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "workflow-definition-id",
@@ -509,13 +509,13 @@ func workflowsDefinitionStart() *core.Command {
 
 func workflowsRunGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a workflow run by its unique identifier`,
-		Long:      `Get a workflow run by its unique identifier.`,
-		Namespace: "workflows",
-		Resource:  "run",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataorchestrator.GetWorkflowRunRequest](),
+		Short:      `Get a workflow run by its unique identifier`,
+		Long:       `Get a workflow run by its unique identifier.`,
+		Namespace:  "workflows",
+		Resource:   "run",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataorchestrator.GetWorkflowRunRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "workflow-run-id",
@@ -539,13 +539,13 @@ func workflowsRunGet() *core.Command {
 
 func workflowsRunList() *core.Command {
 	return &core.Command{
-		Short:     `List all your workflow runs with filters`,
-		Long:      `List all your workflow runs with filters.`,
-		Namespace: "workflows",
-		Resource:  "run",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataorchestrator.ListWorkflowRunsRequest](),
+		Short:      `List all your workflow runs with filters`,
+		Long:       `List all your workflow runs with filters.`,
+		Namespace:  "workflows",
+		Resource:   "run",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataorchestrator.ListWorkflowRunsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -646,13 +646,13 @@ func workflowsRunList() *core.Command {
 
 func workflowsRunTerminate() *core.Command {
 	return &core.Command{
-		Short:     `Terminate a workflow run using its unique identifier`,
-		Long:      `Terminate a workflow run using its unique identifier.`,
-		Namespace: "workflows",
-		Resource:  "run",
-		Verb:      "terminate",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataorchestrator.TerminateWorkflowRunRequest](),
+		Short:      `Terminate a workflow run using its unique identifier`,
+		Long:       `Terminate a workflow run using its unique identifier.`,
+		Namespace:  "workflows",
+		Resource:   "run",
+		Verb:       "terminate",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataorchestrator.TerminateWorkflowRunRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "workflow-run-id",
@@ -676,13 +676,13 @@ func workflowsRunTerminate() *core.Command {
 
 func workflowsRunPause() *core.Command {
 	return &core.Command{
-		Short:     `Pause a workflow run using its unique identifier`,
-		Long:      `Pause a workflow run using its unique identifier.`,
-		Namespace: "workflows",
-		Resource:  "run",
-		Verb:      "pause",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataorchestrator.PauseWorkflowRunRequest](),
+		Short:      `Pause a workflow run using its unique identifier`,
+		Long:       `Pause a workflow run using its unique identifier.`,
+		Namespace:  "workflows",
+		Resource:   "run",
+		Verb:       "pause",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataorchestrator.PauseWorkflowRunRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "workflow-run-id",
@@ -706,13 +706,13 @@ func workflowsRunPause() *core.Command {
 
 func workflowsRunResume() *core.Command {
 	return &core.Command{
-		Short:     `Resume a workflow run using its unique identifier`,
-		Long:      `Resume a workflow run using its unique identifier.`,
-		Namespace: "workflows",
-		Resource:  "run",
-		Verb:      "resume",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataorchestrator.ResumeWorkflowRunRequest](),
+		Short:      `Resume a workflow run using its unique identifier`,
+		Long:       `Resume a workflow run using its unique identifier.`,
+		Namespace:  "workflows",
+		Resource:   "run",
+		Verb:       "resume",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataorchestrator.ResumeWorkflowRunRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "workflow-run-id",
@@ -736,13 +736,13 @@ func workflowsRunResume() *core.Command {
 
 func workflowsRunDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an existing workflow run by its unique identifier`,
-		Long:      `Delete an existing workflow run by its unique identifier.`,
-		Namespace: "workflows",
-		Resource:  "run",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataorchestrator.DeleteWorkflowRunRequest](),
+		Short:      `Delete an existing workflow run by its unique identifier`,
+		Long:       `Delete an existing workflow run by its unique identifier.`,
+		Namespace:  "workflows",
+		Resource:   "run",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataorchestrator.DeleteWorkflowRunRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "workflow-run-id",
