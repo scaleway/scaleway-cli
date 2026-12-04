@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"os"
 	"strings"
+	"text/template"
 
 	"github.com/scaleway/scaleway-cli/v2/internal/account"
 	cliConfig "github.com/scaleway/scaleway-cli/v2/internal/config"
@@ -313,6 +314,9 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 
 	if meta.command != nil {
 		printErr := printer.Print(meta.result, meta.command.getHumanMarshalerOpt())
+		if _, ok := printErr.(template.ExecError); ok {
+			return 1, nil, printErr
+		}
 		if printErr != nil {
 			_, _ = fmt.Fprintln(config.Stderr, printErr)
 		}
