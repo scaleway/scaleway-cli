@@ -52,7 +52,11 @@ func deleteConnectCluster() core.AfterFunc {
 func checkNoCertLeftover(t *testing.T, clusterID string) {
 	t.Helper()
 
-	_, err := os.Stat(filepath.Join(os.TempDir(), "redis-cert-"+clusterID+".crt"))
+	// The connect command writes the certificate to os.TempDir() (custom_connect.go).
+	_, err := os.Stat(filepath.Join(
+		os.TempDir(), //nolint:usetesting
+		"redis-cert-"+clusterID+".crt",
+	))
 	assert.True(t, os.IsNotExist(err), "temporary certificate must be removed")
 }
 
