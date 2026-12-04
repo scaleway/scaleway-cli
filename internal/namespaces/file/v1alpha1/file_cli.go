@@ -85,13 +85,13 @@ func fileFilesystemType() *core.Command {
 
 func fileFilesystemTypeList() *core.Command {
 	return &core.Command{
-		Short:     `List filesystems types`,
-		Long:      `List filesystems types.`,
-		Namespace: "file",
-		Resource:  "filesystem-type",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[file.ListFileSystemTypesRequest](),
+		Short:      `List filesystems types`,
+		Long:       `List filesystems types.`,
+		Namespace:  "file",
+		Resource:   "filesystem-type",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[file.ListFileSystemTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.RegionArgSpec(
 				scw.RegionFrPar,
@@ -120,13 +120,13 @@ func fileFilesystemTypeList() *core.Command {
 
 func fileFilesystemGet() *core.Command {
 	return &core.Command{
-		Short:     `Get filesystem details`,
-		Long:      `Retrieve all properties and current status of a specific filesystem identified by its ID.`,
-		Namespace: "file",
-		Resource:  "filesystem",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[file.GetFileSystemRequest](),
+		Short:      `Get filesystem details`,
+		Long:       `Retrieve all properties and current status of a specific filesystem identified by its ID.`,
+		Namespace:  "file",
+		Resource:   "filesystem",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[file.GetFileSystemRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "filesystem-id",
@@ -150,13 +150,13 @@ func fileFilesystemGet() *core.Command {
 
 func fileFilesystemList() *core.Command {
 	return &core.Command{
-		Short:     `List all filesystems`,
-		Long:      `Retrieve all filesystems in the specified region. By default, the filesystems listed are ordered by creation date in ascending order. This can be modified using the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "file",
-		Resource:  "filesystem",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[file.ListFileSystemsRequest](),
+		Short:      `List all filesystems`,
+		Long:       `Retrieve all filesystems in the specified region. By default, the filesystems listed are ordered by creation date in ascending order. This can be modified using the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "file",
+		Resource:   "filesystem",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[file.ListFileSystemsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -243,11 +243,11 @@ func fileAttachmentList() *core.Command {
 		Short: `List filesystems attachments`,
 		Long: `List all existing attachments in a specified region.
 By default, the attachments listed are ordered by creation date in ascending order. This can be modified using the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "file",
-		Resource:  "attachment",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[file.ListAttachmentsRequest](),
+		Namespace:  "file",
+		Resource:   "attachment",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[file.ListAttachmentsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "filesystem-id",
@@ -308,13 +308,13 @@ By default, the attachments listed are ordered by creation date in ascending ord
 
 func fileFilesystemCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new filesystem`,
-		Long:      `To create a new filesystem, you must specify a name, a project ID, and either a size (` + "`" + `from_empty` + "`" + `) or a source snapshot (` + "`" + `from_snapshot` + "`" + `).`,
-		Namespace: "file",
-		Resource:  "filesystem",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[file.CreateFileSystemRequest](),
+		Short:      `Create a new filesystem`,
+		Long:       `To create a new filesystem, you must specify a name, a project ID, and either a size (` + "`" + `from_empty` + "`" + `) or a source snapshot (` + "`" + `from_snapshot` + "`" + `).`,
+		Namespace:  "file",
+		Resource:   "filesystem",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[file.CreateFileSystemRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -381,13 +381,13 @@ func fileFilesystemCreate() *core.Command {
 
 func fileFilesystemDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a detached filesystem`,
-		Long:      `You must specify the ` + "`" + `filesystem_id` + "`" + ` of the filesystem you want to delete.`,
-		Namespace: "file",
-		Resource:  "filesystem",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[file.DeleteFileSystemRequest](),
+		Short:      `Delete a detached filesystem`,
+		Long:       `You must specify the ` + "`" + `filesystem_id` + "`" + ` of the filesystem you want to delete.`,
+		Namespace:  "file",
+		Resource:   "filesystem",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[file.DeleteFileSystemRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "filesystem-id",
@@ -418,13 +418,13 @@ func fileFilesystemDelete() *core.Command {
 
 func fileFilesystemUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update filesystem properties`,
-		Long:      `Update the technical details of a filesystem, such as its name, tags or its new size.`,
-		Namespace: "file",
-		Resource:  "filesystem",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[file.UpdateFileSystemRequest](),
+		Short:      `Update filesystem properties`,
+		Long:       `Update the technical details of a filesystem, such as its name, tags or its new size.`,
+		Namespace:  "file",
+		Resource:   "filesystem",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[file.UpdateFileSystemRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "filesystem-id",
@@ -469,13 +469,13 @@ func fileFilesystemUpdate() *core.Command {
 
 func fileSnapshotGet() *core.Command {
 	return &core.Command{
-		Short:     `Get snapshot details`,
-		Long:      `Retrieve all properties and current status of a specific snapshot identified by its ID.`,
-		Namespace: "file",
-		Resource:  "snapshot",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[file.GetSnapshotRequest](),
+		Short:      `Get snapshot details`,
+		Long:       `Retrieve all properties and current status of a specific snapshot identified by its ID.`,
+		Namespace:  "file",
+		Resource:   "snapshot",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[file.GetSnapshotRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "snapshot-id",
@@ -499,13 +499,13 @@ func fileSnapshotGet() *core.Command {
 
 func fileSnapshotList() *core.Command {
 	return &core.Command{
-		Short:     `List all snapshots`,
-		Long:      `Retrieve all snapshots in the specified region. By default, the snapshots listed are ordered by creation date in ascending order. This can be modified using the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "file",
-		Resource:  "snapshot",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[file.ListSnapshotsRequest](),
+		Short:      `List all snapshots`,
+		Long:       `Retrieve all snapshots in the specified region. By default, the snapshots listed are ordered by creation date in ascending order. This can be modified using the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "file",
+		Resource:   "snapshot",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[file.ListSnapshotsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -580,11 +580,11 @@ func fileSnapshotCreate() *core.Command {
 		Short: `Create a snapshot of a filesystem`,
 		Long: `To create a snapshot, the filesystem must be in the ` + "`" + `available` + "`" + ` status.
 If your filesystem is in a transient state, you need to wait until the end of the current operation.`,
-		Namespace: "file",
-		Resource:  "snapshot",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[file.CreateSnapshotRequest](),
+		Namespace:  "file",
+		Resource:   "snapshot",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[file.CreateSnapshotRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "filesystem-id",
@@ -623,13 +623,13 @@ If your filesystem is in a transient state, you need to wait until the end of th
 
 func fileSnapshotDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a snapshot`,
-		Long:      `You must specify the ` + "`" + `snapshot_id` + "`" + ` of the snapshot you want to delete.`,
-		Namespace: "file",
-		Resource:  "snapshot",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[file.DeleteSnapshotRequest](),
+		Short:      `Delete a snapshot`,
+		Long:       `You must specify the ` + "`" + `snapshot_id` + "`" + ` of the snapshot you want to delete.`,
+		Namespace:  "file",
+		Resource:   "snapshot",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[file.DeleteSnapshotRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "snapshot-id",
@@ -653,13 +653,13 @@ func fileSnapshotDelete() *core.Command {
 
 func fileSnapshotUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update snapshot properties`,
-		Long:      `Update the name or tags of a snapshot.`,
-		Namespace: "file",
-		Resource:  "snapshot",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[file.UpdateSnapshotRequest](),
+		Short:      `Update snapshot properties`,
+		Long:       `Update the name or tags of a snapshot.`,
+		Namespace:  "file",
+		Resource:   "snapshot",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[file.UpdateSnapshotRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "snapshot-id",
