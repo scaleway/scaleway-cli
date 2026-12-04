@@ -9,6 +9,7 @@ import (
 
 	"github.com/scaleway/scaleway-cli/v2/internal/args"
 	"github.com/scaleway/scaleway-cli/v2/internal/sentry"
+	"github.com/scaleway/scaleway-sdk-go/logger"
 	"github.com/spf13/cobra"
 )
 
@@ -22,6 +23,15 @@ func cobraRun(cmd *Command) func(*cobra.Command, []string) error {
 
 		meta := ExtractMeta(ctx)
 		meta.command = cmd
+		// Debugf already guards on the log level; this explicit check only avoids
+		// the redactArgs cost on every command when debug is off.
+		if meta.Logger.ShouldLog(logger.LogLevelDebug) {
+			meta.Logger.Debugf(
+				"running: %s %q\n",
+				cmd.GetCommandLine(meta.BinaryName),
+				redactArgs(cmd.ArgSpecs, rawArgsStr),
+			)
+		}
 
 		// Check if --list-sub-commands flag is set
 		listSubCommandsFlag, err := cobraCmd.PersistentFlags().GetBool("list-sub-commands")
@@ -252,8 +262,9 @@ func positionalArgHint(
 		suggestedArgs = append(suggestedArgs, hintValue)
 	}
 
-	// Suggest to use the other arguments.
-	suggestedArgs = append(suggestedArgs, otherArgs...)
+	// Suggest to use the other arguments, with sensitive values redacted so the
+	// hint never echoes a secret back to the user.
+	suggestedArgs = append(suggestedArgs, redactArgs(cmd.ArgSpecs, otherArgs)...)
 
 	suggestedCommand := append([]string{cmd.GetCommandLine(binaryName)}, suggestedArgs...)
 
@@ -261,6 +272,16 @@ func positionalArgHint(
 }
 
 func handleUnmarshalErrors(cmd *Command, unmarshalErr *args.UnmarshalArgError) error {
+	// A sensitive argument's value must never be echoed back in a parse error
+	// (e.g. date/number parsing reports the offending value). Return a value-free
+	// error for any unmarshal failure on a sensitive argument.
+	if argIsSensitive(cmd.ArgSpecs, unmarshalErr.ArgName) {
+		return &CliError{
+			Err:  fmt.Errorf("invalid value for '%s' argument", unmarshalErr.ArgName),
+			Hint: "the value is hidden because the argument is marked sensitive",
+		}
+	}
+
 	wrappedErr := errors.Unwrap(unmarshalErr)
 
 	cannotUnmarshalErr, ok := errors.AsType[*args.CannotUnmarshalError](wrappedErr)
