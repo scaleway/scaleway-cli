@@ -243,7 +243,8 @@ func (b *cobraBuilder) hydrateCobra(
 		}
 		help := cobraCmd.HelpFunc()
 		cobraCmd.SetHelpFunc(func(command *cobra.Command, args []string) {
-			if helpRequested, _ := command.Flags().GetBool("help"); command == cobraCmd && helpRequested {
+			helpRequested, _ := command.Flags().GetBool("help")
+			if command == cobraCmd && helpRequested {
 				warnDeprecated(command)
 			}
 			help(command, args)

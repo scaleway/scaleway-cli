@@ -106,7 +106,9 @@ func Test_DeprecatedCommandJSON(t *testing.T) {
 		Check: core.TestCheckCombine(
 			core.TestCheckExitCode(0),
 			core.TestCheckStdout("{\"status\":\"ok\"}\n"),
-			core.TestCheckStderrContains("Command \"test\" is deprecated, use the replacement command"),
+			core.TestCheckStderrContains(
+				"Command \"test\" is deprecated, use the replacement command",
+			),
 		),
 	})(t)
 }
