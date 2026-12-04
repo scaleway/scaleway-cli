@@ -1,6 +1,5 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-Command "delete" is deprecated,  
 Delete a Grafana user
 Delete a Grafana user from your Cockpit's Grafana, specified by the ID of the Project the Cockpit belongs to, and the ID of the Grafana user.
 
@@ -26,3 +25,5 @@ GLOBAL FLAGS:
 SEE ALSO:
   # Generate a data source configuration snippet
   scw cockpit config get
+🟥🟥🟥 STDERR️️ 🟥🟥🟥️
+Command "delete" is deprecated

@@ -5,6 +5,12 @@ Token management commands.
 USAGE:
   scw container token <command>
 
+AVAILABLE COMMANDS:
+  create      Create a new revocable token (Deprecated)
+  delete      Delete a token (Deprecated)
+  get         Get a token (Deprecated)
+  list        List all tokens (Deprecated)
+
 FLAGS:
   -h, --help[=true|false]                help for token
       --list-sub-commands[=true|false]   List all subcommands
@@ -16,3 +22,5 @@ GLOBAL FLAGS:
   -H, --no-headers[=true|false]   Skip headers in human output
   -o, --output string             Output format: json or human, see 'scw help output' for more info (default "human")
   -p, --profile string            The config profile to use
+
+Use "scw container token [command] --help" for more information about a command.

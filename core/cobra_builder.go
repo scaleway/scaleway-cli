@@ -52,6 +52,7 @@ func (b *cobraBuilder) build() *cobra.Command {
 	rootCmd.CompletionOptions.DisableDefaultCmd = true
 
 	rootCmd.SetOut(b.meta.stdout)
+	rootCmd.SetErr(b.meta.stderr)
 
 	for _, cmd := range commands {
 		// If namespace command has not yet been created. We create an empty cobra command to allow leaf to be attached.
@@ -133,7 +134,7 @@ func printAllSubCommands(cmd *cobra.Command, level int) {
 	// Collect and sort subcommands alphabetically
 	var subCommands []*cobra.Command
 	for _, subCmd := range cmd.Commands() {
-		if !subCmd.IsAvailableCommand() || subCmd.Hidden {
+		if !subCmd.IsAvailableCommand() || subCmd.Annotations["Deprecated"] == "true" {
 			continue
 		}
 		subCommands = append(subCommands, subCmd)
@@ -225,11 +226,28 @@ func (b *cobraBuilder) hydrateCobra(
 	}
 
 	if cmd.Deprecated {
-		cobraCmd.Deprecated = cmd.DeprecationMessage
-		if cobraCmd.Deprecated == "" {
-			// String length has to be > 0 for Cobra to flag the command as deprecated
-			cobraCmd.Deprecated = " "
+		if cobraCmd.Annotations == nil {
+			cobraCmd.Annotations = make(map[string]string)
 		}
+		cobraCmd.Annotations["Deprecated"] = "true"
+		// Cobra writes its built-in deprecation warning to stdout.
+		warnDeprecated := func(command *cobra.Command) {
+			message := fmt.Sprintf("Command %q is deprecated", command.Name())
+			if cmd.DeprecationMessage != "" {
+				message += ", " + cmd.DeprecationMessage
+			}
+			command.PrintErrln(message)
+		}
+		cobraCmd.PreRun = func(command *cobra.Command, _ []string) {
+			warnDeprecated(command)
+		}
+		help := cobraCmd.HelpFunc()
+		cobraCmd.SetHelpFunc(func(command *cobra.Command, args []string) {
+			if helpRequested, _ := command.Flags().GetBool("help"); command == cobraCmd && helpRequested {
+				warnDeprecated(command)
+			}
+			help(command, args)
+		})
 	}
 
 	if commandHasWeb(cmd) {
@@ -268,10 +286,10 @@ DEPRECATED ARGS:
 
 {{ $group.Title }} COMMANDS:
   {{- range $_, $command := orderCommands $.Commands }}
-  {{- if or $command.IsAvailableCommand $command.Deprecated }}
+  {{- if or $command.IsAvailableCommand $command.Annotations.Deprecated }}
   {{- if or ($command.ContainsGroup $group.ID) (and (eq $group.ID "utility") (eq $command.Name "help")) }}
   {{ rpad $command.Name .NamePadding }}
-  {{- if $command.Deprecated }} {{ if $command.Short }}{{ $command.Short }} (Deprecated){{ end }}
+  {{- if $command.Annotations.Deprecated }} {{ if $command.Short }}{{ $command.Short }} (Deprecated){{ end }}
   {{- else }} {{ if $command.Short }}{{ $command.Short }}{{ end }}
 {{- end }}
 {{- end }}

@@ -179,8 +179,8 @@ func orderCobraCommands(cobraCommands []*cobra.Command) []*cobra.Command {
 	copy(commands, cobraCommands)
 
 	sort.Slice(commands, func(i, j int) bool {
-		deprecatedI := commands[i].Deprecated != ""
-		deprecatedJ := commands[j].Deprecated != ""
+		deprecatedI := commands[i].Annotations["Deprecated"] == "true"
+		deprecatedJ := commands[j].Annotations["Deprecated"] == "true"
 		if deprecatedI == deprecatedJ {
 			return commands[i].Use < commands[j].Use
 		}

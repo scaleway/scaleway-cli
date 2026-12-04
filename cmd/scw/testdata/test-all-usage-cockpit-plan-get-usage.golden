@@ -1,6 +1,5 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-Command "get" is deprecated,  
 Retrieve a pricing plan for the given Project, specified by the ID of the Project.
 Deprecated due to retention now being managed at the data source level.
 
@@ -25,3 +24,5 @@ GLOBAL FLAGS:
 SEE ALSO:
   # Generate a data source configuration snippet
   scw cockpit config get
+🟥🟥🟥 STDERR️️ 🟥🟥🟥️
+Command "get" is deprecated
