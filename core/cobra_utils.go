@@ -272,6 +272,16 @@ func positionalArgHint(
 }
 
 func handleUnmarshalErrors(cmd *Command, unmarshalErr *args.UnmarshalArgError) error {
+	// A sensitive argument's value must never be echoed back in a parse error
+	// (e.g. date/number parsing reports the offending value). Return a value-free
+	// error for any unmarshal failure on a sensitive argument.
+	if argIsSensitive(cmd.ArgSpecs, unmarshalErr.ArgName) {
+		return &CliError{
+			Err:  fmt.Errorf("invalid value for '%s' argument", unmarshalErr.ArgName),
+			Hint: "the value is hidden because the argument is marked sensitive",
+		}
+	}
+
 	wrappedErr := errors.Unwrap(unmarshalErr)
 
 	cannotUnmarshalErr, ok := errors.AsType[*args.CannotUnmarshalError](wrappedErr)

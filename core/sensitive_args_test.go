@@ -88,3 +88,36 @@ func Test_PositionalArgHintRedactsSensitiveArguments(t *testing.T) {
 		},
 	})(t)
 }
+
+func Test_UnmarshalErrorRedactsSensitiveArguments(t *testing.T) {
+	const secret = "dummy-secret-for-test"
+	type commandArgs struct {
+		Secret int
+	}
+
+	core.Test(&core.TestConfig{
+		// The value fails to parse as an int; the generic unmarshal error would
+		// normally echo it back. A sensitive argument must stay hidden.
+		Args: []string{"scw", "test", "secret", "secret=" + secret},
+		Commands: core.NewCommands(&core.Command{
+			Namespace:          "test",
+			Resource:           "secret",
+			ArgsType:           reflect.TypeFor[commandArgs](),
+			DisableAfterChecks: true,
+			ArgSpecs: core.ArgSpecs{
+				{Name: "secret", Sensitive: true},
+			},
+			Run: func(_ context.Context, args any) (any, error) {
+				return args.(*commandArgs), nil
+			},
+		}),
+		Check: func(t *testing.T, ctx *core.CheckFuncCtx) {
+			t.Helper()
+			require.Error(t, ctx.Err)
+			out := string(ctx.Stderr)
+			require.Contains(t, out, "value for 'secret' argument")
+			require.Contains(t, out, "hidden because the argument is marked sensitive")
+			require.NotContains(t, out, secret)
+		},
+	})(t)
+}
