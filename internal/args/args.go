@@ -263,12 +263,35 @@ func GetArgType(argType reflect.Type, name string) (reflect.Type, error) {
 					return argType, nil
 				}
 			}
+
+			// Last, try the json name, as some generated Go field names do not round-trip through strcase.
+			if fieldIndex, exist := fieldIndexByJSONName(argType, parts[0]); exist {
+				return recursiveFunc(argType.Field(fieldIndex).Type, parts[1:])
+			}
 		}
 
 		return nil, fmt.Errorf("count not find %s", name)
 	}
 
 	return recursiveFunc(argType, strings.Split(name, "."))
+}
+
+// fieldIndexByJSONName returns the index of the field of structType whose json name matches argName
+// and whose Go name only differs in case from strcase.ToPublicGoName(argName).
+// It covers fields whose Go name does not round-trip through strcase,
+// e.g. VatIDentificationCode (json "vat_identification_code") for "vat-identification-code".
+func fieldIndexByJSONName(structType reflect.Type, argName string) (int, bool) {
+	goName := strcase.ToPublicGoName(argName)
+	for i := range structType.NumField() {
+		field := structType.Field(i)
+		jsonName, _, _ := strings.Cut(field.Tag.Get("json"), ",")
+		if !field.Anonymous && strings.EqualFold(field.Name, goName) &&
+			strings.ReplaceAll(jsonName, "_", "-") == argName {
+			return i, true
+		}
+	}
+
+	return 0, false
 }
 
 var listArgTypeFieldsSkippedArguments = []string{

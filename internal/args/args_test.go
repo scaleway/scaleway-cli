@@ -71,6 +71,12 @@ type Map struct {
 	Map map[string]string
 }
 
+// JSONTagged has a field name that does not round-trip through strcase, like some generated SDK fields.
+type JSONTagged struct {
+	VatIDentificationCode string `json:"vat_identification_code"`
+	ServerID              string `json:"server"`
+}
+
 type Insane struct {
 	Map *map[string]**map[string]**Nested
 }
@@ -235,6 +241,11 @@ func TestGetArgType(t *testing.T) {
 	t.Run("merge simple all", run(&TestCase{
 		ArgType:      reflect.TypeFor[*Merge](),
 		Name:         "all",
+		ExpectedKind: reflect.String,
+	}))
+	t.Run("field name from json tag", run(&TestCase{
+		ArgType:      reflect.TypeFor[*JSONTagged](),
+		Name:         "vat-identification-code",
 		ExpectedKind: reflect.String,
 	}))
 }

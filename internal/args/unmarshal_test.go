@@ -77,6 +77,23 @@ func TestUnmarshalStruct(t *testing.T) {
 		},
 	}))
 
+	t.Run("field-name-from-json-tag", run(TestCase{
+		args: []string{
+			"vat-identification-code=FR00123456789",
+		},
+		expected: &JSONTagged{
+			VatIDentificationCode: "FR00123456789",
+		},
+	}))
+
+	t.Run("json-name-with-different-go-name", run(TestCase{
+		args: []string{
+			"server=1",
+		},
+		expected: &JSONTagged{},
+		error:    "cannot unmarshal arg 'server=1': unknown argument",
+	}))
+
 	t.Run("false-bool", run(TestCase{
 		args: []string{
 			"bool=false",

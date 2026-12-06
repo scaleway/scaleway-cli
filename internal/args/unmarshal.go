@@ -396,6 +396,11 @@ func set(dest reflect.Value, argNameWords []string, value string) error {
 			return err
 		}
 
+		// Last, try the json name, as some generated Go field names do not round-trip through strcase.
+		if fieldIndex, exist := fieldIndexByJSONName(dest.Type(), argNameWords[0]); exist {
+			return set(dest.Field(fieldIndex), argNameWords[1:], value)
+		}
+
 		// We look in all struct fields + all anonymous fields without success.
 		return &UnknownArgError{}
 	}
