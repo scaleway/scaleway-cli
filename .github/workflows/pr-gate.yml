@@ -1,0 +1,94 @@
+name: "Pull Request Gate"
+on:
+  pull_request_target: # zizmor: ignore[dangerous-triggers] not executing any code from the PR
+    types: [opened, reopened]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  gate:
+    runs-on: "${{ vars.RUNS_ON || 'ubuntu-latest' }}"
+    steps:
+      - name: Check external PRs reference an accepted issue
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        env:
+          ACCEPTED_ISSUE_LABEL: community
+        with:
+          script: |
+            const label = process.env.ACCEPTED_ISSUE_LABEL;
+            const pr = context.payload.pull_request;
+            const { owner, repo } = context.repo;
+
+            // Scaleway members and repo collaborators are not bound by the gate.
+            if (["OWNER", "MEMBER", "COLLABORATOR"].includes(pr.author_association)) {
+              console.log(
+                `Author association "${pr.author_association}" is exempt from the gate; skipping.`
+              );
+              return;
+            }
+
+            const refs = [...new Set(
+              (`${pr.body ?? ""}\n${pr.title ?? ""}`.match(/#\d+/g) ?? [])
+                .map((ref) => ref.slice(1))
+            )];
+
+            const accepted = [];
+            for (const number of refs) {
+              try {
+                const issue = await github.rest.issues.get({ owner, repo, issue_number: number });
+                const isOpen = issue.data.state === "open";
+                const hasLabel = issue.data.labels.some((l) => l.name === label);
+                if (isOpen && hasLabel) {
+                  accepted.push(number);
+                }
+              } catch (error) {
+                console.log(`Referenced #${number} could not be resolved (${error.status ?? "unknown"}).`);
+              }
+            }
+
+            if (accepted.length > 0) {
+              console.log(
+                `Gate passed: references accepted issue(s) ${accepted.map((n) => `#${n}`).join(", ")}.`
+              );
+              return;
+            }
+
+            const body = `
+            Thank you for your contribution!
+
+            Before we can review a pull request, it must reference
+            an issue that a maintainer has accepted, so the problem is validated
+            against the project's direction before code is written. See the [issues
+            first](https://github.com/scaleway/scaleway-cli/blob/main/.github/CONTRIBUTING.md#issues-first)
+            section of CONTRIBUTING.md.
+
+            Please:
+            1. Open a [bug report](https://github.com/scaleway/scaleway-cli/issues/new?template=bug_report.md)
+               or [feature request](https://github.com/scaleway/scaleway-cli/issues/new?template=feature_request.md)
+               or pick an existing issue with the ${label} label.
+            2. Once a maintainer has accepted it, reopen this pull request with
+               `Closes #N` or `Relates #N` referencing the issue.
+
+            Closing this pull request for now; it is welcome again once it links to an accepted issue.
+            `;
+
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: pr.number,
+              body,
+            });
+            await github.rest.pulls.update({
+              owner,
+              repo,
+              pull_number: pr.number,
+              state: "closed",
+            });
+            console.log("Gate rejected: no reference to an accepted issue; pull request closed.");
+    

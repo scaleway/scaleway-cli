@@ -38,10 +38,26 @@ When requesting a feature, some of the questions we want to answer are:
 
 Before contributing to the code, make sure you have read about the [continuous code deployment](docs/CONTINUOUS_CODE_DEPLOYMENT.md) process we are using on this repo.
 
+### Issues first
+
+Code contributions from external contributors start with an **issue**, not a pull request.
+Validating the problem against the project's direction *before* any code is written avoids
+wasted effort on both sides. This process does not apply to Scaleway team members.
+
+1. Open a [bug report](ISSUE_TEMPLATE/bug_report.md) or [feature request](ISSUE_TEMPLATE/feature_request.md).
+2. Wait for a maintainer to triage it. Issues we want community implementations for get the
+   `community` label; issues we will not take are closed with a short explanation.
+3. Open your pull request referencing the accepted issue with `Closes #N` or `Relates #N`.
+
+Pull requests from external contributors that do not reference an accepted issue are closed
+automatically by the [pull request gate](workflows/pr-gate.yml). You can reopen a closed pull
+request once it links to an accepted issue.
+
 ### Submit code
 
 To submit code:
 
+- Open an issue and wait for it to be accepted before writing code (external contributors, see [issues first](#issues-first))
 - Create a fork of the project
 - Create a topic branch from where you want to base your work (usually main)
 - Add tests to cover contributed code
