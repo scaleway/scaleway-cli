@@ -1,20 +1,20 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                                    NAME                     SIZE   BASE VOLUME ID                        VOLUME TYPE  PUBLIC  STATUS     TAGS  ZONE      PROJECT ID                            CREATED AT       UPDATED AT       SRN
-e9aea272-9511-4832-8bd8-4252f71a21f1  cli-snap-funny-kepler    15 GB  d200ba8e-0f97-4f92-81f7-e892ce3feca0  l_ssd        false   available  []    fr-par-1  5ebc0159-7cb7-406c-9521-9347d1987fb2  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/snapshots/e9aea272-9511-4832-8bd8-4252f71a21f1
-1ba0671a-df06-4b48-a47c-7ec6b868a525  cli-snap-romantic-haibt  15 GB  d200ba8e-0f97-4f92-81f7-e892ce3feca0  l_ssd        false   available  []    fr-par-1  5ebc0159-7cb7-406c-9521-9347d1987fb2  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/snapshots/1ba0671a-df06-4b48-a47c-7ec6b868a525
-763524cc-e2e5-4c76-a7b1-b56984774303  cli-snap-great-hopper    10 GB  2821a12f-99fb-4ed4-ad7d-22769422fc8a  l_ssd        false   available  []    fr-par-1  5ebc0159-7cb7-406c-9521-9347d1987fb2  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/snapshots/763524cc-e2e5-4c76-a7b1-b56984774303
+ID                                    NAME                      SIZE   BASE VOLUME ID                        VOLUME TYPE  PUBLIC  STATUS     TAGS  ZONE      PROJECT ID                            CREATED AT       UPDATED AT       SRN
+6d448827-227a-46c6-8c5f-2ab326097069  cli-snap-frosty-edison    15 GB  5a06c9ad-dc96-4d86-a047-c061035bd1a9  l_ssd        false   available  []    fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/snapshots/6d448827-227a-46c6-8c5f-2ab326097069
+09eb1ddf-e7ce-42a7-a4dd-17aaaa0aa115  cli-snap-vibrant-babbage  15 GB  5a06c9ad-dc96-4d86-a047-c061035bd1a9  l_ssd        false   available  []    fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/snapshots/09eb1ddf-e7ce-42a7-a4dd-17aaaa0aa115
+2cb74570-f8a3-4d82-97c3-70df1e0d7552  cli-snap-eager-bassi      10 GB  161ffa6f-fafc-4823-9cdb-a5ca754d1d95  l_ssd        false   available  []    fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/snapshots/2cb74570-f8a3-4d82-97c3-70df1e0d7552
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 [
   {
-    "id": "e9aea272-9511-4832-8bd8-4252f71a21f1",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/snapshots/e9aea272-9511-4832-8bd8-4252f71a21f1",
-    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
-    "name": "cli-snap-funny-kepler",
+    "id": "6d448827-227a-46c6-8c5f-2ab326097069",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/snapshots/6d448827-227a-46c6-8c5f-2ab326097069",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "name": "cli-snap-frosty-edison",
     "tags": [],
     "size": 15000000000,
     "status": "available",
-    "base_volume_id": "d200ba8e-0f97-4f92-81f7-e892ce3feca0",
+    "base_volume_id": "5a06c9ad-dc96-4d86-a047-c061035bd1a9",
     "volume_type": "l_ssd",
     "created_at": "1970-01-01T00:00:00.0Z",
     "updated_at": "1970-01-01T00:00:00.0Z",
@@ -22,14 +22,14 @@ e9aea272-9511-4832-8bd8-4252f71a21f1  cli-snap-funny-kepler    15 GB  d200ba8e-0
     "public": false
   },
   {
-    "id": "1ba0671a-df06-4b48-a47c-7ec6b868a525",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/snapshots/1ba0671a-df06-4b48-a47c-7ec6b868a525",
-    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
-    "name": "cli-snap-romantic-haibt",
+    "id": "09eb1ddf-e7ce-42a7-a4dd-17aaaa0aa115",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/snapshots/09eb1ddf-e7ce-42a7-a4dd-17aaaa0aa115",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "name": "cli-snap-vibrant-babbage",
     "tags": [],
     "size": 15000000000,
     "status": "available",
-    "base_volume_id": "d200ba8e-0f97-4f92-81f7-e892ce3feca0",
+    "base_volume_id": "5a06c9ad-dc96-4d86-a047-c061035bd1a9",
     "volume_type": "l_ssd",
     "created_at": "1970-01-01T00:00:00.0Z",
     "updated_at": "1970-01-01T00:00:00.0Z",
@@ -37,14 +37,14 @@ e9aea272-9511-4832-8bd8-4252f71a21f1  cli-snap-funny-kepler    15 GB  d200ba8e-0
     "public": false
   },
   {
-    "id": "763524cc-e2e5-4c76-a7b1-b56984774303",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/snapshots/763524cc-e2e5-4c76-a7b1-b56984774303",
-    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
-    "name": "cli-snap-great-hopper",
+    "id": "2cb74570-f8a3-4d82-97c3-70df1e0d7552",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/snapshots/2cb74570-f8a3-4d82-97c3-70df1e0d7552",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "name": "cli-snap-eager-bassi",
     "tags": [],
     "size": 10000000000,
     "status": "available",
-    "base_volume_id": "2821a12f-99fb-4ed4-ad7d-22769422fc8a",
+    "base_volume_id": "161ffa6f-fafc-4823-9cdb-a5ca754d1d95",
     "volume_type": "l_ssd",
     "created_at": "1970-01-01T00:00:00.0Z",
     "updated_at": "1970-01-01T00:00:00.0Z",

@@ -1,0 +1,322 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 110
+        host: api.scaleway.com
+        body: '{"name":"instance-fs-cli","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","size":100000000000,"tags":null}'
+        headers:
+            Content-Type:
+                - application/json
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/file/v1alpha1/regions/fr-par/filesystems
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 474
+        body: '{"srn":"srn://file.scw.eu/regions/fr-par/file-systems/8557f70f-31b1-4376-b872-6853df4f15b8","id":"8557f70f-31b1-4376-b872-6853df4f15b8","name":"instance-fs-cli","size":100000000000,"status":"creating","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","organization_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","tags":[],"number_of_attachments":0,"region":"fr-par","created_at":"2026-12-07T18:46:58.967834Z","updated_at":"2026-12-07T18:46:58.967834Z","filesystem_type_id":""}'
+        headers:
+            Content-Length:
+                - "474"
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 18:46:59 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge03)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 81f12318-d44a-4d21-80ce-90eeff326666
+        status: 200 OK
+        code: 200
+        duration: 238.902531ms
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/metadata
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 59
+        body: '{"platform":"external","partition":"scw","domain":"scw.eu"}'
+        headers:
+            Content-Length:
+                - "59"
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 18:46:59 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge03)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 3a4a38c7-fc43-4fe8-9240-98f1aa630039
+        status: 200 OK
+        code: 200
+        duration: 17.000363ms
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 387
+        host: api.scaleway.com
+        body: '{"project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-tender-albattani","tags":null,"server_type":"POP2-2C-8G","volumes":[{"volume_type":"sbs","new_volume":{"name":"ubuntu_resolute","tags":null,"size":10000000000,"image_label":"ubuntu_resolute","perf_iops":null}}],"public_network_interface":{"security_group_id":null,"ips":[{"new_ip":{"type":"zonal_ipv4","tags":null}}]}}'
+        headers:
+            Content-Type:
+                - application/json
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/servers
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1065
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/servers/2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","id":"2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0","name":"cli-srv-tender-albattani","tags":[],"server_type":"POP2-2C-8G","status":"stopped","volumes":[{"id":"0406412a-2f7e-4b9e-8576-727775d7c326","volume_type":"sbs"}],"filesystems":[],"architecture":"x86_64","created_at":"2026-12-07T18:46:59.322218Z","updated_at":"2026-12-07T18:46:59.322218Z","private_network_interfaces":[],"rescue_mode":false,"status_detail":"","public_network_interface":{"status":"available","mac_address":"de:00:00:f2:5f:fc","security_group_id":"da505169-540e-4c2b-b0da-c854139224e0","ips":[{"id":"d4b739e1-9222-4506-8ce5-64146809ed0a","dynamic":false,"status":"attached","default":true,"provisioned_address":"163.172.8.108"}],"dns":"2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0.pub.instances.scw.cloud"},"runtime_info":{"spot":false,"physical_host_id":""},"maintenance_info":{"description":"","planned_start_at":null},"cdrom_option":"default","zone":"fr-par-1"}'
+        headers:
+            Content-Length:
+                - "1065"
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 18:46:59 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge03)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "48"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 332554cd-d30e-41f7-ba97-be952d69aefd
+        status: 200 OK
+        code: 200
+        duration: 831.913933ms
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 56
+        host: api.scaleway.com
+        body: '{"filesystem_id":"8557f70f-31b1-4376-b872-6853df4f15b8"}'
+        headers:
+            Content-Type:
+                - application/json
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/servers/2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0/attach-filesystem
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1131
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/servers/2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","id":"2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0","name":"cli-srv-tender-albattani","tags":[],"server_type":"POP2-2C-8G","status":"stopped","volumes":[{"id":"0406412a-2f7e-4b9e-8576-727775d7c326","volume_type":"sbs"}],"filesystems":[{"id":"8557f70f-31b1-4376-b872-6853df4f15b8","status":"available"}],"architecture":"x86_64","created_at":"2026-12-07T18:46:59.322218Z","updated_at":"2026-12-07T18:46:59.322218Z","private_network_interfaces":[],"rescue_mode":false,"status_detail":"","public_network_interface":{"status":"available","mac_address":"de:00:00:f2:5f:fc","security_group_id":"da505169-540e-4c2b-b0da-c854139224e0","ips":[{"id":"d4b739e1-9222-4506-8ce5-64146809ed0a","dynamic":false,"status":"attached","default":true,"provisioned_address":"163.172.8.108"}],"dns":"2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0.pub.instances.scw.cloud"},"runtime_info":{"spot":false,"physical_host_id":""},"maintenance_info":{"description":"","planned_start_at":null},"cdrom_option":"default","zone":"fr-par-1"}'
+        headers:
+            Content-Length:
+                - "1131"
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 18:47:00 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge03)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 9e5562bf-96c3-41fa-b93b-706f4eb018e5
+        status: 200 OK
+        code: 200
+        duration: 233.156993ms
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 56
+        host: api.scaleway.com
+        body: '{"filesystem_id":"8557f70f-31b1-4376-b872-6853df4f15b8"}'
+        headers:
+            Content-Type:
+                - application/json
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/servers/2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0/detach-filesystem
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1065
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/servers/2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","id":"2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0","name":"cli-srv-tender-albattani","tags":[],"server_type":"POP2-2C-8G","status":"stopped","volumes":[{"id":"0406412a-2f7e-4b9e-8576-727775d7c326","volume_type":"sbs"}],"filesystems":[],"architecture":"x86_64","created_at":"2026-12-07T18:46:59.322218Z","updated_at":"2026-12-07T18:46:59.322218Z","private_network_interfaces":[],"rescue_mode":false,"status_detail":"","public_network_interface":{"status":"available","mac_address":"de:00:00:f2:5f:fc","security_group_id":"da505169-540e-4c2b-b0da-c854139224e0","ips":[{"id":"d4b739e1-9222-4506-8ce5-64146809ed0a","dynamic":false,"status":"attached","default":true,"provisioned_address":"163.172.8.108"}],"dns":"2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0.pub.instances.scw.cloud"},"runtime_info":{"spot":false,"physical_host_id":""},"maintenance_info":{"description":"","planned_start_at":null},"cdrom_option":"default","zone":"fr-par-1"}'
+        headers:
+            Content-Length:
+                - "1065"
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 18:47:00 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge03)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "48"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 766aca8f-00e2-4c5e-ac0b-614eb60f03c0
+        status: 200 OK
+        code: 200
+        duration: 266.077868ms
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/servers/2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1065
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/servers/2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","id":"2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0","name":"cli-srv-tender-albattani","tags":[],"server_type":"POP2-2C-8G","status":"stopped","volumes":[{"id":"0406412a-2f7e-4b9e-8576-727775d7c326","volume_type":"sbs"}],"filesystems":[],"architecture":"x86_64","created_at":"2026-12-07T18:46:59.322218Z","updated_at":"2026-12-07T18:46:59.322218Z","private_network_interfaces":[],"rescue_mode":false,"status_detail":"","public_network_interface":{"status":"available","mac_address":"de:00:00:f2:5f:fc","security_group_id":"da505169-540e-4c2b-b0da-c854139224e0","ips":[{"id":"d4b739e1-9222-4506-8ce5-64146809ed0a","dynamic":false,"status":"attached","default":true,"provisioned_address":"163.172.8.108"}],"dns":"2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0.pub.instances.scw.cloud"},"runtime_info":{"spot":false,"physical_host_id":""},"maintenance_info":{"description":"","planned_start_at":null},"cdrom_option":"default","zone":"fr-par-1"}'
+        headers:
+            Content-Length:
+                - "1065"
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 18:47:00 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge03)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - f93a5fe8-1089-4999-a820-6b357deacb0c
+        status: 200 OK
+        code: 200
+        duration: 87.635376ms
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        form:
+            delete_all_ips:
+                - "true"
+            delete_all_volumes:
+                - "true"
+            keep_all_private_nics:
+                - "false"
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/servers/2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0?delete_all_ips=true&delete_all_volumes=true&keep_all_private_nics=false
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 18:47:00 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge03)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 35faaa19-5126-40f3-96eb-5667513818b9
+        status: 204 No Content
+        code: 204
+        duration: 436.337693ms
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/file/v1alpha1/regions/fr-par/filesystems/8557f70f-31b1-4376-b872-6853df4f15b8
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 18:47:01 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge03)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - eabfa983-6d1d-40f1-94a5-06a71e0356f0
+        status: 204 No Content
+        code: 204
+        duration: 90.589894ms

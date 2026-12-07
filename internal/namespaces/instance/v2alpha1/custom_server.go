@@ -208,16 +208,16 @@ func serverDeleteBuilder(c *core.Command) *core.Command {
 
 	type customDeleteServerRequest struct {
 		*instance.DeleteServerRequest
-		WithVolumes withVolumes
+		WithVolumes *withVolumes
 	}
 
 	c.ArgSpecs.GetByName("server-id").Positional = true
 	c.ArgSpecs.GetPositionalArg().AutoCompleteFunc = autocompleteServerID
 
 	c.ArgSpecs.AddBefore("delete-all-volumes", &core.ArgSpec{
-		Name:    "with-volumes",
-		Short:   "Delete the volumes attached to the server",
-		Default: core.DefaultValueSetter("all"),
+		Name:  "with-volumes",
+		Short: "Delete the volumes attached to the server",
+		// Default: core.DefaultValueSetter("all"),
 		EnumValues: []string{
 			string(withVolumesNone),
 			string(withVolumesLocal),
@@ -237,7 +237,13 @@ func serverDeleteBuilder(c *core.Command) *core.Command {
 	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
 		args := argsI.(*customDeleteServerRequest)
 		req := args.DeleteServerRequest
-		instanceVolumesToDelete := []string(nil)
+		//instanceVolumesToDelete := []string(nil)
+		volumesToDelete := []string(nil)
+
+		// Set default behavior for volume deletion to all if no instruction was given
+		if args.WithVolumes == nil && args.DeleteAllVolumes == nil && args.DeleteVolumeIDs == nil {
+			args.WithVolumes = new(withVolumesAll)
+		}
 
 		server, err := instance.NewAPI(core.ExtractClient(ctx)).
 			GetServer(&instance.GetServerRequest{
@@ -252,45 +258,140 @@ func serverDeleteBuilder(c *core.Command) *core.Command {
 		volumesByType := make(map[instance.ServerVolumeVolumeType][]string, len(server.Volumes))
 		for i, volume := range server.Volumes {
 			volumesByType[volume.VolumeType] = append(volumesByType[volume.VolumeType], volume.ID)
-			if args.WithVolumes == withVolumesRoot && i == 0 {
+			if args.WithVolumes != nil && *args.WithVolumes == withVolumesRoot && i == 0 {
 				break
 			}
 		}
 
-		// Delete block volumes here if needed
-		if args.WithVolumes == withVolumesBlock || args.WithVolumes == withVolumesAll {
-			blockVolumes := volumesByType[instance.ServerVolumeVolumeTypeSbs]
-			for _, blockVolumeID := range blockVolumes {
-				err = deleteBlockVolume(ctx, blockVolumeID, server.ID, server.Zone)
-				if err != nil {
-					return nil, err
+		if args.WithVolumes != nil {
+			switch *args.WithVolumes {
+			case withVolumesAll:
+				req.DeleteAllVolumes = new(true)
+
+				return runner(ctx, req)
+			case withVolumesLocal:
+				localVolumes := volumesByType[instance.ServerVolumeVolumeTypeLSSD]
+				if len(localVolumes) == len(server.Volumes) {
+					req.DeleteAllVolumes = new(true)
+				} else {
+					for _, localVolumeID := range localVolumes {
+						volumesToDelete = append(volumesToDelete, localVolumeID)
+
+					}
+				}
+			case withVolumesBlock:
+				blockVolumes := volumesByType[instance.ServerVolumeVolumeTypeSbs]
+				if len(blockVolumes) == len(server.Volumes) {
+					req.DeleteAllVolumes = new(true)
+				} else {
+					for _, blockVolumeID := range blockVolumes {
+						volumesToDelete = append(volumesToDelete, blockVolumeID)
+						//err = deleteBlockVolume(ctx, blockVolumeID, server.ID, server.Zone)
+						//if err != nil {
+						//	return nil, err
+						//}
+					}
 				}
 			}
 		}
 
+		// Delete block volumes here if needed
+		//if args.WithVolumes != nil &&
+		//	(*args.WithVolumes == withVolumesBlock || *args.WithVolumes == withVolumesAll) {
+		//	blockVolumes := volumesByType[instance.ServerVolumeVolumeTypeSbs]
+		//	for _, blockVolumeID := range blockVolumes {
+		//		err = deleteBlockVolume(ctx, blockVolumeID, server.ID, server.Zone)
+		//		if err != nil {
+		//			return nil, err
+		//		}
+		//	}
+		//}
+
 		// Mark local volumes for deletion if needed
-		if args.WithVolumes == withVolumesLocal || args.WithVolumes == withVolumesAll {
-			localVolumes := volumesByType[instance.ServerVolumeVolumeTypeLSSD]
-			for _, localVolumeID := range localVolumes {
-				instanceVolumesToDelete = append(instanceVolumesToDelete, localVolumeID)
-			}
-		}
+		//if args.WithVolumes != nil &&
+		//	(*args.WithVolumes == withVolumesLocal || *args.WithVolumes == withVolumesAll) {
+		//	localVolumes := volumesByType[instance.ServerVolumeVolumeTypeLSSD]
+		//	for _, localVolumeID := range localVolumes {
+		//		instanceVolumesToDelete = append(instanceVolumesToDelete, localVolumeID)
+		//	}
+		//}
 
 		// Mark scratch volumes for deletion if needed
-		if args.WithVolumes == withVolumesAll {
-			scratchVolumes := volumesByType[instance.ServerVolumeVolumeTypeScratch]
-			for _, scratchVolumeID := range scratchVolumes {
-				instanceVolumesToDelete = append(instanceVolumesToDelete, scratchVolumeID)
-			}
-		}
+		//if args.WithVolumes != nil && *args.WithVolumes == withVolumesAll {
+		//	scratchVolumes := volumesByType[instance.ServerVolumeVolumeTypeScratch]
+		//	for _, scratchVolumeID := range scratchVolumes {
+		//		instanceVolumesToDelete = append(instanceVolumesToDelete, scratchVolumeID)
+		//	}
+		//}
 
-		req.DeleteVolumeIDs = &instanceVolumesToDelete
+		//req.DeleteVolumeIDs = &instanceVolumesToDelete
+		req.DeleteVolumeIDs = &volumesToDelete
 
 		return runner(ctx, req)
 	}
 
+	c.Examples = []*core.Example{
+		{
+			Short:    "Delete a server and all its volumes in the default zone with a given id",
+			ArgsJSON: `{"server_id": "11111111-1111-1111-1111-111111111111"}`,
+		},
+		{
+			Short:    "Delete a server and all its volumes in fr-par-1 zone with a given id",
+			ArgsJSON: `{"zone":"fr-par-1", "server_id": "11111111-1111-1111-1111-111111111111"}`,
+		},
+		// TODO: add examples on IPs and PNIs
+	}
+
 	return c
 }
+
+//
+// Manage storage resources
+//
+
+func serverAttachVolumeBuilder(c *core.Command) *core.Command {
+	c.APIVersion = "v2alpha1"
+
+	c.ArgSpecs.GetByName("volume-type").Required = true
+	c.ArgSpecs.GetByName("volume-id").Required = true
+
+	c.WaitFunc = serverWaitFunc
+
+	return c
+}
+
+func serverDetachVolumeBuilder(c *core.Command) *core.Command {
+	c.APIVersion = "v2alpha1"
+
+	c.ArgSpecs.GetByName("volume-id").Required = true
+
+	c.WaitFunc = serverWaitFunc
+
+	return c
+}
+
+func serverAttachFilesystemBuilder(c *core.Command) *core.Command {
+	c.APIVersion = "v2alpha1"
+
+	c.ArgSpecs.GetByName("filesystem-id").Required = true
+
+	c.WaitFunc = serverWaitFunc
+
+	return c
+}
+func serverDetachFilesystemBuilder(c *core.Command) *core.Command {
+	c.APIVersion = "v2alpha1"
+
+	c.ArgSpecs.GetByName("filesystem-id").Required = true
+
+	c.WaitFunc = serverWaitFunc
+
+	return c
+}
+
+//
+// Manage network resources
+//
 
 func serverAttachIPBuilder(c *core.Command) *core.Command {
 	c.APIVersion = "v2alpha1"
@@ -317,44 +418,23 @@ func serverDetachIPBuilder(c *core.Command) *core.Command {
 	return c
 }
 
-func serverAttachVolumeBuilder(c *core.Command) *core.Command {
+func serverAttachPrivateNetworkInterfaceBuilder(c *core.Command) *core.Command {
 	c.APIVersion = "v2alpha1"
 
-	c.ArgSpecs.GetByName("volume-type").Required = true
-	c.ArgSpecs.GetByName("volume-id").Required = true
+	c.ArgSpecs.GetByName("private-network-interface-id").Required = true
+	//c.ArgSpecs.GetByName("volume-id").Required = true
+
+	c.WaitFunc = serverWaitFunc
 
 	return c
 }
 
-func serverDetachVolumeBuilder(c *core.Command) *core.Command {
+func serverDetachPrivateNetworkInterfaceBuilder(c *core.Command) *core.Command {
 	c.APIVersion = "v2alpha1"
 
-	c.ArgSpecs.GetByName("server-id").Positional = true
-	c.ArgSpecs.GetPositionalArg().AutoCompleteFunc = autocompleteServerID
+	c.ArgSpecs.GetByName("private-network-interface-id").Required = true
 
-	// c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
-	//	return runner(ctx, argsI)
-	//}
-
-	return c
-}
-
-type ServerWithWarningsResponse struct {
-	*instance.Server
-	Warnings []string
-}
-
-func serverStartSpotBuilder(c *core.Command) *core.Command {
-	c.ArgSpecs.GetByName("server-id").Positional = true
-	c.WaitFunc = func(ctx context.Context, _, respI any) (any, error) {
-		return instance.NewAPI(core.ExtractClient(ctx)).
-			WaitForServer(&instance.WaitForServerRequest{
-				Zone:          respI.(*instance.Server).Zone,
-				ServerID:      respI.(*instance.Server).ID,
-				Timeout:       new(serverActionTimeout),
-				RetryInterval: core.DefaultRetryInterval,
-			})
-	}
+	c.WaitFunc = serverWaitFunc
 
 	return c
 }
