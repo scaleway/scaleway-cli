@@ -150,7 +150,5 @@ func GetCommands(ctx context.Context) *core.Commands {
 		)
 	}
 
-	markSensitiveArgs(commands)
-
 	return commands
 }
