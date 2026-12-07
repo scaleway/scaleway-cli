@@ -48,7 +48,7 @@ func testServerCommand(params string) string {
 		baseCommand += "ip=none "
 	}
 	if !strings.Contains(params, "image=") {
-		baseCommand += "image=ubuntu_jammy "
+		baseCommand += "image=" + testImageLabelLatest + " "
 	}
 	if !strings.Contains(params, "type=") {
 		baseCommand += "type=DEV1-S "
@@ -363,27 +363,18 @@ func generateRSASSHKey(metaKey string) func(beforeFunc *core.BeforeFuncCtx) erro
 func createNonEmptyLocalVolume(metaKey string, sizeInGB int) core.BeforeFunc {
 	return func(ctx *core.BeforeFuncCtx) error {
 		cmd := fmt.Sprintf(
-			"scw instance server create type=DEV1-S root-volume=local:%dGB stopped=true",
+			"scw instance server create server-type=DEV1-S root-volume=local:%dGB image=%s",
 			sizeInGB,
+			testImageLabelLatest,
 		)
 		server := ctx.ExecuteCmd(strings.Split(cmd, " "))
-		createServerResponse := server.(*instanceV1.ServerWithWarningsResponse)
+		createServerResponse := server.(*instanceV2.ServerWithWarningsResponse)
 		serverID := createServerResponse.Server.ID
-		volumeV1 := createServerResponse.Server.Volumes["0"]
+		volume := createServerResponse.Server.Volumes[0]
 
-		// Fetch volume from API v2
-		api := instanceSDKV2.NewVolumeAPI(ctx.Client)
-		volumeV2, err := api.GetVolume(&instanceSDKV2.VolumeAPIGetVolumeRequest{
-			Zone:     volumeV1.Zone,
-			VolumeID: volumeV1.ID,
-		}, scw.WithContext(ctx.T.Context()))
-		if err != nil {
-			return err
-		}
+		ctx.Meta[metaKey] = volume
 
-		ctx.Meta[metaKey] = volumeV2
-
-		cmd = "scw instance server detach-volume volume-id=" + volumeV2.ID + " server-id=" + serverID
+		cmd = "scw instance server detach-volume volume-id=" + volume.ID + " server-id=" + serverID
 		_ = ctx.ExecuteCmd(strings.Split(cmd, " "))
 
 		cmd = "scw instance server delete " + serverID
@@ -393,8 +384,16 @@ func createNonEmptyLocalVolume(metaKey string, sizeInGB int) core.BeforeFunc {
 	}
 }
 
+// createLocalVolume creates an empty local volume of the given size and registers it in the context Meta at metaKey.
+func createLocalVolume(metaKey string, sizeInGB int) core.BeforeFunc {
+	return core.ExecStoreBeforeCmd(metaKey, fmt.Sprintf(
+		"scw instance volume create volume-type=l_ssd size=%dGB",
+		sizeInGB,
+	))
+}
+
 // createSbsVolume creates a volume of the given size and registers it in the context Meta at "Volume".
-func createSbsVolume(sizeInGb int) core.BeforeFunc {
+func createBlockVolume(sizeInGb int) core.BeforeFunc {
 	return func(ctx *core.BeforeFuncCtx) error {
 		cmd := fmt.Sprintf(
 			"scw block volume create name=%s from-empty.size=%dGB perf-iops=5000 -w",

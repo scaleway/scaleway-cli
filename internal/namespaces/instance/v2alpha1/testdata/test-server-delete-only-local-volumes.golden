@@ -1,0 +1,10 @@
+🎲🎲🎲 EXIT CODE: 1 🎲🎲🎲
+🟥🟥🟥 STDERR️️ 🟥🟥🟥️
+Parsing field "delete_volume_ids": unsupported message type: "scaleway.std.StringsValue"
+🟥🟥🟥 JSON STDERR 🟥🟥🟥
+{
+  "message": "parsing field \"delete_volume_ids\": unsupported message type: \"scaleway.std.StringsValue\"",
+  "error": {
+    "message": "parsing field \"delete_volume_ids\": unsupported message type: \"scaleway.std.StringsValue\""
+  }
+}

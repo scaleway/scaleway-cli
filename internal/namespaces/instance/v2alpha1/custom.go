@@ -188,6 +188,12 @@ func GetCommands() *core.Commands {
 	cmds.MustFind("instance", "server", "detach-ip").Override(serverDetachIPBuilder)
 	cmds.MustFind("instance", "server", "attach-volume").Override(serverAttachVolumeBuilder)
 	cmds.MustFind("instance", "server", "detach-volume").Override(serverDetachVolumeBuilder)
+	cmds.MustFind("instance", "server", "attach-filesystem").Override(serverAttachFilesystemBuilder)
+	cmds.MustFind("instance", "server", "detach-filesystem").Override(serverDetachFilesystemBuilder)
+	cmds.MustFind("instance", "server", "attach-private-network-interface").
+		Override(serverAttachPrivateNetworkInterfaceBuilder)
+	cmds.MustFind("instance", "server", "detach-private-network-interface").
+		Override(serverDetachPrivateNetworkInterfaceBuilder)
 
 	cmds.MustFind("instance", "server", "start").Override(serverStartBuilder)
 	cmds.MustFind("instance", "server", "reboot").Override(serverRebootBuilder)

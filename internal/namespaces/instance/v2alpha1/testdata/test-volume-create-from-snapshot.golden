@@ -1,11 +1,11 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID              a4b01add-4246-45ae-98a3-c4ca93a73487
-Srn             srn://instance.scw.eu/zones/fr-par-1/volumes/a4b01add-4246-45ae-98a3-c4ca93a73487
+ID              d5862824-f205-467d-9481-97068b42a9b9
+Srn             srn://instance.scw.eu/zones/fr-par-1/volumes/d5862824-f205-467d-9481-97068b42a9b9
 ProjectID       fa1e3217-dc80-42ac-85c3-3f034b78b552
-Name            cli-vol-serene-nash
+Name            cli-vol-focused-cohen
 Size            25 GB
-BaseSnapshotID  04fc2b6b-bc0a-4110-90ff-bd5b4d229a6b
+BaseSnapshotID  f4066bac-0124-41eb-833c-53a918b9c0ec
 Status          available
 VolumeType      l_ssd
 CreatedAt       few seconds ago
@@ -13,13 +13,13 @@ UpdatedAt       few seconds ago
 Zone            fr-par-1
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "a4b01add-4246-45ae-98a3-c4ca93a73487",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/a4b01add-4246-45ae-98a3-c4ca93a73487",
+  "id": "d5862824-f205-467d-9481-97068b42a9b9",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/d5862824-f205-467d-9481-97068b42a9b9",
   "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
-  "name": "cli-vol-serene-nash",
+  "name": "cli-vol-focused-cohen",
   "tags": [],
   "size": 25000000000,
-  "base_snapshot_id": "04fc2b6b-bc0a-4110-90ff-bd5b4d229a6b",
+  "base_snapshot_id": "f4066bac-0124-41eb-833c-53a918b9c0ec",
   "status": "available",
   "volume_type": "l_ssd",
   "created_at": "1970-01-01T00:00:00.0Z",

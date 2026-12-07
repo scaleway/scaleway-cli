@@ -20,79 +20,38 @@ import (
 	"github.com/scaleway/scaleway-sdk-go/validation"
 )
 
-type customServer struct {
-	ID                 string                      `json:"id"`
-	Name               string                      `json:"name"`
-	ProjectID          string                      `json:"project_id"`
-	ServerType         string                      `json:"server_type"`        // fka commercial_type
-	PlacementGroupID   *string                     `json:"placement_group_id"` // fka placement_group
-	DedicatedPoolID    *string                     `json:"dedicated_pool_id"`
-	Status             instance.ServerStatus       `json:"status"` // fka state
-	StatusDetail       string                      `json:"status_detail"`
-	Architecture       instance.ServerArchitecture `json:"architecture"` // fka arch
-	CreatedAt          *time.Time                  `json:"created_at"`   // fka creation_date
-	UpdatedAt          *time.Time                  `json:"updated_at"`   // fka modification_date
-	RescueMode         bool                        `json:"rescue_mode"`
-	BootVolumeID       *string                     `json:"boot_volume_id"`
-	WindowsRdpPassword *instance.ServerRDPPassword `json:"windows_rdp_password"` // fka admin_password_encryption_ssh_key_id + admin_password_encrypted_value
-	Srn                string                      `json:"srn"`
-	Zone               scw.Zone                    `json:"zone"`
-
-	Image                    string                                    `json:"image"` // added for backwards compatibility
-	Volumes                  []*instance.ServerVolume                  `json:"volumes"`
-	PublicNetworkInterface   *instance.ServerPublicNetworkInterface    `json:"public_network_interface"`
-	PublicIPs                []*instance.ServerIP                      `json:"public_ips"`
-	PrivateNetworkInterfaces []*instance.ServerPrivateNetworkInterface `json:"private_network_interfaces"` // fka private_ip
-	Filesystems              []*instance.ServerFilesystem              `json:"filesystems"`
-	Tags                     []string                                  `json:"tags"`
-	RuntimeInfo              *instance.ServerRuntimeInfo               `json:"runtime_info"`
+type ServerWithWarningsResponse struct {
+	*instance.Server
+	Warnings []string
 }
 
-// TODO: remove this comment later
-// Dropped attributes (only in v1)
-// dynamic_ip_required  routed_ip_enabled  hostname  protected ipv6  boot_type  location  end_of_service
-// Moved attributes
-// mac_address and security_group --> public_network_interface
-
-func customServerFromInstanceServer(server *instance.Server) *customServer {
-	cs := &customServer{
-		ID:                 server.ID,
-		Name:               server.Name,
-		ProjectID:          server.ProjectID,
-		ServerType:         server.ServerType,
-		PlacementGroupID:   server.PlacementGroupID,
-		DedicatedPoolID:    server.DedicatedPoolID,
-		Status:             server.Status,
-		StatusDetail:       server.StatusDetail,
-		Architecture:       server.Architecture,
-		CreatedAt:          server.CreatedAt,
-		UpdatedAt:          server.UpdatedAt,
-		RescueMode:         server.RescueMode,
-		BootVolumeID:       server.BootVolumeID,
-		WindowsRdpPassword: server.WindowsRdpPassword,
-		Srn:                server.Srn,
-		Zone:               server.Zone,
-
-		Volumes:                  server.Volumes,
-		PublicNetworkInterface:   server.PublicNetworkInterface,
-		PrivateNetworkInterfaces: server.PrivateNetworkInterfaces,
-		RuntimeInfo:              server.RuntimeInfo,
+func autocompleteServerID(
+	ctx context.Context,
+	prefix string,
+	request any,
+) core.AutocompleteSuggestions {
+	req := request.(*instance.GetServerRequest)
+	api := instance.NewAPI(core.ExtractClient(ctx))
+	resp, err := api.ListServers(&instance.ListServersRequest{
+		Zone: req.Zone,
+	}, scw.WithAllPages())
+	if err != nil {
+		return nil
 	}
 
-	if server.PublicNetworkInterface != nil {
-		cs.PublicIPs = server.PublicNetworkInterface.IPs
+	suggestion := core.AutocompleteSuggestions{}
+	for _, s := range resp.Servers {
+		if strings.HasPrefix(s.ID, prefix) {
+			suggestion = append(suggestion, core.Suggestion{Value: s.ID, Description: s.Name})
+		}
 	}
 
-	if len(server.Filesystems) > 0 {
-		cs.Filesystems = server.Filesystems
-	}
-
-	if len(server.Tags) > 0 {
-		cs.Tags = server.Tags
-	}
-
-	return cs
+	return suggestion
 }
+
+//
+// Create/Update server
+//
 
 func buildCreateServerVolumesRequest(ctx context.Context, args *customCreateServerRequest,
 ) ([]*instance.CreateServerRequestServerVolume, []string, error) {
@@ -261,28 +220,82 @@ func getVolumeTypeFromVolumeIDAndZone(
 	return instance.CreateServerRequestServerVolumeVolumeType(volume.VolumeType)
 }
 
-func autocompleteServerID(
-	ctx context.Context,
-	prefix string,
-	request any,
-) core.AutocompleteSuggestions {
-	req := request.(*instance.GetServerRequest)
-	api := instance.NewAPI(core.ExtractClient(ctx))
-	resp, err := api.ListServers(&instance.ListServersRequest{
-		Zone: req.Zone,
-	}, scw.WithAllPages())
-	if err != nil {
-		return nil
+//
+// Get server
+//
+
+type customServer struct {
+	ID                 string                      `json:"id"`
+	Name               string                      `json:"name"`
+	ProjectID          string                      `json:"project_id"`
+	ServerType         string                      `json:"server_type"`        // fka commercial_type
+	PlacementGroupID   *string                     `json:"placement_group_id"` // fka placement_group
+	DedicatedPoolID    *string                     `json:"dedicated_pool_id"`
+	Status             instance.ServerStatus       `json:"status"` // fka state
+	StatusDetail       string                      `json:"status_detail"`
+	Architecture       instance.ServerArchitecture `json:"architecture"` // fka arch
+	CreatedAt          *time.Time                  `json:"created_at"`   // fka creation_date
+	UpdatedAt          *time.Time                  `json:"updated_at"`   // fka modification_date
+	RescueMode         bool                        `json:"rescue_mode"`
+	BootVolumeID       *string                     `json:"boot_volume_id"`
+	WindowsRdpPassword *instance.ServerRDPPassword `json:"windows_rdp_password"` // fka admin_password_encryption_ssh_key_id + admin_password_encrypted_value
+	Srn                string                      `json:"srn"`
+	Zone               scw.Zone                    `json:"zone"`
+
+	Image                    string                                    `json:"image"` // added for backwards compatibility
+	Volumes                  []*instance.ServerVolume                  `json:"volumes"`
+	PublicNetworkInterface   *instance.ServerPublicNetworkInterface    `json:"public_network_interface"`
+	PublicIPs                []*instance.ServerIP                      `json:"public_ips"`
+	PrivateNetworkInterfaces []*instance.ServerPrivateNetworkInterface `json:"private_network_interfaces"` // fka private_ip
+	Filesystems              []*instance.ServerFilesystem              `json:"filesystems"`
+	Tags                     []string                                  `json:"tags"`
+	RuntimeInfo              *instance.ServerRuntimeInfo               `json:"runtime_info"`
+}
+
+// TODO: remove this comment later
+// Dropped attributes (only in v1)
+// dynamic_ip_required  routed_ip_enabled  hostname  protected ipv6  boot_type  location  end_of_service
+// Moved attributes
+// mac_address and security_group --> public_network_interface
+
+func customServerFromInstanceServer(server *instance.Server) *customServer {
+	cs := &customServer{
+		ID:                 server.ID,
+		Name:               server.Name,
+		ProjectID:          server.ProjectID,
+		ServerType:         server.ServerType,
+		PlacementGroupID:   server.PlacementGroupID,
+		DedicatedPoolID:    server.DedicatedPoolID,
+		Status:             server.Status,
+		StatusDetail:       server.StatusDetail,
+		Architecture:       server.Architecture,
+		CreatedAt:          server.CreatedAt,
+		UpdatedAt:          server.UpdatedAt,
+		RescueMode:         server.RescueMode,
+		BootVolumeID:       server.BootVolumeID,
+		WindowsRdpPassword: server.WindowsRdpPassword,
+		Srn:                server.Srn,
+		Zone:               server.Zone,
+
+		Volumes:                  server.Volumes,
+		PublicNetworkInterface:   server.PublicNetworkInterface,
+		PrivateNetworkInterfaces: server.PrivateNetworkInterfaces,
+		RuntimeInfo:              server.RuntimeInfo,
 	}
 
-	suggestion := core.AutocompleteSuggestions{}
-	for _, s := range resp.Servers {
-		if strings.HasPrefix(s.ID, prefix) {
-			suggestion = append(suggestion, core.Suggestion{Value: s.ID, Description: s.Name})
-		}
+	if server.PublicNetworkInterface != nil {
+		cs.PublicIPs = server.PublicNetworkInterface.IPs
 	}
 
-	return suggestion
+	if len(server.Filesystems) > 0 {
+		cs.Filesystems = server.Filesystems
+	}
+
+	if len(server.Tags) > 0 {
+		cs.Tags = server.Tags
+	}
+
+	return cs
 }
 
 type customVolume struct {
@@ -510,7 +523,7 @@ func fetchServerTypeFromPCU(
 }
 
 //
-// Delete
+// Delete server
 //
 
 type withVolumes string
@@ -523,21 +536,21 @@ const (
 	withVolumesAll   = withVolumes("all")
 )
 
-func deleteBlockVolume(ctx context.Context, volumeID, serverID string, zone scw.Zone) error {
-	client := core.ExtractClient(ctx)
-	instanceAPI := instance.NewAPI(client)
-
-	_, err := instanceAPI.DetachServerVolume(&instance.DetachServerVolumeRequest{
-		Zone:     zone,
-		ServerID: serverID,
-		VolumeID: volumeID,
-	}, scw.WithContext(ctx))
-	if err != nil {
-		return err
-	}
-
-	return block.NewAPI(core.ExtractClient(ctx)).DeleteVolume(&block.DeleteVolumeRequest{
-		Zone:     zone,
-		VolumeID: volumeID,
-	}, scw.WithContext(ctx))
-}
+//func deleteBlockVolume(ctx context.Context, volumeID, serverID string, zone scw.Zone) error {
+//	client := core.ExtractClient(ctx)
+//	instanceAPI := instance.NewAPI(client)
+//
+//	_, err := instanceAPI.DetachServerVolume(&instance.DetachServerVolumeRequest{
+//		Zone:     zone,
+//		ServerID: serverID,
+//		VolumeID: volumeID,
+//	}, scw.WithContext(ctx))
+//	if err != nil {
+//		return err
+//	}
+//
+//	return block.NewAPI(core.ExtractClient(ctx)).DeleteVolume(&block.DeleteVolumeRequest{
+//		Zone:     zone,
+//		VolumeID: volumeID,
+//	}, scw.WithContext(ctx))
+//}

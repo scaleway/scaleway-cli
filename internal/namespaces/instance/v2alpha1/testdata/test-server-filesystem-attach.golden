@@ -1,0 +1,89 @@
+🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
+🟩🟩🟩 STDOUT️ 🟩🟩🟩️
+ID            2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0
+Srn           srn://instance.scw.eu/zones/fr-par-1/servers/2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0
+Name          cli-srv-tender-albattani
+ProjectID     fa1e3217-dc80-42ac-85c3-3f034b78b552
+ServerType    POP2-2C-8G
+Status        stopped
+Architecture  x86_64
+CreatedAt     few seconds ago
+UpdatedAt     few seconds ago
+RescueMode    false
+StatusDetail  -
+Zone          fr-par-1
+
+Volumes:
+ID                                    VOLUME TYPE
+0406412a-2f7e-4b9e-8576-727775d7c326  sbs
+
+Public Network Interface:
+Status                    available
+MacAddress                de:00:00:f2:5f:fc
+SecurityGroupID           da505169-540e-4c2b-b0da-c854139224e0
+IPs.0.ID                  d4b739e1-9222-4506-8ce5-64146809ed0a
+IPs.0.Dynamic             false
+IPs.0.Status              attached
+IPs.0.Default             true
+IPs.0.ProvisionedAddress  163.172.8.108/32
+DNS                       2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0.pub.instances.scw.cloud
+
+Server Filesystems:
+ID                                    STATUS
+8557f70f-31b1-4376-b872-6853df4f15b8  available
+
+Runtime Info:
+Spot            false
+PhysicalHostID  -
+🟩🟩🟩 JSON STDOUT 🟩🟩🟩
+{
+  "id": "2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0",
+  "name": "cli-srv-tender-albattani",
+  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+  "tags": [],
+  "server_type": "POP2-2C-8G",
+  "placement_group_id": null,
+  "dedicated_pool_id": null,
+  "status": "stopped",
+  "volumes": [
+    {
+      "id": "0406412a-2f7e-4b9e-8576-727775d7c326",
+      "volume_type": "sbs"
+    }
+  ],
+  "filesystems": [
+    {
+      "id": "8557f70f-31b1-4376-b872-6853df4f15b8",
+      "status": "available"
+    }
+  ],
+  "architecture": "x86_64",
+  "created_at": "1970-01-01T00:00:00.0Z",
+  "updated_at": "1970-01-01T00:00:00.0Z",
+  "private_network_interfaces": [],
+  "rescue_mode": false,
+  "boot_volume_id": null,
+  "status_detail": "",
+  "windows_rdp_password": null,
+  "public_network_interface": {
+    "status": "available",
+    "mac_address": "de:00:00:f2:5f:fc",
+    "security_group_id": "da505169-540e-4c2b-b0da-c854139224e0",
+    "ips": [
+      {
+        "id": "d4b739e1-9222-4506-8ce5-64146809ed0a",
+        "dynamic": false,
+        "status": "attached",
+        "default": true,
+        "provisioned_address": "163.172.8.108/32"
+      }
+    ],
+    "dns": "2cfe5513-7f1d-40f1-ac4f-98a70f3ce3e0.pub.instances.scw.cloud"
+  },
+  "zone": "fr-par-1",
+  "runtime_info": {
+    "spot": false,
+    "physical_host_id": ""
+  }
+}

@@ -1444,7 +1444,7 @@ scw instance security-group update-rule <security-group-rule-id ...> [arg=value 
 ## Instance management commands
 
 Instances are computing units providing resources to run your applications on.
-Scaleway offers various Instance types including **Virtual Instances** and **dedicated GPU Instances**.
+Scaleway offers various Instance types including **CPU Instances** and **GPU Instances**.
 **Note: Instances can be referenced as "servers" in API endpoints.**
 
 
@@ -1486,23 +1486,23 @@ Attach a filesystem volume to an Instance.
 **Usage:**
 
 ```shell
-scw instance server attach-filesystem [arg=value ...]
+scw instance server attach-filesystem <server-id ...> [arg=value ...]
 ```
 
 
 **Arguments:**
 
-| Name          | Description                                                             | Argument Specifications                                                                                                                                 |
-|---------------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| server-id     |                                                                         | Required                                                                                                                                                |
-| filesystem-id |                                                                         |                                                                                                                                                         |
-| zone          | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1` |
+| Name          | Description                                                             | Argument Specifications                                                                                                                                                         |
+|---------------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| server-id     | ID of the server to attach the filesystem to                            | Required                                                                                                                                                                        |
+| filesystem-id | ID of the filesystem to attach                                          |                                                                                                                                                                                 |
+| zone          | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
 
 
-### Attach an IP to a server
+### Attach an IP to an Instance
 
-
+Attach an IP to an Instance.
 
 **Usage:**
 
@@ -1513,49 +1513,57 @@ scw instance server attach-ip <server-id ...> [arg=value ...]
 
 **Arguments:**
 
-| Name      | Description                                                             | Argument Specifications                                                                                                                                 |
-|-----------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| server-id | ID of the server                                                        | Required                                                                                                                                                |
-| ip        | UUID of the IP to attach or its UUID                                    | Required                                                                                                                                                |
-| zone      | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1` |
-
-
-**Examples:**
-
-
-Attach an IP to a server
-```shell
-scw instance server attach-ip 11111111-1111-1111-1111-111111111111 ip=11111111-1111-1111-1111-111111111111
-```
-
-Attach an IP to a server
-```shell
-scw instance server attach-ip 11111111-1111-1111-1111-111111111111 ip=1.2.3.4
-```
+| Name         | Description                                                                            | Argument Specifications                                                                                                                                                         |
+|--------------|----------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| server-id    | ID of the server to attach the IP to                                                   | Required                                                                                                                                                                        |
+| ip-id        | ID of the IP to attach                                                                 |                                                                                                                                                                                 |
+| default      | Whether the IP should be the default IP                                                |                                                                                                                                                                                 |
+| move-allowed | When enabled, allows attaching the IP even if it is already attached to another server |                                                                                                                                                                                 |
+| zone         | Zone to target. If none is passed will use default zone from the config                | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
 
 
+### Attach a private network interface to an Instance
 
-### Attach a volume to an Instance
-
-Attach a volume to an Instance.
+Attach a private network interface to an Instance.
 
 **Usage:**
 
 ```shell
-scw instance server attach-volume [arg=value ...]
+scw instance server attach-private-network-interface <server-id ...> [arg=value ...]
 ```
 
 
 **Arguments:**
 
-| Name        | Description                                                             | Argument Specifications                                                                                                                                 |
-|-------------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| server-id   |                                                                         | Required                                                                                                                                                |
-| volume-id   |                                                                         |                                                                                                                                                         |
-| volume-type |                                                                         | One of: `unknown_volume_type`, `l_ssd`, `b_ssd`, `sbs_volume`                                                                                           |
-| boot        |                                                                         |                                                                                                                                                         |
-| zone        | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1` |
+| Name                         | Description                                                             | Argument Specifications                                                                                                                                                         |
+|------------------------------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| server-id                    | ID of the server to attach the private network interface to             | Required                                                                                                                                                                        |
+| private-network-interface-id | ID of the private network interface to attach                           | Required                                                                                                                                                                        |
+| zone                         | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
+
+
+
+### Attach a volume to an Instance
+
+Attach a l_ssd or SBS volume to an Instance.
+
+**Usage:**
+
+```shell
+scw instance server attach-volume <server-id ...> [arg=value ...]
+```
+
+
+**Arguments:**
+
+| Name        | Description                                                             | Argument Specifications                                                                                                                                                         |
+|-------------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| server-id   | ID of the server to attach the volume to                                | Required                                                                                                                                                                        |
+| volume-id   | ID of the volume to attach                                              | Required                                                                                                                                                                        |
+| volume-type | Type of the volume                                                      | Required<br />One of: `unknown_volume_type`, `l_ssd`, `sbs`, `scratch`                                                                                                          |
+| boot-volume | Whether the volume should be used as the boot volume                    |                                                                                                                                                                                 |
+| zone        | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
 
 
@@ -1639,9 +1647,9 @@ scw instance server console <server-id ...> [arg=value ...]
 
 
 
-### Create server
+### Create an Instance
 
-Create an instance server.
+Create a new Instance of a specified server_type.
 
 **Usage:**
 
@@ -1652,83 +1660,36 @@ scw instance server create [arg=value ...]
 
 **Arguments:**
 
-| Name                                 | Description                                                                                                                                                                                                 | Argument Specifications                                                                                                                                 |
-|--------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| image                                | Image ID or label of the server                                                                                                                                                                             | Required<br />Default: `ubuntu_jammy`                                                                                                                   |
-| type                                 | Server commercial type (help: https://www.scaleway.com/en/docs/compute/instances/reference-content/choosing-instance-type/)                                                                                 | Required                                                                                                                                                |
-| name                                 | Server name                                                                                                                                                                                                 | Default: `<generated>`                                                                                                                                  |
-| root-volume                          | Local root volume of the server                                                                                                                                                                             |                                                                                                                                                         |
-| additional-volumes.{index}           | Additional local and block volumes attached to your server                                                                                                                                                  |                                                                                                                                                         |
-| ip                                   | Either an IP, an IP ID, ('new', 'ipv4', 'ipv6' or 'both') to create new IPs, 'dynamic' to use a dynamic IP or 'none' for no public IP (new \| ipv4 \| ipv6 \| both \| dynamic \| none \| <id> \| <address>) | Default: `new`                                                                                                                                          |
-| dynamic-ip-required                  | Define if a dynamic IPv4 is required for the Instance. If server has no IPv4, a dynamic one will be allocated.                                                                                              | Default: `true`                                                                                                                                         |
-| tags.{index}                         | Server tags                                                                                                                                                                                                 |                                                                                                                                                         |
-| ipv6                                 | Enable IPv6, to be used with routed-ip-enabled=false                                                                                                                                                        |                                                                                                                                                         |
-| stopped                              | Do not start server after its creation                                                                                                                                                                      |                                                                                                                                                         |
-| security-group-id                    | The security group ID used for this server                                                                                                                                                                  |                                                                                                                                                         |
-| placement-group-id                   | The placement group ID in which the server has to be created                                                                                                                                                |                                                                                                                                                         |
-| cloud-init                           | The cloud-init script to use                                                                                                                                                                                |                                                                                                                                                         |
-| boot-type                            | The boot type to use, if empty the local boot will be used. Will be overwritten to bootscript if bootscript-id is set.                                                                                      | Default: `local`<br />One of: `local`, `bootscript`, `rescue`                                                                                           |
-| admin-password-encryption-ssh-key-id | ID of the IAM SSH Key used to encrypt generated admin password. Required when creating a windows server.                                                                                                    |                                                                                                                                                         |
-| project-id                           | Project ID to use. If none is passed the default project ID will be used                                                                                                                                    |                                                                                                                                                         |
-| zone                                 | Zone to target. If none is passed will use default zone from the config                                                                                                                                     | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1` |
-| organization-id                      | Organization ID to use. If none is passed the default organization ID will be used                                                                                                                          |                                                                                                                                                         |
-
-
-**Examples:**
-
-
-Create and start an instance on Ubuntu Focal
-```shell
-scw instance server create image=ubuntu_focal
-```
-
-Create a GP1-XS instance, give it a name and add tags
-```shell
-scw instance server create image=ubuntu_focal type=GP1-XS name=foo tags.0=prod tags.1=blue
-```
-
-Create an instance with 2 additional block volumes (50GB and 100GB)
-```shell
-scw instance server create image=ubuntu_focal additional-volumes.0=block:50GB additional-volumes.1=block:100GB
-```
-
-Create an instance with 2 local volumes (10GB and 10GB)
-```shell
-scw instance server create image=ubuntu_focal root-volume=local:10GB additional-volumes.0=local:10GB
-```
-
-Create an instance with a SBS root volume (100GB and 15000 iops)
-```shell
-scw instance server create image=ubuntu_focal root-volume=sbs:100GB:15000
-```
-
-Create an instance with volumes from snapshots
-```shell
-scw instance server create image=ubuntu_focal root-volume=local:<snapshot_id> additional-volumes.0=block:<snapshot_id>
-```
-
-Create and start an instance from a snapshot
-```shell
-scw instance server create image=none root-volume=local:<snapshot_id>
-```
-
-Create and start an instance using existing volume
-```shell
-scw instance server create image=ubuntu_focal additional-volumes.0=<volume_id>
-```
-
-Use an existing IP
-```shell
-ip=$(scw instance ip create | grep id | awk '{ print $2 }')
-scw instance server create image=ubuntu_focal ip=$ip
-```
+| Name                                                     | Description                                                                            | Argument Specifications                                                                                                                                                         |
+|----------------------------------------------------------|----------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| project-id                                               | Project ID to use. If none is passed the default project ID will be used               |                                                                                                                                                                                 |
+| name                                                     | Name of the server                                                                     | Default: `<generated>`                                                                                                                                                          |
+| tags.{index}                                             | Tags to associate with the server                                                      |                                                                                                                                                                                 |
+| server-type                                              | Type of the server                                                                     |                                                                                                                                                                                 |
+| placement-group-id                                       | ID of the placement group the server belongs to                                        |                                                                                                                                                                                 |
+| dedicated-pool-id                                        | ID of the Dedicated Pool this server belongs to                                        |                                                                                                                                                                                 |
+| root-volume                                              | Local root volume of the server                                                        |                                                                                                                                                                                 |
+| additional-volumes.{index}                               | Additional local and block volumes attached to your server                             |                                                                                                                                                                                 |
+| volumes.{index}.volume-type                              | Type of the volume                                                                     | One of: `unknown_volume_type`, `l_ssd`, `sbs`, `scratch`                                                                                                                        |
+| volumes.{index}.volume-id                                | ID of the volume to attach                                                             |                                                                                                                                                                                 |
+| volumes.{index}.new-volume.name                          | Name of the volume                                                                     |                                                                                                                                                                                 |
+| volumes.{index}.new-volume.tags.{index}                  | Tags to associate with the volume                                                      |                                                                                                                                                                                 |
+| volumes.{index}.new-volume.size                          | Size of the volume                                                                     |                                                                                                                                                                                 |
+| volumes.{index}.new-volume.base-snapshot-id              | ID of the base snapshot for the volume                                                 |                                                                                                                                                                                 |
+| volumes.{index}.new-volume.image-label                   | Label of the image to use for the volume                                               |                                                                                                                                                                                 |
+| volumes.{index}.new-volume.perf-iops                     | Performance IOPS for the volume                                                        |                                                                                                                                                                                 |
+| windows-rdp-ssh-key-id                                   | IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use |                                                                                                                                                                                 |
+| security-group-id                                        | ID of the security group for the interface                                             |                                                                                                                                                                                 |
+| public-network-interface.ips.{index}.ipam-ip-id          | ID of the IPAM IP to attach                                                            |                                                                                                                                                                                 |
+| public-network-interface.ips.{index}.new-ip.type         | Type of IP to book                                                                     | One of: `unknown_ip_type`, `zonal_ipv4`, `zonal_ipv6`                                                                                                                           |
+| public-network-interface.ips.{index}.new-ip.tags.{index} | Tags to associate with the IP                                                          |                                                                                                                                                                                 |
+| zone                                                     | Zone to target. If none is passed will use default zone from the config                | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
 
 
+### Delete an Instance
 
-### Delete server
-
-Delete a server with the given ID.
+Delete a specified Instance.
 
 **Usage:**
 
@@ -1739,24 +1700,28 @@ scw instance server delete <server-id ...> [arg=value ...]
 
 **Arguments:**
 
-| Name           | Description                                                             | Argument Specifications                                                                                                                                 |
-|----------------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| server-id      |                                                                         | Required                                                                                                                                                |
-| with-volumes   | Delete the volumes attached to the server                               | Default: `all`<br />One of: `none`, `local`, `block`, `root`, `all`                                                                                     |
-| with-ip        | Delete the IP attached to the server                                    |                                                                                                                                                         |
-| force-shutdown | Force shutdown of the instance server before deleting it                |                                                                                                                                                         |
-| zone           | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1` |
+| Name                           | Description                                                                                         | Argument Specifications                                                                                                                                                         |
+|--------------------------------|-----------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| server-id                      | ID of the server to delete                                                                          | Required                                                                                                                                                                        |
+| delete-all-ips                 | Whether to delete all IPs attached to the server                                                    | Default: `false`                                                                                                                                                                |
+| delete-ip-ids.{index}          | List of IP IDs to delete                                                                            |                                                                                                                                                                                 |
+| with-volumes                   | Delete the volumes attached to the server                                                           | One of: `none`, `local`, `block`, `root`, `all`                                                                                                                                 |
+| delete-all-volumes             | Whether to delete all volumes attached to the server. Deletion of SBS volumes is not supported yet. |                                                                                                                                                                                 |
+| delete-volume-ids.{index}      | List of volume IDs to delete. Deletion of SBS volumes is not supported yet.                         |                                                                                                                                                                                 |
+| keep-all-private-nics          | Whether to keep all private network interfaces                                                      |                                                                                                                                                                                 |
+| delete-private-nic-ids.{index} | List of private network interface IDs to delete                                                     |                                                                                                                                                                                 |
+| zone                           | Zone to target. If none is passed will use default zone from the config                             | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
 
 **Examples:**
 
 
-Delete a server in the default zone with a given id
+Delete a server and all its volumes in the default zone with a given id
 ```shell
 scw instance server delete 11111111-1111-1111-1111-111111111111
 ```
 
-Delete a server in fr-par-1 zone with a given id
+Delete a server and all its volumes in fr-par-1 zone with a given id
 ```shell
 scw instance server delete 11111111-1111-1111-1111-111111111111 zone=fr-par-1
 ```
@@ -1771,23 +1736,23 @@ Detach a filesystem volume from an Instance.
 **Usage:**
 
 ```shell
-scw instance server detach-filesystem [arg=value ...]
+scw instance server detach-filesystem <server-id ...> [arg=value ...]
 ```
 
 
 **Arguments:**
 
-| Name          | Description                                                             | Argument Specifications                                                                                                                                 |
-|---------------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| server-id     |                                                                         | Required                                                                                                                                                |
-| filesystem-id |                                                                         |                                                                                                                                                         |
-| zone          | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1` |
+| Name          | Description                                                             | Argument Specifications                                                                                                                                                         |
+|---------------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| server-id     | ID of the server to detach the filesystem from                          | Required                                                                                                                                                                        |
+| filesystem-id | ID of the filesystem to detach                                          |                                                                                                                                                                                 |
+| zone          | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
 
 
-### Detach an IP from a server
+### Detach an IP from an Instance
 
-
+Detach an IP from an Instance.
 
 **Usage:**
 
@@ -1798,20 +1763,32 @@ scw instance server detach-ip <server-id ...> [arg=value ...]
 
 **Arguments:**
 
-| Name      | Description                                                             | Argument Specifications                                                                                                                                 |
-|-----------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| server-id | UUID of the server.                                                     | Required                                                                                                                                                |
-| zone      | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1` |
+| Name      | Description                                                             | Argument Specifications                                                                                                                                                         |
+|-----------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| server-id | ID of the server to detach the IP from                                  | Required                                                                                                                                                                        |
+| ip-id     | ID of the IP to detach                                                  |                                                                                                                                                                                 |
+| zone      | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
 
-**Examples:**
 
+### Detach a private network interface from an Instance
 
-Detach IP from a given server
+Detach a private network interface from an Instance.
+
+**Usage:**
+
 ```shell
-scw instance server detach-ip 11111111-1111-1111-1111-111111111111
+scw instance server detach-private-network-interface <server-id ...> [arg=value ...]
 ```
 
+
+**Arguments:**
+
+| Name                         | Description                                                             | Argument Specifications                                                                                                                                                         |
+|------------------------------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| server-id                    | ID of the server to detach the private network interface from           | Required                                                                                                                                                                        |
+| private-network-interface-id | ID of the private network interface to detach                           | Required                                                                                                                                                                        |
+| zone                         | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
 
 
@@ -1822,17 +1799,17 @@ Detach a volume from an Instance.
 **Usage:**
 
 ```shell
-scw instance server detach-volume [arg=value ...]
+scw instance server detach-volume <server-id ...> [arg=value ...]
 ```
 
 
 **Arguments:**
 
-| Name      | Description                                                             | Argument Specifications                                                                                                                                 |
-|-----------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| server-id |                                                                         | Required                                                                                                                                                |
-| volume-id |                                                                         |                                                                                                                                                         |
-| zone      | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1` |
+| Name      | Description                                                             | Argument Specifications                                                                                                                                                         |
+|-----------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| server-id | ID of the server to detach the volume from                              | Required                                                                                                                                                                        |
+| volume-id | ID of the volume to detach                                              | Required                                                                                                                                                                        |
+| zone      | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
 
 
@@ -1882,16 +1859,16 @@ scw instance server get <server-id ...> [arg=value ...]
 
 **Arguments:**
 
-| Name      | Description                                                             | Argument Specifications                                                                                                                                 |
-|-----------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| server-id | UUID of the Instance you want to get                                    | Required                                                                                                                                                |
-| zone      | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1` |
+| Name      | Description                                                             | Argument Specifications                                                                                                                                                         |
+|-----------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| server-id | ID of the server to retrieve                                            | Required                                                                                                                                                                        |
+| zone      | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
 
 **Examples:**
 
 
-Get the Instance with its specified ID
+Get a specified Instance
 ```shell
 scw instance server get 94ededdf-358d-4019-9886-d754f8a2e78d
 ```
@@ -1954,7 +1931,7 @@ scw instance server get-rdp-password <server-id ...> [arg=value ...]
 
 ### List all Instances
 
-List all Instances in a specified Availability Zone, e.g. `fr-par-1`.
+List all Instances.
 
 **Usage:**
 
@@ -1965,44 +1942,38 @@ scw instance server list [arg=value ...]
 
 **Arguments:**
 
-| Name                    | Description                                                                                     | Argument Specifications                                                                                                                                        |
-|-------------------------|-------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| project-id              | List only Instances of this Project ID                                                          |                                                                                                                                                                |
-| name                    | Filter Instances by name (eg. "server1" will return "server100" and "server1" but not "foo")    |                                                                                                                                                                |
-| ~~private-ip~~          | List Instances by private_ip                                                                    | Deprecated                                                                                                                                                     |
-| without-ip              | List Instances that are not attached to a public IP                                             |                                                                                                                                                                |
-| with-ip                 | List Instances by IP (both private_ip and public_ip are supported)                              |                                                                                                                                                                |
-| commercial-type         | List Instances of this commercial type                                                          |                                                                                                                                                                |
-| state                   | List Instances in this state                                                                    | One of: `running`, `stopped`, `stopped in place`, `starting`, `stopping`, `locked`                                                                             |
-| tags                    | List Instances with these exact tags (to filter with several tags, use commas to separate them) |                                                                                                                                                                |
-| private-network         | List Instances in this Private Network                                                          |                                                                                                                                                                |
-| order                   | Define the order of the returned servers                                                        | One of: `creation_date_desc`, `creation_date_asc`, `modification_date_desc`, `modification_date_asc`                                                           |
-| private-networks        | List Instances from the given Private Networks (use commas to separate them)                    |                                                                                                                                                                |
-| private-nic-mac-address | List Instances associated with the given private NIC MAC address                                |                                                                                                                                                                |
-| servers                 | List Instances from these server ids (use commas to separate them)                              |                                                                                                                                                                |
-| organization-id         | List only Instances of this Organization ID                                                     |                                                                                                                                                                |
-| zone                    | Zone to target. If none is passed will use default zone from the config                         | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `all` |
+| Name                        | Description                                                              | Argument Specifications                                                                                                                                                         |
+|-----------------------------|--------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| page-token                  | Token for pagination                                                     |                                                                                                                                                                                 |
+| page-size                   | Number of servers to return per page                                     |                                                                                                                                                                                 |
+| order-by                    | Order of the returned servers                                            | One of: `created_at_desc`, `created_at_asc`, `updated_at_desc`, `updated_at_asc`                                                                                                |
+| project-id                  | Project ID to use. If none is passed the default project ID will be used |                                                                                                                                                                                 |
+| server-ids.{index}          | List of server IDs to filter                                             |                                                                                                                                                                                 |
+| name                        | Name to filter servers                                                   |                                                                                                                                                                                 |
+| server-type                 | Server type to filter                                                    |                                                                                                                                                                                 |
+| tags.{index}                | Tags to filter servers                                                   |                                                                                                                                                                                 |
+| security-group-ids.{index}  | Security group IDs to filter servers                                     |                                                                                                                                                                                 |
+| placement-group-ids.{index} | Placement group IDs to filter servers                                    |                                                                                                                                                                                 |
+| dedicated-pool-ids.{index}  | Filter servers associated with these Dedicated Pools                     |                                                                                                                                                                                 |
+| private-network-ids.{index} | Private Network IDs to filter servers                                    |                                                                                                                                                                                 |
+| mac-addresses.{index}       | MAC addresses to filter servers                                          |                                                                                                                                                                                 |
+| zone                        | Zone to target. If none is passed will use default zone from the config  | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
 
 **Examples:**
 
 
-List all Instances on your default zone
+List all Instances in your default zone
 ```shell
 scw instance server list
 ```
 
-List Instances of this commercial type
+List Instances of this server_type
 ```shell
-scw instance server list commercial-type=DEV1-S
+scw instance server list server-type=DEV1-S
 ```
 
-List Instances that are not attached to a public IP
-```shell
-scw instance server list without-ip=true
-```
-
-List Instances that match the specified name ('server1' will return 'server100' and 'server1' but not 'foo')
+List Instances with the specified name
 ```shell
 scw instance server list name=server1
 ```
@@ -2097,6 +2068,27 @@ Reboot a server in fr-par-1 zone with a given id
 scw instance server reboot 11111111-1111-1111-1111-111111111111 zone=fr-par-1
 ```
 
+
+
+
+### Set default IP for an Instance
+
+Set the default IP for an Instance.
+
+**Usage:**
+
+```shell
+scw instance server set-default-ip <server-id ...> [arg=value ...]
+```
+
+
+**Arguments:**
+
+| Name      | Description                                                             | Argument Specifications                                                                                                                                                         |
+|-----------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| server-id | ID of the server to set the default IP for                              | Required                                                                                                                                                                        |
+| ip-id     | ID of the IP to set as default                                          |                                                                                                                                                                                 |
+| zone      | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
 
 
@@ -2334,7 +2326,7 @@ scw instance server terminate 11111111-1111-1111-1111-111111111111 with-ip=true
 
 ### Update an Instance
 
-Update the Instance information, such as name, boot mode, or tags.
+Update the properties of a specified Instance information, such as name, rescue_mode, or tags.
 
 **Usage:**
 
@@ -2345,30 +2337,20 @@ scw instance server update <server-id ...> [arg=value ...]
 
 **Arguments:**
 
-| Name                                 | Description                                                                                                                    | Argument Specifications                                                                                                                                 |
-|--------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| server-id                            | UUID of the Instance                                                                                                           | Required                                                                                                                                                |
-| name                                 | Name of the Instance                                                                                                           |                                                                                                                                                         |
-| ip                                   | IP that should be attached to the server (use ip=none to detach)                                                               |                                                                                                                                                         |
-| cloud-init                           | The cloud-init script to use                                                                                                   |                                                                                                                                                         |
-| boot-type                            |                                                                                                                                | One of: `local`, `bootscript`, `rescue`                                                                                                                 |
-| tags.{index}                         | Tags of the Instance                                                                                                           |                                                                                                                                                         |
-| volumes.{key}.boot                   | Force the Instance to boot on this volume                                                                                      | Default: `false`                                                                                                                                        |
-| volumes.{key}.base-snapshot          | ID of the snapshot on which this volume will be based                                                                          |                                                                                                                                                         |
-| volumes.{key}.project                | Project ID of the volume                                                                                                       |                                                                                                                                                         |
-| volumes.{key}.organization           | Organization ID of the volume                                                                                                  |                                                                                                                                                         |
-| dynamic-ip-required                  |                                                                                                                                |                                                                                                                                                         |
-| ~~routed-ip-enabled~~                | True to configure the instance so it uses the new routed IP mode (once this is set to True you cannot set it back to False)    | Deprecated                                                                                                                                              |
-| public-ips.{index}                   | A list of reserved IP IDs to attach to the Instance                                                                            |                                                                                                                                                         |
-| ~~enable-ipv6~~                      |                                                                                                                                | Deprecated                                                                                                                                              |
-| protected                            | True to activate server protection option                                                                                      |                                                                                                                                                         |
-| security-group-id                    |                                                                                                                                |                                                                                                                                                         |
-| volume-ids.{index}                   | Will update ALL volume IDs at once, including the root volume of the server (use volume-ids=none to detach all volumes)        |                                                                                                                                                         |
-| placement-group-id                   | Placement group ID if Instance must be part of a placement group                                                               |                                                                                                                                                         |
-| private-nics.{index}                 | Instance private NICs                                                                                                          |                                                                                                                                                         |
-| commercial-type                      | Set the commercial_type for this Instance.                                                                                     |                                                                                                                                                         |
-| admin-password-encryption-ssh-key-id | UUID of the SSH RSA key that will be used to encrypt the initial admin password for OS requiring it. Mandatory for Windows OS. |                                                                                                                                                         |
-| zone                                 | Zone to target. If none is passed will use default zone from the config                                                        | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1` |
+| Name                                       | Description                                                                                | Argument Specifications                                                                                                                                                         |
+|--------------------------------------------|--------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| server-id                                  | ID of the server to update                                                                 | Required                                                                                                                                                                        |
+| name                                       | New name for the server                                                                    |                                                                                                                                                                                 |
+| tags.{index}                               | New tags for the server                                                                    |                                                                                                                                                                                 |
+| server-type                                | New server type                                                                            |                                                                                                                                                                                 |
+| placement-group-id                         | New placement group ID                                                                     |                                                                                                                                                                                 |
+| dedicated-pool-id                          | New Dedicated Pool ID                                                                      |                                                                                                                                                                                 |
+| rescue-mode                                | New rescue mode setting                                                                    |                                                                                                                                                                                 |
+| boot-volume-id                             | New boot volume ID                                                                         |                                                                                                                                                                                 |
+| windows-rdp-ssh-key-id                     | New IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use |                                                                                                                                                                                 |
+| protected                                  | Protection status of the server                                                            |                                                                                                                                                                                 |
+| public-network-interface.security-group-id | ID of the security group for the interface                                                 |                                                                                                                                                                                 |
+| zone                                       | Zone to target. If none is passed will use default zone from the config                    | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `fr-par-3`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `it-mil-1`, `it-mil-2`, `it-mil-3` |
 
 
 **Examples:**
@@ -2381,27 +2363,12 @@ scw instance server update 11111111-1111-1111-1111-111111111111 name=foobar
 
 Switch a specified Instance to rescue mode (reboot is required to access rescue mode)
 ```shell
-scw instance server update 11111111-1111-1111-1111-111111111111 boot-type=rescue
+scw instance server update 11111111-1111-1111-1111-111111111111 rescue-mode=true
 ```
 
 Overwrite tags of a specified Instance
 ```shell
 scw instance server update 11111111-1111-1111-1111-111111111111 tags.0=foo tags.1=bar
-```
-
-Apply the specified security group to a specified server
-```shell
-scw instance server server update 11111111-1111-1111-1111-111111111111 security-group-id=11111111-1111-1111-1111-111111111111
-```
-
-Put a specified Instance in the specified placement group. Instance must be off
-```shell
-scw instance server server update 11111111-1111-1111-1111-111111111111 placement-group-id=11111111-1111-1111-1111-111111111111
-```
-
-Boot an Instance from a specific volume
-```shell
-scw instance server update 11111111-1111-1111-1111-111111111111 volumes.0.id=11111111-1111-1111-1111-111111111111 volumes.0.boot=true
 ```
 
 

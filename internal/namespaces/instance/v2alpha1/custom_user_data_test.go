@@ -5,7 +5,8 @@ import (
 	"testing"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
-	instanceCLIV1 "github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v1"
+	"github.com/scaleway/scaleway-cli/v2/internal/config"
+	instanceCLIV2 "github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v2alpha1"
 	"github.com/scaleway/scaleway-cli/v2/internal/testhelpers"
 	instanceSDKV2 "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
@@ -74,9 +75,12 @@ func Test_UserData_SetUploadFile(t *testing.T) {
 	}
 
 	t.Run("on random key", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		Commands: instanceV1AndV2Commands(),
 		BeforeFunc: core.BeforeFuncCombine(
-			core.ExecStoreBeforeCmd("Server", testServerCommand("stopped=true")),
+			core.ExecStoreBeforeCmd("Server", testServerCommandV2("")),
 			func(ctx *core.BeforeFuncCtx) error {
 				ctx.Meta["filePath"] = file.Name()
 
@@ -98,7 +102,7 @@ func Test_UserData_SetUploadFile(t *testing.T) {
 			func(_ *core.AfterFuncCtx) error {
 				return deleteTmpFile(file)
 			},
-			deleteServerV1("Server"),
+			deleteServerV2("Server"),
 		),
 	}))
 }
@@ -124,9 +128,12 @@ users:
 	}
 
 	t.Run("from file", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		Commands: instanceV1AndV2Commands(),
 		BeforeFunc: core.BeforeFuncCombine(
-			core.ExecStoreBeforeCmd("Server", testServerCommand("stopped=true")),
+			core.ExecStoreBeforeCmd("Server", testServerCommandV2("")),
 			func(ctx *core.BeforeFuncCtx) error {
 				ctx.Meta["filePath"] = file.Name()
 
@@ -148,7 +155,7 @@ users:
 			func(_ *core.AfterFuncCtx) error {
 				return deleteTmpFile(file)
 			},
-			deleteServerV1("Server"),
+			deleteServerV2("Server"),
 		),
 	}))
 }
@@ -158,7 +165,7 @@ func assertUserDataContentAtKey(t *testing.T,
 	key, expected string,
 ) error {
 	t.Helper()
-	server := testhelpers.MapValue[*instanceCLIV1.ServerWithWarningsResponse](
+	server := testhelpers.MapValue[*instanceCLIV2.ServerWithWarningsResponse](
 		t,
 		ctx.Meta,
 		"Server",
