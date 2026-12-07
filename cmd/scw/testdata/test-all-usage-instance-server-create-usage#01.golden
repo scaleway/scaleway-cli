@@ -1,0 +1,44 @@
+🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
+🟩🟩🟩 STDOUT️ 🟩🟩🟩️
+Create a new Instance of a specified server_type.
+
+USAGE:
+  scw instance server create [arg=value ...]
+
+ARGS:
+  [project-id]                                                 Project ID to use. If none is passed the default project ID will be used
+  [name=<generated>]                                           Name of the server
+  [tags.{index}]                                               Tags to associate with the server
+  [server-type]                                                Type of the server
+  [placement-group-id]                                         ID of the placement group the server belongs to
+  [dedicated-pool-id]                                          ID of the Dedicated Pool this server belongs to
+  [root-volume]                                                Local root volume of the server
+  [additional-volumes.{index}]                                 Additional local and block volumes attached to your server
+  [volumes.{index}.volume-type]                                Type of the volume (unknown_volume_type | l_ssd | sbs | scratch)
+  [volumes.{index}.volume-id]                                  ID of the volume to attach
+  [volumes.{index}.new-volume.name]                            Name of the volume
+  [volumes.{index}.new-volume.tags.{index}]                    Tags to associate with the volume
+  [volumes.{index}.new-volume.size]                            Size of the volume
+  [volumes.{index}.new-volume.base-snapshot-id]                ID of the base snapshot for the volume
+  [volumes.{index}.new-volume.image-label]                     Label of the image to use for the volume
+  [volumes.{index}.new-volume.perf-iops]                       Performance IOPS for the volume
+  [windows-rdp-ssh-key-id]                                     IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use
+  [security-group-id]                                          ID of the security group for the interface
+  [public-network-interface.ips.{index}.ipam-ip-id]            ID of the IPAM IP to attach
+  [public-network-interface.ips.{index}.new-ip.type]           Type of IP to book (unknown_ip_type | zonal_ipv4 | zonal_ipv6)
+  [public-network-interface.ips.{index}.new-ip.tags.{index}]   Tags to associate with the IP
+  [zone=fr-par-1]                                              Zone to target. If none is passed will use default zone from the config (fr-par-1 | fr-par-2 | fr-par-3 | nl-ams-1 | nl-ams-2 | nl-ams-3 | pl-waw-1 | pl-waw-2 | pl-waw-3 | it-mil-1 | it-mil-2 | it-mil-3)
+
+FLAGS:
+  -h, --help[=true|false]                help for create
+      --list-sub-commands[=true|false]   List all subcommands
+  -w, --wait[=true|false]                wait until the server is ready
+
+GLOBAL FLAGS:
+  -B, --beta[=true|false]         Enable beta mode
+  -c, --config string             The path to the config file
+  -D, --debug[=true|false]        Enable debug mode
+  -H, --no-headers[=true|false]   Skip headers in human output
+  -o, --output string             Output format: json or human, see 'scw help output' for more info (default "human")
+  -p, --profile string            The config profile to use
+      --web[=true|false]          open console page for the current resource

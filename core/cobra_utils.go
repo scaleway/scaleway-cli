@@ -12,11 +12,14 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// cobraRun returns a cobraRun command that wrap a CommandRunner function.
-func cobraRun(cmd *Command) func(*cobra.Command, []string) error {
+// cobraRunVariants returns a cobraRun command that runs the active variant among
+// variants, selected at execution time (SCW_ENABLE_INSTANCE_V2 toggles v1/v2 instance commands).
+func cobraRunVariants(variants []*Command) func(*cobra.Command, []string) error {
 	return func(cobraCmd *cobra.Command, rawArgsStr []string) error {
 		// Get context from cobra command, which should have been set during bootstrap
 		ctx := cobraCmd.Context()
+
+		cmd := selectCommandVariant(ctx, variants)
 
 		rawArgs := args.RawArgs(rawArgsStr)
 
@@ -146,6 +149,31 @@ func cobraRun(cmd *Command) func(*cobra.Command, []string) error {
 
 		return nil
 	}
+}
+
+// selectCommandVariant picks which registered variant of a command path actually runs.
+// When there is a single variant it always wins; otherwise the variant whose API version
+// matches SCW_ENABLE_INSTANCE_V2 is used (v2 enabled -> v2alpha1, else v1), falling back
+// to the first registered variant.
+func selectCommandVariant(ctx context.Context, variants []*Command) *Command {
+	if len(variants) == 0 {
+		return nil
+	}
+	if len(variants) == 1 {
+		return variants[0]
+	}
+
+	v2Enabled := ExtractInstanceV2Enabled(ctx)
+	for _, c := range variants {
+		version := c.GetAPIVersion()
+		if v2Enabled && strings.HasPrefix(version, "v2") {
+			return c
+		} else if !v2Enabled && (version == "" || version == "v1") {
+			return c
+		}
+	}
+
+	return variants[0]
 }
 
 func run(

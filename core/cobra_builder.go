@@ -24,6 +24,11 @@ func init() {
 type cobraBuilder struct {
 	commands *Commands
 	meta     *Meta
+
+	// verbVariants collects every registered variant per verb key, so that
+	// duplicate paths (e.g. instance server create in API v1 and v2alpha1)
+	// can be dispatched at execution time instead of silently dropping one.
+	verbVariants map[string][]*Command
 }
 
 // build creates the cobra root command.
@@ -38,6 +43,7 @@ func (b *cobraBuilder) build() *cobra.Command {
 
 	index := make(map[string]*cobra.Command, len(commands))
 	commandsIndex := make(map[string]*Command, len(commands))
+	verbVariants := make(map[string][]*Command, len(commands))
 
 	rootCmd := &cobra.Command{
 		Use: b.meta.BinaryName,
@@ -48,6 +54,8 @@ func (b *cobraBuilder) build() *cobra.Command {
 		// Do not display usage on error.
 		SilenceUsage: true,
 	}
+
+	b.verbVariants = verbVariants
 
 	// Disable autocomplete commands from Cobra we should study whether or not we could use instead of our own logic
 	rootCmd.CompletionOptions.DisableDefaultCmd = true
@@ -101,6 +109,8 @@ func (b *cobraBuilder) build() *cobra.Command {
 			[]string{cmd.Namespace, cmd.Resource, cmd.Verb},
 			indexCommandSeparator,
 		)
+		// Collect every variant so the active one can be chosen at execution time.
+		verbVariants[verbKey] = append(verbVariants[verbKey], cmd)
 		if _, verbExist := index[verbKey]; !verbExist {
 			cobraCmd := &cobra.Command{Use: cmd.Verb}
 			index[verbKey] = cobraCmd
@@ -157,6 +167,21 @@ func (b *cobraBuilder) hydrateCobra(
 	cmd *Command,
 	groups map[string]*cobra.Group,
 ) {
+	// If the path has several registered variants (e.g. instance server create in v1
+	// and v2alpha1), the representative used for help/metadata reflects the active API
+	// version; the cobra Run still re-selects the variant at execution time.
+	variants := []*Command{cmd}
+	if cmd != nil && cmd.Verb != "" {
+		verbKey := strings.Join(
+			[]string{cmd.Namespace, cmd.Resource, cmd.Verb},
+			indexCommandSeparator,
+		)
+		if v := b.verbVariants[verbKey]; len(v) > 0 {
+			variants = v
+			cmd = selectCommandVariant(InjectMeta(context.Background(), b.meta), v)
+		}
+	}
+
 	cobraCmd.Short = cmd.Short
 	cobraCmd.Long = cmd.Long
 	cobraCmd.Hidden = cmd.Hidden
@@ -195,7 +220,7 @@ func (b *cobraBuilder) hydrateCobra(
 	}))
 
 	if cmd.Run != nil {
-		cobraCmd.RunE = cobraRun(cmd)
+		cobraCmd.RunE = cobraRunVariants(variants)
 	} else {
 		// If command is not runnable we create a default run function that
 		// will print usage of the parent command and exit with code 1
