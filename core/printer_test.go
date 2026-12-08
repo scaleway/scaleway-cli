@@ -228,7 +228,12 @@ func Test_TemplatePrinter(t *testing.T) {
 			core.TestCheckExitCode(1),
 			core.TestCheckStdout("prefix"),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
-				assert.Equal(t, 1, strings.Count(string(ctx.Stderr), "can't evaluate field Unknown"))
+				t.Helper()
+				assert.Equal(
+					t,
+					1,
+					strings.Count(string(ctx.Stderr), "can't evaluate field Unknown"),
+				)
 			},
 		),
 	}))
@@ -260,7 +265,12 @@ func Test_TemplatePrinter(t *testing.T) {
 			core.TestCheckExitCode(1),
 			core.TestCheckStdout("prefix"),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
-				assert.Equal(t, "Templating error\n\nHint:\nAcceptable values are:\n  - ID\n  - Name\n", string(ctx.Stderr))
+				t.Helper()
+				assert.Equal(
+					t,
+					"Templating error\n\nHint:\nAcceptable values are:\n  - ID\n  - Name\n",
+					string(ctx.Stderr),
+				)
 			},
 		),
 	}))

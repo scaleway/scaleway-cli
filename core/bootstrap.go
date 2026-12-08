@@ -314,7 +314,8 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 
 	if meta.command != nil {
 		printErr := printer.Print(meta.result, meta.command.getHumanMarshalerOpt())
-		if _, ok := printErr.(template.ExecError); ok {
+		var execErr template.ExecError
+		if errors.As(printErr, &execErr) {
 			return 1, nil, printErr
 		}
 		if printErr != nil {

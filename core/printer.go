@@ -190,7 +190,8 @@ func (p *Printer) Print(data any, opt *human.MarshalOpt) error {
 		err = p.printYAML(data)
 	case PrinterTypeTemplate:
 		err = p.printTemplate(data)
-		if _, ok := err.(template.ExecError); ok {
+		var execErr template.ExecError
+		if errors.As(err, &execErr) {
 			return err // printTemplate already reported the execution failure.
 		}
 	default:
@@ -390,7 +391,8 @@ func (p *Printer) printTemplate(data any) error {
 						"\n  - ",
 					),
 				}, nil)
-				if _, ok := err.(template.ExecError); ok {
+				var execErr template.ExecError
+				if errors.As(err, &execErr) {
 					return err
 				}
 
@@ -404,7 +406,8 @@ func (p *Printer) printTemplate(data any) error {
 	default:
 		err := p.template.Execute(writer, data)
 		if err != nil {
-			if _, ok := err.(template.ExecError); ok {
+			var execErr template.ExecError
+			if errors.As(err, &execErr) {
 				_, _ = fmt.Fprintln(p.stderr, err)
 			}
 
