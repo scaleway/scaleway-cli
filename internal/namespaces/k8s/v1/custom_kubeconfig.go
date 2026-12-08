@@ -28,13 +28,26 @@ func k8sKubeconfigCommand() *core.Command {
 type authMethods string
 
 func kubeconfigEndpointEnums() []string {
-	sdkEffects := k8s.GetClusterKubeConfigRequestEndpoint("").Values()
-	enums := make([]string, len(sdkEffects))
-	for i, v := range sdkEffects {
-		enums[i] = v.String()
+	values := k8s.GetClusterKubeConfigRequestEndpoint("").Values()
+	enums := make([]string, 0, len(values))
+	for _, v := range values {
+		if v == k8s.GetClusterKubeConfigRequestEndpointUnknownEndpoint {
+			continue
+		}
+		enums = append(enums, v.String())
 	}
 
 	return enums
+}
+
+// kubeconfigEndpoint converts the endpoint arg to its SDK value, defaulting to the public endpoint
+// when unset (e.g. when the run func is called directly by another command).
+func kubeconfigEndpoint(endpoint string) k8s.GetClusterKubeConfigRequestEndpoint {
+	if endpoint == "" {
+		return k8s.GetClusterKubeConfigRequestEndpointPublic
+	}
+
+	return k8s.GetClusterKubeConfigRequestEndpoint(endpoint)
 }
 
 const (

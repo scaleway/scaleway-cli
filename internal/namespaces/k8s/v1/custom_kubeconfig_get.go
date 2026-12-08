@@ -44,7 +44,7 @@ func k8sKubeconfigGetCommand() *core.Command {
 			{
 				Name:       "endpoint",
 				Short:      `Which endpoint to use to reach the apiserver`,
-				Default:    core.DefaultValueSetter(k8s.GetClusterKubeConfigRequestEndpointUnknownEndpoint.String()),
+				Default:    core.DefaultValueSetter(k8s.GetClusterKubeConfigRequestEndpointPublic.String()),
 				EnumValues: kubeconfigEndpointEnums(),
 			},
 			core.RegionArgSpec(),
@@ -82,7 +82,7 @@ func k8sKubeconfigGetRun(ctx context.Context, argsI any) (i any, e error) {
 			Region:    request.Region,
 			ClusterID: request.ClusterID,
 			Redacted:  new(true),
-			Endpoint:  k8s.GetClusterKubeConfigRequestEndpoint(request.Endpoint),
+			Endpoint:  kubeconfigEndpoint(request.Endpoint),
 		})
 	if err != nil {
 		return nil, err

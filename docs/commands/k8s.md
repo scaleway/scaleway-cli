@@ -683,12 +683,12 @@ scw k8s kubeconfig get <cluster-id ...> [arg=value ...]
 
 **Arguments:**
 
-| Name        | Description                                                                 | Argument Specifications                                                      |
-|-------------|-----------------------------------------------------------------------------|------------------------------------------------------------------------------|
-| cluster-id  | Cluster ID from which to retrieve the kubeconfig                            | Required                                                                     |
-| auth-method | Which method to use to authenticate using kubelet                           | Default: `cli`<br />One of: `cli`, `copy-cli-token`                          |
-| endpoint    | Which endpoint to use to reach the apiserver                                | Default: `unknown_endpoint`<br />One of: `unknown_endpoint`, `public`, `vpc` |
-| region      | Region to target. If none is passed will use default region from the config | Default: `fr-par`                                                            |
+| Name        | Description                                                                 | Argument Specifications                             |
+|-------------|-----------------------------------------------------------------------------|-----------------------------------------------------|
+| cluster-id  | Cluster ID from which to retrieve the kubeconfig                            | Required                                            |
+| auth-method | Which method to use to authenticate using kubelet                           | Default: `cli`<br />One of: `cli`, `copy-cli-token` |
+| endpoint    | Which endpoint to use to reach the apiserver                                | Default: `public`<br />One of: `public`, `vpc`      |
+| region      | Region to target. If none is passed will use default region from the config | Default: `fr-par`                                   |
 
 
 **Examples:**
@@ -726,13 +726,13 @@ scw k8s kubeconfig install <cluster-id ...> [arg=value ...]
 
 **Arguments:**
 
-| Name                 | Description                                                                 | Argument Specifications                                                      |
-|----------------------|-----------------------------------------------------------------------------|------------------------------------------------------------------------------|
-| cluster-id           | Cluster ID from which to retrieve the kubeconfig                            | Required                                                                     |
-| auth-method          | Which method to use to authenticate using kubelet                           | Default: `cli`<br />One of: `cli`, `copy-cli-token`                          |
-| endpoint             | Which endpoint to use to reach the apiserver                                | Default: `unknown_endpoint`<br />One of: `unknown_endpoint`, `public`, `vpc` |
-| keep-current-context | Whether or not to keep the current kubeconfig context unmodified            |                                                                              |
-| region               | Region to target. If none is passed will use default region from the config | Default: `fr-par`                                                            |
+| Name                 | Description                                                                 | Argument Specifications                             |
+|----------------------|-----------------------------------------------------------------------------|-----------------------------------------------------|
+| cluster-id           | Cluster ID from which to retrieve the kubeconfig                            | Required                                            |
+| auth-method          | Which method to use to authenticate using kubelet                           | Default: `cli`<br />One of: `cli`, `copy-cli-token` |
+| endpoint             | Which endpoint to use to reach the apiserver                                | Default: `public`<br />One of: `public`, `vpc`      |
+| keep-current-context | Whether or not to keep the current kubeconfig context unmodified            |                                                     |
+| region               | Region to target. If none is passed will use default region from the config | Default: `fr-par`                                   |
 
 
 **Examples:**
