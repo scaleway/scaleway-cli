@@ -6,6 +6,8 @@
 
 # Scaleway CLI (v2)
 
+Hello, I am a change.
+
 Scaleway CLI is a tool to help you pilot your Scaleway infrastructure directly from your terminal.
 
 Refer to the [documentation](https://cli.scaleway.com/) for a complete reference of the different CLI commands.
