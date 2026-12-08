@@ -46,13 +46,13 @@ locations, prices and properties.`,
 
 func productCatalogProductList() *core.Command {
 	return &core.Command{
-		Short:     `List all available products`,
-		Long:      `List all available products in the Scaleway catalog. Returns a complete list of products with their corresponding description, locations, prices and properties. You can define the ` + "`" + `page` + "`" + ` number and ` + "`" + `page_size` + "`" + ` for your query in the request.`,
-		Namespace: "product-catalog",
-		Resource:  "product",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[product_catalog.PublicCatalogAPIListPublicCatalogProductsRequest](),
+		Short:      `List all available products`,
+		Long:       `List all available products in the Scaleway catalog. Returns a complete list of products with their corresponding description, locations, prices and properties. You can define the ` + "`" + `page` + "`" + ` number and ` + "`" + `page_size` + "`" + ` for your query in the request.`,
+		Namespace:  "product-catalog",
+		Resource:   "product",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[product_catalog.PublicCatalogAPIListPublicCatalogProductsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "product-types.{index}",

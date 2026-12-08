@@ -473,8 +473,19 @@ echo "$out" | grep -qE '^Version +2\.[0-9]+\.[0-9]+' || { echo "cli smoke test f
 
 [tasks.'check:lockfile']
 description = "check that the mise.lock is up to date"
+usage = '''
+flag "-q --quiet" negate="--verbose" {
+  default #true
+}
+'''
 run = '''
-mise lock --check
+# Both --quiet and --silent are inert here because the flood is the command
+# output, not log messages. Errors are sent to stderr, so we just fake it.
+output=(/dev/stdout)
+if [ "${usage_quiet}" == "true" ]; then
+  output=(/dev/null)
+fi
+mise lock --check > "${output[@]}"
 '''
 
 [tasks.sweep]

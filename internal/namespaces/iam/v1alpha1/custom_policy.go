@@ -41,7 +41,6 @@ func iamPolicyGetBuilder(c *core.Command) *core.Command {
 		Title: "Policy",
 		Sections: []*core.ViewSection{
 			{
-				Title:     "Rules",
 				FieldName: "Rules",
 			},
 		},

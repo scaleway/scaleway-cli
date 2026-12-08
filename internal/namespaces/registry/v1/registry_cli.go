@@ -81,13 +81,13 @@ func registryTag() *core.Command {
 
 func registryNamespaceList() *core.Command {
 	return &core.Command{
-		Short:     `List namespaces`,
-		Long:      `List all namespaces in a specified region. By default, the namespaces listed are ordered by creation date in ascending order. This can be modified via the order_by field. You can also define additional parameters for your query, such as the ` + "`" + `instance_id` + "`" + ` and ` + "`" + `project_id` + "`" + ` parameters.`,
-		Namespace: "registry",
-		Resource:  "namespace",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[registry.ListNamespacesRequest](),
+		Short:      `List namespaces`,
+		Long:       `List all namespaces in a specified region. By default, the namespaces listed are ordered by creation date in ascending order. This can be modified via the order_by field. You can also define additional parameters for your query, such as the ` + "`" + `instance_id` + "`" + ` and ` + "`" + `project_id` + "`" + ` parameters.`,
+		Namespace:  "registry",
+		Resource:   "namespace",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[registry.ListNamespacesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -199,13 +199,13 @@ func registryNamespaceList() *core.Command {
 
 func registryNamespaceGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a namespace`,
-		Long:      `Retrieve information about a given namespace, specified by its ` + "`" + `namespace_id` + "`" + ` and region. Full details about the namespace, such as ` + "`" + `description` + "`" + `, ` + "`" + `project_id` + "`" + `, ` + "`" + `status` + "`" + `, ` + "`" + `endpoint` + "`" + `, ` + "`" + `is_public` + "`" + `, ` + "`" + `size` + "`" + `, and ` + "`" + `image_count` + "`" + ` are returned in the response.`,
-		Namespace: "registry",
-		Resource:  "namespace",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[registry.GetNamespaceRequest](),
+		Short:      `Get a namespace`,
+		Long:       `Retrieve information about a given namespace, specified by its ` + "`" + `namespace_id` + "`" + ` and region. Full details about the namespace, such as ` + "`" + `description` + "`" + `, ` + "`" + `project_id` + "`" + `, ` + "`" + `status` + "`" + `, ` + "`" + `endpoint` + "`" + `, ` + "`" + `is_public` + "`" + `, ` + "`" + `size` + "`" + `, and ` + "`" + `image_count` + "`" + ` are returned in the response.`,
+		Namespace:  "registry",
+		Resource:   "namespace",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[registry.GetNamespaceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "namespace-id",
@@ -234,13 +234,13 @@ func registryNamespaceGet() *core.Command {
 
 func registryNamespaceCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a namespace`,
-		Long:      `Create a new Container Registry namespace. You must specify the namespace name and region in which you want it to be created. Optionally, you can specify the ` + "`" + `project_id` + "`" + ` and ` + "`" + `is_public` + "`" + ` in the request payload.`,
-		Namespace: "registry",
-		Resource:  "namespace",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[registry.CreateNamespaceRequest](),
+		Short:      `Create a namespace`,
+		Long:       `Create a new Container Registry namespace. You must specify the namespace name and region in which you want it to be created. Optionally, you can specify the ` + "`" + `project_id` + "`" + ` and ` + "`" + `is_public` + "`" + ` in the request payload.`,
+		Namespace:  "registry",
+		Resource:   "namespace",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[registry.CreateNamespaceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -286,13 +286,13 @@ func registryNamespaceCreate() *core.Command {
 
 func registryNamespaceUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a namespace`,
-		Long:      `Update the parameters of a given namespace, specified by its ` + "`" + `namespace_id` + "`" + ` and ` + "`" + `region` + "`" + `. You can update the ` + "`" + `description` + "`" + ` and ` + "`" + `is_public` + "`" + ` parameters.`,
-		Namespace: "registry",
-		Resource:  "namespace",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[registry.UpdateNamespaceRequest](),
+		Short:      `Update a namespace`,
+		Long:       `Update the parameters of a given namespace, specified by its ` + "`" + `namespace_id` + "`" + ` and ` + "`" + `region` + "`" + `. You can update the ` + "`" + `description` + "`" + ` and ` + "`" + `is_public` + "`" + ` parameters.`,
+		Namespace:  "registry",
+		Resource:   "namespace",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[registry.UpdateNamespaceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "namespace-id",
@@ -335,13 +335,13 @@ func registryNamespaceUpdate() *core.Command {
 
 func registryNamespaceDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a namespace`,
-		Long:      `Delete a given namespace. You must specify, in the endpoint, the ` + "`" + `region` + "`" + ` and ` + "`" + `namespace_id` + "`" + ` parameters of the namespace you want to delete.`,
-		Namespace: "registry",
-		Resource:  "namespace",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[registry.DeleteNamespaceRequest](),
+		Short:      `Delete a namespace`,
+		Long:       `Delete a given namespace. You must specify, in the endpoint, the ` + "`" + `region` + "`" + ` and ` + "`" + `namespace_id` + "`" + ` parameters of the namespace you want to delete.`,
+		Namespace:  "registry",
+		Resource:   "namespace",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[registry.DeleteNamespaceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "namespace-id",
@@ -370,13 +370,13 @@ func registryNamespaceDelete() *core.Command {
 
 func registryImageList() *core.Command {
 	return &core.Command{
-		Short:     `List images`,
-		Long:      `List all images in a specified region. By default, the images listed are ordered by creation date in ascending order. This can be modified via the order_by field. You can also define additional parameters for your query, such as the ` + "`" + `namespace_id` + "`" + ` and ` + "`" + `project_id` + "`" + ` parameters.`,
-		Namespace: "registry",
-		Resource:  "image",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[registry.ListImagesRequest](),
+		Short:      `List images`,
+		Long:       `List all images in a specified region. By default, the images listed are ordered by creation date in ascending order. This can be modified via the order_by field. You can also define additional parameters for your query, such as the ` + "`" + `namespace_id` + "`" + ` and ` + "`" + `project_id` + "`" + ` parameters.`,
+		Namespace:  "registry",
+		Resource:   "image",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[registry.ListImagesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -481,13 +481,13 @@ func registryImageList() *core.Command {
 
 func registryImageGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an image`,
-		Long:      `Retrieve information about a given container image, specified by its ` + "`" + `image_id` + "`" + ` and region. Full details about the image, such as ` + "`" + `name` + "`" + `, ` + "`" + `namespace_id` + "`" + `, ` + "`" + `status` + "`" + `, ` + "`" + `visibility` + "`" + `, and ` + "`" + `size` + "`" + ` are returned in the response.`,
-		Namespace: "registry",
-		Resource:  "image",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[registry.GetImageRequest](),
+		Short:      `Get an image`,
+		Long:       `Retrieve information about a given container image, specified by its ` + "`" + `image_id` + "`" + ` and region. Full details about the image, such as ` + "`" + `name` + "`" + `, ` + "`" + `namespace_id` + "`" + `, ` + "`" + `status` + "`" + `, ` + "`" + `visibility` + "`" + `, and ` + "`" + `size` + "`" + ` are returned in the response.`,
+		Namespace:  "registry",
+		Resource:   "image",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[registry.GetImageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "image-id",
@@ -516,13 +516,13 @@ func registryImageGet() *core.Command {
 
 func registryImageUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an image`,
-		Long:      `Update the parameters of a given image, specified by its ` + "`" + `image_id` + "`" + ` and ` + "`" + `region` + "`" + `. You can update the ` + "`" + `visibility` + "`" + ` parameter.`,
-		Namespace: "registry",
-		Resource:  "image",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[registry.UpdateImageRequest](),
+		Short:      `Update an image`,
+		Long:       `Update the parameters of a given image, specified by its ` + "`" + `image_id` + "`" + ` and ` + "`" + `region` + "`" + `. You can update the ` + "`" + `visibility` + "`" + ` parameter.`,
+		Namespace:  "registry",
+		Resource:   "image",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[registry.UpdateImageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "image-id",
@@ -564,13 +564,13 @@ func registryImageUpdate() *core.Command {
 
 func registryImageDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an image`,
-		Long:      `Delete a given image. You must specify, in the endpoint, the ` + "`" + `region` + "`" + ` and ` + "`" + `image_id` + "`" + ` parameters of the image you want to delete.`,
-		Namespace: "registry",
-		Resource:  "image",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[registry.DeleteImageRequest](),
+		Short:      `Delete an image`,
+		Long:       `Delete a given image. You must specify, in the endpoint, the ` + "`" + `region` + "`" + ` and ` + "`" + `image_id` + "`" + ` parameters of the image you want to delete.`,
+		Namespace:  "registry",
+		Resource:   "image",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[registry.DeleteImageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "image-id",
@@ -599,13 +599,13 @@ func registryImageDelete() *core.Command {
 
 func registryTagList() *core.Command {
 	return &core.Command{
-		Short:     `List tags`,
-		Long:      `List all tags for a given image, specified by region. By default, the tags listed are ordered by creation date in ascending order. This can be modified via the order_by field. You can also define additional parameters for your query, such as the ` + "`" + `name` + "`" + `.`,
-		Namespace: "registry",
-		Resource:  "tag",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[registry.ListTagsRequest](),
+		Short:      `List tags`,
+		Long:       `List all tags for a given image, specified by region. By default, the tags listed are ordered by creation date in ascending order. This can be modified via the order_by field. You can also define additional parameters for your query, such as the ` + "`" + `name` + "`" + `.`,
+		Namespace:  "registry",
+		Resource:   "tag",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[registry.ListTagsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -664,13 +664,13 @@ func registryTagList() *core.Command {
 
 func registryTagGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a tag`,
-		Long:      `Retrieve information about a given image tag, specified by its ` + "`" + `tag_id` + "`" + ` and region. Full details about the tag, such as ` + "`" + `name` + "`" + `, ` + "`" + `image_id` + "`" + `, ` + "`" + `status` + "`" + `, and ` + "`" + `digest` + "`" + ` are returned in the response.`,
-		Namespace: "registry",
-		Resource:  "tag",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[registry.GetTagRequest](),
+		Short:      `Get a tag`,
+		Long:       `Retrieve information about a given image tag, specified by its ` + "`" + `tag_id` + "`" + ` and region. Full details about the tag, such as ` + "`" + `name` + "`" + `, ` + "`" + `image_id` + "`" + `, ` + "`" + `status` + "`" + `, and ` + "`" + `digest` + "`" + ` are returned in the response.`,
+		Namespace:  "registry",
+		Resource:   "tag",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[registry.GetTagRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "tag-id",
@@ -699,13 +699,13 @@ func registryTagGet() *core.Command {
 
 func registryTagDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a tag`,
-		Long:      `Delete a given image tag. You must specify, in the endpoint, the ` + "`" + `region` + "`" + ` and ` + "`" + `tag_id` + "`" + ` parameters of the tag you want to delete.`,
-		Namespace: "registry",
-		Resource:  "tag",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[registry.DeleteTagRequest](),
+		Short:      `Delete a tag`,
+		Long:       `Delete a given image tag. You must specify, in the endpoint, the ` + "`" + `region` + "`" + ` and ` + "`" + `tag_id` + "`" + ` parameters of the tag you want to delete.`,
+		Namespace:  "registry",
+		Resource:   "tag",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[registry.DeleteTagRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "tag-id",

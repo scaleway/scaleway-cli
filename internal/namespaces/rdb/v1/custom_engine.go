@@ -18,15 +18,12 @@ func engineListBuilder(c *core.Command) *core.Command {
 	c.View = &core.View{
 		Fields: []*core.ViewField{
 			{
-				Label:     "Name",
 				FieldName: "Name",
 			},
 			{
-				Label:     "Engine Type",
 				FieldName: "EngineType",
 			},
 			{
-				Label:     "End of Life",
 				FieldName: "EndOfLife",
 			},
 		},

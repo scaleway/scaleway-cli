@@ -255,13 +255,13 @@ func iamScimTokens() *core.Command {
 
 func iamSSHKeyList() *core.Command {
 	return &core.Command{
-		Short:     `List SSH keys`,
-		Long:      `List SSH keys. By default, the SSH keys listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field. You can define additional parameters for your query such as ` + "`" + `organization_id` + "`" + `, ` + "`" + `name` + "`" + `, ` + "`" + `project_id` + "`" + ` and ` + "`" + `disabled` + "`" + `.`,
-		Namespace: "iam",
-		Resource:  "ssh-key",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.ListSSHKeysRequest](),
+		Short:      `List SSH keys`,
+		Long:       `List SSH keys. By default, the SSH keys listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field. You can define additional parameters for your query such as ` + "`" + `organization_id` + "`" + `, ` + "`" + `name` + "`" + `, ` + "`" + `project_id` + "`" + ` and ` + "`" + `disabled` + "`" + `.`,
+		Namespace:  "iam",
+		Resource:   "ssh-key",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.ListSSHKeysRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -346,13 +346,13 @@ func iamSSHKeyList() *core.Command {
 
 func iamSSHKeyCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create an SSH key`,
-		Long:      `Add a new SSH key to a Scaleway Project. You must specify the ` + "`" + `name` + "`" + `, ` + "`" + `public_key` + "`" + ` and ` + "`" + `project_id` + "`" + `.`,
-		Namespace: "iam",
-		Resource:  "ssh-key",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.CreateSSHKeyRequest](),
+		Short:      `Create an SSH key`,
+		Long:       `Add a new SSH key to a Scaleway Project. You must specify the ` + "`" + `name` + "`" + `, ` + "`" + `public_key` + "`" + ` and ` + "`" + `project_id` + "`" + `.`,
+		Namespace:  "iam",
+		Resource:   "ssh-key",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.CreateSSHKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -400,13 +400,13 @@ func iamSSHKeyCreate() *core.Command {
 
 func iamSSHKeyGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an SSH key`,
-		Long:      `Retrieve information about a given SSH key, specified by the ` + "`" + `ssh_key_id` + "`" + ` parameter. The SSH key's full details, including ` + "`" + `id` + "`" + `, ` + "`" + `name` + "`" + `, ` + "`" + `public_key` + "`" + `, and ` + "`" + `project_id` + "`" + ` are returned in the response.`,
-		Namespace: "iam",
-		Resource:  "ssh-key",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.GetSSHKeyRequest](),
+		Short:      `Get an SSH key`,
+		Long:       `Retrieve information about a given SSH key, specified by the ` + "`" + `ssh_key_id` + "`" + ` parameter. The SSH key's full details, including ` + "`" + `id` + "`" + `, ` + "`" + `name` + "`" + `, ` + "`" + `public_key` + "`" + `, and ` + "`" + `project_id` + "`" + ` are returned in the response.`,
+		Namespace:  "iam",
+		Resource:   "ssh-key",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.GetSSHKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ssh-key-id",
@@ -429,13 +429,13 @@ func iamSSHKeyGet() *core.Command {
 
 func iamSSHKeyUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an SSH key`,
-		Long:      `Update the parameters of an SSH key, including ` + "`" + `name` + "`" + ` and ` + "`" + `disable` + "`" + `.`,
-		Namespace: "iam",
-		Resource:  "ssh-key",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.UpdateSSHKeyRequest](),
+		Short:      `Update an SSH key`,
+		Long:       `Update the parameters of an SSH key, including ` + "`" + `name` + "`" + ` and ` + "`" + `disable` + "`" + `.`,
+		Namespace:  "iam",
+		Resource:   "ssh-key",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.UpdateSSHKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ssh-key-id",
@@ -471,13 +471,13 @@ func iamSSHKeyUpdate() *core.Command {
 
 func iamSSHKeyDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an SSH key`,
-		Long:      `Delete a given SSH key, specified by the ` + "`" + `ssh_key_id` + "`" + `. Deleting an SSH is permanent, and cannot be undone. Note that you might need to update any configurations that used the SSH key.`,
-		Namespace: "iam",
-		Resource:  "ssh-key",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.DeleteSSHKeyRequest](),
+		Short:      `Delete an SSH key`,
+		Long:       `Delete a given SSH key, specified by the ` + "`" + `ssh_key_id` + "`" + `. Deleting an SSH is permanent, and cannot be undone. Note that you might need to update any configurations that used the SSH key.`,
+		Namespace:  "iam",
+		Resource:   "ssh-key",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.DeleteSSHKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ssh-key-id",
@@ -522,13 +522,13 @@ func iamSSHKeyDelete() *core.Command {
 
 func iamUserList() *core.Command {
 	return &core.Command{
-		Short:     `List users of an Organization`,
-		Long:      `List the users of an Organization. By default, the users listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field. You must define the ` + "`" + `organization_id` + "`" + ` in the query path of your request. You can also define additional parameters for your query such as ` + "`" + `user_ids` + "`" + `.`,
-		Namespace: "iam",
-		Resource:  "user",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.ListUsersRequest](),
+		Short:      `List users of an Organization`,
+		Long:       `List the users of an Organization. By default, the users listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field. You must define the ` + "`" + `organization_id` + "`" + ` in the query path of your request. You can also define additional parameters for your query such as ` + "`" + `user_ids` + "`" + `.`,
+		Namespace:  "iam",
+		Resource:   "user",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.ListUsersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -609,13 +609,13 @@ func iamUserList() *core.Command {
 
 func iamUserGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a given user`,
-		Long:      `Retrieve information about a user, specified by the ` + "`" + `user_id` + "`" + ` parameter. The user's full details, including ` + "`" + `id` + "`" + `, ` + "`" + `email` + "`" + `, ` + "`" + `organization_id` + "`" + `, ` + "`" + `status` + "`" + ` and ` + "`" + `mfa` + "`" + ` are returned in the response.`,
-		Namespace: "iam",
-		Resource:  "user",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.GetUserRequest](),
+		Short:      `Get a given user`,
+		Long:       `Retrieve information about a user, specified by the ` + "`" + `user_id` + "`" + ` parameter. The user's full details, including ` + "`" + `id` + "`" + `, ` + "`" + `email` + "`" + `, ` + "`" + `organization_id` + "`" + `, ` + "`" + `status` + "`" + ` and ` + "`" + `mfa` + "`" + ` are returned in the response.`,
+		Namespace:  "iam",
+		Resource:   "user",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.GetUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "user-id",
@@ -638,13 +638,13 @@ func iamUserGet() *core.Command {
 
 func iamUserUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a user`,
-		Long:      `Update the parameters of a user, including ` + "`" + `tags` + "`" + `.`,
-		Namespace: "iam",
-		Resource:  "user",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.UpdateUserRequest](),
+		Short:      `Update a user`,
+		Long:       `Update the parameters of a user, including ` + "`" + `tags` + "`" + `.`,
+		Namespace:  "iam",
+		Resource:   "user",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.UpdateUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "user-id",
@@ -709,13 +709,13 @@ func iamUserUpdate() *core.Command {
 
 func iamUserDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a guest user from an Organization`,
-		Long:      `Remove a user from an Organization in which they are a guest. You must define the ` + "`" + `user_id` + "`" + ` in your request. Note that removing a user from an Organization automatically deletes their API keys, and any policies directly attached to them become orphaned.`,
-		Namespace: "iam",
-		Resource:  "user",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.DeleteUserRequest](),
+		Short:      `Delete a guest user from an Organization`,
+		Long:       `Remove a user from an Organization in which they are a guest. You must define the ` + "`" + `user_id` + "`" + ` in your request. Note that removing a user from an Organization automatically deletes their API keys, and any policies directly attached to them become orphaned.`,
+		Namespace:  "iam",
+		Resource:   "user",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.DeleteUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "user-id",
@@ -745,13 +745,13 @@ func iamUserDelete() *core.Command {
 
 func iamUserCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new user`,
-		Long:      `Create a new user. You must define the ` + "`" + `organization_id` + "`" + ` in your request. If you are adding a member, enter the member's details. If you are adding a guest, you must define the ` + "`" + `email` + "`" + ` and not add the member attribute.`,
-		Namespace: "iam",
-		Resource:  "user",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.CreateUserRequest](),
+		Short:      `Create a new user`,
+		Long:       `Create a new user. You must define the ` + "`" + `organization_id` + "`" + ` in your request. If you are adding a member, enter the member's details. If you are adding a guest, you must define the ` + "`" + `email` + "`" + ` and not add the member attribute.`,
+		Namespace:  "iam",
+		Resource:   "user",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.CreateUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "email",
@@ -845,13 +845,13 @@ func iamUserCreate() *core.Command {
 
 func iamUserUpdateUsername() *core.Command {
 	return &core.Command{
-		Short:     `Update an user's username.`,
-		Long:      `Update an user's username.`,
-		Namespace: "iam",
-		Resource:  "user",
-		Verb:      "update-username",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.UpdateUserUsernameRequest](),
+		Short:      `Update an user's username.`,
+		Long:       `Update an user's username.`,
+		Namespace:  "iam",
+		Resource:   "user",
+		Verb:       "update-username",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.UpdateUserUsernameRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "user-id",
@@ -881,13 +881,13 @@ func iamUserUpdateUsername() *core.Command {
 
 func iamUserUpdatePassword() *core.Command {
 	return &core.Command{
-		Short:     `Update an user's password.`,
-		Long:      `Update an user's password.`,
-		Namespace: "iam",
-		Resource:  "user",
-		Verb:      "update-password",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.UpdateUserPasswordRequest](),
+		Short:      `Update an user's password.`,
+		Long:       `Update an user's password.`,
+		Namespace:  "iam",
+		Resource:   "user",
+		Verb:       "update-password",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.UpdateUserPasswordRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "user-id",
@@ -917,13 +917,13 @@ func iamUserUpdatePassword() *core.Command {
 
 func iamUserLock() *core.Command {
 	return &core.Command{
-		Short:     `Lock a member`,
-		Long:      `Lock a member. A locked member cannot log in or use API keys until the locked status is removed.`,
-		Namespace: "iam",
-		Resource:  "user",
-		Verb:      "lock",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.LockUserRequest](),
+		Short:      `Lock a member`,
+		Long:       `Lock a member. A locked member cannot log in or use API keys until the locked status is removed.`,
+		Namespace:  "iam",
+		Resource:   "user",
+		Verb:       "lock",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.LockUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "user-id",
@@ -946,13 +946,13 @@ func iamUserLock() *core.Command {
 
 func iamUserUnlock() *core.Command {
 	return &core.Command{
-		Short:     `Unlock a member`,
-		Long:      `Unlock a member.`,
-		Namespace: "iam",
-		Resource:  "user",
-		Verb:      "unlock",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.UnlockUserRequest](),
+		Short:      `Unlock a member`,
+		Long:       `Unlock a member.`,
+		Namespace:  "iam",
+		Resource:   "user",
+		Verb:       "unlock",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.UnlockUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "user-id",
@@ -975,13 +975,13 @@ func iamUserUnlock() *core.Command {
 
 func iamApplicationList() *core.Command {
 	return &core.Command{
-		Short:     `List applications of an Organization`,
-		Long:      `List the applications of an Organization. By default, the applications listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field. You must define the ` + "`" + `organization_id` + "`" + ` in the query path of your request. You can also define additional parameters for your query such as ` + "`" + `application_ids` + "`" + `.`,
-		Namespace: "iam",
-		Resource:  "application",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.ListApplicationsRequest](),
+		Short:      `List applications of an Organization`,
+		Long:       `List the applications of an Organization. By default, the applications listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field. You must define the ` + "`" + `organization_id` + "`" + ` in the query path of your request. You can also define additional parameters for your query such as ` + "`" + `application_ids` + "`" + `.`,
+		Namespace:  "iam",
+		Resource:   "application",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.ListApplicationsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1047,13 +1047,13 @@ func iamApplicationList() *core.Command {
 
 func iamApplicationCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new application`,
-		Long:      `Create a new application. You must define the ` + "`" + `name` + "`" + ` parameter in the request.`,
-		Namespace: "iam",
-		Resource:  "application",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.CreateApplicationRequest](),
+		Short:      `Create a new application`,
+		Long:       `Create a new application. You must define the ` + "`" + `name` + "`" + ` parameter in the request.`,
+		Namespace:  "iam",
+		Resource:   "application",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.CreateApplicationRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -1092,13 +1092,13 @@ func iamApplicationCreate() *core.Command {
 
 func iamApplicationGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a given application`,
-		Long:      `Retrieve information about an application, specified by the ` + "`" + `application_id` + "`" + ` parameter. The application's full details, including ` + "`" + `id` + "`" + `, ` + "`" + `email` + "`" + `, ` + "`" + `organization_id` + "`" + `, ` + "`" + `status` + "`" + ` and ` + "`" + `two_factor_enabled` + "`" + ` are returned in the response.`,
-		Namespace: "iam",
-		Resource:  "application",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.GetApplicationRequest](),
+		Short:      `Get a given application`,
+		Long:       `Retrieve information about an application, specified by the ` + "`" + `application_id` + "`" + ` parameter. The application's full details, including ` + "`" + `id` + "`" + `, ` + "`" + `email` + "`" + `, ` + "`" + `organization_id` + "`" + `, ` + "`" + `status` + "`" + ` and ` + "`" + `two_factor_enabled` + "`" + ` are returned in the response.`,
+		Namespace:  "iam",
+		Resource:   "application",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.GetApplicationRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "application-id",
@@ -1121,13 +1121,13 @@ func iamApplicationGet() *core.Command {
 
 func iamApplicationUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an application`,
-		Long:      `Update the parameters of an application, including ` + "`" + `name` + "`" + ` and ` + "`" + `description` + "`" + `.`,
-		Namespace: "iam",
-		Resource:  "application",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.UpdateApplicationRequest](),
+		Short:      `Update an application`,
+		Long:       `Update the parameters of an application, including ` + "`" + `name` + "`" + ` and ` + "`" + `description` + "`" + `.`,
+		Namespace:  "iam",
+		Resource:   "application",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.UpdateApplicationRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "application-id",
@@ -1171,13 +1171,13 @@ func iamApplicationUpdate() *core.Command {
 
 func iamApplicationDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an application`,
-		Long:      `Delete an application. Note that this action is irreversible and will automatically delete the application's API keys. Policies attached to users and applications via this group will no longer apply.`,
-		Namespace: "iam",
-		Resource:  "application",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.DeleteApplicationRequest](),
+		Short:      `Delete an application`,
+		Long:       `Delete an application. Note that this action is irreversible and will automatically delete the application's API keys. Policies attached to users and applications via this group will no longer apply.`,
+		Namespace:  "iam",
+		Resource:   "application",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.DeleteApplicationRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "application-id",
@@ -1207,13 +1207,13 @@ func iamApplicationDelete() *core.Command {
 
 func iamGroupList() *core.Command {
 	return &core.Command{
-		Short:     `List groups`,
-		Long:      `List groups. By default, the groups listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field. You can define additional parameters to filter your query. Use ` + "`" + `user_ids` + "`" + ` or ` + "`" + `application_ids` + "`" + ` to list all groups certain users or applications belong to.`,
-		Namespace: "iam",
-		Resource:  "group",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.ListGroupsRequest](),
+		Short:      `List groups`,
+		Long:       `List groups. By default, the groups listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field. You can define additional parameters to filter your query. Use ` + "`" + `user_ids` + "`" + ` or ` + "`" + `application_ids` + "`" + ` to list all groups certain users or applications belong to.`,
+		Namespace:  "iam",
+		Resource:   "group",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.ListGroupsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1300,13 +1300,13 @@ func iamGroupList() *core.Command {
 
 func iamGroupCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a group`,
-		Long:      `Create a new group. You must define the ` + "`" + `name` + "`" + ` and ` + "`" + `organization_id` + "`" + ` parameters in the request.`,
-		Namespace: "iam",
-		Resource:  "group",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.CreateGroupRequest](),
+		Short:      `Create a group`,
+		Long:       `Create a new group. You must define the ` + "`" + `name` + "`" + ` and ` + "`" + `organization_id` + "`" + ` parameters in the request.`,
+		Namespace:  "iam",
+		Resource:   "group",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.CreateGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -1365,13 +1365,13 @@ func iamGroupCreate() *core.Command {
 
 func iamGroupGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a group`,
-		Long:      `Retrieve information about a given group, specified by the ` + "`" + `group_id` + "`" + ` parameter. The group's full details, including ` + "`" + `user_ids` + "`" + ` and ` + "`" + `application_ids` + "`" + ` are returned in the response.`,
-		Namespace: "iam",
-		Resource:  "group",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.GetGroupRequest](),
+		Short:      `Get a group`,
+		Long:       `Retrieve information about a given group, specified by the ` + "`" + `group_id` + "`" + ` parameter. The group's full details, including ` + "`" + `user_ids` + "`" + ` and ` + "`" + `application_ids` + "`" + ` are returned in the response.`,
+		Namespace:  "iam",
+		Resource:   "group",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.GetGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -1394,13 +1394,13 @@ func iamGroupGet() *core.Command {
 
 func iamGroupUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a group`,
-		Long:      `Update the parameters of group, including ` + "`" + `name` + "`" + ` and ` + "`" + `description` + "`" + `.`,
-		Namespace: "iam",
-		Resource:  "group",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.UpdateGroupRequest](),
+		Short:      `Update a group`,
+		Long:       `Update the parameters of group, including ` + "`" + `name` + "`" + ` and ` + "`" + `description` + "`" + `.`,
+		Namespace:  "iam",
+		Resource:   "group",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.UpdateGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -1444,13 +1444,13 @@ func iamGroupUpdate() *core.Command {
 
 func iamGroupSetMembers() *core.Command {
 	return &core.Command{
-		Short:     `Overwrite users and applications of a group`,
-		Long:      `Overwrite users and applications configuration in a group. Any information that you add using this command will overwrite the previous configuration.`,
-		Namespace: "iam",
-		Resource:  "group",
-		Verb:      "set-members",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.SetGroupMembersRequest](),
+		Short:      `Overwrite users and applications of a group`,
+		Long:       `Overwrite users and applications configuration in a group. Any information that you add using this command will overwrite the previous configuration.`,
+		Namespace:  "iam",
+		Resource:   "group",
+		Verb:       "set-members",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.SetGroupMembersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -1494,13 +1494,13 @@ func iamGroupSetMembers() *core.Command {
 
 func iamGroupAddMember() *core.Command {
 	return &core.Command{
-		Short:     `Add a user or an application to a group`,
-		Long:      `Add a user or an application to a group. You can specify a ` + "`" + `user_id` + "`" + ` and ` + "`" + `application_id` + "`" + ` in the body of your request. Note that you can only add one of each per request.`,
-		Namespace: "iam",
-		Resource:  "group",
-		Verb:      "add-member",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.AddGroupMemberRequest](),
+		Short:      `Add a user or an application to a group`,
+		Long:       `Add a user or an application to a group. You can specify a ` + "`" + `user_id` + "`" + ` and ` + "`" + `application_id` + "`" + ` in the body of your request. Note that you can only add one of each per request.`,
+		Namespace:  "iam",
+		Resource:   "group",
+		Verb:       "add-member",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.AddGroupMemberRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -1537,13 +1537,13 @@ func iamGroupAddMember() *core.Command {
 
 func iamGroupAddMembers() *core.Command {
 	return &core.Command{
-		Short:     `Add multiple users and applications to a group`,
-		Long:      `Add multiple users and applications to a group in a single call. You can specify an array of ` + "`" + `user_id` + "`" + `s and ` + "`" + `application_id` + "`" + `s. Note that any existing users and applications in the group will remain. To add new users/applications and delete pre-existing ones, use the [Overwrite users and applications of a group](#path-groups-overwrite-users-and-applications-of-a-group) method.`,
-		Namespace: "iam",
-		Resource:  "group",
-		Verb:      "add-members",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.AddGroupMembersRequest](),
+		Short:      `Add multiple users and applications to a group`,
+		Long:       `Add multiple users and applications to a group in a single call. You can specify an array of ` + "`" + `user_id` + "`" + `s and ` + "`" + `application_id` + "`" + `s. Note that any existing users and applications in the group will remain. To add new users/applications and delete pre-existing ones, use the [Overwrite users and applications of a group](#path-groups-overwrite-users-and-applications-of-a-group) method.`,
+		Namespace:  "iam",
+		Resource:   "group",
+		Verb:       "add-members",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.AddGroupMembersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -1580,13 +1580,13 @@ func iamGroupAddMembers() *core.Command {
 
 func iamGroupRemoveMember() *core.Command {
 	return &core.Command{
-		Short:     `Remove a user or an application from a group`,
-		Long:      `Remove a user or an application from a group. You can specify a ` + "`" + `user_id` + "`" + ` and ` + "`" + `application_id` + "`" + ` in the body of your request. Note that you can only remove one of each per request. Removing a user from a group means that any permissions given to them via the group (i.e. from an attached policy) will no longer apply. Be sure you want to remove these permissions from the user before proceeding.`,
-		Namespace: "iam",
-		Resource:  "group",
-		Verb:      "remove-member",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.RemoveGroupMemberRequest](),
+		Short:      `Remove a user or an application from a group`,
+		Long:       `Remove a user or an application from a group. You can specify a ` + "`" + `user_id` + "`" + ` and ` + "`" + `application_id` + "`" + ` in the body of your request. Note that you can only remove one of each per request. Removing a user from a group means that any permissions given to them via the group (i.e. from an attached policy) will no longer apply. Be sure you want to remove these permissions from the user before proceeding.`,
+		Namespace:  "iam",
+		Resource:   "group",
+		Verb:       "remove-member",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.RemoveGroupMemberRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -1633,13 +1633,13 @@ func iamGroupRemoveMember() *core.Command {
 
 func iamGroupDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a group`,
-		Long:      `Delete a group. Note that this action is irreversible and could delete permissions for group members. Policies attached to users and applications via this group will no longer apply.`,
-		Namespace: "iam",
-		Resource:  "group",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.DeleteGroupRequest](),
+		Short:      `Delete a group`,
+		Long:       `Delete a group. Note that this action is irreversible and could delete permissions for group members. Policies attached to users and applications via this group will no longer apply.`,
+		Namespace:  "iam",
+		Resource:   "group",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.DeleteGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -1685,13 +1685,13 @@ func iamGroupDelete() *core.Command {
 
 func iamPolicyList() *core.Command {
 	return &core.Command{
-		Short:     `List policies of an Organization`,
-		Long:      `List the policies of an Organization. By default, the policies listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field. You must define the ` + "`" + `organization_id` + "`" + ` in the query path of your request. You can also define additional parameters to filter your query, such as ` + "`" + `user_ids` + "`" + `, ` + "`" + `groups_ids` + "`" + `, ` + "`" + `application_ids` + "`" + `, and ` + "`" + `policy_name` + "`" + `.`,
-		Namespace: "iam",
-		Resource:  "policy",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.ListPoliciesRequest](),
+		Short:      `List policies of an Organization`,
+		Long:       `List the policies of an Organization. By default, the policies listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field. You must define the ` + "`" + `organization_id` + "`" + ` in the query path of your request. You can also define additional parameters to filter your query, such as ` + "`" + `user_ids` + "`" + `, ` + "`" + `groups_ids` + "`" + `, ` + "`" + `application_ids` + "`" + `, and ` + "`" + `policy_name` + "`" + `.`,
+		Namespace:  "iam",
+		Resource:   "policy",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.ListPoliciesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1783,13 +1783,13 @@ func iamPolicyList() *core.Command {
 
 func iamPolicyCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new policy`,
-		Long:      `Create a new application. You must define the ` + "`" + `name` + "`" + ` parameter in the request. You can specify parameters such as ` + "`" + `user_id` + "`" + `, ` + "`" + `groups_id` + "`" + `, ` + "`" + `application_id` + "`" + `, ` + "`" + `no_principal` + "`" + `, ` + "`" + `rules` + "`" + ` and its child attributes.`,
-		Namespace: "iam",
-		Resource:  "policy",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.CreatePolicyRequest](),
+		Short:      `Create a new policy`,
+		Long:       `Create a new application. You must define the ` + "`" + `name` + "`" + ` parameter in the request. You can specify parameters such as ` + "`" + `user_id` + "`" + `, ` + "`" + `groups_id` + "`" + `, ` + "`" + `application_id` + "`" + `, ` + "`" + `no_principal` + "`" + `, ` + "`" + `rules` + "`" + ` and its child attributes.`,
+		Namespace:  "iam",
+		Resource:   "policy",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.CreatePolicyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -1897,13 +1897,13 @@ func iamPolicyCreate() *core.Command {
 
 func iamPolicyGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an existing policy`,
-		Long:      `Retrieve information about a policy, specified by the ` + "`" + `policy_id` + "`" + ` parameter. The policy's full details, including ` + "`" + `id` + "`" + `, ` + "`" + `name` + "`" + `, ` + "`" + `organization_id` + "`" + `, ` + "`" + `nb_rules` + "`" + ` and ` + "`" + `nb_scopes` + "`" + `, ` + "`" + `nb_permission_sets` + "`" + ` are returned in the response.`,
-		Namespace: "iam",
-		Resource:  "policy",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.GetPolicyRequest](),
+		Short:      `Get an existing policy`,
+		Long:       `Retrieve information about a policy, specified by the ` + "`" + `policy_id` + "`" + ` parameter. The policy's full details, including ` + "`" + `id` + "`" + `, ` + "`" + `name` + "`" + `, ` + "`" + `organization_id` + "`" + `, ` + "`" + `nb_rules` + "`" + ` and ` + "`" + `nb_scopes` + "`" + `, ` + "`" + `nb_permission_sets` + "`" + ` are returned in the response.`,
+		Namespace:  "iam",
+		Resource:   "policy",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.GetPolicyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "policy-id",
@@ -1926,13 +1926,13 @@ func iamPolicyGet() *core.Command {
 
 func iamPolicyUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an existing policy`,
-		Long:      `Update the parameters of a policy, including ` + "`" + `name` + "`" + `, ` + "`" + `description` + "`" + `, ` + "`" + `user_id` + "`" + `, ` + "`" + `group_id` + "`" + `, ` + "`" + `application_id` + "`" + ` and ` + "`" + `no_principal` + "`" + `.`,
-		Namespace: "iam",
-		Resource:  "policy",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.UpdatePolicyRequest](),
+		Short:      `Update an existing policy`,
+		Long:       `Update the parameters of a policy, including ` + "`" + `name` + "`" + `, ` + "`" + `description` + "`" + `, ` + "`" + `user_id` + "`" + `, ` + "`" + `group_id` + "`" + `, ` + "`" + `application_id` + "`" + ` and ` + "`" + `no_principal` + "`" + `.`,
+		Namespace:  "iam",
+		Resource:   "policy",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.UpdatePolicyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "policy-id",
@@ -2004,13 +2004,13 @@ func iamPolicyUpdate() *core.Command {
 
 func iamPolicyDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a policy`,
-		Long:      `Delete a policy. You must define specify the ` + "`" + `policy_id` + "`" + ` parameter in your request. Note that when deleting a policy, all permissions it gives to its principal (user, group or application) will be revoked.`,
-		Namespace: "iam",
-		Resource:  "policy",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.DeletePolicyRequest](),
+		Short:      `Delete a policy`,
+		Long:       `Delete a policy. You must define specify the ` + "`" + `policy_id` + "`" + ` parameter in your request. Note that when deleting a policy, all permissions it gives to its principal (user, group or application) will be revoked.`,
+		Namespace:  "iam",
+		Resource:   "policy",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.DeletePolicyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "policy-id",
@@ -2040,13 +2040,13 @@ func iamPolicyDelete() *core.Command {
 
 func iamPolicyClone() *core.Command {
 	return &core.Command{
-		Short:     `Clone a policy`,
-		Long:      `Clone a policy. You must define specify the ` + "`" + `policy_id` + "`" + ` parameter in your request.`,
-		Namespace: "iam",
-		Resource:  "policy",
-		Verb:      "clone",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.ClonePolicyRequest](),
+		Short:      `Clone a policy`,
+		Long:       `Clone a policy. You must define specify the ` + "`" + `policy_id` + "`" + ` parameter in your request.`,
+		Namespace:  "iam",
+		Resource:   "policy",
+		Verb:       "clone",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.ClonePolicyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "policy-id",
@@ -2068,13 +2068,13 @@ func iamPolicyClone() *core.Command {
 
 func iamRuleUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Set rules of a given policy`,
-		Long:      `Overwrite the rules of a given policy. Any information that you add using this command will overwrite the previous configuration. If you include some of the rules you already had in your previous configuration in your new one, but you change their order, the new order of display will apply. While policy rules are ordered, they have no impact on the access logic of IAM because rules are allow-only.`,
-		Namespace: "iam",
-		Resource:  "rule",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.SetRulesRequest](),
+		Short:      `Set rules of a given policy`,
+		Long:       `Overwrite the rules of a given policy. Any information that you add using this command will overwrite the previous configuration. If you include some of the rules you already had in your previous configuration in your new one, but you change their order, the new order of display will apply. While policy rules are ordered, they have no impact on the access logic of IAM because rules are allow-only.`,
+		Namespace:  "iam",
+		Resource:   "rule",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.SetRulesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "policy-id",
@@ -2132,13 +2132,13 @@ func iamRuleUpdate() *core.Command {
 
 func iamRuleList() *core.Command {
 	return &core.Command{
-		Short:     `List rules of a given policy`,
-		Long:      `List the rules of a given policy. By default, the rules listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field. You must define the ` + "`" + `policy_id` + "`" + ` in the query path of your request.`,
-		Namespace: "iam",
-		Resource:  "rule",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.ListRulesRequest](),
+		Short:      `List rules of a given policy`,
+		Long:       `List the rules of a given policy. By default, the rules listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field. You must define the ` + "`" + `policy_id` + "`" + ` in the query path of your request.`,
+		Namespace:  "iam",
+		Resource:   "rule",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.ListRulesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "policy-id",
@@ -2166,13 +2166,13 @@ func iamRuleList() *core.Command {
 
 func iamPermissionSetList() *core.Command {
 	return &core.Command{
-		Short:     `List permission sets`,
-		Long:      `List permission sets available for given Organization. You must define the ` + "`" + `organization_id` + "`" + ` in the query path of your request.`,
-		Namespace: "iam",
-		Resource:  "permission-set",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.ListPermissionSetsRequest](),
+		Short:      `List permission sets`,
+		Long:       `List permission sets available for given Organization. You must define the ` + "`" + `organization_id` + "`" + ` in the query path of your request.`,
+		Namespace:  "iam",
+		Resource:   "permission-set",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.ListPermissionSetsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -2208,13 +2208,13 @@ func iamPermissionSetList() *core.Command {
 
 func iamAPIKeyList() *core.Command {
 	return &core.Command{
-		Short:     `List API keys`,
-		Long:      `List API keys. By default, the API keys listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field. You can define additional parameters for your query such as ` + "`" + `editable` + "`" + `, ` + "`" + `expired` + "`" + `, ` + "`" + `access_key` + "`" + ` and ` + "`" + `bearer_id` + "`" + `.`,
-		Namespace: "iam",
-		Resource:  "api-key",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.ListAPIKeysRequest](),
+		Short:      `List API keys`,
+		Long:       `List API keys. By default, the API keys listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field. You can define additional parameters for your query such as ` + "`" + `editable` + "`" + `, ` + "`" + `expired` + "`" + `, ` + "`" + `access_key` + "`" + ` and ` + "`" + `bearer_id` + "`" + `.`,
+		Namespace:  "iam",
+		Resource:   "api-key",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.ListAPIKeysRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -2348,13 +2348,13 @@ func iamAPIKeyList() *core.Command {
 
 func iamAPIKeyCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create an API key`,
-		Long:      `Create an API key. You must specify the ` + "`" + `application_id` + "`" + ` or the ` + "`" + `user_id` + "`" + ` and the description. You can also specify the ` + "`" + `default_project_id` + "`" + `, which is the Project ID of your preferred Project, to use with Object Storage. The ` + "`" + `access_key` + "`" + ` and ` + "`" + `secret_key` + "`" + ` values are returned in the response. Note that the secret key is only shown once. Make sure that you copy and store both keys somewhere safe.`,
-		Namespace: "iam",
-		Resource:  "api-key",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.CreateAPIKeyRequest](),
+		Short:      `Create an API key`,
+		Long:       `Create an API key. You must specify the ` + "`" + `application_id` + "`" + ` or the ` + "`" + `user_id` + "`" + ` and the description. You can also specify the ` + "`" + `default_project_id` + "`" + `, which is the Project ID of your preferred Project, to use with Object Storage. The ` + "`" + `access_key` + "`" + ` and ` + "`" + `secret_key` + "`" + ` values are returned in the response. Note that the secret key is only shown once. Make sure that you copy and store both keys somewhere safe.`,
+		Namespace:  "iam",
+		Resource:   "api-key",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.CreateAPIKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "application-id",
@@ -2415,13 +2415,13 @@ func iamAPIKeyCreate() *core.Command {
 
 func iamAPIKeyGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an API key`,
-		Long:      `Retrieve information about an API key, specified by the ` + "`" + `access_key` + "`" + ` parameter. The API key's details, including either the ` + "`" + `user_id` + "`" + ` or ` + "`" + `application_id` + "`" + ` of its bearer are returned in the response. Note that the string value for the ` + "`" + `secret_key` + "`" + ` is nullable, and therefore is not displayed in the response. The ` + "`" + `secret_key` + "`" + ` value is only displayed upon API key creation.`,
-		Namespace: "iam",
-		Resource:  "api-key",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.GetAPIKeyRequest](),
+		Short:      `Get an API key`,
+		Long:       `Retrieve information about an API key, specified by the ` + "`" + `access_key` + "`" + ` parameter. The API key's details, including either the ` + "`" + `user_id` + "`" + ` or ` + "`" + `application_id` + "`" + ` of its bearer are returned in the response. Note that the string value for the ` + "`" + `secret_key` + "`" + ` is nullable, and therefore is not displayed in the response. The ` + "`" + `secret_key` + "`" + ` value is only displayed upon API key creation.`,
+		Namespace:  "iam",
+		Resource:   "api-key",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.GetAPIKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "access-key",
@@ -2444,13 +2444,13 @@ func iamAPIKeyGet() *core.Command {
 
 func iamAPIKeyUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an API key`,
-		Long:      `Update the parameters of an API key, including ` + "`" + `default_project_id` + "`" + ` and ` + "`" + `description` + "`" + `.`,
-		Namespace: "iam",
-		Resource:  "api-key",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.UpdateAPIKeyRequest](),
+		Short:      `Update an API key`,
+		Long:       `Update the parameters of an API key, including ` + "`" + `default_project_id` + "`" + ` and ` + "`" + `description` + "`" + `.`,
+		Namespace:  "iam",
+		Resource:   "api-key",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.UpdateAPIKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "access-key",
@@ -2494,13 +2494,13 @@ func iamAPIKeyUpdate() *core.Command {
 
 func iamAPIKeyDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an API key`,
-		Long:      `Delete an API key. Note that this action is irreversible and cannot be undone. Make sure you update any configurations using the API keys you delete.`,
-		Namespace: "iam",
-		Resource:  "api-key",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.DeleteAPIKeyRequest](),
+		Short:      `Delete an API key`,
+		Long:       `Delete an API key. Note that this action is irreversible and cannot be undone. Make sure you update any configurations using the API keys you delete.`,
+		Namespace:  "iam",
+		Resource:   "api-key",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.DeleteAPIKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "access-key",
@@ -2546,13 +2546,13 @@ func iamAPIKeyDelete() *core.Command {
 
 func iamJwtList() *core.Command {
 	return &core.Command{
-		Short:     `List JWTs`,
-		Long:      `List JWTs.`,
-		Namespace: "iam",
-		Resource:  "jwt",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.ListJWTsRequest](),
+		Short:      `List JWTs`,
+		Long:       `List JWTs.`,
+		Namespace:  "iam",
+		Resource:   "jwt",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.ListJWTsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -2601,13 +2601,13 @@ func iamJwtList() *core.Command {
 
 func iamJwtGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a JWT`,
-		Long:      `Get a JWT.`,
-		Namespace: "iam",
-		Resource:  "jwt",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.GetJWTRequest](),
+		Short:      `Get a JWT`,
+		Long:       `Get a JWT.`,
+		Namespace:  "iam",
+		Resource:   "jwt",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.GetJWTRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "jti",
@@ -2630,13 +2630,13 @@ func iamJwtGet() *core.Command {
 
 func iamJwtDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a JWT`,
-		Long:      `Delete a JWT.`,
-		Namespace: "iam",
-		Resource:  "jwt",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.DeleteJWTRequest](),
+		Short:      `Delete a JWT`,
+		Long:       `Delete a JWT.`,
+		Namespace:  "iam",
+		Resource:   "jwt",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.DeleteJWTRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "jti",
@@ -2666,13 +2666,13 @@ func iamJwtDelete() *core.Command {
 
 func iamLogList() *core.Command {
 	return &core.Command{
-		Short:     `List logs`,
-		Long:      `List logs available for given Organization. You must define the ` + "`" + `organization_id` + "`" + ` in the query path of your request.`,
-		Namespace: "iam",
-		Resource:  "log",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.ListLogsRequest](),
+		Short:      `List logs`,
+		Long:       `List logs available for given Organization. You must define the ` + "`" + `organization_id` + "`" + ` in the query path of your request.`,
+		Namespace:  "iam",
+		Resource:   "log",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.ListLogsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -2755,13 +2755,13 @@ func iamLogList() *core.Command {
 
 func iamLogGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a log`,
-		Long:      `Retrieve information about a log, specified by the ` + "`" + `log_id` + "`" + ` parameter. The log's full details, including ` + "`" + `id` + "`" + `, ` + "`" + `ip` + "`" + `, ` + "`" + `user_agent` + "`" + `, ` + "`" + `action` + "`" + `, ` + "`" + `bearer_id` + "`" + `, ` + "`" + `resource_type` + "`" + ` and ` + "`" + `resource_id` + "`" + ` are returned in the response.`,
-		Namespace: "iam",
-		Resource:  "log",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.GetLogRequest](),
+		Short:      `Get a log`,
+		Long:       `Retrieve information about a log, specified by the ` + "`" + `log_id` + "`" + ` parameter. The log's full details, including ` + "`" + `id` + "`" + `, ` + "`" + `ip` + "`" + `, ` + "`" + `user_agent` + "`" + `, ` + "`" + `action` + "`" + `, ` + "`" + `bearer_id` + "`" + `, ` + "`" + `resource_type` + "`" + ` and ` + "`" + `resource_id` + "`" + ` are returned in the response.`,
+		Namespace:  "iam",
+		Resource:   "log",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.GetLogRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "log-id",
@@ -2784,13 +2784,13 @@ func iamLogGet() *core.Command {
 
 func iamSecuritySettingsGet() *core.Command {
 	return &core.Command{
-		Short:     `Get security settings of an Organization`,
-		Long:      `Retrieve information about the security settings of an Organization, specified by the ` + "`" + `organization_id` + "`" + ` parameter.`,
-		Namespace: "iam",
-		Resource:  "security-settings",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.GetOrganizationSecuritySettingsRequest](),
+		Short:      `Get security settings of an Organization`,
+		Long:       `Retrieve information about the security settings of an Organization, specified by the ` + "`" + `organization_id` + "`" + ` parameter.`,
+		Namespace:  "iam",
+		Resource:   "security-settings",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.GetOrganizationSecuritySettingsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.OrganizationIDArgSpec(),
 		},
@@ -2807,13 +2807,13 @@ func iamSecuritySettingsGet() *core.Command {
 
 func iamSecuritySettingsUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update the security settings of an Organization`,
-		Long:      `Update the security settings of an Organization.`,
-		Namespace: "iam",
-		Resource:  "security-settings",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.UpdateOrganizationSecuritySettingsRequest](),
+		Short:      `Update the security settings of an Organization`,
+		Long:       `Update the security settings of an Organization.`,
+		Namespace:  "iam",
+		Resource:   "security-settings",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.UpdateOrganizationSecuritySettingsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "enforce-password-renewal",
@@ -2865,13 +2865,13 @@ func iamSecuritySettingsUpdate() *core.Command {
 
 func iamOrganizationGetSaml() *core.Command {
 	return &core.Command{
-		Short:     `Get SAML Identity Provider configuration of an Organization`,
-		Long:      `Get SAML Identity Provider configuration of an Organization.`,
-		Namespace: "iam",
-		Resource:  "organization",
-		Verb:      "get-saml",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.GetOrganizationSamlRequest](),
+		Short:      `Get SAML Identity Provider configuration of an Organization`,
+		Long:       `Get SAML Identity Provider configuration of an Organization.`,
+		Namespace:  "iam",
+		Resource:   "organization",
+		Verb:       "get-saml",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.GetOrganizationSamlRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.OrganizationIDArgSpec(),
 		},
@@ -2888,13 +2888,13 @@ func iamOrganizationGetSaml() *core.Command {
 
 func iamOrganizationEnableSaml() *core.Command {
 	return &core.Command{
-		Short:     `Enable SAML Identity Provider for an Organization`,
-		Long:      `Enable SAML Identity Provider for an Organization.`,
-		Namespace: "iam",
-		Resource:  "organization",
-		Verb:      "enable-saml",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.EnableOrganizationSamlRequest](),
+		Short:      `Enable SAML Identity Provider for an Organization`,
+		Long:       `Enable SAML Identity Provider for an Organization.`,
+		Namespace:  "iam",
+		Resource:   "organization",
+		Verb:       "enable-saml",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.EnableOrganizationSamlRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.OrganizationIDArgSpec(),
 		},
@@ -2911,13 +2911,13 @@ func iamOrganizationEnableSaml() *core.Command {
 
 func iamSamlUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update SAML Identity Provider configuration`,
-		Long:      `Update SAML Identity Provider configuration.`,
-		Namespace: "iam",
-		Resource:  "saml",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.UpdateSamlRequest](),
+		Short:      `Update SAML Identity Provider configuration`,
+		Long:       `Update SAML Identity Provider configuration.`,
+		Namespace:  "iam",
+		Resource:   "saml",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.UpdateSamlRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "saml-id",
@@ -2954,13 +2954,13 @@ func iamSamlUpdate() *core.Command {
 
 func iamSamlDelete() *core.Command {
 	return &core.Command{
-		Short:     `Disable SAML Identity Provider for an Organization`,
-		Long:      `Disable SAML Identity Provider for an Organization.`,
-		Namespace: "iam",
-		Resource:  "saml",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.DeleteSamlRequest](),
+		Short:      `Disable SAML Identity Provider for an Organization`,
+		Long:       `Disable SAML Identity Provider for an Organization.`,
+		Namespace:  "iam",
+		Resource:   "saml",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.DeleteSamlRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "saml-id",
@@ -2990,13 +2990,13 @@ func iamSamlDelete() *core.Command {
 
 func iamSamlCertificatesList() *core.Command {
 	return &core.Command{
-		Short:     `List SAML certificates`,
-		Long:      `List SAML certificates.`,
-		Namespace: "iam",
-		Resource:  "saml-certificates",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.ListSamlCertificatesRequest](),
+		Short:      `List SAML certificates`,
+		Long:       `List SAML certificates.`,
+		Namespace:  "iam",
+		Resource:   "saml-certificates",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.ListSamlCertificatesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "saml-id",
@@ -3019,13 +3019,13 @@ func iamSamlCertificatesList() *core.Command {
 
 func iamSamlCertificatesAdd() *core.Command {
 	return &core.Command{
-		Short:     `Add a SAML certificate`,
-		Long:      `Add a SAML certificate.`,
-		Namespace: "iam",
-		Resource:  "saml-certificates",
-		Verb:      "add",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.AddSamlCertificateRequest](),
+		Short:      `Add a SAML certificate`,
+		Long:       `Add a SAML certificate.`,
+		Namespace:  "iam",
+		Resource:   "saml-certificates",
+		Verb:       "add",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.AddSamlCertificateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "saml-id",
@@ -3067,13 +3067,13 @@ func iamSamlCertificatesAdd() *core.Command {
 
 func iamSamlCertificatesDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a SAML certificate`,
-		Long:      `Delete a SAML certificate.`,
-		Namespace: "iam",
-		Resource:  "saml-certificates",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.DeleteSamlCertificateRequest](),
+		Short:      `Delete a SAML certificate`,
+		Long:       `Delete a SAML certificate.`,
+		Namespace:  "iam",
+		Resource:   "saml-certificates",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.DeleteSamlCertificateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "certificate-id",
@@ -3103,13 +3103,13 @@ func iamSamlCertificatesDelete() *core.Command {
 
 func iamOrganizationGetScim() *core.Command {
 	return &core.Command{
-		Short:     `Get SCIM configuration of an Organization`,
-		Long:      `Get SCIM configuration of an Organization.`,
-		Namespace: "iam",
-		Resource:  "organization",
-		Verb:      "get-scim",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.GetOrganizationScimRequest](),
+		Short:      `Get SCIM configuration of an Organization`,
+		Long:       `Get SCIM configuration of an Organization.`,
+		Namespace:  "iam",
+		Resource:   "organization",
+		Verb:       "get-scim",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.GetOrganizationScimRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.OrganizationIDArgSpec(),
 		},
@@ -3126,13 +3126,13 @@ func iamOrganizationGetScim() *core.Command {
 
 func iamOrganizationEnableScim() *core.Command {
 	return &core.Command{
-		Short:     `Enable SCIM for an Organization`,
-		Long:      `Enable SCIM for an Organization.`,
-		Namespace: "iam",
-		Resource:  "organization",
-		Verb:      "enable-scim",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.EnableOrganizationScimRequest](),
+		Short:      `Enable SCIM for an Organization`,
+		Long:       `Enable SCIM for an Organization.`,
+		Namespace:  "iam",
+		Resource:   "organization",
+		Verb:       "enable-scim",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.EnableOrganizationScimRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.OrganizationIDArgSpec(),
 		},
@@ -3149,13 +3149,13 @@ func iamOrganizationEnableScim() *core.Command {
 
 func iamScimDelete() *core.Command {
 	return &core.Command{
-		Short:     `Disable SCIM for an Organization`,
-		Long:      `Disable SCIM for an Organization.`,
-		Namespace: "iam",
-		Resource:  "scim",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.DeleteScimRequest](),
+		Short:      `Disable SCIM for an Organization`,
+		Long:       `Disable SCIM for an Organization.`,
+		Namespace:  "iam",
+		Resource:   "scim",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.DeleteScimRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "scim-id",
@@ -3185,13 +3185,13 @@ func iamScimDelete() *core.Command {
 
 func iamScimTokensList() *core.Command {
 	return &core.Command{
-		Short:     `List SCIM tokens`,
-		Long:      `List SCIM tokens.`,
-		Namespace: "iam",
-		Resource:  "scim-tokens",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.ListScimTokensRequest](),
+		Short:      `List SCIM tokens`,
+		Long:       `List SCIM tokens.`,
+		Namespace:  "iam",
+		Resource:   "scim-tokens",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.ListScimTokensRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "scim-id",
@@ -3231,13 +3231,13 @@ func iamScimTokensList() *core.Command {
 
 func iamScimTokensCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a SCIM token`,
-		Long:      `Create a SCIM token.`,
-		Namespace: "iam",
-		Resource:  "scim-tokens",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.CreateScimTokenRequest](),
+		Short:      `Create a SCIM token`,
+		Long:       `Create a SCIM token.`,
+		Namespace:  "iam",
+		Resource:   "scim-tokens",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.CreateScimTokenRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "scim-id",
@@ -3260,13 +3260,13 @@ func iamScimTokensCreate() *core.Command {
 
 func iamScimTokensDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a SCIM token`,
-		Long:      `Delete a SCIM token.`,
-		Namespace: "iam",
-		Resource:  "scim-tokens",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iam.DeleteScimTokenRequest](),
+		Short:      `Delete a SCIM token`,
+		Long:       `Delete a SCIM token.`,
+		Namespace:  "iam",
+		Resource:   "scim-tokens",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iam.DeleteScimTokenRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "token-id",

@@ -149,23 +149,18 @@ func listResources() *core.Command {
 			Fields: []*core.ViewField{
 				{
 					FieldName: "Locality",
-					Label:     "Locality",
 				},
 				{
 					FieldName: "Product",
-					Label:     "Product",
 				},
 				{
 					FieldName: "Resource",
-					Label:     "Resource",
 				},
 				{
 					FieldName: "ID",
-					Label:     "ID",
 				},
 				{
 					FieldName: "Name",
-					Label:     "Name",
 				},
 			},
 		},

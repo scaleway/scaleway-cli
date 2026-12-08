@@ -54,13 +54,13 @@ Note that a resource can be a part of multiple Private Networks.`,
 
 func baremetalPrivateNetworkAdd() *core.Command {
 	return &core.Command{
-		Short:     `Add a server to a Private Network`,
-		Long:      `Add an Elastic Metal server to a Private Network.`,
-		Namespace: "baremetal",
-		Resource:  "private-network",
-		Verb:      "add",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.PrivateNetworkAPIAddServerPrivateNetworkRequest](),
+		Short:      `Add a server to a Private Network`,
+		Long:       `Add an Elastic Metal server to a Private Network.`,
+		Namespace:  "baremetal",
+		Resource:   "private-network",
+		Verb:       "add",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.PrivateNetworkAPIAddServerPrivateNetworkRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -105,13 +105,13 @@ func baremetalPrivateNetworkAdd() *core.Command {
 
 func baremetalPrivateNetworkSet() *core.Command {
 	return &core.Command{
-		Short:     `Set multiple Private Networks on a server`,
-		Long:      `Configure multiple Private Networks on an Elastic Metal server.`,
-		Namespace: "baremetal",
-		Resource:  "private-network",
-		Verb:      "set",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.PrivateNetworkAPISetServerPrivateNetworksRequest](),
+		Short:      `Set multiple Private Networks on a server`,
+		Long:       `Configure multiple Private Networks on an Elastic Metal server.`,
+		Namespace:  "baremetal",
+		Resource:   "private-network",
+		Verb:       "set",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.PrivateNetworkAPISetServerPrivateNetworksRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -149,13 +149,13 @@ func baremetalPrivateNetworkSet() *core.Command {
 
 func baremetalPrivateNetworkList() *core.Command {
 	return &core.Command{
-		Short:     `List the Private Networks of a server`,
-		Long:      `List the Private Networks of an Elastic Metal server.`,
-		Namespace: "baremetal",
-		Resource:  "private-network",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.PrivateNetworkAPIListServerPrivateNetworksRequest](),
+		Short:      `List the Private Networks of a server`,
+		Long:       `List the Private Networks of an Elastic Metal server.`,
+		Namespace:  "baremetal",
+		Resource:   "private-network",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.PrivateNetworkAPIListServerPrivateNetworksRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -237,13 +237,13 @@ func baremetalPrivateNetworkList() *core.Command {
 
 func baremetalPrivateNetworkDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a Private Network`,
-		Long:      `Delete a Private Network.`,
-		Namespace: "baremetal",
-		Resource:  "private-network",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.PrivateNetworkAPIDeleteServerPrivateNetworkRequest](),
+		Short:      `Delete a Private Network`,
+		Long:       `Delete a Private Network.`,
+		Namespace:  "baremetal",
+		Resource:   "private-network",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.PrivateNetworkAPIDeleteServerPrivateNetworkRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",

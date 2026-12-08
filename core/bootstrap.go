@@ -313,7 +313,7 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 	}
 
 	if meta.command != nil {
-		printErr := printer.Print(meta.result, meta.command.getHumanMarshalerOpt())
+		printErr := printer.Print(meta.result, meta.command.getHumanLayout())
 		var execErr template.ExecError
 		if errors.As(printErr, &execErr) {
 			return 1, nil, printErr

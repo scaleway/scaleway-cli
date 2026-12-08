@@ -322,7 +322,7 @@ func shellExecutor(rootCmd *cobra.Command, printer *Printer, meta *Meta) func(s 
 
 		autoCompleteCache.Update(meta.command.Namespace)
 
-		printErr := printer.Print(meta.result, meta.command.getHumanMarshalerOpt())
+		printErr := printer.Print(meta.result, meta.command.getHumanLayout())
 		var execErr template.ExecError
 		if printErr != nil && !errors.As(printErr, &execErr) {
 			_, _ = fmt.Fprintln(os.Stderr, printErr)
