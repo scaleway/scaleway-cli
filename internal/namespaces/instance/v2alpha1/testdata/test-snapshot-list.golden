@@ -1,20 +1,20 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
 ID                                    NAME                      SIZE   BASE VOLUME ID                        VOLUME TYPE  PUBLIC  STATUS     TAGS  ZONE      PROJECT ID                            CREATED AT       UPDATED AT       SRN
-6d448827-227a-46c6-8c5f-2ab326097069  cli-snap-frosty-edison    15 GB  5a06c9ad-dc96-4d86-a047-c061035bd1a9  l_ssd        false   available  []    fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/snapshots/6d448827-227a-46c6-8c5f-2ab326097069
-09eb1ddf-e7ce-42a7-a4dd-17aaaa0aa115  cli-snap-vibrant-babbage  15 GB  5a06c9ad-dc96-4d86-a047-c061035bd1a9  l_ssd        false   available  []    fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/snapshots/09eb1ddf-e7ce-42a7-a4dd-17aaaa0aa115
-2cb74570-f8a3-4d82-97c3-70df1e0d7552  cli-snap-eager-bassi      10 GB  161ffa6f-fafc-4823-9cdb-a5ca754d1d95  l_ssd        false   available  []    fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/snapshots/2cb74570-f8a3-4d82-97c3-70df1e0d7552
+7c98bc01-b453-4497-884b-9b5928ef4551  cli-snap-youthful-minsky  15 GB  df87e8f6-34e5-4c78-b9cf-dfc231017b6c  l_ssd        false   available  []    fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/snapshots/7c98bc01-b453-4497-884b-9b5928ef4551
+7597395e-d9c6-433f-aa5f-26a4de5e851f  cli-snap-kind-poincare    15 GB  df87e8f6-34e5-4c78-b9cf-dfc231017b6c  l_ssd        false   available  []    fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/snapshots/7597395e-d9c6-433f-aa5f-26a4de5e851f
+6d5e794b-73f6-4c2a-95f3-0622c5c45acf  cli-snap-agitated-dhawan  10 GB  f78a2344-ecde-4e29-9fca-87dde38ce86f  l_ssd        false   available  []    fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/snapshots/6d5e794b-73f6-4c2a-95f3-0622c5c45acf
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 [
   {
-    "id": "6d448827-227a-46c6-8c5f-2ab326097069",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/snapshots/6d448827-227a-46c6-8c5f-2ab326097069",
+    "id": "7c98bc01-b453-4497-884b-9b5928ef4551",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/snapshots/7c98bc01-b453-4497-884b-9b5928ef4551",
     "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
-    "name": "cli-snap-frosty-edison",
+    "name": "cli-snap-youthful-minsky",
     "tags": [],
     "size": 15000000000,
     "status": "available",
-    "base_volume_id": "5a06c9ad-dc96-4d86-a047-c061035bd1a9",
+    "base_volume_id": "df87e8f6-34e5-4c78-b9cf-dfc231017b6c",
     "volume_type": "l_ssd",
     "created_at": "1970-01-01T00:00:00.0Z",
     "updated_at": "1970-01-01T00:00:00.0Z",
@@ -22,14 +22,14 @@ ID                                    NAME                      SIZE   BASE VOLU
     "public": false
   },
   {
-    "id": "09eb1ddf-e7ce-42a7-a4dd-17aaaa0aa115",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/snapshots/09eb1ddf-e7ce-42a7-a4dd-17aaaa0aa115",
+    "id": "7597395e-d9c6-433f-aa5f-26a4de5e851f",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/snapshots/7597395e-d9c6-433f-aa5f-26a4de5e851f",
     "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
-    "name": "cli-snap-vibrant-babbage",
+    "name": "cli-snap-kind-poincare",
     "tags": [],
     "size": 15000000000,
     "status": "available",
-    "base_volume_id": "5a06c9ad-dc96-4d86-a047-c061035bd1a9",
+    "base_volume_id": "df87e8f6-34e5-4c78-b9cf-dfc231017b6c",
     "volume_type": "l_ssd",
     "created_at": "1970-01-01T00:00:00.0Z",
     "updated_at": "1970-01-01T00:00:00.0Z",
@@ -37,14 +37,14 @@ ID                                    NAME                      SIZE   BASE VOLU
     "public": false
   },
   {
-    "id": "2cb74570-f8a3-4d82-97c3-70df1e0d7552",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/snapshots/2cb74570-f8a3-4d82-97c3-70df1e0d7552",
+    "id": "6d5e794b-73f6-4c2a-95f3-0622c5c45acf",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/snapshots/6d5e794b-73f6-4c2a-95f3-0622c5c45acf",
     "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
-    "name": "cli-snap-eager-bassi",
+    "name": "cli-snap-agitated-dhawan",
     "tags": [],
     "size": 10000000000,
     "status": "available",
-    "base_volume_id": "161ffa6f-fafc-4823-9cdb-a5ca754d1d95",
+    "base_volume_id": "f78a2344-ecde-4e29-9fca-87dde38ce86f",
     "volume_type": "l_ssd",
     "created_at": "1970-01-01T00:00:00.0Z",
     "updated_at": "1970-01-01T00:00:00.0Z",

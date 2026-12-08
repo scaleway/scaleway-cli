@@ -1,14 +1,14 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                35cb277a-07d0-4cf1-a920-4da598b0daec
-Srn               srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/35cb277a-07d0-4cf1-a920-4da598b0daec
-PrivateNetworkID  b9369646-efbb-442b-955d-f7359abc2f29
+ID                b1effe8a-254e-47de-b76b-b8064cb22dcf
+Srn               srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/b1effe8a-254e-47de-b76b-b8064cb22dcf
+PrivateNetworkID  c3ccadcd-989c-4be2-8ee8-ea21e8072380
 ProjectID         fa1e3217-dc80-42ac-85c3-3f034b78b552
-ServerID          96660321-41e3-4b61-b12a-a0665299d5d6
+ServerID          1949077e-91df-4970-881f-b5b06edad193
 SecurityGroupID   -
-MacAddress        02:00:00:1f:7d:fa
+MacAddress        02:00:00:18:22:06
 Status            available
-IPIDs.0           cce3ba25-f8ff-4234-8032-21ab9eb4ed00
+IPIDs.0           8f495754-3f29-43c5-b26c-b235edcac97a
 Tags.0            cli
 Tags.1            test
 CreatedAt         few seconds ago
@@ -16,16 +16,16 @@ UpdatedAt         few seconds ago
 Zone              fr-par-1
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "35cb277a-07d0-4cf1-a920-4da598b0daec",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/35cb277a-07d0-4cf1-a920-4da598b0daec",
-  "private_network_id": "b9369646-efbb-442b-955d-f7359abc2f29",
+  "id": "b1effe8a-254e-47de-b76b-b8064cb22dcf",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/b1effe8a-254e-47de-b76b-b8064cb22dcf",
+  "private_network_id": "c3ccadcd-989c-4be2-8ee8-ea21e8072380",
   "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
-  "server_id": "96660321-41e3-4b61-b12a-a0665299d5d6",
+  "server_id": "1949077e-91df-4970-881f-b5b06edad193",
   "security_group_id": "",
-  "mac_address": "02:00:00:1f:7d:fa",
+  "mac_address": "02:00:00:18:22:06",
   "status": "available",
   "ip_ids": [
-    "cce3ba25-f8ff-4234-8032-21ab9eb4ed00"
+    "8f495754-3f29-43c5-b26c-b235edcac97a"
   ],
   "tags": [
     "cli",

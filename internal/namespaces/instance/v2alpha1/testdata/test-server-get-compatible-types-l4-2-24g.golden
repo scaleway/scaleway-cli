@@ -2,12 +2,12 @@
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
 Current Server Type:
 NAME      HOURLY PRICE  SUPPORTED STORAGE  CPU  GPU  RAM     ARCH    BANDWIDTH  AVAILABILITY  SPOT AVAILABILITY     MAX FILE SYSTEMS
-L4-2-24G  € 0.02625     Block              16   2    96 GiB  x86_64  5.0 GB     out_of_stock  unknown_availability  4
+L4-2-24G  € 0.02625     Block              16   2    96 GiB  x86_64  5.0 GB     low_stock     unknown_availability  4
 
 Compatible Server Types:
 NAME      HOURLY PRICE  SUPPORTED STORAGE  CPU  GPU  RAM      ARCH    BANDWIDTH  AVAILABILITY  SPOT AVAILABILITY     MAX FILE SYSTEMS
 L4-4-24G  € 0.0525      Block              32   4    192 GiB  x86_64  10 GB      out_of_stock  unknown_availability  8
-L4-1-24G  € 0.013125    Block              8    1    48 GiB   x86_64  2.5 GB     out_of_stock  unknown_availability  2
+L4-1-24G  € 0.013125    Block              8    1    48 GiB   x86_64  2.5 GB     available     unknown_availability  2
 L4-8-24G  € 0.105       Block              64   8    384 GiB  x86_64  20 GB      out_of_stock  unknown_availability  16
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
@@ -26,7 +26,7 @@ L4-8-24G  € 0.105       Block              64   8    384 GiB  x86_64  20 GB   
       "ram": 103079215104,
       "arch": "x86_64",
       "bandwidth": 5000000000,
-      "availability": "out_of_stock",
+      "availability": "low_stock",
       "spot_availability": "unknown_availability",
       "max_file_systems": 4
     }
@@ -64,7 +64,7 @@ L4-8-24G  € 0.105       Block              64   8    384 GiB  x86_64  20 GB   
       "ram": 51539607552,
       "arch": "x86_64",
       "bandwidth": 2500000000,
-      "availability": "out_of_stock",
+      "availability": "available",
       "spot_availability": "unknown_availability",
       "max_file_systems": 2
     },

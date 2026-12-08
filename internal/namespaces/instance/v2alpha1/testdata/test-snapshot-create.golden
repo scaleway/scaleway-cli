@@ -1,14 +1,14 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID            30baa869-d3e9-4d1f-93c2-cbb877233740
-Srn           srn://instance.scw.eu/zones/fr-par-1/snapshots/30baa869-d3e9-4d1f-93c2-cbb877233740
+ID            12ca330c-502a-4c13-b4ad-25e864c13fb4
+Srn           srn://instance.scw.eu/zones/fr-par-1/snapshots/12ca330c-502a-4c13-b4ad-25e864c13fb4
 ProjectID     fa1e3217-dc80-42ac-85c3-3f034b78b552
 Name          cli-test-snapshot-create
 Tags.0        foo
 Tags.1        bar
 Size          10 GB
 Status        available
-BaseVolumeID  1180b4a2-3f36-43f0-853a-957853239374
+BaseVolumeID  fdbdd4e7-3765-4b53-b23b-e524ae705f12
 VolumeType    l_ssd
 CreatedAt     few seconds ago
 UpdatedAt     few seconds ago
@@ -16,8 +16,8 @@ Zone          fr-par-1
 Public        false
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "30baa869-d3e9-4d1f-93c2-cbb877233740",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/snapshots/30baa869-d3e9-4d1f-93c2-cbb877233740",
+  "id": "12ca330c-502a-4c13-b4ad-25e864c13fb4",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/snapshots/12ca330c-502a-4c13-b4ad-25e864c13fb4",
   "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
   "name": "cli-test-snapshot-create",
   "tags": [
@@ -26,7 +26,7 @@ Public        false
   ],
   "size": 10000000000,
   "status": "available",
-  "base_volume_id": "1180b4a2-3f36-43f0-853a-957853239374",
+  "base_volume_id": "fdbdd4e7-3765-4b53-b23b-e524ae705f12",
   "volume_type": "l_ssd",
   "created_at": "1970-01-01T00:00:00.0Z",
   "updated_at": "1970-01-01T00:00:00.0Z",

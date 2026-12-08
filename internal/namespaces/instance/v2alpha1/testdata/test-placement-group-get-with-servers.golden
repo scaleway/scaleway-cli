@@ -1,23 +1,23 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID          71ef36b8-eca3-4a75-a673-fcaa04388a50
-Srn         srn://instance.scw.eu/zones/fr-par-1/placement-groups/71ef36b8-eca3-4a75-a673-fcaa04388a50
+ID          cd2526ad-5cfb-44be-9067-8561a37522dc
+Srn         srn://instance.scw.eu/zones/fr-par-1/placement-groups/cd2526ad-5cfb-44be-9067-8561a37522dc
 ProjectID   fa1e3217-dc80-42ac-85c3-3f034b78b552
-Name        cli-pg-crazy-kalam
+Name        cli-pg-amazing-perlman
 PolicyType  max_availability
 CreatedAt   few seconds ago
 UpdatedAt   few seconds ago
 Zone        fr-par-1
 
 Servers:
-ID                                    SRN                                                                                NAME                    PROJECT ID                            TAGS  SERVER TYPE  PLACEMENT GROUP ID                    STATUS   ARCHITECTURE  CREATED AT       UPDATED AT       RESCUE MODE  ZONE
-20e32724-06cf-4ac7-939f-8f22b9b28423  srn://instance.scw.eu/zones/fr-par-1/servers/20e32724-06cf-4ac7-939f-8f22b9b28423  cli-srv-agitated-morse  fa1e3217-dc80-42ac-85c3-3f034b78b552  []    DEV1-S       71ef36b8-eca3-4a75-a673-fcaa04388a50  stopped  x86_64        few seconds ago  few seconds ago  false        fr-par-1
+ID                                    SRN                                                                                NAME                     PROJECT ID                            TAGS  SERVER TYPE  PLACEMENT GROUP ID                    STATUS   ARCHITECTURE  CREATED AT       UPDATED AT       RESCUE MODE  ZONE
+abe23a82-71c0-4ac1-bc3e-d95f5e85db31  srn://instance.scw.eu/zones/fr-par-1/servers/abe23a82-71c0-4ac1-bc3e-d95f5e85db31  cli-srv-zealous-maxwell  fa1e3217-dc80-42ac-85c3-3f034b78b552  []    DEV1-S       cd2526ad-5cfb-44be-9067-8561a37522dc  stopped  x86_64        few seconds ago  few seconds ago  false        fr-par-1
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "71ef36b8-eca3-4a75-a673-fcaa04388a50",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/placement-groups/71ef36b8-eca3-4a75-a673-fcaa04388a50",
+  "id": "cd2526ad-5cfb-44be-9067-8561a37522dc",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/placement-groups/cd2526ad-5cfb-44be-9067-8561a37522dc",
   "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
-  "name": "cli-pg-crazy-kalam",
+  "name": "cli-pg-amazing-perlman",
   "policy_type": "max_availability",
   "tags": [],
   "created_at": "1970-01-01T00:00:00.0Z",
@@ -25,13 +25,13 @@ ID                                    SRN                                       
   "zone": "fr-par-1",
   "servers": [
     {
-      "id": "20e32724-06cf-4ac7-939f-8f22b9b28423",
-      "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/20e32724-06cf-4ac7-939f-8f22b9b28423",
-      "name": "cli-srv-agitated-morse",
+      "id": "abe23a82-71c0-4ac1-bc3e-d95f5e85db31",
+      "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/abe23a82-71c0-4ac1-bc3e-d95f5e85db31",
+      "name": "cli-srv-zealous-maxwell",
       "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
       "tags": [],
       "server_type": "DEV1-S",
-      "placement_group_id": "71ef36b8-eca3-4a75-a673-fcaa04388a50",
+      "placement_group_id": "cd2526ad-5cfb-44be-9067-8561a37522dc",
       "status": "stopped",
       "architecture": "x86_64",
       "created_at": "1970-01-01T00:00:00.0Z",

@@ -1,7 +1,7 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                     b29bc86a-525d-4876-bdad-adae3aef4360
-Srn                    srn://instance.scw.eu/zones/fr-par-1/security-groups/b29bc86a-525d-4876-bdad-adae3aef4360
+ID                     9978b208-1022-4755-aaf2-b0785f1c23c2
+Srn                    srn://instance.scw.eu/zones/fr-par-1/security-groups/9978b208-1022-4755-aaf2-b0785f1c23c2
 Name                   cli-test-sg-create
 Description            Add desc here.
 ProjectID              fa1e3217-dc80-42ac-85c3-3f034b78b552
@@ -22,16 +22,16 @@ ID   PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  
 
 Default Rules:
 ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  DEST PORTS
-11111111-2222-4333-8444-000000000001  tcp       outbound   drop    0.0.0.0/0        ALL           -              25
-11111111-2222-4333-8444-000000000002  tcp       outbound   drop    0.0.0.0/0        ALL           -              465
-11111111-2222-4333-8444-000000000003  tcp       outbound   drop    0.0.0.0/0        ALL           -              587
-11111111-2222-4333-8444-000000000004  tcp       outbound   drop    ::/0             ALL           -              25
-11111111-2222-4333-8444-000000000005  tcp       outbound   drop    ::/0             ALL           -              465
-11111111-2222-4333-8444-000000000006  tcp       outbound   drop    ::/0             ALL           -              587
+11111111-2222-4333-8444-000000000001  tcp       outbound   drop    0.0.0.0/0        1-65535       -              25
+11111111-2222-4333-8444-000000000002  tcp       outbound   drop    0.0.0.0/0        1-65535       -              465
+11111111-2222-4333-8444-000000000003  tcp       outbound   drop    0.0.0.0/0        1-65535       -              587
+11111111-2222-4333-8444-000000000004  tcp       outbound   drop    ::/0             1-65535       -              25
+11111111-2222-4333-8444-000000000005  tcp       outbound   drop    ::/0             1-65535       -              465
+11111111-2222-4333-8444-000000000006  tcp       outbound   drop    ::/0             1-65535       -              587
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "b29bc86a-525d-4876-bdad-adae3aef4360",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/security-groups/b29bc86a-525d-4876-bdad-adae3aef4360",
+  "id": "9978b208-1022-4755-aaf2-b0785f1c23c2",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/security-groups/9978b208-1022-4755-aaf2-b0785f1c23c2",
   "name": "cli-test-sg-create",
   "description": "Add desc here.",
   "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
@@ -57,7 +57,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "destination_ip_range": "",
       "source_ports": {
         "start": 1,
-        "end": 65536
+        "end": 65535
       },
       "destination_ports": {
         "start": 25,
@@ -74,7 +74,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "destination_ip_range": "",
       "source_ports": {
         "start": 1,
-        "end": 65536
+        "end": 65535
       },
       "destination_ports": {
         "start": 465,
@@ -91,7 +91,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "destination_ip_range": "",
       "source_ports": {
         "start": 1,
-        "end": 65536
+        "end": 65535
       },
       "destination_ports": {
         "start": 587,
@@ -108,7 +108,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "destination_ip_range": "",
       "source_ports": {
         "start": 1,
-        "end": 65536
+        "end": 65535
       },
       "destination_ports": {
         "start": 25,
@@ -125,7 +125,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "destination_ip_range": "",
       "source_ports": {
         "start": 1,
-        "end": 65536
+        "end": 65535
       },
       "destination_ports": {
         "start": 465,
@@ -142,7 +142,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "destination_ip_range": "",
       "source_ports": {
         "start": 1,
-        "end": 65536
+        "end": 65535
       },
       "destination_ports": {
         "start": 587,

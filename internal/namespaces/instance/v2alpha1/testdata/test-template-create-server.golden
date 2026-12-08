@@ -1,8 +1,8 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID            43ab32a9-d705-406c-9db8-bf1c9c05c43d
-Srn           srn://instance.scw.eu/zones/fr-par-1/servers/43ab32a9-d705-406c-9db8-bf1c9c05c43d
-Name          cli-tmpl-friendly-keldysh
+ID            31223487-961e-416f-8246-585c85ceb05f
+Srn           srn://instance.scw.eu/zones/fr-par-1/servers/31223487-961e-416f-8246-585c85ceb05f
+Name          cli-tmpl-brave-nobel
 ProjectID     fa1e3217-dc80-42ac-85c3-3f034b78b552
 ServerType    DEV1-L
 Status        stopped
@@ -15,18 +15,18 @@ Zone          fr-par-1
 
 Volumes:
 ID                                    VOLUME TYPE
-71e574a6-47d0-43a5-a9b1-a4afebe0b84b  l_ssd
+7b0548ec-37bf-4baf-ba38-dd13a5d46625  l_ssd
 
 Public Network Interface:
 Status                    available
-MacAddress                de:00:00:1f:01:c0
+MacAddress                de:00:00:92:30:40
 SecurityGroupID           da505169-540e-4c2b-b0da-c854139224e0
-IPs.0.ID                  c704e351-fea5-4e61-8dd3-d7cc0d00c6a9
+IPs.0.ID                  876d9dbc-f23b-4f90-8d5a-c04a754bfc7a
 IPs.0.Dynamic             false
 IPs.0.Status              attached
 IPs.0.Default             true
-IPs.0.ProvisionedAddress  78.232.58.234/32
-DNS                       43ab32a9-d705-406c-9db8-bf1c9c05c43d.pub.instances.scw.cloud
+IPs.0.ProvisionedAddress  212.47.231.126/32
+DNS                       31223487-961e-416f-8246-585c85ceb05f.pub.instances.scw.cloud
 
 Tags:
 [cli-tpl]
@@ -36,9 +36,9 @@ Spot            false
 PhysicalHostID  -
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "43ab32a9-d705-406c-9db8-bf1c9c05c43d",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/43ab32a9-d705-406c-9db8-bf1c9c05c43d",
-  "name": "cli-tmpl-friendly-keldysh",
+  "id": "31223487-961e-416f-8246-585c85ceb05f",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/31223487-961e-416f-8246-585c85ceb05f",
+  "name": "cli-tmpl-brave-nobel",
   "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
   "tags": [
     "cli-tpl"
@@ -49,7 +49,7 @@ PhysicalHostID  -
   "status": "stopped",
   "volumes": [
     {
-      "id": "71e574a6-47d0-43a5-a9b1-a4afebe0b84b",
+      "id": "7b0548ec-37bf-4baf-ba38-dd13a5d46625",
       "volume_type": "l_ssd"
     }
   ],
@@ -64,18 +64,18 @@ PhysicalHostID  -
   "windows_rdp_password": null,
   "public_network_interface": {
     "status": "available",
-    "mac_address": "de:00:00:1f:01:c0",
+    "mac_address": "de:00:00:92:30:40",
     "security_group_id": "da505169-540e-4c2b-b0da-c854139224e0",
     "ips": [
       {
-        "id": "c704e351-fea5-4e61-8dd3-d7cc0d00c6a9",
+        "id": "876d9dbc-f23b-4f90-8d5a-c04a754bfc7a",
         "dynamic": false,
         "status": "attached",
         "default": true,
-        "provisioned_address": "78.232.58.234/32"
+        "provisioned_address": "212.47.231.126/32"
       }
     ],
-    "dns": "43ab32a9-d705-406c-9db8-bf1c9c05c43d.pub.instances.scw.cloud"
+    "dns": "31223487-961e-416f-8246-585c85ceb05f.pub.instances.scw.cloud"
   },
   "zone": "fr-par-1",
   "runtime_info": {

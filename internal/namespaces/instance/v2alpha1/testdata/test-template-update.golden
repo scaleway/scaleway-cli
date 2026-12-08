@@ -1,9 +1,9 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
 ProjectID        fa1e3217-dc80-42ac-85c3-3f034b78b552
-ID               85534cc5-fd3a-4a12-b1cd-e0d3671f58a0
-Srn              -
-Name             cli-ns-hardcore-austin
+ID               4bc46fa8-3c70-4a7a-a49d-916d4acbdc7e
+Srn              srn://instance.scw.eu/zones/fr-par-1/templates/4bc46fa8-3c70-4a7a-a49d-916d4acbdc7e
+Name             cli-tpl-amazing-margulis
 ServerType       POP2-HM-8C-64G
 PublicIPV4Count  0
 PublicIPV6Count  1
@@ -23,9 +23,9 @@ sbs          cli-test  []    20 GB  -                 ubuntu_resolute  -
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
   "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
-  "id": "85534cc5-fd3a-4a12-b1cd-e0d3671f58a0",
-  "srn": "",
-  "name": "cli-ns-hardcore-austin",
+  "id": "4bc46fa8-3c70-4a7a-a49d-916d4acbdc7e",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/templates/4bc46fa8-3c70-4a7a-a49d-916d4acbdc7e",
+  "name": "cli-tpl-amazing-margulis",
   "tags": [
     "new",
     "tags"

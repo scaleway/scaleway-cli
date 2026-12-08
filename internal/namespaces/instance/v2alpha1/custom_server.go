@@ -22,7 +22,7 @@ type customCreateServerRequest struct {
 	RootVolume        string
 	AdditionalVolumes []string
 	Image             string
-	// IP string
+	IP                *string
 	// CloudInit
 }
 
@@ -42,6 +42,12 @@ func serverCreateBuilder(c *core.Command) *core.Command {
 		Short: "Additional local and block volumes attached to your server",
 	})
 
+	c.ArgSpecs.AddBefore("public-network-interface.ips.{index}.ipam-ip-id", &core.ArgSpec{
+		Name:  "ip",
+		Short: `Either an IP, an IP ID, ('new', 'ipv4', 'ipv6' or 'both') to create new IPs, 'none' for no public IP (new | ipv4 | ipv6 | both | none | <ipam-id> | <ipam-reserved-address>)`,
+		// Default: core.DefaultValueSetter("new"),
+	})
+
 	c.ArgsType = reflect.TypeFor[customCreateServerRequest]()
 
 	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
@@ -54,17 +60,28 @@ func serverCreateBuilder(c *core.Command) *core.Command {
 		}
 		req.Volumes = volumes
 
+		//publicNetworkInterface, ipWarning, err := buildPublicNetworkInterface(ctx, args)
+		ips, ipWarning, err := buildCreateServerIPsRequest(ctx, args)
+		if err != nil {
+			return nil, err
+		}
+		req.PublicNetworkInterface = &instance.CreateServerRequestPublicNetworkInterface{
+			IPs: ips,
+		}
+
 		if args.SecurityGroupID != nil {
-			req.PublicNetworkInterface = &instance.CreateServerRequestPublicNetworkInterface{
-				SecurityGroupID: args.SecurityGroupID,
-			}
+			//args.PublicNetworkInterface.SecurityGroupID = args.SecurityGroupID
+			//if req.PublicNetworkInterface == nil {
+			//	req.PublicNetworkInterface = &instance.CreateServerRequestPublicNetworkInterface{}
+			//}
+			req.PublicNetworkInterface.SecurityGroupID = args.SecurityGroupID
 		}
 
 		server, err := runner(ctx, req)
 
 		return &ServerWithWarningsResponse{
 			Server:   server.(*instance.Server),
-			Warnings: warnings,
+			Warnings: append(warnings, ipWarning),
 		}, err
 	}
 
@@ -276,7 +293,6 @@ func serverDeleteBuilder(c *core.Command) *core.Command {
 				} else {
 					for _, localVolumeID := range localVolumes {
 						volumesToDelete = append(volumesToDelete, localVolumeID)
-
 					}
 				}
 			case withVolumesBlock:
@@ -379,6 +395,7 @@ func serverAttachFilesystemBuilder(c *core.Command) *core.Command {
 
 	return c
 }
+
 func serverDetachFilesystemBuilder(c *core.Command) *core.Command {
 	c.APIVersion = "v2alpha1"
 

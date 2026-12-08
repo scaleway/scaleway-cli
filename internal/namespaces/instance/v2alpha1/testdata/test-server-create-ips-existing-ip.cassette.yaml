@@ -1,0 +1,298 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 111
+        host: api.scaleway.com
+        body: '{"project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","source":{"zonal":"fr-par-1"},"is_ipv6":false,"tags":null}'
+        headers:
+            Content-Type:
+                - application/json
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/ipam/v1/regions/fr-par/ips
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 416
+        body: '{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/419b713a-773e-4b2d-b67a-080a5697b8d1","id":"419b713a-773e-4b2d-b67a-080a5697b8d1","address":"51.158.99.185/32","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":false,"created_at":"2026-12-07T23:20:29.570176Z","updated_at":"2026-12-07T23:20:29.570176Z","source":{"zonal":"fr-par-1"},"resource":null,"tags":[],"reverses":[],"region":"fr-par","zone":"fr-par-1"}'
+        headers:
+            Content-Length:
+                - "416"
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 23:20:29 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge02)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "48"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - f3fcb2ed-a578-4466-9bd9-9c037d87e5a8
+        status: 200 OK
+        code: 200
+        duration: 247.917704ms
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/metadata
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 59
+        body: '{"platform":"external","partition":"scw","domain":"scw.eu"}'
+        headers:
+            Content-Length:
+                - "59"
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 23:20:29 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge02)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "46"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - e9069cb4-6b8f-4be8-9515-bdb8bd25a533
+        status: 200 OK
+        code: 200
+        duration: 9.264648ms
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        form:
+            order_by:
+                - created_at_desc
+            page:
+                - "1"
+            resource_type:
+                - unknown_type
+            zonal:
+                - fr-par-1
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/ipam/v1/regions/fr-par/ips?order_by=created_at_desc&page=1&resource_type=unknown_type&zonal=fr-par-1
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 10435
+        body: '{"total_count":28,"ips":[{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/519d218d-669c-421e-860b-c384728eceed","id":"519d218d-669c-421e-860b-c384728eceed","address":"212.47.245.110/32","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":false,"created_at":"2026-12-07T23:20:29.632597Z","updated_at":"2026-12-07T23:20:29.632597Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_server","id":"37a788ec-b9f6-40c3-a44f-ce265765b791","mac_address":null,"name":null},"tags":[],"reverses":[],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/27f94ea7-d0ec-4566-b61c-d56a67c4d6f7","id":"27f94ea7-d0ec-4566-b61c-d56a67c4d6f7","address":"2001:bc8:710:3c3b::/64","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":true,"created_at":"2026-12-07T23:20:29.624915Z","updated_at":"2026-12-07T23:20:29.624915Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_server","id":"9a305fe7-a721-4e62-b096-8e27abf5739e","mac_address":null,"name":null},"tags":[],"reverses":[],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/419b713a-773e-4b2d-b67a-080a5697b8d1","id":"419b713a-773e-4b2d-b67a-080a5697b8d1","address":"51.158.99.185/32","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":false,"created_at":"2026-12-07T23:20:29.570176Z","updated_at":"2026-12-07T23:20:29.570176Z","source":{"zonal":"fr-par-1"},"resource":null,"tags":[],"reverses":[],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/1221e7c6-6f15-488e-8c90-1a573973d60e","id":"1221e7c6-6f15-488e-8c90-1a573973d60e","address":"51.15.222.204/32","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":false,"created_at":"2026-12-07T23:20:29.468507Z","updated_at":"2026-12-07T23:20:29.468507Z","source":{"zonal":"fr-par-1"},"resource":null,"tags":[],"reverses":[],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/745cf95c-24b3-4f5d-a135-97b83559df10","id":"745cf95c-24b3-4f5d-a135-97b83559df10","address":"51.158.76.20/32","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":false,"created_at":"2026-12-07T23:20:28.312974Z","updated_at":"2026-12-07T23:20:28.451180Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_server","id":"216f2821-0cc3-43a2-a4f2-0320d2e0001c","mac_address":null,"name":null},"tags":[],"reverses":[{"hostname":"20-76-158-51.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/afac765f-703c-4291-bbc9-299c8c3e5dbd","id":"afac765f-703c-4291-bbc9-299c8c3e5dbd","address":"51.158.100.116/32","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":false,"created_at":"2026-12-07T22:11:39.353096Z","updated_at":"2026-12-07T22:11:39.353096Z","source":{"zonal":"fr-par-1"},"resource":null,"tags":[],"reverses":[{"hostname":"116-100-158-51.rev.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/9e04e3b5-439f-4068-94c4-3830f6ac312e","id":"9e04e3b5-439f-4068-94c4-3830f6ac312e","address":"51.15.128.80/32","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":false,"created_at":"2026-12-07T22:02:44.029677Z","updated_at":"2026-12-07T22:02:44.029677Z","source":{"zonal":"fr-par-1"},"resource":null,"tags":[],"reverses":[{"hostname":"80-128-15-51.rev.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/ee21e07d-379d-4d89-80bc-f6d4736f5ea3","id":"ee21e07d-379d-4d89-80bc-f6d4736f5ea3","address":"163.172.187.194/32","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":false,"created_at":"2026-12-07T22:00:21.593626Z","updated_at":"2026-12-07T22:00:21.593626Z","source":{"zonal":"fr-par-1"},"resource":null,"tags":[],"reverses":[{"hostname":"194-187-172-163.rev.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/b7b2492b-beec-46ce-99cc-8bc15d6788c1","id":"b7b2492b-beec-46ce-99cc-8bc15d6788c1","address":"78.232.58.175/32","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":false,"created_at":"2026-12-07T21:54:52.065191Z","updated_at":"2026-12-07T21:54:52.065191Z","source":{"zonal":"fr-par-1"},"resource":null,"tags":[],"reverses":[{"hostname":"175-58-232-78.rev.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/6cc24422-c931-4535-a078-d70cefc52ec0","id":"6cc24422-c931-4535-a078-d70cefc52ec0","address":"78.232.53.22/32","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":false,"created_at":"2026-12-07T21:36:45.632856Z","updated_at":"2026-12-07T21:36:45.939602Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_server","id":"f4acd745-6b7f-498e-a488-a2d0c3ab1fb9","mac_address":null,"name":null},"tags":[],"reverses":[{"hostname":"22-53-232-78.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/7210895a-1fed-460b-9659-5d9735f31581","id":"7210895a-1fed-460b-9659-5d9735f31581","address":"163.172.8.108/32","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":false,"created_at":"2026-12-07T21:36:18.124812Z","updated_at":"2026-12-07T21:36:18.296898Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_server","id":"04f198c1-cc32-47da-aa4c-6377342e73ad","mac_address":null,"name":null},"tags":[],"reverses":[{"hostname":"108-8-172-163.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/115bea8a-c344-46a5-8d91-57fe5a277de2","id":"115bea8a-c344-46a5-8d91-57fe5a277de2","address":"78.232.49.129/32","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":false,"created_at":"2026-12-07T14:09:37.149772Z","updated_at":"2026-12-07T14:09:37.735383Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_server","id":"668837aa-5498-4c54-8981-4f7de88eeecc","mac_address":null,"name":null},"tags":[],"reverses":[{"hostname":"129-49-232-78.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/97ca39dc-4581-4fc4-ac79-c9c75c4e0f21","id":"97ca39dc-4581-4fc4-ac79-c9c75c4e0f21","address":"78.232.52.127/32","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":false,"created_at":"2026-12-07T14:09:36.862832Z","updated_at":"2026-12-07T14:09:38.501726Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_server","id":"a30a6503-6882-4bde-b1a6-5386ce5a4086","mac_address":null,"name":null},"tags":[],"reverses":[{"hostname":"127-52-232-78.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/18e3838a-44de-4776-9ad4-b9920f51c60e","id":"18e3838a-44de-4776-9ad4-b9920f51c60e","address":"195.154.156.142/32","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":false,"created_at":"2026-12-07T14:09:36.225243Z","updated_at":"2026-12-07T14:09:37.786051Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_server","id":"d42eba8b-1d4b-42bb-abc1-9ca2212afbe3","mac_address":null,"name":null},"tags":[],"reverses":[{"hostname":"142-156-154-195.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/ccd47feb-e66c-4fb7-9306-87b304559a2f","id":"ccd47feb-e66c-4fb7-9306-87b304559a2f","address":"51.158.124.55/32","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":false,"created_at":"2026-12-07T13:36:13.515923Z","updated_at":"2026-12-07T19:03:49.620307Z","source":{"zonal":"fr-par-1"},"resource":null,"tags":[],"reverses":[{"hostname":"55-124-158-51.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/15ffa713-0879-4dfe-a2cf-240754b08283","id":"15ffa713-0879-4dfe-a2cf-240754b08283","address":"163.172.157.3/32","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":false,"created_at":"2026-12-07T13:34:21.042060Z","updated_at":"2026-12-07T13:34:21.498405Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_server","id":"8ddc7f82-1e6e-4c12-b116-730a1aba2ec1","mac_address":null,"name":null},"tags":[],"reverses":[{"hostname":"3-157-172-163.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/caa9a339-e5db-48bd-b5ad-7de654ade7df","id":"caa9a339-e5db-48bd-b5ad-7de654ade7df","address":"78.232.50.245/32","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":false,"created_at":"2026-12-07T13:05:02.100227Z","updated_at":"2026-12-07T16:21:45.436079Z","source":{"zonal":"fr-par-1"},"resource":null,"tags":[],"reverses":[{"hostname":"245-50-232-78.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/2721f103-00eb-4b57-ab26-7a423c342dea","id":"2721f103-00eb-4b57-ab26-7a423c342dea","address":"51.158.120.9/32","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","is_ipv6":false,"created_at":"2026-12-03T13:54:42.450822Z","updated_at":"2026-12-07T19:10:30.960653Z","source":{"zonal":"fr-par-1"},"resource":null,"tags":[],"reverses":[{"hostname":"9-120-158-51.rev.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/07f425e7-4cfa-4cda-90d1-edc3318a3663","id":"07f425e7-4cfa-4cda-90d1-edc3318a3663","address":"78.232.56.244/32","project_id":"44693172-d6a3-49b0-b56f-011f492e4dfa","is_ipv6":false,"created_at":"2026-11-03T18:00:16.140470Z","updated_at":"2026-11-03T18:00:17.871501Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_server","id":"9ba532bc-31eb-44e0-bb30-56055cfb81ab","mac_address":null,"name":null},"tags":[],"reverses":[{"hostname":"244-56-232-78.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/f626f868-db23-4e7f-9993-049a5b124e4c","id":"f626f868-db23-4e7f-9993-049a5b124e4c","address":"78.232.35.145/32","project_id":"44693172-d6a3-49b0-b56f-011f492e4dfa","is_ipv6":false,"created_at":"2026-11-03T17:58:46.115095Z","updated_at":"2026-11-03T17:58:46.783975Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_server","id":"06befb22-452a-4cc5-9ea0-da7f68d10d57","mac_address":null,"name":null},"tags":[],"reverses":[{"hostname":"145-35-232-78.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"}]}'
+        headers:
+            Content-Length:
+                - "10435"
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 23:20:29 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge02)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "48"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 9b71084b-81f2-42a6-b26a-f10418e44052
+        status: 200 OK
+        code: 200
+        duration: 94.988719ms
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        form:
+            order_by:
+                - created_at_desc
+            page:
+                - "2"
+            resource_type:
+                - unknown_type
+            zonal:
+                - fr-par-1
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/ipam/v1/regions/fr-par/ips?order_by=created_at_desc&page=2&resource_type=unknown_type&zonal=fr-par-1
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 4624
+        body: '{"total_count":28,"ips":[{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/952e6985-ea53-4744-8fca-7164f7976b9e","id":"952e6985-ea53-4744-8fca-7164f7976b9e","address":"212.47.242.32/32","project_id":"19a4819b-24bf-4d44-969f-935ef0061b71","is_ipv6":false,"created_at":"2026-11-03T13:57:12.769375Z","updated_at":"2026-11-03T13:57:13.528620Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_server","id":"fe0adc2d-5cce-43dd-b673-92baa015437a","mac_address":null,"name":null},"tags":[],"reverses":[{"hostname":"32-242-47-212.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/9dc8e4da-fcc2-4bf5-a3f4-87e38aa1f31d","id":"9dc8e4da-fcc2-4bf5-a3f4-87e38aa1f31d","address":"78.232.54.203/32","project_id":"44693172-d6a3-49b0-b56f-011f492e4dfa","is_ipv6":false,"created_at":"2026-11-03T13:16:07.833259Z","updated_at":"2026-11-03T13:16:09.799470Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_server","id":"2c44e18e-7260-469b-b326-43fb9b024575","mac_address":null,"name":null},"tags":[],"reverses":[{"hostname":"203-54-232-78.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/92c66911-1352-4ea0-adf9-8f8a41c9588e","id":"92c66911-1352-4ea0-adf9-8f8a41c9588e","address":"51.15.136.96/32","project_id":"19a4819b-24bf-4d44-969f-935ef0061b71","is_ipv6":false,"created_at":"2026-08-10T15:19:16.774018Z","updated_at":"2026-08-10T15:19:22.390616Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_ip","id":"00000000-0000-0000-0000-000000000000","mac_address":null,"name":null},"tags":[],"reverses":[{"hostname":"96-136-15-51.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/517affdd-fb57-4cbb-b8cb-7db6e2008975","id":"517affdd-fb57-4cbb-b8cb-7db6e2008975","address":"163.172.132.84/32","project_id":"19a4819b-24bf-4d44-969f-935ef0061b71","is_ipv6":false,"created_at":"2026-08-10T15:14:34.112918Z","updated_at":"2026-08-10T15:14:46.741772Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_ip","id":"00000000-0000-0000-0000-000000000000","mac_address":null,"name":null},"tags":[],"reverses":[{"hostname":"84-132-172-163.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/5aecb6b5-0741-46d2-a100-ceb4acb3e079","id":"5aecb6b5-0741-46d2-a100-ceb4acb3e079","address":"51.15.235.47/32","project_id":"19a4819b-24bf-4d44-969f-935ef0061b71","is_ipv6":false,"created_at":"2026-08-10T15:13:30.684644Z","updated_at":"2026-08-10T15:13:43.047428Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_ip","id":"00000000-0000-0000-0000-000000000000","mac_address":null,"name":null},"tags":[],"reverses":[{"hostname":"47-235-15-51.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/59122480-e78c-4816-aa4b-15f9d11c176a","id":"59122480-e78c-4816-aa4b-15f9d11c176a","address":"51.15.249.123/32","project_id":"19a4819b-24bf-4d44-969f-935ef0061b71","is_ipv6":false,"created_at":"2026-08-10T15:09:09.887882Z","updated_at":"2026-08-10T15:09:22.580924Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_ip","id":"00000000-0000-0000-0000-000000000000","mac_address":null,"name":null},"tags":[],"reverses":[{"hostname":"123-249-15-51.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/5f0b411c-42a4-49d5-b4d1-60db52be0f4f","id":"5f0b411c-42a4-49d5-b4d1-60db52be0f4f","address":"51.15.231.10/32","project_id":"19a4819b-24bf-4d44-969f-935ef0061b71","is_ipv6":false,"created_at":"2026-08-10T14:56:18.400133Z","updated_at":"2026-08-10T14:56:29.449642Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_ip","id":"00000000-0000-0000-0000-000000000000","mac_address":null,"name":null},"tags":[],"reverses":[{"hostname":"10-231-15-51.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"},{"srn":"srn://ipam.scw.eu/zones/fr-par-1/ips/f4d25747-2fe9-4fce-95d5-a073562fee66","id":"f4d25747-2fe9-4fce-95d5-a073562fee66","address":"163.172.182.99/32","project_id":"19a4819b-24bf-4d44-969f-935ef0061b71","is_ipv6":false,"created_at":"2026-08-10T14:54:50.065276Z","updated_at":"2026-08-10T14:55:02.071081Z","source":{"zonal":"fr-par-1"},"resource":{"type":"instance_ip","id":"00000000-0000-0000-0000-000000000000","mac_address":null,"name":null},"tags":[],"reverses":[{"hostname":"99-182-172-163.instances.scw.cloud.","address":null}],"region":"fr-par","zone":"fr-par-1"}]}'
+        headers:
+            Content-Length:
+                - "4624"
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 23:20:29 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge02)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "44"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 8dd01eb7-421d-4da5-80e2-d74ca14a7850
+        status: 200 OK
+        code: 200
+        duration: 90.772808ms
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 249
+        host: api.scaleway.com
+        body: '{"project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-goofy-beaver","tags":null,"server_type":"DEV1-S","volumes":null,"public_network_interface":{"security_group_id":null,"ips":[{"ipam_ip_id":"419b713a-773e-4b2d-b67a-080a5697b8d1"}]}}'
+        headers:
+            Content-Type:
+                - application/json
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/servers
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 992
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/servers/2e299147-05fe-4dea-94c1-0e798f86eb66","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","id":"2e299147-05fe-4dea-94c1-0e798f86eb66","name":"cli-srv-goofy-beaver","tags":[],"server_type":"DEV1-S","status":"stopped","volumes":[],"filesystems":[],"architecture":"x86_64","created_at":"2026-12-07T23:20:29.939964Z","updated_at":"2026-12-07T23:20:29.939964Z","private_network_interfaces":[],"rescue_mode":false,"status_detail":"","public_network_interface":{"status":"available","mac_address":"de:00:00:67:1b:6e","security_group_id":"da505169-540e-4c2b-b0da-c854139224e0","ips":[{"id":"419b713a-773e-4b2d-b67a-080a5697b8d1","dynamic":false,"status":"attached","default":true,"provisioned_address":"51.158.99.185"}],"dns":"2e299147-05fe-4dea-94c1-0e798f86eb66.pub.instances.scw.cloud"},"runtime_info":{"spot":false,"physical_host_id":""},"maintenance_info":{"description":"","planned_start_at":null},"cdrom_option":"default","zone":"fr-par-1"}'
+        headers:
+            Content-Length:
+                - "992"
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 23:20:30 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge02)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "45"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - a474cef6-83a2-4f61-8651-667d5011fd49
+        status: 200 OK
+        code: 200
+        duration: 410.399439ms
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/servers/2e299147-05fe-4dea-94c1-0e798f86eb66
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 992
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/servers/2e299147-05fe-4dea-94c1-0e798f86eb66","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","id":"2e299147-05fe-4dea-94c1-0e798f86eb66","name":"cli-srv-goofy-beaver","tags":[],"server_type":"DEV1-S","status":"stopped","volumes":[],"filesystems":[],"architecture":"x86_64","created_at":"2026-12-07T23:20:29.939964Z","updated_at":"2026-12-07T23:20:29.939964Z","private_network_interfaces":[],"rescue_mode":false,"status_detail":"","public_network_interface":{"status":"available","mac_address":"de:00:00:67:1b:6e","security_group_id":"da505169-540e-4c2b-b0da-c854139224e0","ips":[{"id":"419b713a-773e-4b2d-b67a-080a5697b8d1","dynamic":false,"status":"attached","default":true,"provisioned_address":"51.158.99.185"}],"dns":"2e299147-05fe-4dea-94c1-0e798f86eb66.pub.instances.scw.cloud"},"runtime_info":{"spot":false,"physical_host_id":""},"maintenance_info":{"description":"","planned_start_at":null},"cdrom_option":"default","zone":"fr-par-1"}'
+        headers:
+            Content-Length:
+                - "992"
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 23:20:30 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge02)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 43fc773b-90ea-4922-8491-391134ce61ee
+        status: 200 OK
+        code: 200
+        duration: 82.840293ms
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        form:
+            delete_all_ips:
+                - "true"
+            delete_all_volumes:
+                - "true"
+            keep_all_private_nics:
+                - "false"
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/servers/2e299147-05fe-4dea-94c1-0e798f86eb66?delete_all_ips=true&delete_all_volumes=true&keep_all_private_nics=false
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 23:20:30 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge02)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "44"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 86154f03-f642-4992-8816-c3b3081272d7
+        status: 204 No Content
+        code: 204
+        duration: 220.903427ms

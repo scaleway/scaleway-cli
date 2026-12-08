@@ -17,7 +17,7 @@ STANDARD3-X2C-8G     € 0.0809      Block, Scratch     2    0    8.0 GiB  x64  
 STANDARD3-X4C-16G    € 0.1617      Block, Scratch     4    0    16 GiB   x64    1.0 GB     low_stock             unavailable           2
 STANDARD3-X6C-24G    € 0.2345      Block, Scratch     6    0    24 GiB   x64    1.5 GB     low_stock             unavailable           3
 STANDARD3-X8C-32G    € 0.319       Block, Scratch     8    0    32 GiB   x64    2.0 GB     low_stock             unavailable           4
-STANDARD3-X12C-48G   € 0.4626      Block, Scratch     12   0    48 GiB   x64    4.0 GB     low_stock             unavailable           4
+STANDARD3-X12C-48G   € 0.4626      Block, Scratch     12   0    48 GiB   x64    4.0 GB     out_of_stock          unavailable           4
 STANDARD3-X16C-64G   € 0.649       Block, Scratch     16   0    64 GiB   x64    4.0 GB     out_of_stock          unavailable           4
 STANDARD3-X24C-96G   € 0.9411      Block, Scratch     24   0    96 GiB   x64    6.0 GB     out_of_stock          unavailable           6
 STANDARD3-X32C-128G  € 1.298       Block, Scratch     32   0    128 GiB  x64    8.0 GB     out_of_stock          unavailable           8
@@ -40,10 +40,10 @@ BASIC2-A12C-48G      € 0.1807      Block              12   0    48 GiB   arm64
 STANDARD2-A6C-24G    € 0.1533      Block              6    0    24 GiB   arm64  1.2 GB     unknown_availability  unknown_availability  -
 STANDARD2-A12C-48G   € 0.3068      Block              12   0    48 GiB   arm64  2.4 GB     unknown_availability  unknown_availability  -
 STANDARD2-A24C-96G   € 0.6551      Block              24   0    96 GiB   arm64  4.8 GB     unknown_availability  unknown_availability  -
-MEMORY3-X2C-16G      € 0.1133      Block, Scratch     2    0    16 GiB   x64    500 MB     available             unavailable           1
+MEMORY3-X2C-16G      € 0.1133      Block, Scratch     2    0    16 GiB   x64    500 MB     low_stock             unavailable           1
 MEMORY3-X4C-32G      € 0.2266      Block, Scratch     4    0    32 GiB   x64    1.0 GB     low_stock             unavailable           2
 MEMORY3-X6C-48G      € 0.3399      Block, Scratch     6    0    48 GiB   x64    1.5 GB     low_stock             unavailable           3
-MEMORY3-X8C-64G      € 0.4532      Block, Scratch     8    0    64 GiB   x64    2.0 GB     low_stock             unavailable           4
+MEMORY3-X8C-64G      € 0.4532      Block, Scratch     8    0    64 GiB   x64    2.0 GB     out_of_stock          unavailable           4
 MEMORY3-X12C-96G     € 0.6798      Block, Scratch     12   0    96 GiB   x64    4.0 GB     out_of_stock          unavailable           4
 MEMORY3-X16C-128G    € 0.9064      Block, Scratch     16   0    128 GiB  x64    4.0 GB     out_of_stock          unavailable           4
 MEMORY3-X24C-192G    € 1.3596      Block, Scratch     24   0    192 GiB  x64    6.0 GB     out_of_stock          unavailable           6
@@ -53,8 +53,8 @@ POP2-HM-6C-48G       € 0.309       Block              6    0    48 GiB   x64  
 POP2-HM-12C-96G      € 0.618       Block              12   0    96 GiB   x64    2.4 GB     unknown_availability  unknown_availability  -
 POP2-HM-24C-192G     € 1.236       Block              24   0    192 GiB  x64    4.8 GB     unknown_availability  unknown_availability  -
 COMPUTE3-X2C-4G      € 0.0585      Block, Scratch     2    0    4.0 GiB  x64    500 MB     available             unavailable           1
-COMPUTE3-X4C-8G      € 0.117       Block, Scratch     4    0    8.0 GiB  x64    1.0 GB     low_stock             unavailable           2
-COMPUTE3-X6C-12G     € 0.1756      Block, Scratch     6    0    12 GiB   x64    1.5 GB     low_stock             unavailable           3
+COMPUTE3-X4C-8G      € 0.117       Block, Scratch     4    0    8.0 GiB  x64    1.0 GB     available             unavailable           2
+COMPUTE3-X6C-12G     € 0.1756      Block, Scratch     6    0    12 GiB   x64    1.5 GB     available             unavailable           3
 COMPUTE3-X8C-16G     € 0.2341      Block, Scratch     8    0    16 GiB   x64    2.0 GB     low_stock             unavailable           4
 COMPUTE3-X12C-24G    € 0.3511      Block, Scratch     12   0    24 GiB   x64    4.0 GB     low_stock             unavailable           4
 COMPUTE3-X16C-32G    € 0.4682      Block, Scratch     16   0    32 GiB   x64    4.0 GB     out_of_stock          unavailable           4
@@ -377,7 +377,7 @@ POP2-HC-64C-128G     € 1.7024      Block              64   0    128 GiB  x64  
     "ram": 51539607552,
     "arch": "x64",
     "bandwidth": 4000000000,
-    "availability": "low_stock",
+    "availability": "out_of_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 4
   },
@@ -791,7 +791,7 @@ POP2-HC-64C-128G     € 1.7024      Block              64   0    128 GiB  x64  
     "ram": 17179869184,
     "arch": "x64",
     "bandwidth": 500000000,
-    "availability": "available",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 1
   },
@@ -845,7 +845,7 @@ POP2-HC-64C-128G     € 1.7024      Block              64   0    128 GiB  x64  
     "ram": 68719476736,
     "arch": "x64",
     "bandwidth": 2000000000,
-    "availability": "low_stock",
+    "availability": "out_of_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 4
   },
@@ -1025,7 +1025,7 @@ POP2-HC-64C-128G     € 1.7024      Block              64   0    128 GiB  x64  
     "ram": 8589934592,
     "arch": "x64",
     "bandwidth": 1000000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 2
   },
@@ -1043,7 +1043,7 @@ POP2-HC-64C-128G     € 1.7024      Block              64   0    128 GiB  x64  
     "ram": 12884901888,
     "arch": "x64",
     "bandwidth": 1500000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 3
   },
