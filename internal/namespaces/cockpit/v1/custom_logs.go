@@ -17,8 +17,8 @@ import (
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
 
-// pollInterval is how often Follow asks Cockpit for new lines.
-const pollInterval = 2 * time.Second
+// DefaultPollInterval is how often the CLI requests Cockpit for new lines when streaming.
+const DefaultPollInterval = 2 * time.Second
 
 // Resource identifies the logs of a Scaleway resource in Cockpit.
 type Resource struct {
@@ -83,14 +83,24 @@ func Recent(ctx context.Context, r Resource, span time.Duration, entryCount *int
 	return Lines(entries), nil
 }
 
-// Follow emits the newest logs of r over the last span, then every new line until ctx is done.
+// Stream emits the newest logs of r over the last span, then every new line until ctx is done,
+// polling Cockpit every pollInterval.
 // Each entry is emitted alone so -o json is JSONL and human matches Recent.
 // ponytail: polls query_range from the last seen timestamp, lines ingested late with an older
 // timestamp are skipped; switch to Loki's /tail websocket if that matters.
-func Follow(ctx context.Context, r Resource, span time.Duration, emit func(any) error) error {
+func Stream(
+	ctx context.Context,
+	r Resource,
+	span, pollInterval time.Duration,
+	emit func(any) error,
+) error {
 	s, err := openLogs(ctx, r)
 	if err != nil {
 		return err
+	}
+
+	if pollInterval <= 0 {
+		pollInterval = DefaultPollInterval
 	}
 
 	ticker := time.NewTicker(pollInterval)

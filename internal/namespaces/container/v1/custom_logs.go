@@ -12,11 +12,12 @@ import (
 )
 
 type containerLogsRequest struct {
-	ContainerID string
-	Region      scw.Region
-	TimeSpan    time.Duration
-	EntryCount  *int
-	Stream      bool
+	ContainerID  string
+	Region       scw.Region
+	TimeSpan     time.Duration
+	EntryCount   *int
+	Stream       bool
+	PollInterval time.Duration
 }
 
 func (r *containerLogsRequest) resource() cockpit.Resource {
@@ -63,6 +64,11 @@ func containerLogs() *core.Command {
 				},
 			},
 			core.StreamArgSpec(),
+			{
+				Name:    "poll-interval",
+				Short:   "How often to poll Cockpit for new lines when stream=true",
+				Default: core.DefaultValueSetter("2s"),
+			},
 			core.RegionArgSpec(
 				scw.RegionFrPar,
 				scw.RegionNlAms,
@@ -77,7 +83,7 @@ func containerLogs() *core.Command {
 		StreamFunc: func(ctx context.Context, argsI any, emit func(any) error) error {
 			args := argsI.(*containerLogsRequest)
 
-			return cockpit.Follow(ctx, args.resource(), args.TimeSpan, emit)
+			return cockpit.Stream(ctx, args.resource(), args.TimeSpan, args.PollInterval, emit)
 		},
 	}
 }

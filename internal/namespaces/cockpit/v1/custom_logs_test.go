@@ -42,9 +42,9 @@ type streamLogsArgs struct {
 	Stream bool
 }
 
-// Test_Follow runs stream=true against a fake Cockpit API + Loki: the first query returns the newest
+// Test_Stream runs stream=true against a fake Cockpit API + Loki: the first query returns the newest
 // lines, the next one must start right after the last line seen and read forward.
-func Test_Follow(t *testing.T) {
+func Test_Stream(t *testing.T) {
 	lokiCalls := 0
 	const secretKey = "11111111-1111-1111-1111-111111111111"
 
@@ -111,7 +111,7 @@ func Test_Follow(t *testing.T) {
 		ArgSpecs:             core.ArgSpecs{core.StreamArgSpec()},
 		Run:                  func(context.Context, any) (any, error) { return nil, nil },
 		StreamFunc: func(ctx context.Context, _ any, emit func(any) error) error {
-			return cockpit.Follow(ctx, resource, time.Hour, func(data any) error {
+			return cockpit.Stream(ctx, resource, time.Hour, 0, func(data any) error {
 				printed++
 				if printed == 3 {
 					cancel()
@@ -147,6 +147,10 @@ func Test_Follow(t *testing.T) {
 		expected = append(expected, ts+" node-1 "+msg)
 	}
 	assert.Equal(t, strings.Join(expected, "\n")+"\n", stdout.String())
+
+	// The IAM secret key is sent to Loki as a header but must never surface in the CLI output.
+	assert.NotContains(t, stdout.String(), secretKey)
+	assert.NotContains(t, stderr.String(), secretKey)
 }
 
 func lokiBody(values string) string {

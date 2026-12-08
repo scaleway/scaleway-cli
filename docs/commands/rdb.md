@@ -923,13 +923,14 @@ scw rdb instance logs <instance-id ...> [arg=value ...]
 
 **Arguments:**
 
-| Name        | Description                                                                 | Argument Specifications                                     |
-|-------------|-----------------------------------------------------------------------------|-------------------------------------------------------------|
-| instance-id | UUID of the Database Instance you want logs of                              | Required                                                    |
-| time-span   | Time range for which to retrieve logs in duration format                    | Default: `2h`                                               |
-| entry-count | Maximum number of log entries to be displayed                               |                                                             |
-| stream      | Keep printing new results until interrupted (Ctrl+C)                        |                                                             |
-| region      | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw` |
+| Name          | Description                                                                 | Argument Specifications                                     |
+|---------------|-----------------------------------------------------------------------------|-------------------------------------------------------------|
+| instance-id   | UUID of the Database Instance you want logs of                              | Required                                                    |
+| time-span     | Time range for which to retrieve logs in duration format                    | Default: `2h`                                               |
+| entry-count   | Maximum number of log entries to be displayed                               |                                                             |
+| stream        | Keep printing new results until interrupted (Ctrl+C)                        | Default: `false`                                            |
+| poll-interval | How often to poll Cockpit for new lines when stream=true                    | Default: `2s`                                               |
+| region        | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw` |
 
 
 **Examples:**

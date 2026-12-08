@@ -95,11 +95,12 @@ func getLogDefaultFileName(rawURL string) (string, error) {
 }
 
 type instanceLogsArgs struct {
-	InstanceID string
-	Region     scw.Region
-	TimeSpan   time.Duration
-	EntryCount *int
-	Stream     bool
+	InstanceID   string
+	Region       scw.Region
+	TimeSpan     time.Duration
+	EntryCount   *int
+	Stream       bool
+	PollInterval time.Duration
 }
 
 // resource returns the Cockpit logs of the instance, labelled per engine (e.g. rdb_instance_postgresql).
@@ -157,6 +158,11 @@ func instanceLogsCommand() *core.Command {
 				},
 			},
 			core.StreamArgSpec(),
+			{
+				Name:    "poll-interval",
+				Short:   "How often to poll Cockpit for new lines when stream=true",
+				Default: core.DefaultValueSetter("2s"),
+			},
 			core.RegionArgSpec(
 				scw.RegionFrPar,
 				scw.RegionNlAms,
@@ -181,7 +187,7 @@ func instanceLogsCommand() *core.Command {
 				return err
 			}
 
-			return cockpit.Follow(ctx, resource, args.TimeSpan, emit)
+			return cockpit.Stream(ctx, resource, args.TimeSpan, args.PollInterval, emit)
 		},
 		Examples: []*core.Example{
 			{
