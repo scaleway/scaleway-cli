@@ -13,12 +13,11 @@ import (
 	"testing"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
-	instanceV1 "github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v1"
-	instanceV2 "github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v2alpha1"
+	instance "github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v2alpha1"
 	"github.com/scaleway/scaleway-sdk-go/api/block/v1"
 	iam "github.com/scaleway/scaleway-sdk-go/api/iam/v1alpha1"
-	instanceSDKV1 "github.com/scaleway/scaleway-sdk-go/api/instance/v1"
-	instanceSDKV2 "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
+	instanceSDK "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
+	ipamSDK "github.com/scaleway/scaleway-sdk-go/api/ipam/v1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 	"github.com/stretchr/testify/assert"
 	"golang.org/x/crypto/ssh"
@@ -28,38 +27,15 @@ import (
 // Server
 //
 
-func instanceV1AndV2Commands() *core.Commands {
-	cmds := instanceV1.GetCommands()
-	cmds.Merge(instanceV2.GetCommands())
-
-	return cmds
-}
-
 // createServer creates a stopped ubuntu server without IP and
 // register it in the context Meta at given metaKey
-func createServerV1(metaKey string) core.BeforeFunc {
-	return core.ExecStoreBeforeCmd(metaKey, testServerCommand("stopped=true image=ubuntu-jammy"))
+func createServer(metaKey string) core.BeforeFunc {
+	return core.ExecStoreBeforeCmd(metaKey, testServerCommand(""))
 }
 
-// testServerCommand creates returns a create server command with the instance type and the given arguments
-func testServerCommand(params string) string {
-	baseCommand := "scw instance server create "
-	if !strings.Contains(params, "ip=") {
-		baseCommand += "ip=none "
-	}
-	if !strings.Contains(params, "image=") {
-		baseCommand += "image=" + testImageLabelLatest + " "
-	}
-	if !strings.Contains(params, "type=") {
-		baseCommand += "type=DEV1-S "
-	}
-
-	return baseCommand + params
-}
-
-// testServerCommandV2 returns a command that creates a server according to the parameters,
+// testServerCommand returns a command that creates a server according to the parameters,
 // or by default a DEV1-S with the latest ubuntu
-func testServerCommandV2(params string) string {
+func testServerCommand(params string) string {
 	baseCommand := "scw instance server create "
 	if !strings.Contains(params, "image=") {
 		baseCommand += "image=" + testImageLabelLatest + " "
@@ -71,41 +47,53 @@ func testServerCommandV2(params string) string {
 	return baseCommand + params
 }
 
-func getServerFromMeta(meta core.TestMetadata, metaKey string) *instanceSDKV1.Server {
+func getServerFromMeta(meta core.TestMetadata, metaKey string) *instanceSDK.Server {
 	switch resp := meta[metaKey].(type) {
-	case *instanceSDKV1.Server:
+	case *instanceSDK.Server:
 		return resp
-	case *instanceV1.ServerWithWarningsResponse:
+	case *instance.ServerWithWarningsResponse:
 		return resp.Server
 	default:
 		return nil
 	}
 }
 
-func getServerV2FromMeta(meta core.TestMetadata, metaKey string) *instanceSDKV2.Server {
-	switch resp := meta[metaKey].(type) {
-	case *instanceSDKV2.Server:
-		return resp
-	case *instanceV2.ServerWithWarningsResponse:
-		return resp.Server
-	default:
-		return nil
+// deleteServer deletes a server and all its attached resources (IPs, volumes, private-network-interfaces)
+// previously registered in the context Meta at metaKey.
+func deleteServer(metaKey string) core.AfterFunc {
+	return func(ctx *core.AfterFuncCtx) error {
+		server := getServerFromMeta(ctx.Meta, metaKey)
+
+		cmd := "scw instance server "
+		if server.Status == instanceSDK.ServerStatusStarted ||
+			server.Status == instanceSDK.ServerStatusStarting {
+			cmd += "stop-and-delete -w "
+		} else {
+			cmd += "delete "
+		}
+
+		cmd += fmt.Sprintf("{{ .%s.ID }} ", metaKey) +
+			"delete-all-ips=true delete-all-volumes=true keep-all-private-nics=false"
+
+		return core.ExecAfterCmd(cmd)(ctx)
 	}
 }
+
+// Server volumes
 
 func testServerLocalVolumesSize(index int, expectedSize scw.Size) core.TestCheck {
 	return func(t *testing.T, ctx *core.CheckFuncCtx) {
 		t.Helper()
 
 		assert.NotNil(t, ctx.Result)
-		server := ctx.Result.(*instanceV2.ServerWithWarningsResponse).Server
+		server := ctx.Result.(*instance.ServerWithWarningsResponse).Server
 
 		if index >= len(server.Volumes) {
 			t.Errorf("no volume was found at index %d", index)
 		}
 		volumeID := server.Volumes[index].ID
-		volume, err := instanceSDKV2.NewVolumeAPI(ctx.Client).
-			GetVolume(&instanceSDKV2.VolumeAPIGetVolumeRequest{
+		volume, err := instanceSDK.NewVolumeAPI(ctx.Client).
+			GetVolume(&instanceSDK.VolumeAPIGetVolumeRequest{
 				Zone:     server.Zone,
 				VolumeID: volumeID,
 			}, scw.WithContext(t.Context()))
@@ -127,7 +115,7 @@ func testServerBlockVolumesSize(index int, expectedSize scw.Size) core.TestCheck
 		t.Helper()
 
 		assert.NotNil(t, ctx.Result)
-		server := ctx.Result.(*instanceV2.ServerWithWarningsResponse).Server
+		server := ctx.Result.(*instance.ServerWithWarningsResponse).Server
 
 		if index >= len(server.Volumes) {
 			t.Errorf("no volume was found at index %d", index)
@@ -154,55 +142,35 @@ func testServerBlockVolumesSize(index int, expectedSize scw.Size) core.TestCheck
 	}
 }
 
-// deleteServerV1 deletes a v1 server and its attached IP and volumes
-// previously registered in the context Meta at metaKey.
-func deleteServerV1(metaKey string) core.AfterFunc {
-	return func(ctx *core.AfterFuncCtx) error {
-		server := getServerFromMeta(ctx.Meta, metaKey)
-		if server.State == instanceSDKV1.ServerStateRunning {
-			err := core.ExecAfterCmd(
-				fmt.Sprintf(
-					"scw instance server stop -w {{ .%s.ID }} zone=%s",
-					metaKey,
-					server.Zone,
-				),
-			)(
-				ctx,
-			)
-			if err != nil {
-				return err
-			}
-		}
+// Server IPs
 
-		return core.ExecAfterCmd(fmt.Sprintf(
-			"scw instance server delete {{ .%s.ID }} with-ip=true with-volumes=all zone=%s",
-			metaKey,
-			server.Zone,
-		),
-		)(
-			ctx,
-		)
+func isIPAMIPv6(ctx *core.CheckFuncCtx, t *testing.T, ipID string, zone scw.Zone) bool {
+	region, _ := zone.Region()
+	ipamIP, err := ipamSDK.NewAPI(ctx.Client).GetIP(&ipamSDK.GetIPRequest{
+		Region: region,
+		IPID:   ipID,
+	}, scw.WithContext(t.Context()))
+	if err != nil {
+		t.Error(err)
 	}
+
+	return ipamIP.IsIPv6
 }
 
-// deleteServerV2 deletes a v2 server and all its attached resources (IPs, volumes, private-network-interfaces)
-// previously registered in the context Meta at metaKey.
-func deleteServerV2(metaKey string) core.AfterFunc {
-	return func(ctx *core.AfterFuncCtx) error {
-		server := getServerV2FromMeta(ctx.Meta, metaKey)
-
-		cmd := "scw instance server "
-		if server.Status == instanceSDKV2.ServerStatusStarted ||
-			server.Status == instanceSDKV2.ServerStatusStarting {
-			cmd += "stop-and-delete -w "
-		} else {
-			cmd += "delete "
+func createIPAMZonalIPv4(zone string) core.BeforeFunc {
+	return func(ctx *core.BeforeFuncCtx) error {
+		err := core.ExecStoreBeforeCmd(
+			"IPAMIP",
+			"scw ipam ip create source.zonal="+zone,
+		)(ctx)
+		if err != nil {
+			return err
 		}
 
-		cmd += fmt.Sprintf("{{ .%s.ID }} ", metaKey) +
-			"delete-all-ips=true delete-all-volumes=true keep-all-private-nics=false"
+		address := ctx.Meta.Render("{{ .IPAMIP.Address }}")
+		ctx.Meta["IPAMIPAddress"] = strings.TrimSuffix(address, "/32")
 
-		return core.ExecAfterCmd(cmd)(ctx)
+		return nil
 	}
 }
 
@@ -368,7 +336,7 @@ func createNonEmptyLocalVolume(metaKey string, sizeInGB int) core.BeforeFunc {
 			testImageLabelLatest,
 		)
 		server := ctx.ExecuteCmd(strings.Split(cmd, " "))
-		createServerResponse := server.(*instanceV2.ServerWithWarningsResponse)
+		createServerResponse := server.(*instance.ServerWithWarningsResponse)
 		serverID := createServerResponse.Server.ID
 		volume := createServerResponse.Server.Volumes[0]
 
@@ -412,3 +380,52 @@ func createBlockVolume(sizeInGb int) core.BeforeFunc {
 func deleteVolume(metaKey string) core.AfterFunc {
 	return core.ExecAfterCmd(fmt.Sprintf("scw instance volume delete {{ .%s.ID }}", metaKey))
 }
+
+//func instanceV1AndV2Commands() *core.Commands {
+//	cmds := instanceV1.GetCommands()
+//	cmds.Merge(instance.GetCommands())
+//
+//	return cmds
+//}
+
+//func getServerFromMeta(meta core.TestMetadata, metaKey string) *instanceSDKV1.Server {
+//	switch resp := meta[metaKey].(type) {
+//	case *instanceSDKV1.Server:
+//		return resp
+//	case *instanceV1.ServerWithWarningsResponse:
+//		return resp.Server
+//	default:
+//		return nil
+//	}
+//}
+
+// deleteServerV1 deletes a v1 server and its attached IP and volumes
+// previously registered in the context Meta at metaKey.
+//func deleteServerV1(metaKey string) core.AfterFunc {
+//	return func(ctx *core.AfterFuncCtx) error {
+//		server := getServerFromMeta(ctx.Meta, metaKey)
+//		if server.State == instanceSDKV1.ServerStateRunning {
+//			err := core.ExecAfterCmd(
+//				fmt.Sprintf(
+//					"scw instance server stop -w {{ .%s.ID }} zone=%s",
+//					metaKey,
+//					server.Zone,
+//				),
+//			)(
+//				ctx,
+//			)
+//			if err != nil {
+//				return err
+//			}
+//		}
+//
+//		return core.ExecAfterCmd(fmt.Sprintf(
+//			"scw instance server delete {{ .%s.ID }} with-ip=true with-volumes=all zone=%s",
+//			metaKey,
+//			server.Zone,
+//		),
+//		)(
+//			ctx,
+//		)
+//	}
+//}

@@ -8,12 +8,12 @@ interactions:
         proto_minor: 1
         content_length: 248
         host: api.scaleway.com
-        body: '{"project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","name":"cli-tpl-inspiring-meitner","tags":null,"server_tags":null,"server_type":"GP1-M","volumes":null,"private_networks":null,"filesystem_ids":null,"public_ip_v4_count":0,"public_ip_v6_count":0}'
+        body: '{"project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-tpl-cranky-tereshkova","tags":null,"server_tags":null,"server_type":"GP1-M","volumes":null,"private_networks":null,"filesystem_ids":null,"public_ip_v4_count":0,"public_ip_v6_count":0}'
         headers:
             Content-Type:
                 - application/json
             User-Agent:
-                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/templates
         method: POST
       response:
@@ -21,28 +21,66 @@ interactions:
         proto_major: 2
         proto_minor: 0
         content_length: 503
-        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/templates/50241f6c-21fe-4786-a629-5432bcaefa52","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","id":"50241f6c-21fe-4786-a629-5432bcaefa52","name":"cli-tpl-inspiring-meitner","tags":[],"server_tags":[],"server_type":"GP1-M","public_ip_v4_count":0,"public_ip_v6_count":0,"volumes":[],"private_networks":[],"filesystem_ids":[],"created_at":"2026-12-18T10:04:18.973006Z","updated_at":"2026-12-18T10:04:18.973006Z","cdrom_option":"default","zone":"fr-par-1"}'
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/templates/57cf84a3-879f-46be-8636-6cc4a9b96029","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","id":"57cf84a3-879f-46be-8636-6cc4a9b96029","name":"cli-tpl-cranky-tereshkova","tags":[],"server_tags":[],"server_type":"GP1-M","public_ip_v4_count":0,"public_ip_v6_count":0,"volumes":[],"private_networks":[],"filesystem_ids":[],"created_at":"2026-12-07T23:23:01.150103Z","updated_at":"2026-12-07T23:23:01.150103Z","cdrom_option":"default","zone":"fr-par-1"}'
         headers:
             Content-Length:
                 - "503"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 10:04:19 GMT
+                - Mon, 07 Dec 2026 23:23:01 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge01)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "49"
+                - "48"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 63c42683-4f13-48f4-81e8-5f142ea49b83
+                - 447a15f2-b4a1-407a-9a55-fbf572c14d9f
         status: 200 OK
         code: 200
-        duration: 713.282244ms
+        duration: 236.872802ms
     - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/metadata
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 59
+        body: '{"platform":"external","partition":"scw","domain":"scw.eu"}'
+        headers:
+            Content-Length:
+                - "59"
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 23:23:01 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge02)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "47"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 2cff5d15-e58f-4df4-95b5-0b1f1c23d470
+        status: 200 OK
+        code: 200
+        duration: 13.410097ms
+    - id: 2
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -54,8 +92,8 @@ interactions:
             Content-Type:
                 - application/json
             User-Agent:
-                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/templates/50241f6c-21fe-4786-a629-5432bcaefa52/user-data/file-key
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/templates/57cf84a3-879f-46be-8636-6cc4a9b96029/user-data/file-key
         method: PUT
       response:
         proto: HTTP/2.0
@@ -67,21 +105,21 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 10:04:19 GMT
+                - Mon, 07 Dec 2026 23:23:01 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge01)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "48"
+                - "46"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 3f30d483-a9e2-4e65-9ee0-c0cfed2165c8
+                - 6cc41679-6174-45d7-93b5-03408e795176
         status: 204 No Content
         code: 204
-        duration: 324.705754ms
-    - id: 2
+        duration: 87.863221ms
+    - id: 3
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -90,8 +128,8 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/templates/50241f6c-21fe-4786-a629-5432bcaefa52/user-data/file-key
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/templates/57cf84a3-879f-46be-8636-6cc4a9b96029/user-data/file-key
         method: GET
       response:
         proto: HTTP/2.0
@@ -105,21 +143,21 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 10:04:20 GMT
+                - Mon, 07 Dec 2026 23:23:01 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge01)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "49"
+                - "44"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 25422625-fd8c-4928-bf85-cfc54fb837bc
+                - 9aa79d9b-ccec-4486-9675-477945e4dd26
         status: 200 OK
         code: 200
-        duration: 65.443813ms
-    - id: 3
+        duration: 61.744134ms
+    - id: 4
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -131,8 +169,8 @@ interactions:
             Content-Type:
                 - application/json
             User-Agent:
-                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/templates/50241f6c-21fe-4786-a629-5432bcaefa52
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/templates/57cf84a3-879f-46be-8636-6cc4a9b96029
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -144,9 +182,9 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 10:04:20 GMT
+                - Mon, 07 Dec 2026 23:23:01 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge01)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
@@ -154,7 +192,7 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - fdd66ce5-ac59-430e-ae66-dd11080d6bd6
+                - 57e19e2f-71dd-4b29-b03b-c46d2531014c
         status: 204 No Content
         code: 204
-        duration: 126.027261ms
+        duration: 112.32365ms

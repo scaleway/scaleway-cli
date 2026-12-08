@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
+	"github.com/scaleway/scaleway-cli/v2/internal/config"
 	instanceV1 "github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v1"
 	instanceV2 "github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v2alpha1"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/ipam/v1"
@@ -16,16 +17,16 @@ import (
 
 func Test_PrivateNetworkInterface_Create(t *testing.T) {
 	cmds := instanceV2.GetCommands()
-	cmds.MergeAll(
-		instanceV1.GetCommands(),
-		vpc.GetCommands(),
-	)
+	cmds.Merge(vpc.GetCommands())
 
 	t.Run("Simple", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		Commands: cmds,
 		BeforeFunc: core.BeforeFuncCombine(
 			testhelpers.CreatePN(),
-			createServerV1("Server"),
+			createServer("Server"),
 		),
 		Cmd: "scw instance private-network-interface create private-network-id={{ .PN.ID }} server-id={{ .Server.ID }}",
 		Check: core.TestCheckCombine(
@@ -33,7 +34,7 @@ func Test_PrivateNetworkInterface_Create(t *testing.T) {
 			core.TestCheckGolden(),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV1("Server"),
+			deleteServer("Server"),
 			testhelpers.DeletePN(),
 		),
 	}))
@@ -41,10 +42,13 @@ func Test_PrivateNetworkInterface_Create(t *testing.T) {
 	cmds.Merge(ipam.GetCommands())
 
 	t.Run("Advanced", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		Commands: cmds,
 		BeforeFunc: core.BeforeFuncCombine(
 			testhelpers.CreatePN(),
-			createServerV1("Server"),
+			createServer("Server"),
 			ipam.CreateIPFromPrivateNetwork(),
 		),
 		Cmd: "scw instance private-network-interface create private-network-id={{ .PN.ID }} server-id={{ .Server.ID }}" +
@@ -70,13 +74,16 @@ func Test_PrivateNetworkInterface_Create(t *testing.T) {
 			core.TestCheckGolden(),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV1("Server"),
+			deleteServer("Server"),
 			ipam.DeleteIP(),
 			testhelpers.DeletePN(),
 		),
 	}))
 
 	t.Run("No server", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		Commands: cmds,
 		BeforeFunc: core.BeforeFuncCombine(
 			testhelpers.CreatePN(),
@@ -112,10 +119,13 @@ func Test_PrivateNetworkInterface_Update(t *testing.T) {
 	)
 
 	t.Run("Simple", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		Commands: cmds,
 		BeforeFunc: core.BeforeFuncCombine(
 			testhelpers.CreatePN(),
-			createServerV1("Server"),
+			createServer("Server"),
 			createPrivateNetworkInterface("Server", "PN"),
 		),
 		Cmd: "scw instance private-network-interface update {{ .PNI.ID }} tags.0=cli-test tags.1=update",
@@ -139,7 +149,7 @@ func Test_PrivateNetworkInterface_Update(t *testing.T) {
 			core.TestCheckGolden(),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV1("Server"),
+			deleteServer("Server"),
 			testhelpers.DeletePN(),
 		),
 	}))
@@ -147,16 +157,16 @@ func Test_PrivateNetworkInterface_Update(t *testing.T) {
 
 func Test_PrivateNetworkInterface_List(t *testing.T) {
 	cmds := instanceV2.GetCommands()
-	cmds.MergeAll(
-		instanceV1.GetCommands(),
-		vpc.GetCommands(),
-	)
+	cmds.Merge(vpc.GetCommands())
 
 	t.Run("Simple", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		Commands: cmds,
 		BeforeFunc: core.BeforeFuncCombine(
 			testhelpers.CreatePN(),
-			createServerV1("Server"),
+			createServer("Server"),
 			createPrivateNetworkInterface("Server", "PN"),
 		),
 		Cmd: "scw instance private-network-interface list",
@@ -165,17 +175,20 @@ func Test_PrivateNetworkInterface_List(t *testing.T) {
 			core.TestCheckGolden(),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV1("Server"),
+			deleteServer("Server"),
 			testhelpers.DeletePN(),
 		),
 	}))
 
 	t.Run("By server ID", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		Commands: cmds,
 		BeforeFunc: core.BeforeFuncCombine(
 			testhelpers.CreatePN(),
-			createServerV1("ServerA"),
-			createServerV1("ServerB"),
+			createServer("ServerA"),
+			createServer("ServerB"),
 			createPrivateNetworkInterface("ServerA", "PN"),
 		),
 		Cmd: "scw instance private-network-interface list server-ids.0={{ .ServerA.ID }}",
@@ -196,8 +209,8 @@ func Test_PrivateNetworkInterface_List(t *testing.T) {
 			core.TestCheckGolden(),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV1("ServerA"),
-			deleteServerV1("ServerB"),
+			deleteServer("ServerA"),
+			deleteServer("ServerB"),
 			testhelpers.DeletePN(),
 		),
 	}))
@@ -205,16 +218,16 @@ func Test_PrivateNetworkInterface_List(t *testing.T) {
 
 func Test_PrivateNetworkInterface_Get(t *testing.T) {
 	cmds := instanceV2.GetCommands()
-	cmds.MergeAll(
-		instanceV1.GetCommands(),
-		vpc.GetCommands(),
-	)
+	cmds.MergeAll(vpc.GetCommands())
 
 	t.Run("From ID", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		Commands: cmds,
 		BeforeFunc: core.BeforeFuncCombine(
 			testhelpers.CreatePN(),
-			createServerV1("Server"),
+			createServer("Server"),
 			createPrivateNetworkInterface("Server", "PN"),
 		),
 		Cmd: "scw instance private-network-interface get {{ .PNI.ID }}",
@@ -223,16 +236,19 @@ func Test_PrivateNetworkInterface_Get(t *testing.T) {
 			core.TestCheckGolden(),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV1("Server"),
+			deleteServer("Server"),
 			testhelpers.DeletePN(),
 		),
 	}))
 
 	t.Run("From MAC address", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		Commands: cmds,
 		BeforeFunc: core.BeforeFuncCombine(
 			testhelpers.CreatePN(),
-			createServerV1("Server"),
+			createServer("Server"),
 			createPrivateNetworkInterface("Server", "PN"),
 		),
 		Cmd: "scw instance private-network-interface get {{ .PNI.MacAddress }} server-id={{ .Server.ID }} private-network-id={{ .PN.ID }}",
@@ -241,7 +257,7 @@ func Test_PrivateNetworkInterface_Get(t *testing.T) {
 			core.TestCheckGolden(),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV1("Server"),
+			deleteServer("Server"),
 			testhelpers.DeletePN(),
 		),
 	}))

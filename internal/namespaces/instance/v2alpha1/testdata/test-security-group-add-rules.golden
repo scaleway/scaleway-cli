@@ -1,10 +1,10 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                     b13f43e1-a417-41de-ba9d-ebd4a4b9ce16
-Srn                    srn://instance.scw.eu/zones/fr-par-1/security-groups/b13f43e1-a417-41de-ba9d-ebd4a4b9ce16
-Name                   cli-sg-silly-keldysh
+ID                     f8b1d0b6-9923-46b9-a8c0-5f8409acce5d
+Srn                    srn://instance.scw.eu/zones/fr-par-1/security-groups/f8b1d0b6-9923-46b9-a8c0-5f8409acce5d
+Name                   cli-sg-sleepy-newton
 Description            -
-ProjectID              5ebc0159-7cb7-406c-9521-9347d1987fb2
+ProjectID              fa1e3217-dc80-42ac-85c3-3f034b78b552
 DisableDefaultRules    false
 ProjectDefault         false
 InboundDefaultAction   accept
@@ -19,8 +19,8 @@ Tags:
 
 Rules:
 ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  DEST PORTS
-62193d05-f31a-4b2e-83e6-74aee0b88083  any       inbound    accept  1.1.1.1/32       1-65535       -              1-65535
-7a4602b6-6c10-4991-a920-0b541ed29524  udp       outbound   drop    2.2.2.2/32       1-65535       -              1-65535
+0e8320b9-71cf-4563-bcf9-9ab8876dacdb  any       inbound    accept  1.1.1.1/32       1-65535       -              1-65535
+9f7aba56-9494-4c40-8656-064eba2fe857  udp       outbound   drop    2.2.2.2/32       1-65535       -              1-65535
 
 Default Rules:
 ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  DEST PORTS
@@ -32,11 +32,11 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
 11111111-2222-4333-8444-000000000006  tcp       outbound   drop    ::/0             1-65535       -              587
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "b13f43e1-a417-41de-ba9d-ebd4a4b9ce16",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/security-groups/b13f43e1-a417-41de-ba9d-ebd4a4b9ce16",
-  "name": "cli-sg-silly-keldysh",
+  "id": "f8b1d0b6-9923-46b9-a8c0-5f8409acce5d",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/security-groups/f8b1d0b6-9923-46b9-a8c0-5f8409acce5d",
+  "name": "cli-sg-sleepy-newton",
   "description": "",
-  "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
   "tags": [],
   "disable_default_rules": false,
   "project_default": false,
@@ -151,7 +151,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
   ],
   "rules": [
     {
-      "id": "62193d05-f31a-4b2e-83e6-74aee0b88083",
+      "id": "0e8320b9-71cf-4563-bcf9-9ab8876dacdb",
       "protocol": "any",
       "direction": "inbound",
       "action": "accept",
@@ -168,7 +168,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "position": 1
     },
     {
-      "id": "7a4602b6-6c10-4991-a920-0b541ed29524",
+      "id": "9f7aba56-9494-4c40-8656-064eba2fe857",
       "protocol": "udp",
       "direction": "outbound",
       "action": "drop",

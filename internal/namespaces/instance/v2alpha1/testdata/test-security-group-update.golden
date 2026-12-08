@@ -1,10 +1,10 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                     efa65722-aa50-41d0-8dc1-39b50ddd8598
-Srn                    srn://instance.scw.eu/zones/fr-par-1/security-groups/efa65722-aa50-41d0-8dc1-39b50ddd8598
+ID                     36cd1f56-3314-40e9-afeb-1d9650f4e131
+Srn                    srn://instance.scw.eu/zones/fr-par-1/security-groups/36cd1f56-3314-40e9-afeb-1d9650f4e131
 Name                   cli-test-sg-update
 Description            updated
-ProjectID              5ebc0159-7cb7-406c-9521-9347d1987fb2
+ProjectID              fa1e3217-dc80-42ac-85c3-3f034b78b552
 DisableDefaultRules    false
 ProjectDefault         false
 InboundDefaultAction   drop
@@ -18,7 +18,7 @@ Tags:
 [cli-test instance-sg update]
 
 Rules:
-ID  PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  DEST PORTS
+ID   PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  DEST PORTS
 
 Default Rules:
 ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  DEST PORTS
@@ -30,11 +30,11 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
 11111111-2222-4333-8444-000000000006  tcp       outbound   drop    ::/0             1-65535       -              587
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "efa65722-aa50-41d0-8dc1-39b50ddd8598",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/security-groups/efa65722-aa50-41d0-8dc1-39b50ddd8598",
+  "id": "36cd1f56-3314-40e9-afeb-1d9650f4e131",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/security-groups/36cd1f56-3314-40e9-afeb-1d9650f4e131",
   "name": "cli-test-sg-update",
   "description": "updated",
-  "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
   "tags": [
     "cli-test",
     "instance-sg",

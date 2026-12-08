@@ -34,7 +34,7 @@ func Test_Volume(t *testing.T) {
 		AfterFunc: core.ExecAfterCmd("scw instance volume delete {{ .CmdResult.ID }}"),
 	}))
 
-	cmds := instanceV1AndV2Commands()
+	cmds := instance.GetCommands()
 
 	t.Run("Create from snapshot", core.Test(&core.TestConfig{
 		OverrideEnv: map[string]string{

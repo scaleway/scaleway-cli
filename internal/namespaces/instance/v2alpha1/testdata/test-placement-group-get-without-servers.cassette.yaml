@@ -6,31 +6,31 @@ interactions:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 138
+        content_length: 127
         host: api.scaleway.com
-        body: '{"project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","name":"cli-pg-heuristic-proskuriakova","policy_type":"max_availability","tags":null}'
+        body: '{"project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-pg-busy-perlman","policy_type":"max_availability","tags":null}'
         headers:
             Content-Type:
                 - application/json
             User-Agent:
-                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/placement-groups
         method: POST
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 407
-        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/placement-groups/33783615-735c-4b7a-8f5b-2a041ee773cd","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","name":"cli-pg-heuristic-proskuriakova","id":"33783615-735c-4b7a-8f5b-2a041ee773cd","policy_type":"max_availability","tags":[],"policy_respected":true,"created_at":"2026-12-18T10:00:13.720962Z","updated_at":"2026-12-18T10:00:13.720962Z","zone":"fr-par-1"}'
+        content_length: 396
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/placement-groups/836ff7e7-52ce-48ee-b835-6f277985fb1f","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-pg-busy-perlman","id":"836ff7e7-52ce-48ee-b835-6f277985fb1f","policy_type":"max_availability","tags":[],"policy_respected":true,"created_at":"2026-12-07T23:20:18.669703Z","updated_at":"2026-12-07T23:20:18.669703Z","zone":"fr-par-1"}'
         headers:
             Content-Length:
-                - "407"
+                - "396"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 10:00:13 GMT
+                - Mon, 07 Dec 2026 23:20:18 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge01)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
@@ -38,10 +38,10 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - b83ea298-136b-4b58-95fc-c5bb7d81d7a7
+                - 9bfe4be7-9577-4906-a466-338b5b6bb1a2
         status: 200 OK
         code: 200
-        duration: 300.257137ms
+        duration: 284.66953ms
     - id: 1
       request:
         proto: HTTP/1.1
@@ -51,24 +51,24 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/placement-groups/33783615-735c-4b7a-8f5b-2a041ee773cd
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/metadata
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 407
-        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/placement-groups/33783615-735c-4b7a-8f5b-2a041ee773cd","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","name":"cli-pg-heuristic-proskuriakova","id":"33783615-735c-4b7a-8f5b-2a041ee773cd","policy_type":"max_availability","tags":[],"policy_respected":true,"created_at":"2026-12-18T10:00:13.720962Z","updated_at":"2026-12-18T10:00:13.720962Z","zone":"fr-par-1"}'
+        content_length: 59
+        body: '{"platform":"external","partition":"scw","domain":"scw.eu"}'
         headers:
             Content-Length:
-                - "407"
+                - "59"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 10:00:13 GMT
+                - Mon, 07 Dec 2026 23:20:18 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge01)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
@@ -76,11 +76,49 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - ddc415fa-5514-40f1-9f6e-47d9a45d2c86
+                - f6e1a1c7-2b81-4cc7-b94a-9197a64d970f
         status: 200 OK
         code: 200
-        duration: 80.816436ms
+        duration: 9.796678ms
     - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/placement-groups/836ff7e7-52ce-48ee-b835-6f277985fb1f
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 396
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/placement-groups/836ff7e7-52ce-48ee-b835-6f277985fb1f","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-pg-busy-perlman","id":"836ff7e7-52ce-48ee-b835-6f277985fb1f","policy_type":"max_availability","tags":[],"policy_respected":true,"created_at":"2026-12-07T23:20:18.669703Z","updated_at":"2026-12-07T23:20:18.669703Z","zone":"fr-par-1"}'
+        headers:
+            Content-Length:
+                - "396"
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 23:20:18 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge02)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - c488e278-7108-4c27-aeaa-f5b5aafcc57a
+        status: 200 OK
+        code: 200
+        duration: 69.568606ms
+    - id: 3
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -91,13 +129,13 @@ interactions:
             order_by:
                 - created_at_desc
             placement_group_ids:
-                - 33783615-735c-4b7a-8f5b-2a041ee773cd
+                - 836ff7e7-52ce-48ee-b835-6f277985fb1f
             project_id:
-                - 5ebc0159-7cb7-406c-9521-9347d1987fb2
+                - fa1e3217-dc80-42ac-85c3-3f034b78b552
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/servers?order_by=created_at_desc&placement_group_ids=33783615-735c-4b7a-8f5b-2a041ee773cd&project_id=5ebc0159-7cb7-406c-9521-9347d1987fb2
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/servers?order_by=created_at_desc&placement_group_ids=836ff7e7-52ce-48ee-b835-6f277985fb1f&project_id=fa1e3217-dc80-42ac-85c3-3f034b78b552
         method: GET
       response:
         proto: HTTP/2.0
@@ -111,9 +149,9 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 10:00:13 GMT
+                - Mon, 07 Dec 2026 23:20:18 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge01)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
@@ -121,11 +159,11 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 29d3b4ed-b637-435a-8b20-1bf075fad8b3
+                - 194eb605-12d3-4f2e-8577-4461491fe8bd
         status: 200 OK
         code: 200
-        duration: 132.306325ms
-    - id: 3
+        duration: 105.65456ms
+    - id: 4
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -134,8 +172,8 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/placement-groups/33783615-735c-4b7a-8f5b-2a041ee773cd
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/placement-groups/836ff7e7-52ce-48ee-b835-6f277985fb1f
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -147,9 +185,9 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 10:00:14 GMT
+                - Mon, 07 Dec 2026 23:20:19 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge01)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
@@ -157,7 +195,7 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 5345ed42-40bc-40c6-8a59-90243e155538
+                - 8b171d9c-0223-42dc-8a0e-ced6359a8a45
         status: 204 No Content
         code: 204
-        duration: 155.106103ms
+        duration: 207.864057ms

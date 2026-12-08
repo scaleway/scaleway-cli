@@ -2,7 +2,9 @@ package instance
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"net"
 	"strconv"
 	"strings"
 	"time"
@@ -13,8 +15,10 @@ import (
 	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
 	"github.com/scaleway/scaleway-sdk-go/api/block/v1"
 	instance "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
+	"github.com/scaleway/scaleway-sdk-go/api/ipam/v1"
 	pcu "github.com/scaleway/scaleway-sdk-go/api/product_catalog/v2alpha1"
 	"github.com/scaleway/scaleway-sdk-go/api/vpc/v2"
+	"github.com/scaleway/scaleway-sdk-go/logger"
 	"github.com/scaleway/scaleway-sdk-go/namegenerator"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 	"github.com/scaleway/scaleway-sdk-go/validation"
@@ -218,6 +222,102 @@ func getVolumeTypeFromVolumeIDAndZone(
 	}
 
 	return instance.CreateServerRequestServerVolumeVolumeType(volume.VolumeType)
+}
+
+func buildCreateServerIPsRequest(ctx context.Context, args *customCreateServerRequest,
+) (ipsReq []*instance.CreateServerRequestServerIP, warning string, err error) {
+	requestedViaPublicNetworkInterface := args.PublicNetworkInterface != nil &&
+		len(args.PublicNetworkInterface.IPs) > 0
+	requestedViaIPArg := args.IP != nil
+
+	if requestedViaPublicNetworkInterface {
+		if requestedViaIPArg {
+			warning = "duplicate argument 'ip' and 'public-network-interface.ips', ignoring 'ip'"
+		}
+
+		return args.PublicNetworkInterface.IPs, warning, nil
+	}
+
+	ipsReq, err = parseIP(ctx, args.IP, args.Zone)
+
+	return ipsReq, "", err
+}
+
+// AddIP takes an ip argument and change requests accordingly.
+// ip could be:
+//   - "new"
+//   - An IPAM IP's UUID
+//   - An IPAM IP's address
+//   - "dynamic"
+//   - "none"
+func parseIP(
+	ctx context.Context,
+	ip *string,
+	zone scw.Zone,
+) ([]*instance.CreateServerRequestServerIP, error) {
+	ipReq := []*instance.CreateServerRequestServerIP(nil)
+	newIPv4Request := instance.CreateServerRequestServerIP{
+		NewIP: &instance.CreateServerRequestBookIP{
+			Type: instance.CreateServerRequestBookIPIPTypeZonalIPv4,
+		},
+	}
+	newIPv6Request := instance.CreateServerRequestServerIP{
+		NewIP: &instance.CreateServerRequestBookIP{
+			Type: instance.CreateServerRequestBookIPIPTypeZonalIPv6,
+		},
+	}
+
+	switch {
+	case ip == nil:
+		// Set default behavior for volume deletion to all if no instruction was given
+		return append(ipReq, &newIPv4Request), nil
+	case *ip == "new" || *ip == "ipv4":
+		return append(ipReq, &newIPv4Request), nil
+	case *ip == "ipv6":
+		return append(ipReq, &newIPv6Request), nil
+	case *ip == "both":
+		ipReq = append(ipReq, &newIPv4Request)
+		ipReq = append(ipReq, &newIPv6Request)
+
+		return ipReq, nil
+	case validation.IsUUID(*ip):
+		return append(ipReq, &instance.CreateServerRequestServerIP{
+			IpamIPID: ip,
+		}), nil
+	case net.ParseIP(*ip) != nil:
+		logger.Debugf("searching for IP address %q in IPAM IPs", *ip)
+
+		client := core.ExtractClient(ctx)
+		ipamIPs, err := ipam.NewAPI(client).ListIPs(&ipam.ListIPsRequest{
+			Zonal: new(zone.String()),
+		}, scw.WithAllPages(), scw.WithContext(ctx))
+		if err != nil {
+			return nil, err
+		}
+
+		for _, ipamIP := range ipamIPs.IPs {
+			if ipamIP.Address.IP.String() == *ip {
+				return append(ipReq, &instance.CreateServerRequestServerIP{
+					IpamIPID: &ipamIP.ID,
+				}), nil
+			}
+		}
+
+		return nil, fmt.Errorf(
+			"could not find address %q among your IPAM IPs in zone %s",
+			*ip,
+			zone,
+		)
+	case *ip == "dynamic":
+		return nil, errors.New("dynamic IPs are no longer supported")
+	case *ip == "none":
+		return nil, nil
+	default:
+		return nil, fmt.Errorf(
+			`invalid IP "%s", should be either 'new', 'ipv4', 'ipv6', 'both', 'none', an IPAM IP address' ID or a reserved IPAM IP address`,
+			*ip,
+		)
+	}
 }
 
 //

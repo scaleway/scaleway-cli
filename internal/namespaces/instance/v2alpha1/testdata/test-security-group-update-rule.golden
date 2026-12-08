@@ -1,10 +1,10 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                     6193e0ba-9d5d-4692-a35f-f32c3897221a
-Srn                    srn://instance.scw.eu/zones/fr-par-1/security-groups/6193e0ba-9d5d-4692-a35f-f32c3897221a
-Name                   cli-sg-condescending-satoshi
+ID                     45a4affd-25c4-4220-8e51-1502c89dad5d
+Srn                    srn://instance.scw.eu/zones/fr-par-1/security-groups/45a4affd-25c4-4220-8e51-1502c89dad5d
+Name                   cli-sg-suspicious-jones
 Description            -
-ProjectID              5ebc0159-7cb7-406c-9521-9347d1987fb2
+ProjectID              fa1e3217-dc80-42ac-85c3-3f034b78b552
 DisableDefaultRules    false
 ProjectDefault         false
 InboundDefaultAction   accept
@@ -19,7 +19,7 @@ Tags:
 
 Rules:
 ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  DEST PORTS
-0843f320-8470-4b5d-b434-bb684f315dc2  icmp      outbound   drop    2.2.2.2/32       1-65535       -              1-65535
+3455fe08-770c-4048-9c06-48c44fd5cf66  icmp      outbound   drop    2.2.2.2/32       1-65535       -              1-65535
 
 Default Rules:
 ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  DEST PORTS
@@ -31,11 +31,11 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
 11111111-2222-4333-8444-000000000006  tcp       outbound   drop    ::/0             1-65535       -              587
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "6193e0ba-9d5d-4692-a35f-f32c3897221a",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/security-groups/6193e0ba-9d5d-4692-a35f-f32c3897221a",
-  "name": "cli-sg-condescending-satoshi",
+  "id": "45a4affd-25c4-4220-8e51-1502c89dad5d",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/security-groups/45a4affd-25c4-4220-8e51-1502c89dad5d",
+  "name": "cli-sg-suspicious-jones",
   "description": "",
-  "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
   "tags": [],
   "disable_default_rules": false,
   "project_default": false,
@@ -150,7 +150,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
   ],
   "rules": [
     {
-      "id": "0843f320-8470-4b5d-b434-bb684f315dc2",
+      "id": "3455fe08-770c-4048-9c06-48c44fd5cf66",
       "protocol": "icmp",
       "direction": "outbound",
       "action": "drop",

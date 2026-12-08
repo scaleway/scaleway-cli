@@ -17,19 +17,19 @@ import (
 )
 
 func Test_Server_Create_Volumes(t *testing.T) {
-	cmds := instanceV1AndV2Commands()
+	cmds := instance.GetCommands()
 
 	t.Run("valid single local volume", core.Test(&core.TestConfig{
-		Commands: cmds,
 		OverrideEnv: map[string]string{
 			config.ScwEnableInstanceV2Env: "true",
 		},
-		Cmd: "scw instance server create server-type=DEV1-S root-volume=local:20GB image=" + testImageLabelLatest,
+		Commands: cmds,
+		Cmd:      "scw instance server create server-type=DEV1-S root-volume=local:20GB image=" + testImageLabelLatest,
 		Check: core.TestCheckCombine(
 			core.TestCheckExitCode(0),
 			testServerLocalVolumesSize(0, 20*scw.GB),
 		),
-		AfterFunc: deleteServerV2("CmdResult"),
+		AfterFunc: deleteServer("CmdResult"),
 	}))
 
 	t.Run("valid single local snapshot", core.Test(&core.TestConfig{
@@ -53,8 +53,8 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			testServerLocalVolumesSize(0, 20*scw.GB),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV2("Server"),
-			deleteServerV2("CmdResult"),
+			deleteServer("Server"),
+			deleteServer("CmdResult"),
 			deleteSnapshot("Snapshot"),
 		),
 	}))
@@ -70,7 +70,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			testServerLocalVolumesSize(0, 10*scw.GB),
 			testServerLocalVolumesSize(1, 10*scw.GB),
 		),
-		AfterFunc: deleteServerV2("CmdResult"),
+		AfterFunc: deleteServer("CmdResult"),
 	}))
 
 	t.Run("valid double snapshot", core.Test(&core.TestConfig{
@@ -101,8 +101,8 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			testServerBlockVolumesSize(1, 20*scw.GB),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV2("Server"),
-			deleteServerV2("CmdResult"),
+			deleteServer("Server"),
+			deleteServer("CmdResult"),
 			deleteBlockSnapshot("Snapshot"),
 		),
 	}))
@@ -120,7 +120,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			testServerBlockVolumesSize(2, 5*scw.GB),
 			testServerBlockVolumesSize(3, 10*scw.GB),
 		),
-		AfterFunc: deleteServerV2("CmdResult"),
+		AfterFunc: deleteServer("CmdResult"),
 	}))
 
 	t.Run("sbs additional volumes from id", core.Test(&core.TestConfig{
@@ -149,7 +149,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			core.TestCheckExitCode(0),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV2("CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 
@@ -174,7 +174,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV2("CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 
@@ -195,7 +195,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			testServerBlockVolumesSize(0, 20*scw.GB),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV2("CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 
@@ -236,7 +236,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV2("CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 
@@ -270,7 +270,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 }
 
 func Test_Server_AttachVolume(t *testing.T) {
-	cmds := instanceV1AndV2Commands()
+	cmds := instance.GetCommands()
 
 	t.Run("Block", core.Test(&core.TestConfig{
 		Commands: core.NewCommandsMerge(
@@ -282,7 +282,7 @@ func Test_Server_AttachVolume(t *testing.T) {
 		},
 		BeforeFunc: core.BeforeFuncCombine(
 			createBlockVolume(10),
-			core.ExecStoreBeforeCmd("Server", testServerCommandV2("root-volume=l:20G")),
+			core.ExecStoreBeforeCmd("Server", testServerCommand("root-volume=l:20G")),
 		),
 		Cmd: "scw instance server attach-volume server-id={{ .Server.ID }} volume-id={{ .Volume.ID }} volume-type=sbs",
 		Check: core.TestCheckCombine(
@@ -304,7 +304,7 @@ func Test_Server_AttachVolume(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV2("CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 
@@ -317,7 +317,7 @@ func Test_Server_AttachVolume(t *testing.T) {
 			createLocalVolume("LocalVol", 10),
 			core.ExecStoreBeforeCmd(
 				"Server",
-				testServerCommandV2("server-type=DEV1-M root-volume=l:20G"),
+				testServerCommand("server-type=DEV1-M root-volume=l:20G"),
 			),
 		),
 		Cmd: "scw instance server attach-volume server-id={{ .Server.ID }} volume-id={{ .LocalVol.ID }} volume-type=l_ssd",
@@ -340,13 +340,13 @@ func Test_Server_AttachVolume(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV2("CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 }
 
 func Test_Server_DetachVolume(t *testing.T) {
-	cmds := instanceV1AndV2Commands()
+	cmds := instance.GetCommands()
 
 	t.Run("Block", core.Test(&core.TestConfig{
 		Commands: cmds,
@@ -355,7 +355,7 @@ func Test_Server_DetachVolume(t *testing.T) {
 		},
 		BeforeFunc: core.ExecStoreBeforeCmd(
 			"Server",
-			testServerCommandV2("root-volume=b:20G additional-volumes.0=b:10G --wait"),
+			testServerCommand("root-volume=b:20G additional-volumes.0=b:10G --wait"),
 		),
 		Cmd: "scw instance server detach-volume server-id={{ .Server.ID }} volume-id={{ (index .Server.Volumes 1).ID }} --wait",
 		Check: core.TestCheckCombine(
@@ -372,7 +372,7 @@ func Test_Server_DetachVolume(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV2("CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 
@@ -383,7 +383,7 @@ func Test_Server_DetachVolume(t *testing.T) {
 		},
 		BeforeFunc: core.ExecStoreBeforeCmd(
 			"Server",
-			testServerCommandV2(
+			testServerCommand(
 				"server-type=DEV1-M root-volume=l:20G additional-volumes.0=l:10G --wait",
 			),
 		),
@@ -402,7 +402,7 @@ func Test_Server_DetachVolume(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV2("CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 }
@@ -411,7 +411,7 @@ func Test_Server_Filesystem(t *testing.T) {
 	t.Run("Attach", core.Test(&core.TestConfig{
 		Commands: core.NewCommandsMerge(
 			file.GetCommands(),
-			instanceV1AndV2Commands(),
+			instance.GetCommands(),
 		),
 		OverrideEnv: map[string]string{
 			config.ScwEnableInstanceV2Env: "true",
@@ -436,7 +436,7 @@ func Test_Server_Filesystem(t *testing.T) {
 			core.ExecAfterCmd(
 				"scw instance server detach-filesystem server-id={{ .Server.ID }} filesystem-id={{ .FileSystem.ID }}",
 			),
-			deleteServerV2("Server"),
+			deleteServer("Server"),
 			core.ExecAfterCmd(
 				"scw file filesystem delete {{ .FileSystem.ID }}",
 			),

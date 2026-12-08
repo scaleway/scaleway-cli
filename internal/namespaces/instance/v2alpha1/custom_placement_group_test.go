@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
-	instanceV1 "github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v1"
+	"github.com/scaleway/scaleway-cli/v2/internal/config"
 	instance "github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v2alpha1"
 	instanceSDK "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 	"github.com/stretchr/testify/assert"
@@ -14,12 +14,15 @@ func Test_PlacementGroup_Get(t *testing.T) {
 	cmds := instance.GetCommands()
 
 	t.Run("Without servers", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		Commands: cmds,
 		BeforeFunc: core.ExecStoreBeforeCmd(
 			"PlacementGroup",
 			"scw instance placement-group create",
 		),
-		Commands: cmds,
-		Cmd:      "scw instance placement-group get {{ .PlacementGroup.ID }}",
+		Cmd: "scw instance placement-group get {{ .PlacementGroup.ID }}",
 		Check: core.TestCheckCombine(
 			core.TestCheckExitCode(0),
 			core.TestCheckGolden(),
@@ -29,20 +32,21 @@ func Test_PlacementGroup_Get(t *testing.T) {
 		),
 	}))
 
-	cmds.Merge(instanceV1.GetCommands())
-
 	t.Run("With servers", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		Commands: cmds,
 		BeforeFunc: core.BeforeFuncCombine(
 			core.ExecStoreBeforeCmd(
 				"PlacementGroup",
 				"scw instance placement-group create"),
 			core.ExecStoreBeforeCmd(
 				"ServerA",
-				"scw instance server create type=DEV1-S image=ubuntu_jammy ip=none stopped=true placement-group-id={{ .PlacementGroup.ID }}",
+				testServerCommand("ip=none placement-group-id={{ .PlacementGroup.ID }}"),
 			),
 		),
-		Commands: cmds,
-		Cmd:      "scw instance placement-group get {{ .PlacementGroup.ID }}",
+		Cmd: "scw instance placement-group get {{ .PlacementGroup.ID }}",
 		Check: core.TestCheckCombine(
 			core.TestCheckExitCode(0),
 			core.TestCheckGolden(),
@@ -58,6 +62,10 @@ func Test_PlacementGroup_Get(t *testing.T) {
 
 func Test_PlacementGroup_List(t *testing.T) {
 	t.Run("simple", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		// Commands: cmds,
 		BeforeFunc: core.BeforeFuncCombine(
 			core.ExecStoreBeforeCmd(
 				"PG1",

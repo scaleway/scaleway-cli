@@ -1,22 +1,42 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                                    NAME                      SERVER TYPE      ARCH    STATUS   TAGS                      ZONE      PLACEMENT GROUP ID  PROJECT ID                            CREATED AT       UPDATED AT       SRN
-178acce4-e503-4165-bf48-576eb2239769  cli-srv-awesome-bartik    DEV1-M           x86_64  stopped  []                        fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/178acce4-e503-4165-bf48-576eb2239769
-c6aaa033-b01a-4df8-a9f7-af5e16d403d2  cli-srv-reverent-dewdney  DEV1-S           x86_64  stopped  []                        fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/c6aaa033-b01a-4df8-a9f7-af5e16d403d2
-f7d86e40-ac2a-44e9-881e-db09b3157dcd  cli-srv-nifty-hypatia     DEV1-S           x86_64  stopped  []                        fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/f7d86e40-ac2a-44e9-881e-db09b3157dcd
-ec845569-2864-44ca-b2ce-6410ca7aef54  cli-test-server-create    DEV1-S           x86_64  stopped  [cli-test server-create]  fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/ec845569-2864-44ca-b2ce-6410ca7aef54
-d8391c20-2c9e-483f-b751-280f33c1ed1c  cli-test-server-create    DEV1-S           x86_64  stopped  [cli-test server-create]  fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/d8391c20-2c9e-483f-b751-280f33c1ed1c
-776bfca8-cc52-4c10-a7b2-2ff56586ccf5  cli-test-server-create    DEV1-S           x86_64  stopped  [cli-test server-create]  fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/776bfca8-cc52-4c10-a7b2-2ff56586ccf5
-0eafa008-841a-45ae-aaac-d0d67de2e47b  cli-test-server-create    DEV1-S           x86_64  stopped  [cli-test server-create]  fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/0eafa008-841a-45ae-aaac-d0d67de2e47b
-addd5194-37f4-4300-b6d7-922722880f00  cli-srv-cranky-clarke     MEMORY3-X2C-16G  x86_64  stopped  []                        fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/addd5194-37f4-4300-b6d7-922722880f00
-b50ae124-d314-4585-b345-d3c6c41f7ca8  cli-srv-vigilant-shannon  MEMORY3-X2C-16G  x86_64  stopped  []                        fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/b50ae124-d314-4585-b345-d3c6c41f7ca8
-81b50db9-ce33-4864-90dd-768ba0d7b3f0  cli-srv-stoic-elgamal     DEV1-S           x86_64  stopped  []                        fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/81b50db9-ce33-4864-90dd-768ba0d7b3f0
+ID                                    NAME                         SERVER TYPE      STATUS   ARCH    TAGS  ZONE      PLACEMENT GROUP ID  PROJECT ID                            CREATED AT       UPDATED AT       SRN
+7bfa2699-c685-4d7d-91c2-3ef99b2698bd  cli-srv-gracious-kare        DEV1-M           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/7bfa2699-c685-4d7d-91c2-3ef99b2698bd
+41a66388-197e-4a44-baed-f006530c56d4  cli-srv-vigilant-payne       DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/41a66388-197e-4a44-baed-f006530c56d4
+b7add667-22a0-4644-9458-842cef126109  cli-srv-intelligent-yalow    DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/b7add667-22a0-4644-9458-842cef126109
+2e7abde2-471b-45d3-a358-9523554fed69  cli-srv-nervous-hodgkin      MEMORY3-X2C-16G  stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/2e7abde2-471b-45d3-a358-9523554fed69
+216f2821-0cc3-43a2-a4f2-0320d2e0001c  cli-srv-gracious-bouman      DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/216f2821-0cc3-43a2-a4f2-0320d2e0001c
+f4acd745-6b7f-498e-a488-a2d0c3ab1fb9  cli-srv-trusting-curie       DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/f4acd745-6b7f-498e-a488-a2d0c3ab1fb9
+04f198c1-cc32-47da-aa4c-6377342e73ad  cli-srv-unruffled-keldysh    DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/04f198c1-cc32-47da-aa4c-6377342e73ad
+6c5389a2-1104-445f-9082-81e1d84f977e  cli-srv-fervent-gould        DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/6c5389a2-1104-445f-9082-81e1d84f977e
+811feafc-2253-4aba-bfd2-ab5fb83f4b60  cli-srv-youthful-swanson     DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/811feafc-2253-4aba-bfd2-ab5fb83f4b60
+050e3e02-5ed2-4f55-9ff0-58aa6c8f61a1  cli-srv-busy-mccarthy        DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/050e3e02-5ed2-4f55-9ff0-58aa6c8f61a1
+9d19cab5-bc13-4164-8acc-bd0dc16c00f7  cli-srv-flamboyant-noether   DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/9d19cab5-bc13-4164-8acc-bd0dc16c00f7
+df2d141e-559c-4e98-93fb-87b90bfbfba8  cli-srv-romantic-cohen       DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/df2d141e-559c-4e98-93fb-87b90bfbfba8
+025e3794-9cb1-4df8-b0a5-5f95f0bfe128  cli-srv-sad-shockley         DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/025e3794-9cb1-4df8-b0a5-5f95f0bfe128
+cd730fb5-7d47-4921-a20c-9592a661da94  cli-srv-elegant-dirac        DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/cd730fb5-7d47-4921-a20c-9592a661da94
+fa0c0b8b-a0ba-47f7-9fd9-95d120920b2e  cli-srv-unruffled-kalam      MEMORY3-X2C-16G  stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/fa0c0b8b-a0ba-47f7-9fd9-95d120920b2e
+2a013df7-0b97-4a0d-aa0a-dd73407d941d  cli-srv-laughing-mclaren     DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/2a013df7-0b97-4a0d-aa0a-dd73407d941d
+a8c1e841-198a-4adf-bbc8-d9b01b50c55c  cli-srv-beautiful-cannon     DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/a8c1e841-198a-4adf-bbc8-d9b01b50c55c
+a30a6503-6882-4bde-b1a6-5386ce5a4086  cli-srv-goofy-kapitsa        DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/a30a6503-6882-4bde-b1a6-5386ce5a4086
+668837aa-5498-4c54-8981-4f7de88eeecc  cli-srv-epic-kilby           DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/668837aa-5498-4c54-8981-4f7de88eeecc
+d42eba8b-1d4b-42bb-abc1-9ca2212afbe3  cli-srv-hardcore-kowalevski  DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/d42eba8b-1d4b-42bb-abc1-9ca2212afbe3
+8ddc7f82-1e6e-4c12-b116-730a1aba2ec1  cli-srv-recursing-beaver     POP2-2C-8G       stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/8ddc7f82-1e6e-4c12-b116-730a1aba2ec1
+5f5d307b-2780-44f2-b17c-97eb66589bd4  cli-srv-frosty-hertz         DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/5f5d307b-2780-44f2-b17c-97eb66589bd4
+078ca0ff-17b6-4033-9e57-0804bf0e63f3  cli-srv-priceless-haibt      DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/078ca0ff-17b6-4033-9e57-0804bf0e63f3
+be8df86b-8348-4d6d-b355-01c87b49d5e5  cli-srv-brave-aryabhata      DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/be8df86b-8348-4d6d-b355-01c87b49d5e5
+61d8e325-45de-4c2c-89eb-11ba1abe445c  cli-srv-beautiful-rosalind   DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/61d8e325-45de-4c2c-89eb-11ba1abe445c
+1b22b823-acdb-44f3-9d94-01a63ef10fc8  cli-srv-suspicious-wright    DEV1-M           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/1b22b823-acdb-44f3-9d94-01a63ef10fc8
+bc685f3e-158f-45d7-8ac4-d9f133971327  cli-srv-gallant-jackson      DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/bc685f3e-158f-45d7-8ac4-d9f133971327
+a2065dab-2fa3-42db-9d6e-6c7322447ba7  cli-srv-admiring-hamilton    DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/a2065dab-2fa3-42db-9d6e-6c7322447ba7
+302955ee-a1ad-42d4-ba17-c326ba62cc09  cli-srv-epic-keller          DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/302955ee-a1ad-42d4-ba17-c326ba62cc09
+81b50db9-ce33-4864-90dd-768ba0d7b3f0  cli-srv-stoic-elgamal        DEV1-S           stopped  x86_64  []    fr-par-1  -                   fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/servers/81b50db9-ce33-4864-90dd-768ba0d7b3f0
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 [
   {
-    "id": "178acce4-e503-4165-bf48-576eb2239769",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/178acce4-e503-4165-bf48-576eb2239769",
-    "name": "cli-srv-awesome-bartik",
+    "id": "7bfa2699-c685-4d7d-91c2-3ef99b2698bd",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/7bfa2699-c685-4d7d-91c2-3ef99b2698bd",
+    "name": "cli-srv-gracious-kare",
     "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
     "tags": [],
     "server_type": "DEV1-M",
@@ -29,9 +49,9 @@ b50ae124-d314-4585-b345-d3c6c41f7ca8  cli-srv-vigilant-shannon  MEMORY3-X2C-16G 
     "zone": "fr-par-1"
   },
   {
-    "id": "c6aaa033-b01a-4df8-a9f7-af5e16d403d2",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/c6aaa033-b01a-4df8-a9f7-af5e16d403d2",
-    "name": "cli-srv-reverent-dewdney",
+    "id": "41a66388-197e-4a44-baed-f006530c56d4",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/41a66388-197e-4a44-baed-f006530c56d4",
+    "name": "cli-srv-vigilant-payne",
     "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
     "tags": [],
     "server_type": "DEV1-S",
@@ -44,9 +64,9 @@ b50ae124-d314-4585-b345-d3c6c41f7ca8  cli-srv-vigilant-shannon  MEMORY3-X2C-16G 
     "zone": "fr-par-1"
   },
   {
-    "id": "f7d86e40-ac2a-44e9-881e-db09b3157dcd",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/f7d86e40-ac2a-44e9-881e-db09b3157dcd",
-    "name": "cli-srv-nifty-hypatia",
+    "id": "b7add667-22a0-4644-9458-842cef126109",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/b7add667-22a0-4644-9458-842cef126109",
+    "name": "cli-srv-intelligent-yalow",
     "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
     "tags": [],
     "server_type": "DEV1-S",
@@ -59,81 +79,9 @@ b50ae124-d314-4585-b345-d3c6c41f7ca8  cli-srv-vigilant-shannon  MEMORY3-X2C-16G 
     "zone": "fr-par-1"
   },
   {
-    "id": "ec845569-2864-44ca-b2ce-6410ca7aef54",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/ec845569-2864-44ca-b2ce-6410ca7aef54",
-    "name": "cli-test-server-create",
-    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
-    "tags": [
-      "cli-test",
-      "server-create"
-    ],
-    "server_type": "DEV1-S",
-    "placement_group_id": null,
-    "status": "stopped",
-    "architecture": "x86_64",
-    "created_at": "1970-01-01T00:00:00.0Z",
-    "updated_at": "1970-01-01T00:00:00.0Z",
-    "rescue_mode": false,
-    "zone": "fr-par-1"
-  },
-  {
-    "id": "d8391c20-2c9e-483f-b751-280f33c1ed1c",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/d8391c20-2c9e-483f-b751-280f33c1ed1c",
-    "name": "cli-test-server-create",
-    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
-    "tags": [
-      "cli-test",
-      "server-create"
-    ],
-    "server_type": "DEV1-S",
-    "placement_group_id": null,
-    "status": "stopped",
-    "architecture": "x86_64",
-    "created_at": "1970-01-01T00:00:00.0Z",
-    "updated_at": "1970-01-01T00:00:00.0Z",
-    "rescue_mode": false,
-    "zone": "fr-par-1"
-  },
-  {
-    "id": "776bfca8-cc52-4c10-a7b2-2ff56586ccf5",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/776bfca8-cc52-4c10-a7b2-2ff56586ccf5",
-    "name": "cli-test-server-create",
-    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
-    "tags": [
-      "cli-test",
-      "server-create"
-    ],
-    "server_type": "DEV1-S",
-    "placement_group_id": null,
-    "status": "stopped",
-    "architecture": "x86_64",
-    "created_at": "1970-01-01T00:00:00.0Z",
-    "updated_at": "1970-01-01T00:00:00.0Z",
-    "rescue_mode": false,
-    "zone": "fr-par-1"
-  },
-  {
-    "id": "0eafa008-841a-45ae-aaac-d0d67de2e47b",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/0eafa008-841a-45ae-aaac-d0d67de2e47b",
-    "name": "cli-test-server-create",
-    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
-    "tags": [
-      "cli-test",
-      "server-create"
-    ],
-    "server_type": "DEV1-S",
-    "placement_group_id": null,
-    "status": "stopped",
-    "architecture": "x86_64",
-    "created_at": "1970-01-01T00:00:00.0Z",
-    "updated_at": "1970-01-01T00:00:00.0Z",
-    "rescue_mode": false,
-    "zone": "fr-par-1"
-  },
-  {
-    "id": "addd5194-37f4-4300-b6d7-922722880f00",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/addd5194-37f4-4300-b6d7-922722880f00",
-    "name": "cli-srv-cranky-clarke",
+    "id": "2e7abde2-471b-45d3-a358-9523554fed69",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/2e7abde2-471b-45d3-a358-9523554fed69",
+    "name": "cli-srv-nervous-hodgkin",
     "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
     "tags": [],
     "server_type": "MEMORY3-X2C-16G",
@@ -146,12 +94,372 @@ b50ae124-d314-4585-b345-d3c6c41f7ca8  cli-srv-vigilant-shannon  MEMORY3-X2C-16G 
     "zone": "fr-par-1"
   },
   {
-    "id": "b50ae124-d314-4585-b345-d3c6c41f7ca8",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/b50ae124-d314-4585-b345-d3c6c41f7ca8",
-    "name": "cli-srv-vigilant-shannon",
+    "id": "216f2821-0cc3-43a2-a4f2-0320d2e0001c",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/216f2821-0cc3-43a2-a4f2-0320d2e0001c",
+    "name": "cli-srv-gracious-bouman",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "f4acd745-6b7f-498e-a488-a2d0c3ab1fb9",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/f4acd745-6b7f-498e-a488-a2d0c3ab1fb9",
+    "name": "cli-srv-trusting-curie",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "04f198c1-cc32-47da-aa4c-6377342e73ad",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/04f198c1-cc32-47da-aa4c-6377342e73ad",
+    "name": "cli-srv-unruffled-keldysh",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "6c5389a2-1104-445f-9082-81e1d84f977e",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/6c5389a2-1104-445f-9082-81e1d84f977e",
+    "name": "cli-srv-fervent-gould",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "811feafc-2253-4aba-bfd2-ab5fb83f4b60",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/811feafc-2253-4aba-bfd2-ab5fb83f4b60",
+    "name": "cli-srv-youthful-swanson",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "050e3e02-5ed2-4f55-9ff0-58aa6c8f61a1",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/050e3e02-5ed2-4f55-9ff0-58aa6c8f61a1",
+    "name": "cli-srv-busy-mccarthy",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "9d19cab5-bc13-4164-8acc-bd0dc16c00f7",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/9d19cab5-bc13-4164-8acc-bd0dc16c00f7",
+    "name": "cli-srv-flamboyant-noether",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "df2d141e-559c-4e98-93fb-87b90bfbfba8",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/df2d141e-559c-4e98-93fb-87b90bfbfba8",
+    "name": "cli-srv-romantic-cohen",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "025e3794-9cb1-4df8-b0a5-5f95f0bfe128",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/025e3794-9cb1-4df8-b0a5-5f95f0bfe128",
+    "name": "cli-srv-sad-shockley",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "cd730fb5-7d47-4921-a20c-9592a661da94",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/cd730fb5-7d47-4921-a20c-9592a661da94",
+    "name": "cli-srv-elegant-dirac",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "fa0c0b8b-a0ba-47f7-9fd9-95d120920b2e",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/fa0c0b8b-a0ba-47f7-9fd9-95d120920b2e",
+    "name": "cli-srv-unruffled-kalam",
     "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
     "tags": [],
     "server_type": "MEMORY3-X2C-16G",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "2a013df7-0b97-4a0d-aa0a-dd73407d941d",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/2a013df7-0b97-4a0d-aa0a-dd73407d941d",
+    "name": "cli-srv-laughing-mclaren",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "a8c1e841-198a-4adf-bbc8-d9b01b50c55c",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/a8c1e841-198a-4adf-bbc8-d9b01b50c55c",
+    "name": "cli-srv-beautiful-cannon",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "a30a6503-6882-4bde-b1a6-5386ce5a4086",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/a30a6503-6882-4bde-b1a6-5386ce5a4086",
+    "name": "cli-srv-goofy-kapitsa",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "668837aa-5498-4c54-8981-4f7de88eeecc",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/668837aa-5498-4c54-8981-4f7de88eeecc",
+    "name": "cli-srv-epic-kilby",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "d42eba8b-1d4b-42bb-abc1-9ca2212afbe3",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/d42eba8b-1d4b-42bb-abc1-9ca2212afbe3",
+    "name": "cli-srv-hardcore-kowalevski",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "8ddc7f82-1e6e-4c12-b116-730a1aba2ec1",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/8ddc7f82-1e6e-4c12-b116-730a1aba2ec1",
+    "name": "cli-srv-recursing-beaver",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "POP2-2C-8G",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "5f5d307b-2780-44f2-b17c-97eb66589bd4",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/5f5d307b-2780-44f2-b17c-97eb66589bd4",
+    "name": "cli-srv-frosty-hertz",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "078ca0ff-17b6-4033-9e57-0804bf0e63f3",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/078ca0ff-17b6-4033-9e57-0804bf0e63f3",
+    "name": "cli-srv-priceless-haibt",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "be8df86b-8348-4d6d-b355-01c87b49d5e5",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/be8df86b-8348-4d6d-b355-01c87b49d5e5",
+    "name": "cli-srv-brave-aryabhata",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "61d8e325-45de-4c2c-89eb-11ba1abe445c",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/61d8e325-45de-4c2c-89eb-11ba1abe445c",
+    "name": "cli-srv-beautiful-rosalind",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "1b22b823-acdb-44f3-9d94-01a63ef10fc8",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/1b22b823-acdb-44f3-9d94-01a63ef10fc8",
+    "name": "cli-srv-suspicious-wright",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-M",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "bc685f3e-158f-45d7-8ac4-d9f133971327",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/bc685f3e-158f-45d7-8ac4-d9f133971327",
+    "name": "cli-srv-gallant-jackson",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "a2065dab-2fa3-42db-9d6e-6c7322447ba7",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/a2065dab-2fa3-42db-9d6e-6c7322447ba7",
+    "name": "cli-srv-admiring-hamilton",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
+    "placement_group_id": null,
+    "status": "stopped",
+    "architecture": "x86_64",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "rescue_mode": false,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "302955ee-a1ad-42d4-ba17-c326ba62cc09",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/302955ee-a1ad-42d4-ba17-c326ba62cc09",
+    "name": "cli-srv-epic-keller",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "tags": [],
+    "server_type": "DEV1-S",
     "placement_group_id": null,
     "status": "stopped",
     "architecture": "x86_64",

@@ -1,46 +1,46 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-NAME              HOURLY PRICE   SUPPORTED STORAGE  CPU  GPU  RAM      ARCH  BANDWIDTH  AVAILABILITY  SPOT AVAILABILITY  MAX FILE SYSTEMS  LOCAL VOLUME MAX SIZE
-POP2-2C-8G        € 0.0735       Block              2    0    8.0 GiB  x64   400 MB     available     unavailable        1                 0 B
-POP2-4C-16G       € 0.147        Block              4    0    16 GiB   x64   800 MB     available     unavailable        1                 0 B
-POP2-6C-24G       € 0.2205       Block              6    0    24 GiB   x64   1.2 GB     available     unavailable        1                 0 B
-POP2-8C-32G       € 0.29         Block              8    0    32 GiB   x64   1.6 GB     available     unavailable        2                 0 B
-POP2-12C-48G      € 0.435        Block              12   0    48 GiB   x64   2.4 GB     available     unavailable        3                 0 B
-POP2-16C-64G      € 0.59         Block              16   0    64 GiB   x64   3.2 GB     available     unavailable        4                 0 B
-POP2-24C-96G      € 0.885        Block              24   0    96 GiB   x64   4.8 GB     available     unavailable        6                 0 B
-POP2-32C-128G     € 1.18         Block              32   0    128 GiB  x64   6.4 GB     available     unavailable        8                 0 B
-POP2-48C-192G     € 1.77         Block              48   0    192 GiB  x64   9.6 GB     low_stock     unavailable        12                0 B
-POP2-64C-256G     € 2.35         Block              64   0    256 GiB  x64   13 GB      out_of_stock  unavailable        16                0 B
-PRO2-XXS          € 0.0561       Block              2    0    8.0 GiB  x64   350 MB     available     unavailable        0                 0 B
-PRO2-XS           € 0.1122       Block              4    0    16 GiB   x64   700 MB     available     unavailable        0                 0 B
-PRO2-S            € 0.22338      Block              8    0    32 GiB   x64   1.5 GB     available     unavailable        0                 0 B
-PRO2-M            € 0.44676      Block              16   0    64 GiB   x64   3.0 GB     available     unavailable        0                 0 B
-PRO2-L            € 0.89454      Block              32   0    128 GiB  x64   6.0 GB     available     unavailable        0                 0 B
-GP1-XS            € 0.09282      Local, Block       4    0    16 GiB   x64   500 MB     available     unavailable        0                 150 GB
-GP1-S             € 0.19074      Local, Block       8    0    32 GiB   x64   800 MB     available     unavailable        0                 300 GB
-GP1-M             € 0.38352      Local, Block       16   0    64 GiB   x64   1.5 GB     available     unavailable        0                 600 GB
-GP1-L             € 0.77418      Local, Block       32   0    128 GiB  x64   5.0 GB     available     unavailable        0                 600 GB
-GP1-XL            € 1.67382      Local, Block       48   0    256 GiB  x64   10 GB      available     unavailable        0                 600 GB
-PLAY2-PICO        € 0.01428      Block              1    0    2.0 GiB  x64   100 MB     available     unavailable        0                 0 B
-PLAY2-NANO        € 0.02754      Block              2    0    4.0 GiB  x64   200 MB     available     unavailable        0                 0 B
-PLAY2-MICRO       € 0.05508      Block              4    0    8.0 GiB  x64   400 MB     available     unavailable        0                 0 B
-DEV1-S            € 0.008976     Local, Block       2    0    2.0 GiB  x64   200 MB     available     unavailable        0                 20 GB
-DEV1-M            € 0.020196     Local, Block       3    0    4.0 GiB  x64   300 MB     available     unavailable        0                 40 GB
-DEV1-L            € 0.04284      Local, Block       4    0    8.0 GiB  x64   400 MB     available     unavailable        0                 80 GB
-DEV1-XL           € 0.065075999  Local, Block       4    0    12 GiB   x64   500 MB     available     unavailable        0                 120 GB
-POP2-HC-2C-4G     € 0.0532       Block              2    0    4.0 GiB  x64   400 MB     available     unavailable        1                 0 B
-POP2-HC-4C-8G     € 0.1064       Block              4    0    8.0 GiB  x64   800 MB     available     unavailable        1                 0 B
-POP2-HC-6C-12G    € 0.1596       Block              6    0    12 GiB   x64   1.2 GB     available     unavailable        1                 0 B
-POP2-HC-8C-16G    € 0.2128       Block              8    0    16 GiB   x64   1.6 GB     available     unavailable        2                 0 B
-POP2-HC-12C-24G   € 0.3192       Block              12   0    24 GiB   x64   2.4 GB     available     unavailable        3                 0 B
-POP2-HC-16C-32G   € 0.4256       Block              16   0    32 GiB   x64   3.2 GB     available     unavailable        4                 0 B
-POP2-HC-24C-48G   € 0.6384       Block              24   0    48 GiB   x64   4.8 GB     available     unavailable        6                 0 B
-POP2-HC-32C-64G   € 0.8512       Block              32   0    64 GiB   x64   6.4 GB     available     unavailable        8                 0 B
-POP2-HC-48C-96G   € 1.27         Block              48   0    96 GiB   x64   9.6 GB     low_stock     unavailable        12                0 B
-POP2-HC-64C-128G  € 1.7024       Block              64   0    128 GiB  x64   13 GB      out_of_stock  unavailable        16                0 B
-POP2-HN-3         € 0.2554       Block              2    0    4.0 GiB  x64   3.0 GB     available     unavailable        1                 0 B
-POP2-HN-5         € 0.4524       Block              4    0    8.0 GiB  x64   5.0 GB     available     unavailable        1                 0 B
-POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   10 GB      available     unavailable        1                 0 B
+NAME              HOURLY PRICE   SUPPORTED STORAGE  CPU  GPU  RAM      ARCH  BANDWIDTH  AVAILABILITY  SPOT AVAILABILITY  MAX FILE SYSTEMS
+POP2-2C-8G        € 0.0735       Block              2    0    8.0 GiB  x64   400 MB     available     unavailable        1
+POP2-4C-16G       € 0.147        Block              4    0    16 GiB   x64   800 MB     available     unavailable        1
+POP2-6C-24G       € 0.2205       Block              6    0    24 GiB   x64   1.2 GB     available     unavailable        1
+POP2-8C-32G       € 0.29         Block              8    0    32 GiB   x64   1.6 GB     available     unavailable        2
+POP2-12C-48G      € 0.435        Block              12   0    48 GiB   x64   2.4 GB     available     unavailable        3
+POP2-16C-64G      € 0.59         Block              16   0    64 GiB   x64   3.2 GB     available     unavailable        4
+POP2-24C-96G      € 0.885        Block              24   0    96 GiB   x64   4.8 GB     available     unavailable        6
+POP2-32C-128G     € 1.18         Block              32   0    128 GiB  x64   6.4 GB     available     unavailable        8
+POP2-48C-192G     € 1.77         Block              48   0    192 GiB  x64   9.6 GB     low_stock     unavailable        12
+POP2-64C-256G     € 2.35         Block              64   0    256 GiB  x64   13 GB      available     unavailable        16
+PRO2-XXS          € 0.0561       Block              2    0    8.0 GiB  x64   350 MB     available     unavailable        0
+PRO2-XS           € 0.1122       Block              4    0    16 GiB   x64   700 MB     available     unavailable        0
+PRO2-S            € 0.22338      Block              8    0    32 GiB   x64   1.5 GB     available     unavailable        0
+PRO2-M            € 0.44676      Block              16   0    64 GiB   x64   3.0 GB     available     unavailable        0
+PRO2-L            € 0.89454      Block              32   0    128 GiB  x64   6.0 GB     available     unavailable        0
+GP1-XS            € 0.09282      Local, Block       4    0    16 GiB   x64   500 MB     available     unavailable        0
+GP1-S             € 0.19074      Local, Block       8    0    32 GiB   x64   800 MB     available     unavailable        0
+GP1-M             € 0.38352      Local, Block       16   0    64 GiB   x64   1.5 GB     available     unavailable        0
+GP1-L             € 0.77418      Local, Block       32   0    128 GiB  x64   5.0 GB     available     unavailable        0
+GP1-XL            € 1.67382      Local, Block       48   0    256 GiB  x64   10 GB      available     unavailable        0
+PLAY2-PICO        € 0.01428      Block              1    0    2.0 GiB  x64   100 MB     available     unavailable        0
+PLAY2-NANO        € 0.02754      Block              2    0    4.0 GiB  x64   200 MB     available     unavailable        0
+PLAY2-MICRO       € 0.05508      Block              4    0    8.0 GiB  x64   400 MB     available     unavailable        0
+DEV1-S            € 0.008976     Local, Block       2    0    2.0 GiB  x64   200 MB     available     unavailable        0
+DEV1-M            € 0.020196     Local, Block       3    0    4.0 GiB  x64   300 MB     available     unavailable        0
+DEV1-L            € 0.04284      Local, Block       4    0    8.0 GiB  x64   400 MB     available     unavailable        0
+DEV1-XL           € 0.065075999  Local, Block       4    0    12 GiB   x64   500 MB     available     unavailable        0
+POP2-HC-2C-4G     € 0.0532       Block              2    0    4.0 GiB  x64   400 MB     available     unavailable        1
+POP2-HC-4C-8G     € 0.1064       Block              4    0    8.0 GiB  x64   800 MB     available     unavailable        1
+POP2-HC-6C-12G    € 0.1596       Block              6    0    12 GiB   x64   1.2 GB     available     unavailable        1
+POP2-HC-8C-16G    € 0.2128       Block              8    0    16 GiB   x64   1.6 GB     available     unavailable        2
+POP2-HC-12C-24G   € 0.3192       Block              12   0    24 GiB   x64   2.4 GB     available     unavailable        3
+POP2-HC-16C-32G   € 0.4256       Block              16   0    32 GiB   x64   3.2 GB     available     unavailable        4
+POP2-HC-24C-48G   € 0.6384       Block              24   0    48 GiB   x64   4.8 GB     available     unavailable        6
+POP2-HC-32C-64G   € 0.8512       Block              32   0    64 GiB   x64   6.4 GB     available     unavailable        8
+POP2-HC-48C-96G   € 1.27         Block              48   0    96 GiB   x64   9.6 GB     low_stock     unavailable        12
+POP2-HC-64C-128G  € 1.7024       Block              64   0    128 GiB  x64   13 GB      available     unavailable        16
+POP2-HN-3         € 0.2554       Block              2    0    4.0 GiB  x64   3.0 GB     available     unavailable        1
+POP2-HN-5         € 0.4524       Block              4    0    8.0 GiB  x64   5.0 GB     available     unavailable        1
+POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   10 GB      available     unavailable        1
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 [
   {
@@ -50,6 +50,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 73500000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 2,
     "gpu": 0,
@@ -58,8 +59,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 400000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 1,
-    "local_volume_max_size": 0
+    "max_file_systems": 1
   },
   {
     "name": "POP2-4C-16G",
@@ -68,6 +68,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 147000000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 4,
     "gpu": 0,
@@ -76,8 +77,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 800000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 1,
-    "local_volume_max_size": 0
+    "max_file_systems": 1
   },
   {
     "name": "POP2-6C-24G",
@@ -86,6 +86,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 220500000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 6,
     "gpu": 0,
@@ -94,8 +95,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 1200000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 1,
-    "local_volume_max_size": 0
+    "max_file_systems": 1
   },
   {
     "name": "POP2-8C-32G",
@@ -104,6 +104,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 290000000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 8,
     "gpu": 0,
@@ -112,8 +113,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 1600000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 2,
-    "local_volume_max_size": 0
+    "max_file_systems": 2
   },
   {
     "name": "POP2-12C-48G",
@@ -122,6 +122,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 435000000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 12,
     "gpu": 0,
@@ -130,8 +131,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 2400000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 3,
-    "local_volume_max_size": 0
+    "max_file_systems": 3
   },
   {
     "name": "POP2-16C-64G",
@@ -140,6 +140,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 590000000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 16,
     "gpu": 0,
@@ -148,8 +149,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 3200000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 4,
-    "local_volume_max_size": 0
+    "max_file_systems": 4
   },
   {
     "name": "POP2-24C-96G",
@@ -158,6 +158,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 885000000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 24,
     "gpu": 0,
@@ -166,8 +167,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 4800000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 6,
-    "local_volume_max_size": 0
+    "max_file_systems": 6
   },
   {
     "name": "POP2-32C-128G",
@@ -176,6 +176,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 1,
       "nanos": 180000000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 32,
     "gpu": 0,
@@ -184,8 +185,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 6400000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 8,
-    "local_volume_max_size": 0
+    "max_file_systems": 8
   },
   {
     "name": "POP2-48C-192G",
@@ -194,6 +194,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 1,
       "nanos": 770000000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 48,
     "gpu": 0,
@@ -202,8 +203,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 9600000000,
     "availability": "low_stock",
     "spot_availability": "unavailable",
-    "max_file_systems": 12,
-    "local_volume_max_size": 0
+    "max_file_systems": 12
   },
   {
     "name": "POP2-64C-256G",
@@ -212,16 +212,16 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 2,
       "nanos": 350000000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 64,
     "gpu": 0,
     "ram": 274877906944,
     "arch": "x64",
     "bandwidth": 12800000000,
-    "availability": "out_of_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 16,
-    "local_volume_max_size": 0
+    "max_file_systems": 16
   },
   {
     "name": "PRO2-XXS",
@@ -230,6 +230,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 56100000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 2,
     "gpu": 0,
@@ -238,8 +239,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 350000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 0,
-    "local_volume_max_size": 0
+    "max_file_systems": 0
   },
   {
     "name": "PRO2-XS",
@@ -248,6 +248,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 112200000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 4,
     "gpu": 0,
@@ -256,8 +257,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 700000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 0,
-    "local_volume_max_size": 0
+    "max_file_systems": 0
   },
   {
     "name": "PRO2-S",
@@ -266,6 +266,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 223380000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 8,
     "gpu": 0,
@@ -274,8 +275,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 1500000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 0,
-    "local_volume_max_size": 0
+    "max_file_systems": 0
   },
   {
     "name": "PRO2-M",
@@ -284,6 +284,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 446760000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 16,
     "gpu": 0,
@@ -292,8 +293,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 3000000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 0,
-    "local_volume_max_size": 0
+    "max_file_systems": 0
   },
   {
     "name": "PRO2-L",
@@ -302,6 +302,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 894540000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 32,
     "gpu": 0,
@@ -310,8 +311,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 6000000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 0,
-    "local_volume_max_size": 0
+    "max_file_systems": 0
   },
   {
     "name": "GP1-XS",
@@ -320,6 +320,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 92820000
     },
+    "local_volume_max_size": 150000000000,
     "supported_storage": "Local, Block",
     "cpu": 4,
     "gpu": 0,
@@ -328,8 +329,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 500000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 0,
-    "local_volume_max_size": 150000000000
+    "max_file_systems": 0
   },
   {
     "name": "GP1-S",
@@ -338,6 +338,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 190740000
     },
+    "local_volume_max_size": 300000000000,
     "supported_storage": "Local, Block",
     "cpu": 8,
     "gpu": 0,
@@ -346,8 +347,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 800000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 0,
-    "local_volume_max_size": 300000000000
+    "max_file_systems": 0
   },
   {
     "name": "GP1-M",
@@ -356,6 +356,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 383520000
     },
+    "local_volume_max_size": 600000000000,
     "supported_storage": "Local, Block",
     "cpu": 16,
     "gpu": 0,
@@ -364,8 +365,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 1500000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 0,
-    "local_volume_max_size": 600000000000
+    "max_file_systems": 0
   },
   {
     "name": "GP1-L",
@@ -374,6 +374,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 774180000
     },
+    "local_volume_max_size": 600000000000,
     "supported_storage": "Local, Block",
     "cpu": 32,
     "gpu": 0,
@@ -382,8 +383,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 5000000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 0,
-    "local_volume_max_size": 600000000000
+    "max_file_systems": 0
   },
   {
     "name": "GP1-XL",
@@ -392,6 +392,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 1,
       "nanos": 673820000
     },
+    "local_volume_max_size": 600000000000,
     "supported_storage": "Local, Block",
     "cpu": 48,
     "gpu": 0,
@@ -400,8 +401,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 10000000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 0,
-    "local_volume_max_size": 600000000000
+    "max_file_systems": 0
   },
   {
     "name": "PLAY2-PICO",
@@ -410,6 +410,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 14280000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 1,
     "gpu": 0,
@@ -418,8 +419,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 100000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 0,
-    "local_volume_max_size": 0
+    "max_file_systems": 0
   },
   {
     "name": "PLAY2-NANO",
@@ -428,6 +428,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 27540000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 2,
     "gpu": 0,
@@ -436,8 +437,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 200000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 0,
-    "local_volume_max_size": 0
+    "max_file_systems": 0
   },
   {
     "name": "PLAY2-MICRO",
@@ -446,6 +446,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 55080000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 4,
     "gpu": 0,
@@ -454,8 +455,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 400000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 0,
-    "local_volume_max_size": 0
+    "max_file_systems": 0
   },
   {
     "name": "DEV1-S",
@@ -464,6 +464,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 8976000
     },
+    "local_volume_max_size": 20000000000,
     "supported_storage": "Local, Block",
     "cpu": 2,
     "gpu": 0,
@@ -472,8 +473,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 200000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 0,
-    "local_volume_max_size": 20000000000
+    "max_file_systems": 0
   },
   {
     "name": "DEV1-M",
@@ -482,6 +482,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 20196000
     },
+    "local_volume_max_size": 40000000000,
     "supported_storage": "Local, Block",
     "cpu": 3,
     "gpu": 0,
@@ -490,8 +491,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 300000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 0,
-    "local_volume_max_size": 40000000000
+    "max_file_systems": 0
   },
   {
     "name": "DEV1-L",
@@ -500,6 +500,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 42840000
     },
+    "local_volume_max_size": 80000000000,
     "supported_storage": "Local, Block",
     "cpu": 4,
     "gpu": 0,
@@ -508,8 +509,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 400000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 0,
-    "local_volume_max_size": 80000000000
+    "max_file_systems": 0
   },
   {
     "name": "DEV1-XL",
@@ -518,6 +518,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 65075999
     },
+    "local_volume_max_size": 120000000000,
     "supported_storage": "Local, Block",
     "cpu": 4,
     "gpu": 0,
@@ -526,8 +527,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 500000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 0,
-    "local_volume_max_size": 120000000000
+    "max_file_systems": 0
   },
   {
     "name": "POP2-HC-2C-4G",
@@ -536,6 +536,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 53200000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 2,
     "gpu": 0,
@@ -544,8 +545,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 400000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 1,
-    "local_volume_max_size": 0
+    "max_file_systems": 1
   },
   {
     "name": "POP2-HC-4C-8G",
@@ -554,6 +554,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 106400000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 4,
     "gpu": 0,
@@ -562,8 +563,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 800000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 1,
-    "local_volume_max_size": 0
+    "max_file_systems": 1
   },
   {
     "name": "POP2-HC-6C-12G",
@@ -572,6 +572,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 159600000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 6,
     "gpu": 0,
@@ -580,8 +581,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 1200000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 1,
-    "local_volume_max_size": 0
+    "max_file_systems": 1
   },
   {
     "name": "POP2-HC-8C-16G",
@@ -590,6 +590,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 212800000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 8,
     "gpu": 0,
@@ -598,8 +599,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 1600000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 2,
-    "local_volume_max_size": 0
+    "max_file_systems": 2
   },
   {
     "name": "POP2-HC-12C-24G",
@@ -608,6 +608,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 319200000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 12,
     "gpu": 0,
@@ -616,8 +617,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 2400000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 3,
-    "local_volume_max_size": 0
+    "max_file_systems": 3
   },
   {
     "name": "POP2-HC-16C-32G",
@@ -626,6 +626,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 425600000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 16,
     "gpu": 0,
@@ -634,8 +635,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 3200000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 4,
-    "local_volume_max_size": 0
+    "max_file_systems": 4
   },
   {
     "name": "POP2-HC-24C-48G",
@@ -644,6 +644,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 638400000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 24,
     "gpu": 0,
@@ -652,8 +653,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 4800000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 6,
-    "local_volume_max_size": 0
+    "max_file_systems": 6
   },
   {
     "name": "POP2-HC-32C-64G",
@@ -662,6 +662,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 851200000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 32,
     "gpu": 0,
@@ -670,8 +671,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 6400000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 8,
-    "local_volume_max_size": 0
+    "max_file_systems": 8
   },
   {
     "name": "POP2-HC-48C-96G",
@@ -680,6 +680,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 1,
       "nanos": 270000000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 48,
     "gpu": 0,
@@ -688,8 +689,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 9600000000,
     "availability": "low_stock",
     "spot_availability": "unavailable",
-    "max_file_systems": 12,
-    "local_volume_max_size": 0
+    "max_file_systems": 12
   },
   {
     "name": "POP2-HC-64C-128G",
@@ -698,16 +698,16 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 1,
       "nanos": 702400000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 64,
     "gpu": 0,
     "ram": 137438953472,
     "arch": "x64",
     "bandwidth": 12800000000,
-    "availability": "out_of_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 16,
-    "local_volume_max_size": 0
+    "max_file_systems": 16
   },
   {
     "name": "POP2-HN-3",
@@ -716,6 +716,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 255400000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 2,
     "gpu": 0,
@@ -724,8 +725,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 3000000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 1,
-    "local_volume_max_size": 0
+    "max_file_systems": 1
   },
   {
     "name": "POP2-HN-5",
@@ -734,6 +734,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 452400000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 4,
     "gpu": 0,
@@ -742,8 +743,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 5000000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 1,
-    "local_volume_max_size": 0
+    "max_file_systems": 1
   },
   {
     "name": "POP2-HN-10",
@@ -752,6 +752,7 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
       "units": 0,
       "nanos": 726400000
     },
+    "local_volume_max_size": 0,
     "supported_storage": "Block",
     "cpu": 4,
     "gpu": 0,
@@ -760,7 +761,6 @@ POP2-HN-10        € 0.7264       Block              4    0    8.0 GiB  x64   1
     "bandwidth": 10000000000,
     "availability": "available",
     "spot_availability": "unavailable",
-    "max_file_systems": 1,
-    "local_volume_max_size": 0
+    "max_file_systems": 1
   }
 ]

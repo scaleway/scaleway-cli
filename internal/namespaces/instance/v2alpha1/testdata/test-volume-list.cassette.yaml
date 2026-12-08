@@ -8,12 +8,12 @@ interactions:
         proto_minor: 1
         content_length: 130
         host: api.scaleway.com
-        body: '{"project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","name":"list-test-vol1","tags":null,"size":25000000000,"volume_type":"l_ssd"}'
+        body: '{"project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"list-test-vol1","tags":null,"size":25000000000,"volume_type":"l_ssd"}'
         headers:
             Content-Type:
                 - application/json
             User-Agent:
-                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/volumes
         method: POST
       response:
@@ -21,40 +21,78 @@ interactions:
         proto_major: 2
         proto_minor: 0
         content_length: 387
-        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/500a923a-9a75-4762-8fdd-06ea49f20912","id":"500a923a-9a75-4762-8fdd-06ea49f20912","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","name":"list-test-vol1","tags":[],"size":25000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-18T10:04:37.691728Z","updated_at":"2026-12-18T10:04:37.691728Z","zone":"fr-par-1"}'
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/75ff6163-9a9e-47e6-b972-8ff044d4eae9","id":"75ff6163-9a9e-47e6-b972-8ff044d4eae9","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"list-test-vol1","tags":[],"size":25000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T23:23:04.364406Z","updated_at":"2026-12-07T23:23:04.364406Z","zone":"fr-par-1"}'
         headers:
             Content-Length:
                 - "387"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 10:04:37 GMT
+                - Mon, 07 Dec 2026 23:23:04 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge01)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "48"
+                - "45"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - aa733e46-2cb1-477f-9c48-b718b6443e73
+                - 955f87c8-e260-4fe8-aaba-d7bf094a41c4
         status: 200 OK
         code: 200
-        duration: 170.243722ms
+        duration: 178.456982ms
     - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/metadata
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 59
+        body: '{"platform":"external","partition":"scw","domain":"scw.eu"}'
+        headers:
+            Content-Length:
+                - "59"
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 23:23:04 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge02)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 49e173ed-73d2-4093-9d63-4bcd9123005e
+        status: 200 OK
+        code: 200
+        duration: 10.485802ms
+    - id: 2
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         content_length: 138
         host: api.scaleway.com
-        body: '{"project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","name":"list-test-vol2","tags":["cli-test"],"size":20000000000,"volume_type":"l_ssd"}'
+        body: '{"project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"list-test-vol2","tags":["cli-test"],"size":20000000000,"volume_type":"l_ssd"}'
         headers:
             Content-Type:
                 - application/json
             User-Agent:
-                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/volumes
         method: POST
       response:
@@ -62,16 +100,16 @@ interactions:
         proto_major: 2
         proto_minor: 0
         content_length: 397
-        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/5bde8bd8-f3d6-4cd3-90af-246b8d2f643d","id":"5bde8bd8-f3d6-4cd3-90af-246b8d2f643d","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","name":"list-test-vol2","tags":["cli-test"],"size":20000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-18T10:04:37.869729Z","updated_at":"2026-12-18T10:04:37.869729Z","zone":"fr-par-1"}'
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/6b055025-27b2-4b15-863e-cf11d1d56c93","id":"6b055025-27b2-4b15-863e-cf11d1d56c93","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"list-test-vol2","tags":["cli-test"],"size":20000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T23:23:04.516348Z","updated_at":"2026-12-07T23:23:04.516348Z","zone":"fr-par-1"}'
         headers:
             Content-Length:
                 - "397"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 10:04:37 GMT
+                - Mon, 07 Dec 2026 23:23:04 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge01)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
@@ -79,23 +117,23 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 2311107e-97bf-424f-9540-b2a0f827331c
+                - d8d74ea6-5ebe-4b3a-96fd-31b6ca2b0baf
         status: 200 OK
         code: 200
-        duration: 184.312976ms
-    - id: 2
+        duration: 131.304384ms
+    - id: 3
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         content_length: 133
         host: api.scaleway.com
-        body: '{"project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","name":"list-test-vol3","tags":null,"size":200000000000,"volume_type":"scratch"}'
+        body: '{"project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"list-test-vol3","tags":null,"size":200000000000,"volume_type":"scratch"}'
         headers:
             Content-Type:
                 - application/json
             User-Agent:
-                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/volumes
         method: POST
       response:
@@ -103,28 +141,28 @@ interactions:
         proto_major: 2
         proto_minor: 0
         content_length: 390
-        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/6a81106b-937e-48dd-81a5-7061851ed1e1","id":"6a81106b-937e-48dd-81a5-7061851ed1e1","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","name":"list-test-vol3","tags":[],"size":200000000000,"status":"available","volume_type":"scratch","created_at":"2026-12-18T10:04:38.031421Z","updated_at":"2026-12-18T10:04:38.031421Z","zone":"fr-par-1"}'
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/8f29998a-1df7-4187-aea4-79665a246eef","id":"8f29998a-1df7-4187-aea4-79665a246eef","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"list-test-vol3","tags":[],"size":200000000000,"status":"available","volume_type":"scratch","created_at":"2026-12-07T23:23:04.719967Z","updated_at":"2026-12-07T23:23:04.719967Z","zone":"fr-par-1"}'
         headers:
             Content-Length:
                 - "390"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 10:04:38 GMT
+                - Mon, 07 Dec 2026 23:23:04 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge01)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "44"
+                - "46"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - a85cf0f1-b581-4598-be3c-e3bd213273e6
+                - a6a230d3-aba1-454f-a44d-f3f25799c63a
         status: 200 OK
         code: 200
-        duration: 174.835784ms
-    - id: 3
+        duration: 232.413964ms
+    - id: 4
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -135,74 +173,38 @@ interactions:
             order_by:
                 - created_at_desc
             project_id:
-                - 5ebc0159-7cb7-406c-9521-9347d1987fb2
+                - fa1e3217-dc80-42ac-85c3-3f034b78b552
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/volumes?order_by=created_at_desc&project_id=5ebc0159-7cb7-406c-9521-9347d1987fb2
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/volumes?order_by=created_at_desc&project_id=fa1e3217-dc80-42ac-85c3-3f034b78b552
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 1206
-        body: '{"volumes":[{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/6a81106b-937e-48dd-81a5-7061851ed1e1","id":"6a81106b-937e-48dd-81a5-7061851ed1e1","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","name":"list-test-vol3","tags":[],"size":200000000000,"status":"available","volume_type":"scratch","created_at":"2026-12-18T10:04:38.031421Z","updated_at":"2026-12-18T10:04:38.031421Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/5bde8bd8-f3d6-4cd3-90af-246b8d2f643d","id":"5bde8bd8-f3d6-4cd3-90af-246b8d2f643d","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","name":"list-test-vol2","tags":["cli-test"],"size":20000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-18T10:04:37.869729Z","updated_at":"2026-12-18T10:04:37.869729Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/500a923a-9a75-4762-8fdd-06ea49f20912","id":"500a923a-9a75-4762-8fdd-06ea49f20912","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","name":"list-test-vol1","tags":[],"size":25000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-18T10:04:37.691728Z","updated_at":"2026-12-18T10:04:37.691728Z","zone":"fr-par-1"}],"total_count":3}'
+        content_length: 18517
+        body: '{"volumes":[{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/8f29998a-1df7-4187-aea4-79665a246eef","id":"8f29998a-1df7-4187-aea4-79665a246eef","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"list-test-vol3","tags":[],"size":200000000000,"status":"available","volume_type":"scratch","created_at":"2026-12-07T23:23:04.719967Z","updated_at":"2026-12-07T23:23:04.719967Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/6b055025-27b2-4b15-863e-cf11d1d56c93","id":"6b055025-27b2-4b15-863e-cf11d1d56c93","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"list-test-vol2","tags":["cli-test"],"size":20000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T23:23:04.516348Z","updated_at":"2026-12-07T23:23:04.516348Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/da5db727-312b-4ef2-ac6e-e39e5bf90a2f","id":"da5db727-312b-4ef2-ac6e-e39e5bf90a2f","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"ubuntu_resolute","tags":[],"size":10000000000,"base_snapshot_id":"310eba72-9699-4233-81e6-148dd00c9fc1","status":"available","volume_type":"l_ssd","created_at":"2026-12-07T23:23:04.386275Z","updated_at":"2026-12-07T23:23:04.386275Z","server_id":"97e55cdc-76d2-4366-8b32-09c9479d982e","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/75ff6163-9a9e-47e6-b972-8ff044d4eae9","id":"75ff6163-9a9e-47e6-b972-8ff044d4eae9","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"list-test-vol1","tags":[],"size":25000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T23:23:04.364406Z","updated_at":"2026-12-07T23:23:04.364406Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/6dca540e-f60b-405c-aece-046081bd660b","id":"6dca540e-f60b-405c-aece-046081bd660b","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-peaceful-ritchie","tags":[],"size":10000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T23:20:46.723276Z","updated_at":"2026-12-07T23:20:47.378510Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/96bb21ee-4f69-453d-b2eb-9b29ecd3b434","id":"96bb21ee-4f69-453d-b2eb-9b29ecd3b434","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-elegant-pasteur","tags":[],"size":40000000000,"status":"available","volume_type":"scratch","created_at":"2026-12-07T23:20:31.858546Z","updated_at":"2026-12-07T23:20:31.858546Z","server_id":"2e7abde2-471b-45d3-a358-9523554fed69","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/9eb0bac6-dab7-4b34-8ae5-d769edd84de6","id":"9eb0bac6-dab7-4b34-8ae5-d769edd84de6","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"ubuntu_resolute","tags":[],"size":20000000000,"base_snapshot_id":"310eba72-9699-4233-81e6-148dd00c9fc1","status":"available","volume_type":"l_ssd","created_at":"2026-12-07T19:10:52.099255Z","updated_at":"2026-12-07T19:10:52.099255Z","server_id":"6c5389a2-1104-445f-9082-81e1d84f977e","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/57b7df62-6544-4694-88f2-8cc6d33e75ff","id":"57b7df62-6544-4694-88f2-8cc6d33e75ff","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-upbeat-snyder","tags":[],"size":10000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T18:52:00.300191Z","updated_at":"2026-12-07T18:52:00.640742Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/81774d06-73d6-4099-b047-e338f7914e0c","id":"81774d06-73d6-4099-b047-e338f7914e0c","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-crazy-snyder","tags":[],"size":20000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T16:28:58.467505Z","updated_at":"2026-12-07T16:28:58.467505Z","server_id":"050e3e02-5ed2-4f55-9ff0-58aa6c8f61a1","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/2be6f606-0562-42c7-99e0-7f3dc5c42137","id":"2be6f606-0562-42c7-99e0-7f3dc5c42137","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-nostalgic-buck","tags":[],"size":10000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T16:28:48.512363Z","updated_at":"2026-12-07T16:28:48.877698Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/81d39c30-506e-4a50-a335-0e07df59807c","id":"81d39c30-506e-4a50-a335-0e07df59807c","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"ubuntu_resolute","tags":[],"size":10000000000,"base_snapshot_id":"310eba72-9699-4233-81e6-148dd00c9fc1","status":"available","volume_type":"l_ssd","created_at":"2026-12-07T16:26:06.398512Z","updated_at":"2026-12-07T16:26:06.734180Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/cf99c8e5-49d1-46bc-bdbc-e2061b89a462","id":"cf99c8e5-49d1-46bc-bdbc-e2061b89a462","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"ubuntu_resolute","tags":[],"size":20000000000,"base_snapshot_id":"310eba72-9699-4233-81e6-148dd00c9fc1","status":"available","volume_type":"l_ssd","created_at":"2026-12-07T16:02:21.662858Z","updated_at":"2026-12-07T16:02:21.662858Z","server_id":"9d19cab5-bc13-4164-8acc-bd0dc16c00f7","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/c7db8b6f-38ff-4134-bd6b-c2676af37844","id":"c7db8b6f-38ff-4134-bd6b-c2676af37844","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-vol-festive-hellman","tags":[],"size":10000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T16:02:21.411333Z","updated_at":"2026-12-07T16:02:21.411333Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/c3be6fc6-6bae-4853-b1b4-ff4b84ef4769","id":"c3be6fc6-6bae-4853-b1b4-ff4b84ef4769","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"ubuntu_resolute","tags":[],"size":20000000000,"base_snapshot_id":"310eba72-9699-4233-81e6-148dd00c9fc1","status":"available","volume_type":"l_ssd","created_at":"2026-12-07T16:01:21.927867Z","updated_at":"2026-12-07T16:01:21.927867Z","server_id":"df2d141e-559c-4e98-93fb-87b90bfbfba8","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/4509f06b-a453-4a41-a488-efa0e34fe529","id":"4509f06b-a453-4a41-a488-efa0e34fe529","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-vol-goofy-ride","tags":[],"size":10000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T16:01:21.747605Z","updated_at":"2026-12-07T16:01:21.747605Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/efb00612-999e-4366-96f3-949a511c293d","id":"efb00612-999e-4366-96f3-949a511c293d","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"ubuntu_resolute","tags":[],"size":20000000000,"base_snapshot_id":"310eba72-9699-4233-81e6-148dd00c9fc1","status":"available","volume_type":"l_ssd","created_at":"2026-12-07T15:57:17.158180Z","updated_at":"2026-12-07T15:57:17.158180Z","server_id":"025e3794-9cb1-4df8-b0a5-5f95f0bfe128","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/de069fd0-0252-4539-bf52-233ffe187295","id":"de069fd0-0252-4539-bf52-233ffe187295","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-vol-peaceful-jennings","tags":[],"size":10000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T15:57:16.936882Z","updated_at":"2026-12-07T15:57:16.936882Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/4ed0ce33-b1c3-44df-9cba-074c1ba0c898","id":"4ed0ce33-b1c3-44df-9cba-074c1ba0c898","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-zen-antonelli","tags":[],"size":20000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T15:54:35.640229Z","updated_at":"2026-12-07T15:54:35.640229Z","server_id":"cd730fb5-7d47-4921-a20c-9592a661da94","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/b85f262c-1b93-4210-a246-8cc0214fe5a7","id":"b85f262c-1b93-4210-a246-8cc0214fe5a7","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-determined-matsumoto","tags":[],"size":40000000000,"status":"available","volume_type":"scratch","created_at":"2026-12-07T15:25:59.628446Z","updated_at":"2026-12-07T15:25:59.628446Z","server_id":"fa0c0b8b-a0ba-47f7-9fd9-95d120920b2e","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/88d644e6-9002-40ac-ab39-505ba90f213d","id":"88d644e6-9002-40ac-ab39-505ba90f213d","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-amazing-varahamihira","tags":[],"size":20000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T15:05:35.893077Z","updated_at":"2026-12-07T15:05:35.893077Z","server_id":"2a013df7-0b97-4a0d-aa0a-dd73407d941d","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/bc18a8a0-fa32-4b68-a0fd-21bb62d20451","id":"bc18a8a0-fa32-4b68-a0fd-21bb62d20451","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"ubuntu_resolute","tags":[],"size":20000000000,"base_snapshot_id":"310eba72-9699-4233-81e6-148dd00c9fc1","status":"available","volume_type":"l_ssd","created_at":"2026-12-07T14:53:10.490264Z","updated_at":"2026-12-07T14:53:10.490264Z","server_id":"a8c1e841-198a-4adf-bbc8-d9b01b50c55c","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/26556834-20df-497f-842d-7f7a9c64c67e","id":"26556834-20df-497f-842d-7f7a9c64c67e","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-fervent-leavitt","tags":[],"size":15000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T14:18:42.059256Z","updated_at":"2026-12-07T14:18:42.224297Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/9d344680-6843-402d-a88e-7d04c0bbb072","id":"9d344680-6843-402d-a88e-7d04c0bbb072","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-angry-pascal","tags":[],"size":10000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T14:18:41.248318Z","updated_at":"2026-12-07T14:18:41.437971Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/778dd1f4-c060-4418-89cf-5f476b648f75","id":"778dd1f4-c060-4418-89cf-5f476b648f75","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-nervous-hugle","tags":[],"size":10000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T14:13:05.174878Z","updated_at":"2026-12-07T14:13:05.379946Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/6c9713af-7178-48c3-8d1a-9f40b9502b5a","id":"6c9713af-7178-48c3-8d1a-9f40b9502b5a","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-determined-poincare","tags":[],"size":15000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T14:11:35.581037Z","updated_at":"2026-12-07T14:11:35.842655Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/40ecff05-eeee-46ad-9421-7ed4f6263b9b","id":"40ecff05-eeee-46ad-9421-7ed4f6263b9b","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-angry-dirac","tags":[],"size":10000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T14:11:34.839525Z","updated_at":"2026-12-07T14:11:35.013001Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/97d3a0c6-2447-4b2b-a097-7e78bc726959","id":"97d3a0c6-2447-4b2b-a097-7e78bc726959","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-vigorous-sanderson","tags":[],"size":10000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T14:11:34.684658Z","updated_at":"2026-12-07T14:11:34.863089Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/fe216825-6153-4705-880f-0c8e3a7ef5dc","id":"fe216825-6153-4705-880f-0c8e3a7ef5dc","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-nervous-moore","tags":[],"size":10000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-07T14:11:34.655723Z","updated_at":"2026-12-07T14:11:34.866062Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/a764cf06-a0bf-4fb9-a949-a3df04156b99","id":"a764cf06-a0bf-4fb9-a949-a3df04156b99","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"Ubuntu 22.04 Jammy Jellyfish","tags":[],"size":10000000000,"base_snapshot_id":"a6234378-d363-436e-8bdb-ece687d6dd38","status":"available","volume_type":"l_ssd","created_at":"2026-12-07T14:09:38.123306Z","updated_at":"2026-12-07T14:09:38.123306Z","server_id":"a30a6503-6882-4bde-b1a6-5386ce5a4086","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/d79d94d1-fbb8-425c-aac0-865d63c98ef9","id":"d79d94d1-fbb8-425c-aac0-865d63c98ef9","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"Ubuntu 22.04 Jammy Jellyfish","tags":[],"size":10000000000,"base_snapshot_id":"a6234378-d363-436e-8bdb-ece687d6dd38","status":"available","volume_type":"l_ssd","created_at":"2026-12-07T14:09:37.383328Z","updated_at":"2026-12-07T14:09:37.383328Z","server_id":"668837aa-5498-4c54-8981-4f7de88eeecc","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/de29541e-b7f0-49ac-837c-1c99ceec1e16","id":"de29541e-b7f0-49ac-837c-1c99ceec1e16","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"Ubuntu 22.04 Jammy Jellyfish","tags":[],"size":10000000000,"base_snapshot_id":"a6234378-d363-436e-8bdb-ece687d6dd38","status":"available","volume_type":"l_ssd","created_at":"2026-12-07T14:09:37.296793Z","updated_at":"2026-12-07T14:09:37.296793Z","server_id":"d42eba8b-1d4b-42bb-abc1-9ca2212afbe3","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/6d639561-68c2-4195-9f83-6977ef0abc9d","id":"6d639561-68c2-4195-9f83-6977ef0abc9d","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"ubuntu_resolute","tags":[],"size":20000000000,"base_snapshot_id":"310eba72-9699-4233-81e6-148dd00c9fc1","status":"available","volume_type":"l_ssd","created_at":"2026-12-03T19:29:06.560149Z","updated_at":"2026-12-03T19:29:06.560149Z","server_id":"61d8e325-45de-4c2c-89eb-11ba1abe445c","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/ae6c5d5b-9193-4277-82ab-fccb13db6189","id":"ae6c5d5b-9193-4277-82ab-fccb13db6189","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"ubuntu_resolute","tags":[],"size":20000000000,"base_snapshot_id":"310eba72-9699-4233-81e6-148dd00c9fc1","status":"available","volume_type":"l_ssd","created_at":"2026-12-03T18:37:03.501852Z","updated_at":"2026-12-03T18:37:03.501852Z","server_id":"1b22b823-acdb-44f3-9d94-01a63ef10fc8","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/a82eb217-4055-4eb4-971b-e8b6996a77ae","id":"a82eb217-4055-4eb4-971b-e8b6996a77ae","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-festive-perlman","tags":[],"size":10000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-03T18:37:03.501852Z","updated_at":"2026-12-03T18:37:03.501852Z","server_id":"1b22b823-acdb-44f3-9d94-01a63ef10fc8","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/7f6acc10-8a80-4671-9581-49b07d917a83","id":"7f6acc10-8a80-4671-9581-49b07d917a83","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"ubuntu_resolute","tags":[],"size":20000000000,"base_snapshot_id":"310eba72-9699-4233-81e6-148dd00c9fc1","status":"available","volume_type":"l_ssd","created_at":"2026-12-03T16:53:41.766843Z","updated_at":"2026-12-03T16:53:41.766843Z","server_id":"bc685f3e-158f-45d7-8ac4-d9f133971327","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/3c965307-70fd-401e-9658-ee2f6f6197e1","id":"3c965307-70fd-401e-9658-ee2f6f6197e1","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"ubuntu_resolute","tags":[],"size":20000000000,"base_snapshot_id":"310eba72-9699-4233-81e6-148dd00c9fc1","status":"available","volume_type":"l_ssd","created_at":"2026-12-03T16:48:25.265982Z","updated_at":"2026-12-03T16:48:25.265982Z","server_id":"a2065dab-2fa3-42db-9d6e-6c7322447ba7","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/81652c35-817c-4907-bcc9-bb52e1322378","id":"81652c35-817c-4907-bcc9-bb52e1322378","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"ubuntu_resolute","tags":[],"size":20000000000,"base_snapshot_id":"310eba72-9699-4233-81e6-148dd00c9fc1","status":"available","volume_type":"l_ssd","created_at":"2026-12-03T16:48:24.486125Z","updated_at":"2026-12-07T19:10:07.073260Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/ceb32395-70e4-4622-be16-e455041897d0","id":"ceb32395-70e4-4622-be16-e455041897d0","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-awesome-sinoussi","tags":[],"size":20000000000,"status":"available","volume_type":"l_ssd","created_at":"2026-12-03T13:54:42.091453Z","updated_at":"2026-12-07T19:10:30.762247Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/ff297e96-be03-4574-a063-aac83d86e7f9","id":"ff297e96-be03-4574-a063-aac83d86e7f9","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-jovial-blackwell","tags":[],"size":40000000000,"status":"available","volume_type":"scratch","created_at":"2026-12-01T20:12:44.592841Z","updated_at":"2026-12-07T19:10:41.222871Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/6deb2815-c886-4f37-a77c-ef15b6b756c1","id":"6deb2815-c886-4f37-a77c-ef15b6b756c1","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-vol-romantic-knuth","tags":[],"size":40000000000,"status":"available","volume_type":"scratch","created_at":"2026-12-01T20:00:53.315863Z","updated_at":"2026-12-07T16:21:44.724917Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/9a6f92d0-dfbc-4899-8dfa-3b52deeec22d","id":"9a6f92d0-dfbc-4899-8dfa-3b52deeec22d","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"list-test-vol3","tags":[],"size":200000000000,"status":"available","volume_type":"scratch","created_at":"2026-11-16T13:22:04.842382Z","updated_at":"2026-11-16T13:22:04.842382Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/volumes/92ff299c-dea4-4e56-a4cf-32ee6297cab8","id":"92ff299c-dea4-4e56-a4cf-32ee6297cab8","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"list-test-vol3","tags":[],"size":200000000000,"status":"available","volume_type":"scratch","created_at":"2026-11-16T13:18:53.446389Z","updated_at":"2026-11-16T13:18:53.446389Z","zone":"fr-par-1"}],"total_count":42}'
         headers:
             Content-Length:
-                - "1206"
+                - "18517"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 10:04:38 GMT
+                - Mon, 07 Dec 2026 23:23:04 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge01)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "46"
+                - "47"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 0b92767d-5e29-4020-b46c-db6d739cfbb5
+                - e371b803-d2c3-45da-bfab-fc4ceffaf3c9
         status: 200 OK
         code: 200
-        duration: 74.243972ms
-    - id: 4
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        host: api.scaleway.com
-        headers:
-            User-Agent:
-                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/volumes/500a923a-9a75-4762-8fdd-06ea49f20912
-        method: DELETE
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        content_length: 0
-        body: ""
-        headers:
-            Content-Type:
-                - application/json
-            Date:
-                - Fri, 18 Dec 2026 10:04:38 GMT
-            Server:
-                - Scaleway API Gateway (fr-par-1;edge01)
-            X-Ratelimit-Limit:
-                - 50, 50;w=1
-            X-Ratelimit-Remaining:
-                - "45"
-            X-Ratelimit-Reset:
-                - "1"
-            X-Request-Id:
-                - c0459c23-c7f0-4ac4-8f99-9e2282a038bb
-        status: 204 No Content
-        code: 204
-        duration: 94.639928ms
+        duration: 71.143235ms
     - id: 5
       request:
         proto: HTTP/1.1
@@ -212,8 +214,8 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/volumes/5bde8bd8-f3d6-4cd3-90af-246b8d2f643d
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/volumes/75ff6163-9a9e-47e6-b972-8ff044d4eae9
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -225,20 +227,20 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 10:04:38 GMT
+                - Mon, 07 Dec 2026 23:23:04 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge01)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "43"
+                - "44"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 8515bff8-636d-4264-b841-354e9332354e
+                - e3f24369-18b5-4acc-9bfa-a228dd19f246
         status: 204 No Content
         code: 204
-        duration: 112.678315ms
+        duration: 81.90181ms
     - id: 6
       request:
         proto: HTTP/1.1
@@ -248,8 +250,8 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/volumes/6a81106b-937e-48dd-81a5-7061851ed1e1
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/volumes/6b055025-27b2-4b15-863e-cf11d1d56c93
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -261,17 +263,53 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 10:04:38 GMT
+                - Mon, 07 Dec 2026 23:23:05 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge01)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "44"
+                - "47"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - f69e8c6e-cd6f-483e-bb22-21ed4133da1c
+                - 21919594-677d-4022-ab37-20f69edbd361
         status: 204 No Content
         code: 204
-        duration: 95.132838ms
+        duration: 91.099882ms
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/volumes/8f29998a-1df7-4187-aea4-79665a246eef
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 07 Dec 2026 23:23:05 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge02)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "43"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - a6662975-6f50-4918-a30c-13ea0fa0e04a
+        status: 204 No Content
+        code: 204
+        duration: 109.819415ms

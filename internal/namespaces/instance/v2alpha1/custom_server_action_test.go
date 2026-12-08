@@ -4,6 +4,8 @@ import (
 	"testing"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
+	"github.com/scaleway/scaleway-cli/v2/internal/config"
+	instance "github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v2alpha1"
 	instanceSDK "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 	"github.com/stretchr/testify/assert"
@@ -11,37 +13,43 @@ import (
 )
 
 func Test_ServerAction(t *testing.T) {
-	cmds := instanceV1AndV2Commands()
+	cmds := instance.GetCommands()
 
-	t.Run("Start", core.Test(&core.TestConfig{
+	t.Run("Stop", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		Commands: cmds,
-		BeforeFunc: core.ExecStoreBeforeCmd(
-			"Server",
-			testServerCommand("stopped=true image=ubuntu_jammy"),
+		BeforeFunc: core.BeforeFuncCombine(
+			core.ExecStoreBeforeCmd("Server", testServerCommand("root-volume=b:10G")),
+			core.ExecBeforeCmd("scw instance server start {{ .Server.ID }} --wait"),
 		),
-		Cmd: `scw instance server start {{ .Server.ID }} --wait`,
+		Cmd: `scw instance server stop {{ .Server.ID }} --wait`,
 		Check: core.TestCheckCombine(
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				server := ctx.Result.(*instanceSDK.Server)
 
-				assert.Equal(t, instanceSDK.ServerStatusStarted, server.Status)
+				assert.Equal(t, instanceSDK.ServerStatusStopped, server.Status)
 			},
 			core.TestCheckGolden(),
 		),
 		AfterFunc: core.AfterFuncCombine(
 			core.ExecAfterCmd(
-				"scw instance server delete {{ .Server.ID }} with-ip=true with-volumes=all force-shutdown=true",
+				"scw instance server delete {{ .Server.ID }} delete-all-ips=true with-volumes=all",
 			),
 		),
 	}))
 
 	t.Run("Stop and delete", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		Commands: cmds,
-		BeforeFunc: core.ExecStoreBeforeCmd(
-			"Server",
-			testServerCommand("image=ubuntu_jammy --wait"),
+		BeforeFunc: core.BeforeFuncCombine(
+			core.ExecStoreBeforeCmd("Server", testServerCommand("root-volume=b:10G --wait")),
+			core.ExecBeforeCmd("scw instance server start {{ .Server.ID }} --wait"),
 		),
 		Cmd: `scw instance server stop-and-delete {{ .Server.ID }}`,
 		Check: core.TestCheckCombine(
@@ -67,10 +75,13 @@ func Test_ServerAction(t *testing.T) {
 	}))
 
 	t.Run("Start Spot", core.Test(&core.TestConfig{
-		Commands: instanceV1AndV2Commands(),
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		Commands: instance.GetCommands(),
 		BeforeFunc: core.ExecStoreBeforeCmd(
 			"Server",
-			testServerCommand("stopped=true type=POP2-2C-8G zone=pl-waw-3"),
+			testServerCommand("server-type=POP2-2C-8G root-volume=b:10G zone=pl-waw-3"),
 		),
 		Cmd: "scw instance server start-spot {{ .Server.ID }} zone=pl-waw-3 -w",
 		Check: core.TestCheckCombine(
@@ -86,7 +97,7 @@ func Test_ServerAction(t *testing.T) {
 		),
 		AfterFunc: core.AfterFuncCombine(
 			core.ExecAfterCmd("scw instance server stop {{ .Server.ID }} zone=pl-waw-3 -w"),
-			deleteServerV1("Server"),
+			deleteServer("Server"),
 		),
 	}))
 }

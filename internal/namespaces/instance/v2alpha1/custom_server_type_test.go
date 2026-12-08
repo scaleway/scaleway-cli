@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
-	instanceV1 "github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v1"
+	"github.com/scaleway/scaleway-cli/v2/internal/config"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v2alpha1"
 )
 
@@ -47,14 +47,14 @@ func Test_ServerTypeList(t *testing.T) {
 }
 
 func Test_Server_GetCompatibleTypes(t *testing.T) {
-	cmds := instance.GetCommands()
-	cmds.Merge(instanceV1.GetCommands())
-
 	t.Run("DEV1-S", core.Test(&core.TestConfig{
-		Commands: cmds,
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		Commands: instance.GetCommands(),
 		BeforeFunc: core.ExecStoreBeforeCmd(
 			"Server",
-			"scw instance server create stopped=true image=ubuntu-resolute ip=none type=DEV1-S",
+			testServerCommand("ip=none server-type=DEV1-S"),
 		),
 		Cmd: "scw instance server get-compatible-types {{ .Server.ID }}",
 		Check: core.TestCheckCombine(
@@ -64,10 +64,13 @@ func Test_Server_GetCompatibleTypes(t *testing.T) {
 	}))
 
 	t.Run("L4-2-24G", core.Test(&core.TestConfig{
-		Commands: cmds,
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		Commands: instance.GetCommands(),
 		BeforeFunc: core.ExecStoreBeforeCmd(
 			"Server",
-			"scw instance server create stopped=true image=ubuntu_noble_gpu_os_13_nvidia ip=none type=L4-2-24G",
+			testServerCommand("image=ubuntu_noble_gpu_os_13_nvidia ip=none server-type=L4-2-24G"),
 		),
 		Cmd: "scw instance server get-compatible-types {{ .Server.ID }}",
 		Check: core.TestCheckCombine(

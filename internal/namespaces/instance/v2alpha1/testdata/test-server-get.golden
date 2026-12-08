@@ -1,7 +1,7 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID            dfe1f9b4-a5b0-4de5-9535-b9df180fc65a
-Name          cli-srv-eloquent-borg
+ID            41a66388-197e-4a44-baed-f006530c56d4
+Name          cli-srv-vigilant-payne
 ProjectID     fa1e3217-dc80-42ac-85c3-3f034b78b552
 ServerType    DEV1-S
 Status        stopped
@@ -10,38 +10,38 @@ Architecture  x86_64
 CreatedAt     few seconds ago
 UpdatedAt     few seconds ago
 RescueMode    false
-Srn           srn://instance.scw.eu/zones/fr-par-1/servers/dfe1f9b4-a5b0-4de5-9535-b9df180fc65a
+Srn           srn://instance.scw.eu/zones/fr-par-1/servers/41a66388-197e-4a44-baed-f006530c56d4
 Zone          fr-par-1
 
 Server Image (deprecated):
 Name  ubuntu_resolute
 
 Volumes:
-ID                                    NAME                            SIZE   VOLUME TYPE  IOPS  STATUS     CREATED AT       UPDATED AT
-b4747690-1119-4524-bbef-f463957f05bc  ubuntu_resolute                 10 GB  sbs_5k       5K    in_use     few seconds ago  few seconds ago
-015a1c18-67ee-424f-92fa-f30f2e6a9eb2  cli-srv-vol-determined-murdock  20 GB  l_ssd        -     available  few seconds ago  few seconds ago
+ID                                    NAME                           SIZE   VOLUME TYPE  IOPS  STATUS     CREATED AT       UPDATED AT
+dbf026d1-362a-432f-ba4b-5ba4e4430a50  ubuntu_resolute                10 GB  sbs_5k       5K    in_use     few seconds ago  few seconds ago
+eb383ca5-bd91-44dd-8cfb-2d77a190e94e  cli-srv-vol-intelligent-morse  20 GB  l_ssd        -     available  few seconds ago  few seconds ago
 
 Public Network Interface:
-MacAddress       de:00:00:85:5b:86
+MacAddress       de:00:00:9d:2b:a4
 SecurityGroupID  da505169-540e-4c2b-b0da-c854139224e0
-DNS              dfe1f9b4-a5b0-4de5-9535-b9df180fc65a.pub.instances.scw.cloud
+DNS              41a66388-197e-4a44-baed-f006530c56d4.pub.instances.scw.cloud
 Status           available
 
 Public IPs:
 ID                                    DYNAMIC  STATUS    DEFAULT  PROVISIONED ADDRESS
-4e3bbede-c0a9-4f02-b098-2ae59914b076  false    attached  true     51.158.120.9/32
+ff30a15f-c544-46cd-8cbd-a6bcc4b473b6  false    attached  true     51.158.97.46/32
 
 Private Network Interfaces:
-ID                                    MAC ADDRESS        PRIVATE NETWORK NAME  PRIVATE NETWORK ID                    STATUS     SECURITY GROUP ID  IP IDS
-39351131-f48a-4003-a9d9-06c402d51c41  02:00:00:1e:f4:a0  cli-pn-keen-tharp     a13888c8-7ab4-4265-8553-f05b53ff3b34  available  -                  [8c18ea40-3d19-4f7e-a2c0-a719e24ec897 249058f2-3058-47a2-a7b6-3fd0cc94ae24]
+ID                                    MAC ADDRESS        PRIVATE NETWORK NAME      PRIVATE NETWORK ID                    STATUS     SECURITY GROUP ID  IP IDS
+c88141ec-df03-4595-ad9d-b48fd6039209  02:00:00:19:5c:d9  cli-pn-intelligent-hugle  730a1e4d-2c48-4d37-ac0f-8bd871c53ea1  available  -                  [626e6709-cc66-4418-8657-5eeeb4e6a6cb bf642bb6-7a88-47ab-ae27-79df6f44c445]
 
 Runtime Info:
 Spot            false
 PhysicalHostID  -
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "dfe1f9b4-a5b0-4de5-9535-b9df180fc65a",
-  "name": "cli-srv-eloquent-borg",
+  "id": "41a66388-197e-4a44-baed-f006530c56d4",
+  "name": "cli-srv-vigilant-payne",
   "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
   "server_type": "DEV1-S",
   "placement_group_id": null,
@@ -54,25 +54,25 @@ PhysicalHostID  -
   "rescue_mode": false,
   "boot_volume_id": null,
   "windows_rdp_password": null,
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/dfe1f9b4-a5b0-4de5-9535-b9df180fc65a",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/41a66388-197e-4a44-baed-f006530c56d4",
   "zone": "fr-par-1",
   "volumes": [
     {
-      "id": "b4747690-1119-4524-bbef-f463957f05bc",
+      "id": "dbf026d1-362a-432f-ba4b-5ba4e4430a50",
       "volume_type": "sbs"
     },
     {
-      "id": "015a1c18-67ee-424f-92fa-f30f2e6a9eb2",
+      "id": "eb383ca5-bd91-44dd-8cfb-2d77a190e94e",
       "volume_type": "l_ssd"
     }
   ],
   "public_ips": [
     {
-      "id": "4e3bbede-c0a9-4f02-b098-2ae59914b076",
+      "id": "ff30a15f-c544-46cd-8cbd-a6bcc4b473b6",
       "dynamic": false,
       "status": "attached",
       "default": true,
-      "provisioned_address": "51.158.120.9/32"
+      "provisioned_address": "51.158.97.46/32"
     }
   ],
   "filesystems": null,
@@ -86,7 +86,7 @@ PhysicalHostID  -
   },
   "Volumes": [
     {
-      "id": "b4747690-1119-4524-bbef-f463957f05bc",
+      "id": "dbf026d1-362a-432f-ba4b-5ba4e4430a50",
       "name": "ubuntu_resolute",
       "size": 10000000000,
       "volume_type": "sbs_5k",
@@ -96,8 +96,8 @@ PhysicalHostID  -
       "updated_at": "1970-01-01T00:00:00.0Z"
     },
     {
-      "id": "015a1c18-67ee-424f-92fa-f30f2e6a9eb2",
-      "name": "cli-srv-vol-determined-murdock",
+      "id": "eb383ca5-bd91-44dd-8cfb-2d77a190e94e",
+      "name": "cli-srv-vol-intelligent-morse",
       "size": 20000000000,
       "volume_type": "l_ssd",
       "iops": "",
@@ -107,22 +107,22 @@ PhysicalHostID  -
     }
   ],
   "public_network_interface": {
-    "mac_address": "de:00:00:85:5b:86",
+    "mac_address": "de:00:00:9d:2b:a4",
     "security_group_id": "da505169-540e-4c2b-b0da-c854139224e0",
-    "dns": "dfe1f9b4-a5b0-4de5-9535-b9df180fc65a.pub.instances.scw.cloud",
+    "dns": "41a66388-197e-4a44-baed-f006530c56d4.pub.instances.scw.cloud",
     "status": "available"
   },
   "private_network_interfaces": [
     {
-      "id": "39351131-f48a-4003-a9d9-06c402d51c41",
-      "mac_address": "02:00:00:1e:f4:a0",
-      "private_network_name": "cli-pn-keen-tharp",
-      "private_network_id": "a13888c8-7ab4-4265-8553-f05b53ff3b34",
+      "id": "c88141ec-df03-4595-ad9d-b48fd6039209",
+      "mac_address": "02:00:00:19:5c:d9",
+      "private_network_name": "cli-pn-intelligent-hugle",
+      "private_network_id": "730a1e4d-2c48-4d37-ac0f-8bd871c53ea1",
       "status": "available",
       "security_group_id": "",
       "ip_ids": [
-        "8c18ea40-3d19-4f7e-a2c0-a719e24ec897",
-        "249058f2-3058-47a2-a7b6-3fd0cc94ae24"
+        "626e6709-cc66-4418-8657-5eeeb4e6a6cb",
+        "bf642bb6-7a88-47ab-ae27-79df6f44c445"
       ]
     }
   ],

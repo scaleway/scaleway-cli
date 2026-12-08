@@ -21,7 +21,7 @@ import (
 const testImageLabelLatest = "ubuntu_resolute"
 
 func Test_Server_Create(t *testing.T) {
-	cmds := instanceV1AndV2Commands()
+	cmds := instance.GetCommands()
 
 	t.Run("Simple", core.Test(&core.TestConfig{
 		Commands: cmds,
@@ -35,7 +35,7 @@ func Test_Server_Create(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 
-				server := getServerV2FromMeta(ctx.Meta, "CmdResult")
+				server := getServerFromMeta(ctx.Meta, "CmdResult")
 
 				assert.Equal(t, "DEV1-S", server.ServerType)
 				assert.Equal(t, "cli-test-server-create", server.Name)
@@ -44,7 +44,7 @@ func Test_Server_Create(t *testing.T) {
 				assert.Equal(t, "server-create", server.Tags[1])
 			},
 		),
-		AfterFunc: deleteServerV2("CmdResult"),
+		AfterFunc: deleteServer("CmdResult"),
 	}))
 
 	t.Run("Placement Group", core.Test(&core.TestConfig{
@@ -60,7 +60,7 @@ func Test_Server_Create(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 
-				server := getServerV2FromMeta(ctx.Meta, "CmdResult")
+				server := getServerFromMeta(ctx.Meta, "CmdResult")
 				expectedPGID := ctx.Meta.Render("{{ .PG.ID }}")
 
 				assert.Equal(t, "DEV1-S", server.ServerType)
@@ -69,7 +69,7 @@ func Test_Server_Create(t *testing.T) {
 				assert.Equal(t, expectedPGID, *server.PlacementGroupID)
 			},
 		),
-		AfterFunc: deleteServerV2("CmdResult"),
+		AfterFunc: deleteServer("CmdResult"),
 	}))
 
 	t.Run("Security Group", core.Test(&core.TestConfig{
@@ -85,7 +85,7 @@ func Test_Server_Create(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 
-				server := getServerV2FromMeta(ctx.Meta, "CmdResult")
+				server := getServerFromMeta(ctx.Meta, "CmdResult")
 				expectedSGID := ctx.Meta.Render("{{ .SG.ID }}")
 
 				assert.Equal(t, "DEV1-S", server.ServerType)
@@ -94,7 +94,7 @@ func Test_Server_Create(t *testing.T) {
 				assert.Equal(t, expectedSGID, server.PublicNetworkInterface.SecurityGroupID)
 			},
 		),
-		AfterFunc: deleteServerV2("CmdResult"),
+		AfterFunc: deleteServer("CmdResult"),
 	}))
 
 	t.Run("Rdp password", core.Test(&core.TestConfig{
@@ -119,7 +119,7 @@ func Test_Server_Create(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 
-				server := getServerV2FromMeta(ctx.Meta, "CmdResult")
+				server := getServerFromMeta(ctx.Meta, "CmdResult")
 				expectedSSHKeyID := ctx.Meta.Render("{{ .SSHKey.ID }}")
 
 				assert.Equal(t, "POP2-2C-8G-WIN", server.ServerType)
@@ -155,7 +155,7 @@ func Test_Server_Create(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV2("CmdResult"),
+			deleteServer("CmdResult"),
 			core.ExecAfterCmd("scw iam ssh-key delete {{ .SSHKey.ID }}"),
 		),
 		TmpHomeDir: true,
@@ -163,7 +163,7 @@ func Test_Server_Create(t *testing.T) {
 }
 
 func Test_Server(t *testing.T) {
-	cmds := instanceV1AndV2Commands()
+	cmds := instance.GetCommands()
 
 	t.Run("Get", core.Test(&core.TestConfig{
 		Commands: core.NewCommandsMerge(
@@ -187,7 +187,7 @@ func Test_Server(t *testing.T) {
 			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteServerV2("Server"),
+		AfterFunc: deleteServer("Server"),
 	}))
 
 	t.Run("List", core.Test(&core.TestConfig{
@@ -213,14 +213,14 @@ func Test_Server(t *testing.T) {
 			core.TestCheckExitCode(0),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServerV2("Server1"),
-			deleteServerV2("Server2"),
+			deleteServer("Server1"),
+			deleteServer("Server2"),
 		),
 	}))
 }
 
 func Test_Server_Delete(t *testing.T) {
-	cmds := instanceV1AndV2Commands()
+	cmds := instance.GetCommands()
 
 	t.Run("with all volumes", core.Test(&core.TestConfig{
 		Commands: cmds,
@@ -229,7 +229,7 @@ func Test_Server_Delete(t *testing.T) {
 		},
 		BeforeFunc: core.ExecStoreBeforeCmd(
 			"Server",
-			testServerCommandV2("additional-volumes.0=block:10G"),
+			testServerCommand("additional-volumes.0=block:10G"),
 		),
 		Cmd: `scw instance server delete {{ .Server.ID }} delete-all-ips=true with-volumes=all`,
 		Check: core.TestCheckCombine(
@@ -245,7 +245,7 @@ func Test_Server_Delete(t *testing.T) {
 	//	},
 	//	BeforeFunc: core.ExecStoreBeforeCmd(
 	//		"Server",
-	//		testServerCommandV2("root-volume=l:20G additional-volumes.0=block:10G"),
+	//		testServerCommand("root-volume=l:20G additional-volumes.0=block:10G"),
 	//	),
 	//	Cmd: `scw instance server delete {{ .Server.ID }} delete-all-ips=true with-volumes=block`,
 	//	Check: core.TestCheckCombine(
@@ -267,7 +267,7 @@ func Test_Server_Delete(t *testing.T) {
 	//	},
 	//	BeforeFunc: core.ExecStoreBeforeCmd(
 	//		"Server",
-	//		testServerCommandV2("root-volume=l:20G additional-volumes.0=block:10G"),
+	//		testServerCommand("root-volume=l:20G additional-volumes.0=block:10G"),
 	//	),
 	//	Cmd: `scw instance server delete {{ .Server.ID }} delete-all-ips=true with-volumes=local`,
 	//	Check: core.TestCheckCombine(
@@ -292,7 +292,7 @@ func Test_Server_Delete(t *testing.T) {
 		},
 		BeforeFunc: core.ExecStoreBeforeCmd(
 			"Server",
-			testServerCommandV2("root-volume=l:20G additional-volumes.0=block:10G"),
+			testServerCommand("root-volume=l:20G additional-volumes.0=block:10G"),
 		),
 		Cmd: `scw instance server delete {{ .Server.ID }} delete-all-ips=true with-volumes=none`,
 		Check: core.TestCheckCombine(
@@ -327,7 +327,7 @@ func Test_Server_Delete(t *testing.T) {
 				"BlockVolume",
 				"scw block volume create perf-iops=5000 from-empty.size=10G name=cli-test-server-delete-with-sbs-volumes",
 			),
-			core.ExecStoreBeforeCmd("Server", testServerCommandV2("")),
+			core.ExecStoreBeforeCmd("Server", testServerCommand("")),
 			core.ExecBeforeCmd(
 				"scw instance server attach-volume server-id={{ .Server.ID }} volume-id={{ .BlockVolume.ID }} volume-type=sbs",
 			),
@@ -351,7 +351,7 @@ func Test_Server_Delete(t *testing.T) {
 
 	// t.Run("with multiple IPs", core.Test(&core.TestConfig{ // TODO: uncomment when ip is handled
 	//	Commands:   instance.GetCommands(),
-	//	BeforeFunc: core.ExecStoreBeforeCmd("Server", testServerCommandV2("ip=both")),
+	//	BeforeFunc: core.ExecStoreBeforeCmd("Server", testServerCommand("ip=both")),
 	//	Cmd:        `scw instance server delete {{ .Server.ID }} delete-all-ips=true with-volumes=all`,
 	//	Check: core.TestCheckCombine(
 	//		core.TestCheckGolden(),
