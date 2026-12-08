@@ -121,7 +121,9 @@ func Test_PruneBackup(t *testing.T) {
 		Cmd:      "scw rdb backup prune instance-id=11111111-1111-1111-1111-111111111111 keep-last=0 region=fr-par",
 		Check: core.TestCheckCombine(
 			core.TestCheckExitCode(1),
-			core.TestCheckStderrContains("33333333-3333-3333-3333-333333333333 after deleting 1 of 2 backups"),
+			core.TestCheckStderrContains(
+				"33333333-3333-3333-3333-333333333333 after deleting 1 of 2 backups",
+			),
 		),
 	}))
 }
