@@ -765,8 +765,7 @@ dry-run=true previews deletions without calling the API delete endpoint.`,
 					}, scw.WithContext(ctx))
 					if err != nil {
 						err = &core.CliError{
-							Err: err,
-							Message: fmt.Sprintf(
+							Err: fmt.Errorf(
 								"could not delete backup %s after deleting %d of %d backups",
 								backup.ID,
 								len(deletedIDs),
