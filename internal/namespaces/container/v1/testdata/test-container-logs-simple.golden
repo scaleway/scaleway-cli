@@ -1,605 +1,269 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  https://docs.docker.com/get-started/
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp For more examples and ideas, visit:
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  https://hub.docker.com/
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp Share images, automate workflows, and more with a free Docker ID:
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  $ docker run -it ubuntu bash
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp To try something more ambitious, you can run an Ubuntu container with:
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp     to your terminal.
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  4. The Docker daemon streamed that output to the Docker client, which sent it
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp     executable that produces the output you are currently reading.
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  3. The Docker daemon created a new container from that image which runs the
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp     (amd64)
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  1. The Docker client contacted the Docker daemon.
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp To generate this message, Docker took the following steps:
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp This message shows that your installation appears to be working correctly.
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp Hello from Docker!
-2026-08-07T16:35:31Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  https://docs.docker.com/get-started/
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp For more examples and ideas, visit:
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  https://hub.docker.com/
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp Share images, automate workflows, and more with a free Docker ID:
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  $ docker run -it ubuntu bash
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp To try something more ambitious, you can run an Ubuntu container with:
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp     to your terminal.
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  4. The Docker daemon streamed that output to the Docker client, which sent it
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp     executable that produces the output you are currently reading.
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  3. The Docker daemon created a new container from that image which runs the
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp     (amd64)
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  1. The Docker client contacted the Docker daemon.
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp To generate this message, Docker took the following steps:
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp This message shows that your installation appears to be working correctly.
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp Hello from Docker!
-2026-08-07T16:34:10Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  https://docs.docker.com/get-started/
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp For more examples and ideas, visit:
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  https://hub.docker.com/
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp Share images, automate workflows, and more with a free Docker ID:
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  $ docker run -it ubuntu bash
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp To try something more ambitious, you can run an Ubuntu container with:
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp     to your terminal.
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  4. The Docker daemon streamed that output to the Docker client, which sent it
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp     executable that produces the output you are currently reading.
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  3. The Docker daemon created a new container from that image which runs the
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp     (amd64)
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  1. The Docker client contacted the Docker daemon.
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp To generate this message, Docker took the following steps:
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp This message shows that your installation appears to be working correctly.
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp Hello from Docker!
-2026-08-07T16:33:29Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  https://docs.docker.com/get-started/
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp For more examples and ideas, visit:
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  https://hub.docker.com/
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp Share images, automate workflows, and more with a free Docker ID:
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  $ docker run -it ubuntu bash
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp To try something more ambitious, you can run an Ubuntu container with:
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp     to your terminal.
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  4. The Docker daemon streamed that output to the Docker client, which sent it
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp     executable that produces the output you are currently reading.
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  3. The Docker daemon created a new container from that image which runs the
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp     (amd64)
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  1. The Docker client contacted the Docker daemon.
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp To generate this message, Docker took the following steps:
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp This message shows that your installation appears to be working correctly.
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp Hello from Docker!
-2026-08-07T16:33:01Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:32:44Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:32:44Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  https://docs.docker.com/get-started/
-2026-08-07T16:32:44Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp For more examples and ideas, visit:
-2026-08-07T16:32:44Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:32:44Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  https://hub.docker.com/
-2026-08-07T16:32:44Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp Share images, automate workflows, and more with a free Docker ID:
-2026-08-07T16:32:44Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:32:44Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  $ docker run -it ubuntu bash
-2026-08-07T16:32:44Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp To try something more ambitious, you can run an Ubuntu container with:
-2026-08-07T16:32:44Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp 
-2026-08-07T16:32:44Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp     to your terminal.
-2026-08-07T16:32:44Z clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp  4. The Docker daemon streamed that output to the Docker client, which sent it
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh 
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh  https://docs.docker.com/get-started/
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh For more examples and ideas, visit:
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh 
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh  https://hub.docker.com/
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh Share images, automate workflows, and more with a free Docker ID:
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh 
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh  $ docker run -it ubuntu bash
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh To try something more ambitious, you can run an Ubuntu container with:
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh 
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh     to your terminal.
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh  4. The Docker daemon streamed that output to the Docker client, which sent it
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh     executable that produces the output you are currently reading.
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh  3. The Docker daemon created a new container from that image which runs the
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh     (amd64)
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh  2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh  1. The Docker client contacted the Docker daemon.
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh To generate this message, Docker took the following steps:
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh 
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh This message shows that your installation appears to be working correctly.
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh Hello from Docker!
+2026-12-08T15:42:13Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh 
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh 
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh  https://docs.docker.com/get-started/
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh For more examples and ideas, visit:
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh 
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh  https://hub.docker.com/
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh Share images, automate workflows, and more with a free Docker ID:
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh 
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh  $ docker run -it ubuntu bash
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh To try something more ambitious, you can run an Ubuntu container with:
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh 
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh     to your terminal.
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh  4. The Docker daemon streamed that output to the Docker client, which sent it
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh     executable that produces the output you are currently reading.
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh  3. The Docker daemon created a new container from that image which runs the
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh     (amd64)
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh  2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh  1. The Docker client contacted the Docker daemon.
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh To generate this message, Docker took the following steps:
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh 
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh This message shows that your installation appears to be working correctly.
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh Hello from Docker!
+2026-12-08T15:42:00Z clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh 
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 [
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": ""
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": " https://docs.docker.com/get-started/"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": "For more examples and ideas, visit:"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": ""
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": " https://hub.docker.com/"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": "Share images, automate workflows, and more with a free Docker ID:"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": ""
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": " $ docker run -it ubuntu bash"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": "To try something more ambitious, you can run an Ubuntu container with:"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": ""
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": "    to your terminal."
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": " 4. The Docker daemon streamed that output to the Docker client, which sent it"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": "    executable that produces the output you are currently reading."
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": " 3. The Docker daemon created a new container from that image which runs the"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": "    (amd64)"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": " 2. The Docker daemon pulled the \"hello-world\" image from the Docker Hub."
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": " 1. The Docker client contacted the Docker daemon."
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": "To generate this message, Docker took the following steps:"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": ""
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": "This message shows that your installation appears to be working correctly."
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": "Hello from Docker!"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": ""
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": ""
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": " https://docs.docker.com/get-started/"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": "For more examples and ideas, visit:"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": ""
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": " https://hub.docker.com/"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": "Share images, automate workflows, and more with a free Docker ID:"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": ""
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": " $ docker run -it ubuntu bash"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": "To try something more ambitious, you can run an Ubuntu container with:"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": ""
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": "    to your terminal."
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": " 4. The Docker daemon streamed that output to the Docker client, which sent it"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": "    executable that produces the output you are currently reading."
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": " 3. The Docker daemon created a new container from that image which runs the"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": "    (amd64)"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": " 2. The Docker daemon pulled the \"hello-world\" image from the Docker Hub."
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": " 1. The Docker client contacted the Docker daemon."
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": "To generate this message, Docker took the following steps:"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": ""
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": "This message shows that your installation appears to be working correctly."
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": "Hello from Docker!"
   },
   {
     "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
+    "resource_instance": "clinsadmiringproskur651041989465eebfd6cbfd8922ac0e57-deplo6tmxh",
     "message": ""
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": ""
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": " https://docs.docker.com/get-started/"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "For more examples and ideas, visit:"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": ""
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": " https://hub.docker.com/"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "Share images, automate workflows, and more with a free Docker ID:"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": ""
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": " $ docker run -it ubuntu bash"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "To try something more ambitious, you can run an Ubuntu container with:"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": ""
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "    to your terminal."
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": " 4. The Docker daemon streamed that output to the Docker client, which sent it"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "    executable that produces the output you are currently reading."
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": " 3. The Docker daemon created a new container from that image which runs the"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "    (amd64)"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": " 2. The Docker daemon pulled the \"hello-world\" image from the Docker Hub."
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": " 1. The Docker client contacted the Docker daemon."
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "To generate this message, Docker took the following steps:"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": ""
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "This message shows that your installation appears to be working correctly."
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "Hello from Docker!"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": ""
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": ""
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": " https://docs.docker.com/get-started/"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "For more examples and ideas, visit:"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": ""
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": " https://hub.docker.com/"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "Share images, automate workflows, and more with a free Docker ID:"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": ""
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": " $ docker run -it ubuntu bash"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "To try something more ambitious, you can run an Ubuntu container with:"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": ""
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "    to your terminal."
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": " 4. The Docker daemon streamed that output to the Docker client, which sent it"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "    executable that produces the output you are currently reading."
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": " 3. The Docker daemon created a new container from that image which runs the"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "    (amd64)"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": " 2. The Docker daemon pulled the \"hello-world\" image from the Docker Hub."
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": " 1. The Docker client contacted the Docker daemon."
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "To generate this message, Docker took the following steps:"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": ""
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "This message shows that your installation appears to be working correctly."
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "Hello from Docker!"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": ""
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": ""
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": " https://docs.docker.com/get-started/"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "For more examples and ideas, visit:"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": ""
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": " https://hub.docker.com/"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "Share images, automate workflows, and more with a free Docker ID:"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": ""
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": " $ docker run -it ubuntu bash"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "To try something more ambitious, you can run an Ubuntu container with:"
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": ""
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": "    to your terminal."
-  },
-  {
-    "timestamp": "1970-01-01T00:00:00.0Z",
-    "resource_instance": "clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp",
-    "message": " 4. The Docker daemon streamed that output to the Docker client, which sent it"
   }
 ]

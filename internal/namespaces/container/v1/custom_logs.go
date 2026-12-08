@@ -8,6 +8,7 @@ import (
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	cockpit "github.com/scaleway/scaleway-cli/v2/internal/namespaces/cockpit/v1"
+	container "github.com/scaleway/scaleway-sdk-go/api/container/v1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
 
@@ -20,12 +21,33 @@ type containerLogsRequest struct {
 	PollInterval time.Duration
 }
 
-func (r *containerLogsRequest) resource() cockpit.Resource {
-	return cockpit.Resource{
-		Type:   "serverless_container",
-		ID:     r.ContainerID,
-		Region: r.Region,
+// resource resolves the container's project (container -> namespace -> project) so the Cockpit
+// data source lookup is scoped to the right project, not just the default one.
+func (r *containerLogsRequest) resource(ctx context.Context) (cockpit.Resource, error) {
+	api := container.NewAPI(core.ExtractClient(ctx))
+
+	c, err := api.GetContainer(&container.GetContainerRequest{
+		ContainerID: r.ContainerID,
+		Region:      r.Region,
+	}, scw.WithContext(ctx))
+	if err != nil {
+		return cockpit.Resource{}, err
 	}
+
+	ns, err := api.GetNamespace(&container.GetNamespaceRequest{
+		NamespaceID: c.NamespaceID,
+		Region:      r.Region,
+	}, scw.WithContext(ctx))
+	if err != nil {
+		return cockpit.Resource{}, err
+	}
+
+	return cockpit.Resource{
+		Type:      "serverless_container",
+		ID:        r.ContainerID,
+		ProjectID: ns.ProjectID,
+		Region:    r.Region,
+	}, nil
 }
 
 func containerLogs() *core.Command {
@@ -78,12 +100,22 @@ func containerLogs() *core.Command {
 		Run: func(ctx context.Context, argsI any) (any, error) {
 			args := argsI.(*containerLogsRequest)
 
-			return cockpit.Recent(ctx, args.resource(), args.TimeSpan, args.EntryCount)
+			resource, err := args.resource(ctx)
+			if err != nil {
+				return nil, err
+			}
+
+			return cockpit.Recent(ctx, resource, args.TimeSpan, args.EntryCount)
 		},
 		StreamFunc: func(ctx context.Context, argsI any, emit func(any) error) error {
 			args := argsI.(*containerLogsRequest)
 
-			return cockpit.Stream(ctx, args.resource(), args.TimeSpan, args.PollInterval, emit)
+			resource, err := args.resource(ctx)
+			if err != nil {
+				return err
+			}
+
+			return cockpit.Stream(ctx, resource, args.TimeSpan, args.PollInterval, emit)
 		},
 	}
 }

@@ -23,9 +23,11 @@ const DefaultPollInterval = 2 * time.Second
 // Resource identifies the logs of a Scaleway resource in Cockpit.
 type Resource struct {
 	// Type is the Loki resource_type label (e.g. serverless_container, rdb_instance_postgresql).
-	Type   string
-	ID     string
-	Region scw.Region
+	Type string
+	ID   string
+	// ProjectID scopes the Cockpit data source lookup; required for resources outside the default project.
+	ProjectID string
+	Region    scw.Region
 }
 
 type Entry struct {
@@ -153,9 +155,10 @@ func openLogs(ctx context.Context, r Resource) (*session, error) {
 	api := cockpit.NewRegionalAPI(client)
 
 	ds, err := api.ListDataSources(&cockpit.RegionalAPIListDataSourcesRequest{
-		Region: r.Region,
-		Origin: cockpit.DataSourceOriginScaleway,
-		Types:  []cockpit.DataSourceType{cockpit.DataSourceTypeLogs},
+		Region:    r.Region,
+		ProjectID: r.ProjectID,
+		Origin:    cockpit.DataSourceOriginScaleway,
+		Types:     []cockpit.DataSourceType{cockpit.DataSourceTypeLogs},
 	}, scw.WithAllPages(), scw.WithContext(ctx))
 	if err != nil {
 		return nil, err

@@ -116,9 +116,10 @@ func (a *instanceLogsArgs) resource(ctx context.Context) (cockpit.Resource, erro
 	engine, _, _ := strings.Cut(instance.Engine, "-")
 
 	return cockpit.Resource{
-		Type:   "rdb_instance_" + strings.ToLower(engine),
-		ID:     a.InstanceID,
-		Region: a.Region,
+		Type:      "rdb_instance_" + strings.ToLower(engine),
+		ID:        a.InstanceID,
+		ProjectID: instance.ProjectID,
+		Region:    a.Region,
 	}, nil
 }
 
