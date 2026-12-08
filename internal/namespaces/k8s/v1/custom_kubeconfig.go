@@ -71,6 +71,9 @@ var (
 
 	// defaultAuthMethod is the default choice
 	defaultAuthMethod = string(authMethodCLI)
+
+	// defaultEndpoint is the default endpoint used to reach the apiserver
+	defaultEndpoint = k8s.GetClusterKubeConfigRequestEndpointPublic.String()
 )
 
 // get the path to the wanted kubeconfig on disk

@@ -44,7 +44,7 @@ func k8sKubeconfigGetCommand() *core.Command {
 			{
 				Name:       "endpoint",
 				Short:      `Which endpoint to use to reach the apiserver`,
-				Default:    core.DefaultValueSetter(k8s.GetClusterKubeConfigRequestEndpointPublic.String()),
+				Default:    core.DefaultValueSetter(defaultEndpoint),
 				EnumValues: kubeconfigEndpointEnums(),
 			},
 			core.RegionArgSpec(),

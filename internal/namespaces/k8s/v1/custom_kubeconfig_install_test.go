@@ -50,7 +50,7 @@ func Test_InstallKubeconfig(t *testing.T) {
 		TmpHomeDir: true,
 		BeforeFunc: core.BeforeFuncCombine(
 			createCluster("install-kubeconfig-simple", true),
-			fetchClusterKubeconfigMetadata(true),
+			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw k8s kubeconfig install {{ ." + clusterMetaKey + ".ID }}",
 		Check: core.TestCheckCombine(
@@ -105,7 +105,7 @@ func Test_InstallKubeconfig(t *testing.T) {
 		BeforeFunc: core.BeforeFuncCombine(
 			writeKubeconfigFile([]byte(existingKubeconfig)),
 			createCluster("install-kubeconfig-merge", true),
-			fetchClusterKubeconfigMetadata(true),
+			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw k8s kubeconfig install {{ ." + clusterMetaKey + ".ID }}",
 		Check: core.TestCheckCombine(
@@ -170,7 +170,7 @@ func Test_InstallKubeconfig(t *testing.T) {
 		BeforeFunc: core.BeforeFuncCombine(
 			writeKubeconfigFile([]byte(existingKubeconfig)),
 			createCluster("install-kubeconfig-merge-keep", true),
-			fetchClusterKubeconfigMetadata(true),
+			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw k8s kubeconfig install {{ ." + clusterMetaKey + ".ID }} keep-current-context=true",
 		Check: core.TestCheckCombine(
@@ -247,7 +247,7 @@ func Test_InstallKubeconfig(t *testing.T) {
 			BeforeFunc: core.BeforeFuncCombine(
 				writeKubeconfigFile([]byte(existingKubeconfig)),
 				createCluster("install-kubeconfig-merge-kubeconfig", true),
-				fetchClusterKubeconfigMetadata(true),
+				fetchClusterKubeconfigMetadata(),
 			),
 			Cmd: "scw k8s kubeconfig install {{ ." + clusterMetaKey + ".ID }}",
 			Check: core.TestCheckCombine(
@@ -315,7 +315,6 @@ func Test_InstallKubeconfig(t *testing.T) {
 		BeforeFunc: core.BeforeFuncCombine(
 			createCluster("install-kubeconfig-vpc-endpoint", true),
 			fetchClusterKubeconfigMetadataWithEndpoint(
-				true,
 				k8sSDK.GetClusterKubeConfigRequestEndpointVpc,
 			),
 		),

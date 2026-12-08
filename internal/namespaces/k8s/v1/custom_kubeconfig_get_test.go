@@ -22,7 +22,7 @@ func Test_GetKubeconfig(t *testing.T) {
 		Commands: k8s.GetCommands(),
 		BeforeFunc: core.BeforeFuncCombine(
 			createCluster("get-kubeconfig-simple", true),
-			fetchClusterKubeconfigMetadata(true),
+			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw k8s kubeconfig get {{ ." + clusterMetaKey + ".ID }}",
 		OverrideEnv: map[string]string{
@@ -84,7 +84,7 @@ func Test_GetKubeconfig(t *testing.T) {
 		Commands: k8s.GetCommands(),
 		BeforeFunc: core.BeforeFuncCombine(
 			createCluster("get-kubeconfig-with-flags", true),
-			fetchClusterKubeconfigMetadata(true),
+			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw k8s --profile=default kubeconfig get {{ ." + clusterMetaKey + ".ID }}",
 		OverrideEnv: map[string]string{
@@ -151,7 +151,7 @@ func Test_GetKubeconfig(t *testing.T) {
 		Commands: k8s.GetCommands(),
 		BeforeFunc: core.BeforeFuncCombine(
 			createCluster("get-kubeconfig-with-envs", true),
-			fetchClusterKubeconfigMetadata(true),
+			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw k8s kubeconfig get {{ ." + clusterMetaKey + ".ID }}",
 		OverrideEnv: map[string]string{
@@ -217,7 +217,7 @@ func Test_GetKubeconfig(t *testing.T) {
 		Commands: k8s.GetCommands(),
 		BeforeFunc: core.BeforeFuncCombine(
 			createCluster("get-kubeconfig-with-flags-and-envs", true),
-			fetchClusterKubeconfigMetadata(true),
+			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw --profile=default k8s kubeconfig get {{ ." + clusterMetaKey + ".ID }}",
 		OverrideEnv: map[string]string{
@@ -288,7 +288,7 @@ func Test_GetKubeconfig(t *testing.T) {
 		Commands: k8s.GetCommands(),
 		BeforeFunc: core.BeforeFuncCombine(
 			createCluster("get-kubeconfig-copy-cli-token", true),
-			fetchClusterKubeconfigMetadata(true),
+			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw k8s kubeconfig get {{ ." + clusterMetaKey + ".ID }} auth-method=copy-cli-token",
 		OverrideEnv: map[string]string{
@@ -383,7 +383,6 @@ func Test_GetKubeconfig(t *testing.T) {
 		BeforeFunc: core.BeforeFuncCombine(
 			createCluster("get-kubeconfig-vpc-endpoint", true),
 			fetchClusterKubeconfigMetadataWithEndpoint(
-				true,
 				k8sSDK.GetClusterKubeConfigRequestEndpointVpc,
 			),
 		),

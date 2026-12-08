@@ -50,7 +50,7 @@ It will merge the new kubeconfig in the file pointed by the KUBECONFIG variable.
 			{
 				Name:       "endpoint",
 				Short:      `Which endpoint to use to reach the apiserver`,
-				Default:    core.DefaultValueSetter(k8s.GetClusterKubeConfigRequestEndpointPublic.String()),
+				Default:    core.DefaultValueSetter(defaultEndpoint),
 				EnumValues: kubeconfigEndpointEnums(),
 			},
 			{
