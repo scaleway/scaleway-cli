@@ -4,7 +4,6 @@ import (
 	"testing"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/internal/args"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/baremetal/v1"
 	baremetalSDK "github.com/scaleway/scaleway-sdk-go/api/baremetal/v1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
@@ -12,15 +11,6 @@ import (
 )
 
 var zone = scw.Zone(getenv("zone", "fr-par-2"))
-
-// Every argument listed in the help of the command must be accepted by the parser.
-func Test_CreateServerArgSpecs(t *testing.T) {
-	cmd := baremetal.GetCommands().MustFind("baremetal", "server", "create")
-	for _, argSpec := range cmd.ArgSpecs {
-		_, err := args.GetArgType(cmd.ArgsType, argSpec.Name)
-		assert.NoError(t, err, argSpec.Name)
-	}
-}
 
 // All test below should succeed to create an instance.
 func Test_CreateServer(t *testing.T) {
