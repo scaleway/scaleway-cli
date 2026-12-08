@@ -575,10 +575,10 @@ func backupPruneResultMarshalerFunc(i any, _ *human.MarshalOpt) (string, error) 
 	return strings.TrimRight(b.String(), "\n"), nil
 }
 
-// parseKeepWithinDuration parses a positive duration (e.g. 30d, 1w2d) using the same
+// ParseKeepWithinDuration parses a positive duration (e.g. 30d, 1w2d) using the same
 // relative time units as `scw help date`. A leading sign is ignored; 30d and -30d both
 // mean a 30-day window.
-func parseKeepWithinDuration(value string) (time.Duration, error) {
+func ParseKeepWithinDuration(value string) (time.Duration, error) {
 	if value == "" {
 		return 0, errors.New("empty duration")
 	}
@@ -623,9 +623,9 @@ func latestBackupTime(backups []*rdb.DatabaseBackup, now time.Time) *time.Time {
 	return latest
 }
 
-// backupsToDelete applies restic-like retention: keep if any policy matches (OR),
+// BackupsToDelete applies restic-like retention: keep if any policy matches (OR),
 // delete otherwise. keep-within is relative to the newest backup (not wall clock).
-func backupsToDelete(
+func BackupsToDelete(
 	backups []*rdb.DatabaseBackup,
 	keepLast *uint32,
 	keepWithin *time.Duration,
@@ -724,7 +724,7 @@ dry-run=true previews deletions without calling the API delete endpoint.`,
 
 			var keepWithin *time.Duration
 			if args.KeepWithin != nil {
-				duration, err := parseKeepWithinDuration(*args.KeepWithin)
+				duration, err := ParseKeepWithinDuration(*args.KeepWithin)
 				if err != nil {
 					return nil, &core.CliError{
 						Err:     err,
@@ -748,7 +748,7 @@ dry-run=true previews deletions without calling the API delete endpoint.`,
 				return nil, fmt.Errorf("could not list backups: %w", err)
 			}
 
-			toDelete := backupsToDelete(resp.DatabaseBackups, args.KeepLast, keepWithin, time.Now())
+			toDelete := BackupsToDelete(resp.DatabaseBackups, args.KeepLast, keepWithin, time.Now())
 			deletedIDs := make([]string, 0, len(toDelete))
 			items := make([]backupPruneItem, 0, len(toDelete))
 
@@ -764,7 +764,12 @@ dry-run=true previews deletions without calling the API delete endpoint.`,
 						DatabaseBackupID: backup.ID,
 					}, scw.WithContext(ctx))
 					if err != nil {
-						err = fmt.Errorf("could not delete backup %s: %w", backup.ID, err)
+						err = &core.CliError{
+							Err: err,
+							Message: fmt.Sprintf("could not delete backup %s after deleting %d of %d backups",
+								backup.ID, len(deletedIDs), len(toDelete)),
+							Details: err.Error(),
+						}
 
 						break
 					}

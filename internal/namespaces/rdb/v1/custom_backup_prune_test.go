@@ -1,10 +1,10 @@
 package rdb_test
 
 import (
-	"strings"
 	"testing"
 	"time"
 
+	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/rdb/v1"
 	rdbSDK "github.com/scaleway/scaleway-sdk-go/api/rdb/v1"
 )
@@ -106,36 +106,24 @@ func TestParseKeepWithinDuration(t *testing.T) {
 	}
 }
 
-func TestBackupPruneResultMarshaler(t *testing.T) {
-	t.Parallel()
+func Test_PruneBackup(t *testing.T) {
+	t.Run("DryRun", core.Test(&core.TestConfig{
+		Commands: rdb.GetCommands(),
+		Cmd:      "scw rdb backup prune instance-id=11111111-1111-1111-1111-111111111111 keep-last=1 dry-run=true region=fr-par",
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(0),
+			core.TestCheckGolden(),
+		),
+	}))
 
-	createdAt := time.Date(2026, 11, 13, 10, 0, 0, 0, time.UTC)
-	res := rdb.NewBackupPruneResultForTest(
-		[]string{"id-1"},
-		1,
-		2,
-		true,
-		[]rdb.BackupPruneItemForTest{
-			{ID: "id-1", Name: "ux-test", CreatedAt: &createdAt},
-		},
-	)
-
-	got, err := rdb.BackupPruneResultMarshaler(res, nil)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !strings.Contains(got, "Would delete 1 backup(s), 2 remaining") {
-		t.Fatalf("missing summary: %s", got)
-	}
-	if !strings.Contains(got, "Would delete:") {
-		t.Fatalf("expected dry-run label, got: %s", got)
-	}
-	if strings.Contains(got, "Deleted IDs:") {
-		t.Fatalf("unexpected apply label in dry-run: %s", got)
-	}
-	if !strings.Contains(got, "id-1  ux-test  2026-11-13T10:00:00Z") {
-		t.Fatalf("missing backup details: %s", got)
-	}
+	t.Run("PartialFailure", core.Test(&core.TestConfig{
+		Commands: rdb.GetCommands(),
+		Cmd:      "scw rdb backup prune instance-id=11111111-1111-1111-1111-111111111111 keep-last=0 region=fr-par",
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(1),
+			core.TestCheckStderrContains("33333333-3333-3333-3333-333333333333 after deleting 1 of 2 backups"),
+		),
+	}))
 }
 
 func assertBackupIDs(t *testing.T, got []*rdbSDK.DatabaseBackup, want ...string) {
