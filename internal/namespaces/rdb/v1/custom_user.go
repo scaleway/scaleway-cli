@@ -111,9 +111,8 @@ func userCreateBuilder(c *core.Command) *core.Command {
 			}
 		}
 
-		var generated bool
 		var err error
-		req.Password, generated, err = passwordgenerator.Resolve(req.Password)
+		req.Password, _, err = passwordgenerator.Resolve(req.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -123,12 +122,7 @@ func userCreateBuilder(c *core.Command) *core.Command {
 			return nil, err
 		}
 
-		result := rdbCreateUserResponseCustom{User: user}
-		if generated {
-			result.Password = req.Password
-		}
-
-		return result, nil
+		return rdbCreateUserResponseCustom{User: user, Password: req.Password}, nil
 	}
 
 	return c
