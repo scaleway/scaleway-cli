@@ -684,7 +684,7 @@ and activities.`,
 		Namespace:  "autoscaling",
 		Resource:   "logs",
 		Verb:       "list",
-		Deprecated: false,
+		Deprecated: true,
 		ArgsType:   reflect.TypeFor[autoscaling.ListLogsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
