@@ -31,6 +31,8 @@ func GetGeneratedCommands() *core.Commands {
 		billingInvoiceGet(),
 		billingInvoiceDownload(),
 		billingDiscountList(),
+		billingInvoiceListLines(),
+		billingInvoiceListDiscountLines(),
 		billingChargeList(),
 	)
 }
@@ -81,13 +83,13 @@ func billingCharge() *core.Command {
 
 func billingConsumptionList() *core.Command {
 	return &core.Command{
-		Short:     `Get monthly consumption`,
-		Long:      `Consumption allows you to retrieve your past or current consumption cost, by project or category.`,
-		Namespace: "billing",
-		Resource:  "consumption",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.ListConsumptionsRequest](),
+		Short:      `Get monthly consumption`,
+		Long:       `Consumption allows you to retrieve your past or current consumption cost, by project or category.`,
+		Namespace:  "billing",
+		Resource:   "consumption",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.ListConsumptionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -137,13 +139,13 @@ func billingConsumptionList() *core.Command {
 
 func billingConsumptionListTaxes() *core.Command {
 	return &core.Command{
-		Short:     `Get monthly consumption taxes`,
-		Long:      `Consumption Tax allows you to retrieve your past or current tax charges, by project or category.`,
-		Namespace: "billing",
-		Resource:  "consumption",
-		Verb:      "list-taxes",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.ListTaxesRequest](),
+		Short:      `Get monthly consumption taxes`,
+		Long:       `Consumption Tax allows you to retrieve your past or current tax charges, by project or category.`,
+		Namespace:  "billing",
+		Resource:   "consumption",
+		Verb:       "list-taxes",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.ListTaxesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -185,13 +187,13 @@ func billingConsumptionListTaxes() *core.Command {
 
 func billingInvoiceList() *core.Command {
 	return &core.Command{
-		Short:     `List invoices`,
-		Long:      `List all your invoices, filtering by ` + "`" + `start_date` + "`" + ` and ` + "`" + `invoice_type` + "`" + `. Each invoice has its own ID.`,
-		Namespace: "billing",
-		Resource:  "invoice",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.ListInvoicesRequest](),
+		Short:      `List invoices`,
+		Long:       `List all your invoices, filtering by ` + "`" + `start_date` + "`" + ` and ` + "`" + `invoice_type` + "`" + `. Each invoice has its own ID.`,
+		Namespace:  "billing",
+		Resource:   "invoice",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.ListInvoicesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "billing-period-start-after",
@@ -269,13 +271,13 @@ func billingInvoiceList() *core.Command {
 
 func billingInvoiceExport() *core.Command {
 	return &core.Command{
-		Short:     `Export invoices`,
-		Long:      `Export invoices in a CSV file.`,
-		Namespace: "billing",
-		Resource:  "invoice",
-		Verb:      "export",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.ExportInvoicesRequest](),
+		Short:      `Export invoices`,
+		Long:       `Export invoices in a CSV file.`,
+		Namespace:  "billing",
+		Resource:   "invoice",
+		Verb:       "export",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.ExportInvoicesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "billing-period-start-after",
@@ -374,13 +376,13 @@ func billingInvoiceExport() *core.Command {
 
 func billingInvoiceGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an invoice`,
-		Long:      `Get a specific invoice, specified by its ID.`,
-		Namespace: "billing",
-		Resource:  "invoice",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.GetInvoiceRequest](),
+		Short:      `Get an invoice`,
+		Long:       `Get a specific invoice, specified by its ID.`,
+		Namespace:  "billing",
+		Resource:   "invoice",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.GetInvoiceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "invoice-id",
@@ -403,13 +405,13 @@ func billingInvoiceGet() *core.Command {
 
 func billingInvoiceDownload() *core.Command {
 	return &core.Command{
-		Short:     `Download an invoice`,
-		Long:      `Download a specific invoice, specified by its ID.`,
-		Namespace: "billing",
-		Resource:  "invoice",
-		Verb:      "download",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.DownloadInvoiceRequest](),
+		Short:      `Download an invoice`,
+		Long:       `Download a specific invoice, specified by its ID.`,
+		Namespace:  "billing",
+		Resource:   "invoice",
+		Verb:       "download",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.DownloadInvoiceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "invoice-id",
@@ -447,11 +449,11 @@ func billingDiscountList() *core.Command {
 - If you do not specify an ` + "`" + `organization_id` + "`" + ` you will list the discounts applied to your own Organization and your customers
 - If you indicate your ` + "`" + `organization_id` + "`" + ` you will list only the discounts applied to your Organization
 - If you indicate ` + "`" + `the organization_id` + "`" + ` of one of your customers, you will list the discounts applied to their Organization.`,
-		Namespace: "billing",
-		Resource:  "discount",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.ListDiscountsRequest](),
+		Namespace:  "billing",
+		Resource:   "discount",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.ListDiscountsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -492,15 +494,83 @@ func billingDiscountList() *core.Command {
 	}
 }
 
+func billingInvoiceListLines() *core.Command {
+	return &core.Command{
+		Short:      `List invoice lines`,
+		Long:       `List all lines of a given invoice, specified by its ID.`,
+		Namespace:  "billing",
+		Resource:   "invoice",
+		Verb:       "list-lines",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.ListInvoiceLinesRequest](),
+		ArgSpecs: core.ArgSpecs{
+			{
+				Name:       "invoice-id",
+				Short:      `Invoice ID`,
+				Required:   true,
+				Deprecated: false,
+				Positional: true,
+			},
+		},
+		Run: func(ctx context.Context, args any) (i any, e error) {
+			request := args.(*billing.ListInvoiceLinesRequest)
+
+			client := core.ExtractClient(ctx)
+			api := billing.NewAPI(client)
+			opts := []scw.RequestOption{scw.WithAllPages(), scw.WithContext(ctx)}
+			resp, err := api.ListInvoiceLines(request, opts...)
+			if err != nil {
+				return nil, err
+			}
+
+			return resp.InvoiceLines, nil
+		},
+	}
+}
+
+func billingInvoiceListDiscountLines() *core.Command {
+	return &core.Command{
+		Short:      `List discount lines`,
+		Long:       `List all discount lines of a given invoice, specified by its ID.`,
+		Namespace:  "billing",
+		Resource:   "invoice",
+		Verb:       "list-discount-lines",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.ListDiscountLinesRequest](),
+		ArgSpecs: core.ArgSpecs{
+			{
+				Name:       "invoice-id",
+				Short:      `Invoice ID`,
+				Required:   true,
+				Deprecated: false,
+				Positional: true,
+			},
+		},
+		Run: func(ctx context.Context, args any) (i any, e error) {
+			request := args.(*billing.ListDiscountLinesRequest)
+
+			client := core.ExtractClient(ctx)
+			api := billing.NewAPI(client)
+			opts := []scw.RequestOption{scw.WithAllPages(), scw.WithContext(ctx)}
+			resp, err := api.ListDiscountLines(request, opts...)
+			if err != nil {
+				return nil, err
+			}
+
+			return resp.DiscountLines, nil
+		},
+	}
+}
+
 func billingChargeList() *core.Command {
 	return &core.Command{
-		Short:     `List charges`,
-		Long:      `List charges for organizations or projects. You must specify at least ` + "`" + `organization_ids` + "`" + ` or ` + "`" + `project_ids` + "`" + `.`,
-		Namespace: "billing",
-		Resource:  "charge",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.FinOpsAPIListChargesRequest](),
+		Short:      `List charges`,
+		Long:       `List charges for organizations or projects. You must specify at least ` + "`" + `organization_ids` + "`" + ` or ` + "`" + `project_ids` + "`" + `.`,
+		Namespace:  "billing",
+		Resource:   "charge",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.FinOpsAPIListChargesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",

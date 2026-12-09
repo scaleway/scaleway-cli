@@ -1,17 +1,17 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
 ID                                    NAME      DESCRIPTION  STATUS  INSTANCES  ORGANIZATION ID                       PROJECT ID                            IP   IPAM IPS  TAGS  FRONTEND COUNT  BACKEND COUNT  TYPE  SSL COMPATIBILITY LEVEL               CREATED AT       UPDATED AT       PRIVATE NETWORK COUNT  ROUTE COUNT  REGION  ZONE      SRN
-9088a35c-9343-4ba8-b932-3e2dbc2c1787  cli-test  cli-test     ready   1          564aa517-68b0-4fd7-8c8c-d21c4bcdcbd5  564aa517-68b0-4fd7-8c8c-d21c4bcdcbd5  1    -         []    0               0              lb-s  ssl_compatibility_level_intermediate  few seconds ago  few seconds ago  0                      0            fr-par  fr-par-1  srn://lb.scw.eu/zones/fr-par-1/lbs/9088a35c-9343-4ba8-b932-3e2dbc2c1787
+514d5aae-1ac1-423e-8c96-0ae31b02ecf5  cli-test  cli-test     ready   1          5ebc0159-7cb7-406c-9521-9347d1987fb2  5ebc0159-7cb7-406c-9521-9347d1987fb2  1    0         []    0               0              lb-s  ssl_compatibility_level_intermediate  few seconds ago  few seconds ago  0                      0            fr-par  fr-par-1  srn://lb.0x55.fr/zones/fr-par-1/lbs/514d5aae-1ac1-423e-8c96-0ae31b02ecf5
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 [
   {
-    "id": "9088a35c-9343-4ba8-b932-3e2dbc2c1787",
+    "id": "514d5aae-1ac1-423e-8c96-0ae31b02ecf5",
     "name": "cli-test",
     "description": "cli-test",
     "status": "ready",
     "instances": [
       {
-        "id": "360226a8-b7f3-4bec-a0a1-5656f75f5d7b",
+        "id": "b569e540-d267-4cea-9b59-44eee92a2235",
         "status": "ready",
         "ip_address": "",
         "created_at": "1970-01-01T00:00:00.0Z",
@@ -20,24 +20,24 @@ ID                                    NAME      DESCRIPTION  STATUS  INSTANCES  
         "zone": "fr-par-1"
       }
     ],
-    "organization_id": "564aa517-68b0-4fd7-8c8c-d21c4bcdcbd5",
-    "project_id": "564aa517-68b0-4fd7-8c8c-d21c4bcdcbd5",
+    "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
     "ip": [
       {
-        "id": "232c28c3-0b77-4237-abbd-4cf4d88cf7d7",
-        "ip_address": "163.172.149.25",
-        "organization_id": "564aa517-68b0-4fd7-8c8c-d21c4bcdcbd5",
-        "project_id": "564aa517-68b0-4fd7-8c8c-d21c4bcdcbd5",
-        "lb_id": "9088a35c-9343-4ba8-b932-3e2dbc2c1787",
-        "reverse": "163-172-149-25.lb.fr-par.scw.cloud",
+        "id": "fe79cab7-1925-4324-9ca5-079e61be8f9b",
+        "ip_address": "51.15.215.63",
+        "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+        "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+        "lb_id": "514d5aae-1ac1-423e-8c96-0ae31b02ecf5",
+        "reverse": "51-15-215-63.lb.fr-par.scw.cloud",
         "tags": [],
         "ipam_ip_id": null,
         "region": "fr-par",
         "zone": "fr-par-1",
-        "srn": ""
+        "srn": "srn://lb.0x55.fr/zones/fr-par-1/ips/fe79cab7-1925-4324-9ca5-079e61be8f9b"
       }
     ],
-    "ipam_ips": null,
+    "ipam_ips": [],
     "tags": [],
     "frontend_count": 0,
     "backend_count": 0,
@@ -50,6 +50,6 @@ ID                                    NAME      DESCRIPTION  STATUS  INSTANCES  
     "route_count": 0,
     "region": "fr-par",
     "zone": "fr-par-1",
-    "srn": "srn://lb.scw.eu/zones/fr-par-1/lbs/9088a35c-9343-4ba8-b932-3e2dbc2c1787"
+    "srn": "srn://lb.0x55.fr/zones/fr-par-1/lbs/514d5aae-1ac1-423e-8c96-0ae31b02ecf5"
   }
 ]

@@ -5,11 +5,11 @@ import (
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/interactive"
-	block "github.com/scaleway/scaleway-cli/v2/internal/namespaces/block/v1alpha1"
+	block "github.com/scaleway/scaleway-cli/v2/internal/namespaces/block/v1"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v1"
 	instanceV2 "github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v2alpha1"
 	"github.com/scaleway/scaleway-cli/v2/internal/testhelpers"
-	blockSDK "github.com/scaleway/scaleway-sdk-go/api/block/v1alpha1"
+	blockSDK "github.com/scaleway/scaleway-sdk-go/api/block/v1"
 	instanceSDK "github.com/scaleway/scaleway-sdk-go/api/instance/v1"
 	instanceSDKV2 "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
@@ -331,6 +331,7 @@ func Test_ServerUpdateCustom(t *testing.T) {
 // These tests needs to be run in sequence
 // since they are using the interactive print
 func Test_ServerDelete(t *testing.T) {
+	mergedCommands := instanceV1AndV2Commands()
 	interactive.IsInteractive = true
 
 	t.Run("with all volumes", core.Test(&core.TestConfig{
@@ -348,7 +349,7 @@ func Test_ServerDelete(t *testing.T) {
 	}))
 
 	t.Run("only block volumes", core.Test(&core.TestConfig{
-		Commands: instance.GetCommands(),
+		Commands: mergedCommands,
 		BeforeFunc: core.ExecStoreBeforeCmd(
 			"Server",
 			testServerCommand("stopped=true root-volume=l:20G additional-volumes.0=block:10G"),
@@ -390,7 +391,7 @@ func Test_ServerDelete(t *testing.T) {
 	t.Run("with none volumes", core.Test(&core.TestConfig{
 		Commands: core.NewCommandsMerge(
 			block.GetCommands(),
-			instance.GetCommands(),
+			mergedCommands,
 		),
 		BeforeFunc: core.ExecStoreBeforeCmd(
 			"Server",

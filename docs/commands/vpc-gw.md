@@ -30,6 +30,7 @@ scw vpc-gw gateway create [arg=value ...]
 | enable-smtp    | Defines whether SMTP traffic should be allowed pass through the gateway  |                                                                                                                                             |
 | enable-bastion | Defines whether SSH bastion should be enabled the gateway                |                                                                                                                                             |
 | bastion-port   | Port of the SSH bastion                                                  |                                                                                                                                             |
+| routing-type   | Routing method from resources in the VPC to the gateway                  | One of: `unknown_routing_type`, `local`, `vpc`                                                                                              |
 | zone           | Zone to target. If none is passed will use default zone from the config  | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `it-mil-1`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3` |
 
 

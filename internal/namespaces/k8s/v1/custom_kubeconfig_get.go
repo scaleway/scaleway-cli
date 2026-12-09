@@ -15,6 +15,7 @@ type k8sKubeconfigGetRequest struct {
 	ClusterID  string
 	Region     scw.Region
 	AuthMethod authMethods
+	Endpoint   string
 }
 
 func k8sKubeconfigGetCommand() *core.Command {
@@ -25,6 +26,8 @@ func k8sKubeconfigGetCommand() *core.Command {
 		Verb:      "get",
 		Resource:  "kubeconfig",
 		ArgsType:  reflect.TypeFor[k8sKubeconfigGetRequest](),
+		// Kubeconfig can embed the secret key as a token (copy-cli-token auth method or when SCW_SECRET_KEY is set).
+		ExcludeFromMCP: true,
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -37,6 +40,12 @@ func k8sKubeconfigGetCommand() *core.Command {
 				Short:      `Which method to use to authenticate using kubelet`,
 				Default:    core.DefaultValueSetter(defaultAuthMethod),
 				EnumValues: enumAuthMethods,
+			},
+			{
+				Name:       "endpoint",
+				Short:      `Which endpoint to use to reach the apiserver`,
+				Default:    core.DefaultValueSetter(defaultEndpoint),
+				EnumValues: kubeconfigEndpointEnums(),
 			},
 			core.RegionArgSpec(),
 		},
@@ -52,8 +61,8 @@ func k8sKubeconfigGetCommand() *core.Command {
 			},
 
 			{
-				Short:    "Get the kubeconfig for a given cluster and use legacy authentication",
-				ArgsJSON: `{"cluster_id": "11111111-1111-1111-1111-111111111111", "auth_method": "legacy"}`,
+				Short:    "Get the kubeconfig using vpc for a given cluster",
+				ArgsJSON: `{"cluster_id": "11111111-1111-1111-1111-111111111111", "endpoint": "vpc"}`,
 			},
 		},
 		SeeAlsos: []*core.SeeAlso{
@@ -72,10 +81,8 @@ func k8sKubeconfigGetRun(ctx context.Context, argsI any) (i any, e error) {
 		GetClusterKubeConfig(&k8s.GetClusterKubeConfigRequest{
 			Region:    request.Region,
 			ClusterID: request.ClusterID,
-			Redacted: new(
-				request.AuthMethod != authMethodLegacy,
-			), // put true after legacy deprecation
-			Endpoint: k8s.GetClusterKubeConfigRequestEndpointPublic,
+			Redacted:  new(true),
+			Endpoint:  kubeconfigEndpoint(request.Endpoint),
 		})
 	if err != nil {
 		return nil, err
@@ -86,14 +93,12 @@ func k8sKubeconfigGetRun(ctx context.Context, argsI any) (i any, e error) {
 		return nil, err
 	}
 
-	if request.AuthMethod != authMethodLegacy {
-		namedAuthInfo, err := generateNamedAuthInfo(ctx, request.AuthMethod)
-		if err != nil {
-			return nil, err
-		}
-		kubeconfig.AuthInfos[0] = *namedAuthInfo
-		kubeconfig.Contexts[0].Context.AuthInfo = namedAuthInfo.Name
+	namedAuthInfo, err := generateNamedAuthInfo(ctx, request.AuthMethod)
+	if err != nil {
+		return nil, err
 	}
+	kubeconfig.AuthInfos[0] = *namedAuthInfo
+	kubeconfig.Contexts[0].Context.AuthInfo = namedAuthInfo.Name
 
 	config, err := yaml.Marshal(kubeconfig)
 	if err != nil {

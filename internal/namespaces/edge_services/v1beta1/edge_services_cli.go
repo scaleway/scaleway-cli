@@ -180,13 +180,13 @@ func edgeServicesPurgeRequest() *core.Command {
 
 func edgeServicesPipelineList() *core.Command {
 	return &core.Command{
-		Short:     `List pipelines`,
-		Long:      `List all pipelines, for a Scaleway Organization or Scaleway Project. By default, the pipelines returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "edge-services",
-		Resource:  "pipeline",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.ListPipelinesRequest](),
+		Short:      `List pipelines`,
+		Long:       `List all pipelines, for a Scaleway Organization or Scaleway Project. By default, the pipelines returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "edge-services",
+		Resource:   "pipeline",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.ListPipelinesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -248,13 +248,13 @@ func edgeServicesPipelineList() *core.Command {
 
 func edgeServicesPipelineCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create pipeline`,
-		Long:      `Create a new pipeline. You must specify a ` + "`" + `dns_stage_id` + "`" + ` to form a stage-chain that goes all the way to the backend stage (origin), so the HTTP request will be processed according to the stages you created.`,
-		Namespace: "edge-services",
-		Resource:  "pipeline",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.CreatePipelineRequest](),
+		Short:      `Create pipeline`,
+		Long:       `Create a new pipeline. You must specify a ` + "`" + `dns_stage_id` + "`" + ` to form a stage-chain that goes all the way to the backend stage (origin), so the HTTP request will be processed according to the stages you created.`,
+		Namespace:  "edge-services",
+		Resource:   "pipeline",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.CreatePipelineRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -285,13 +285,13 @@ func edgeServicesPipelineCreate() *core.Command {
 
 func edgeServicesPipelineGet() *core.Command {
 	return &core.Command{
-		Short:     `Get pipeline`,
-		Long:      `Retrieve information about an existing pipeline, specified by its ` + "`" + `pipeline_id` + "`" + `. Its full details, including errors, are returned in the response object.`,
-		Namespace: "edge-services",
-		Resource:  "pipeline",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.GetPipelineRequest](),
+		Short:      `Get pipeline`,
+		Long:       `Retrieve information about an existing pipeline, specified by its ` + "`" + `pipeline_id` + "`" + `. Its full details, including errors, are returned in the response object.`,
+		Namespace:  "edge-services",
+		Resource:   "pipeline",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.GetPipelineRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "pipeline-id",
@@ -314,13 +314,13 @@ func edgeServicesPipelineGet() *core.Command {
 
 func edgeServicesPipelineUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update pipeline`,
-		Long:      `Update the parameters of an existing pipeline, specified by its ` + "`" + `pipeline_id` + "`" + `. Parameters which can be updated include the ` + "`" + `name` + "`" + `, ` + "`" + `description` + "`" + ` and ` + "`" + `dns_stage_id` + "`" + `.`,
-		Namespace: "edge-services",
-		Resource:  "pipeline",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.UpdatePipelineRequest](),
+		Short:      `Update pipeline`,
+		Long:       `Update the parameters of an existing pipeline, specified by its ` + "`" + `pipeline_id` + "`" + `. Parameters which can be updated include the ` + "`" + `name` + "`" + `, ` + "`" + `description` + "`" + ` and ` + "`" + `dns_stage_id` + "`" + `.`,
+		Namespace:  "edge-services",
+		Resource:   "pipeline",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.UpdatePipelineRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "pipeline-id",
@@ -357,13 +357,13 @@ func edgeServicesPipelineUpdate() *core.Command {
 
 func edgeServicesPipelineDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete pipeline`,
-		Long:      `Delete an existing pipeline, specified by its ` + "`" + `pipeline_id` + "`" + `. Deleting a pipeline is permanent, and cannot be undone. Note that all stages linked to the pipeline are also deleted.`,
-		Namespace: "edge-services",
-		Resource:  "pipeline",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.DeletePipelineRequest](),
+		Short:      `Delete pipeline`,
+		Long:       `Delete an existing pipeline, specified by its ` + "`" + `pipeline_id` + "`" + `. Deleting a pipeline is permanent, and cannot be undone. Note that all stages linked to the pipeline are also deleted.`,
+		Namespace:  "edge-services",
+		Resource:   "pipeline",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.DeletePipelineRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "pipeline-id",
@@ -393,13 +393,13 @@ func edgeServicesPipelineDelete() *core.Command {
 
 func edgeServicesPipelineListHead() *core.Command {
 	return &core.Command{
-		Short:     `List Head stage for your pipeline.`,
-		Long:      `List Head stage for your pipeline.`,
-		Namespace: "edge-services",
-		Resource:  "pipeline",
-		Verb:      "list-head",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.ListHeadStagesRequest](),
+		Short:      `List Head stage for your pipeline.`,
+		Long:       `List Head stage for your pipeline.`,
+		Namespace:  "edge-services",
+		Resource:   "pipeline",
+		Verb:       "list-head",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.ListHeadStagesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "pipeline-id",
@@ -427,13 +427,13 @@ func edgeServicesPipelineListHead() *core.Command {
 
 func edgeServicesPipelineSetHead() *core.Command {
 	return &core.Command{
-		Short:     `Configure a entry point to your pipeline. You must specify a ` + "`" + `head stage` + "`" + ` to form a stage-chain that goes all the way to the backend stage (origin), so the HTTP request will be processed according to the stages you created.`,
-		Long:      `You must specify either a ` + "`" + `add_new_head_stage` + "`" + ` (to add a new head stage), ` + "`" + `remove_head_stage` + "`" + ` (to remove a head stage) or ` + "`" + `swap_head_stage` + "`" + ` (to replace a head stage).`,
-		Namespace: "edge-services",
-		Resource:  "pipeline",
-		Verb:      "set-head",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.SetHeadStageRequest](),
+		Short:      `Configure a entry point to your pipeline. You must specify a ` + "`" + `head stage` + "`" + ` to form a stage-chain that goes all the way to the backend stage (origin), so the HTTP request will be processed according to the stages you created.`,
+		Long:       `You must specify either a ` + "`" + `add_new_head_stage` + "`" + ` (to add a new head stage), ` + "`" + `remove_head_stage` + "`" + ` (to remove a head stage) or ` + "`" + `swap_head_stage` + "`" + ` (to replace a head stage).`,
+		Namespace:  "edge-services",
+		Resource:   "pipeline",
+		Verb:       "set-head",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.SetHeadStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "pipeline-id",
@@ -480,13 +480,13 @@ func edgeServicesPipelineSetHead() *core.Command {
 
 func edgeServicesDNSStageList() *core.Command {
 	return &core.Command{
-		Short:     `List DNS stages`,
-		Long:      `List all DNS stages, for a Scaleway Organization or Scaleway Project. By default, the DNS stages returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "edge-services",
-		Resource:  "dns-stage",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.ListDNSStagesRequest](),
+		Short:      `List DNS stages`,
+		Long:       `List all DNS stages, for a Scaleway Organization or Scaleway Project. By default, the DNS stages returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "edge-services",
+		Resource:   "dns-stage",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.ListDNSStagesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -532,13 +532,13 @@ func edgeServicesDNSStageList() *core.Command {
 
 func edgeServicesDNSStageCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create DNS stage`,
-		Long:      `Create a new DNS stage. You must specify the ` + "`" + `fqdns` + "`" + ` field to customize the domain endpoint, using a domain you already own.`,
-		Namespace: "edge-services",
-		Resource:  "dns-stage",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.CreateDNSStageRequest](),
+		Short:      `Create DNS stage`,
+		Long:       `Create a new DNS stage. You must specify the ` + "`" + `fqdns` + "`" + ` field to customize the domain endpoint, using a domain you already own.`,
+		Namespace:  "edge-services",
+		Resource:   "dns-stage",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.CreateDNSStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "fqdns.{index}",
@@ -577,7 +577,7 @@ func edgeServicesDNSStageCreate() *core.Command {
 			},
 			{
 				Name:       "wildcard-domain",
-				Short:      `Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work)`,
+				Short:      `Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
@@ -596,13 +596,13 @@ func edgeServicesDNSStageCreate() *core.Command {
 
 func edgeServicesDNSStageGet() *core.Command {
 	return &core.Command{
-		Short:     `Get DNS stage`,
-		Long:      `Retrieve information about an existing DNS stage, specified by its ` + "`" + `dns_stage_id` + "`" + `. Its full details, including FQDNs, are returned in the response object.`,
-		Namespace: "edge-services",
-		Resource:  "dns-stage",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.GetDNSStageRequest](),
+		Short:      `Get DNS stage`,
+		Long:       `Retrieve information about an existing DNS stage, specified by its ` + "`" + `dns_stage_id` + "`" + `. Its full details, including FQDNs, are returned in the response object.`,
+		Namespace:  "edge-services",
+		Resource:   "dns-stage",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.GetDNSStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-stage-id",
@@ -625,13 +625,13 @@ func edgeServicesDNSStageGet() *core.Command {
 
 func edgeServicesDNSStageUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update DNS stage`,
-		Long:      `Update the parameters of an existing DNS stage, specified by its ` + "`" + `dns_stage_id` + "`" + `.`,
-		Namespace: "edge-services",
-		Resource:  "dns-stage",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.UpdateDNSStageRequest](),
+		Short:      `Update DNS stage`,
+		Long:       `Update the parameters of an existing DNS stage, specified by its ` + "`" + `dns_stage_id` + "`" + `.`,
+		Namespace:  "edge-services",
+		Resource:   "dns-stage",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.UpdateDNSStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-stage-id",
@@ -670,7 +670,7 @@ func edgeServicesDNSStageUpdate() *core.Command {
 			},
 			{
 				Name:       "wildcard-domain",
-				Short:      `Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work)`,
+				Short:      `Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
@@ -689,13 +689,13 @@ func edgeServicesDNSStageUpdate() *core.Command {
 
 func edgeServicesDNSStageDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete DNS stage`,
-		Long:      `Delete an existing DNS stage, specified by its ` + "`" + `dns_stage_id` + "`" + `. Deleting a DNS stage is permanent, and cannot be undone.`,
-		Namespace: "edge-services",
-		Resource:  "dns-stage",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.DeleteDNSStageRequest](),
+		Short:      `Delete DNS stage`,
+		Long:       `Delete an existing DNS stage, specified by its ` + "`" + `dns_stage_id` + "`" + `. Deleting a DNS stage is permanent, and cannot be undone.`,
+		Namespace:  "edge-services",
+		Resource:   "dns-stage",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.DeleteDNSStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-stage-id",
@@ -725,13 +725,13 @@ func edgeServicesDNSStageDelete() *core.Command {
 
 func edgeServicesTLSStageList() *core.Command {
 	return &core.Command{
-		Short:     `List TLS stages`,
-		Long:      `List all TLS stages, for a Scaleway Organization or Scaleway Project. By default, the TLS stages returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "edge-services",
-		Resource:  "tls-stage",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.ListTLSStagesRequest](),
+		Short:      `List TLS stages`,
+		Long:       `List all TLS stages, for a Scaleway Organization or Scaleway Project. By default, the TLS stages returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "edge-services",
+		Resource:   "tls-stage",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.ListTLSStagesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -784,13 +784,13 @@ func edgeServicesTLSStageList() *core.Command {
 
 func edgeServicesTLSStageCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create TLS stage`,
-		Long:      `Create a new TLS stage. You must specify either the ` + "`" + `secrets` + "`" + ` or ` + "`" + `managed_certificate` + "`" + ` fields to customize the SSL/TLS certificate of your endpoint. Choose ` + "`" + `secrets` + "`" + ` if you are using a pre-existing certificate held in Scaleway Secret Manager, or ` + "`" + `managed_certificate` + "`" + ` to let Scaleway generate and manage a Let's Encrypt certificate for your customized endpoint.`,
-		Namespace: "edge-services",
-		Resource:  "tls-stage",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.CreateTLSStageRequest](),
+		Short:      `Create TLS stage`,
+		Long:       `Create a new TLS stage. You must specify either the ` + "`" + `secrets` + "`" + ` or ` + "`" + `managed_certificate` + "`" + ` fields to customize the SSL/TLS certificate of your endpoint. Choose ` + "`" + `secrets` + "`" + ` if you are using a pre-existing certificate held in Scaleway Secret Manager, or ` + "`" + `managed_certificate` + "`" + ` to let Scaleway generate and manage a Let's Encrypt certificate for your customized endpoint.`,
+		Namespace:  "edge-services",
+		Resource:   "tls-stage",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.CreateTLSStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secrets.{index}.secret-id",
@@ -860,13 +860,13 @@ func edgeServicesTLSStageCreate() *core.Command {
 
 func edgeServicesTLSStageGet() *core.Command {
 	return &core.Command{
-		Short:     `Get TLS stage`,
-		Long:      `Retrieve information about an existing TLS stage, specified by its ` + "`" + `tls_stage_id` + "`" + `. Its full details, including secrets and certificate expiration date are returned in the response object.`,
-		Namespace: "edge-services",
-		Resource:  "tls-stage",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.GetTLSStageRequest](),
+		Short:      `Get TLS stage`,
+		Long:       `Retrieve information about an existing TLS stage, specified by its ` + "`" + `tls_stage_id` + "`" + `. Its full details, including secrets and certificate expiration date are returned in the response object.`,
+		Namespace:  "edge-services",
+		Resource:   "tls-stage",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.GetTLSStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "tls-stage-id",
@@ -889,13 +889,13 @@ func edgeServicesTLSStageGet() *core.Command {
 
 func edgeServicesTLSStageUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update TLS stage`,
-		Long:      `Update the parameters of an existing TLS stage, specified by its ` + "`" + `tls_stage_id` + "`" + `. Both ` + "`" + `tls_secrets_config` + "`" + ` and ` + "`" + `managed_certificate` + "`" + ` parameters can be updated.`,
-		Namespace: "edge-services",
-		Resource:  "tls-stage",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.UpdateTLSStageRequest](),
+		Short:      `Update TLS stage`,
+		Long:       `Update the parameters of an existing TLS stage, specified by its ` + "`" + `tls_stage_id` + "`" + `. Both ` + "`" + `tls_secrets_config` + "`" + ` and ` + "`" + `managed_certificate` + "`" + ` parameters can be updated.`,
+		Namespace:  "edge-services",
+		Resource:   "tls-stage",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.UpdateTLSStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "tls-stage-id",
@@ -965,13 +965,13 @@ func edgeServicesTLSStageUpdate() *core.Command {
 
 func edgeServicesTLSStageDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete TLS stage`,
-		Long:      `Delete an existing TLS stage, specified by its ` + "`" + `tls_stage_id` + "`" + `. Deleting a TLS stage is permanent, and cannot be undone.`,
-		Namespace: "edge-services",
-		Resource:  "tls-stage",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.DeleteTLSStageRequest](),
+		Short:      `Delete TLS stage`,
+		Long:       `Delete an existing TLS stage, specified by its ` + "`" + `tls_stage_id` + "`" + `. Deleting a TLS stage is permanent, and cannot be undone.`,
+		Namespace:  "edge-services",
+		Resource:   "tls-stage",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.DeleteTLSStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "tls-stage-id",
@@ -1001,13 +1001,13 @@ func edgeServicesTLSStageDelete() *core.Command {
 
 func edgeServicesCacheStageList() *core.Command {
 	return &core.Command{
-		Short:     `List cache stages`,
-		Long:      `List all cache stages, for a Scaleway Organization or Scaleway Project. By default, the cache stages returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "edge-services",
-		Resource:  "cache-stage",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.ListCacheStagesRequest](),
+		Short:      `List cache stages`,
+		Long:       `List all cache stages, for a Scaleway Organization or Scaleway Project. By default, the cache stages returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "edge-services",
+		Resource:   "cache-stage",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.ListCacheStagesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1046,13 +1046,13 @@ func edgeServicesCacheStageList() *core.Command {
 
 func edgeServicesCacheStageCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create cache stage`,
-		Long:      `Create a new cache stage. You must specify the ` + "`" + `fallback_ttl` + "`" + ` field to customize the TTL of the cache.`,
-		Namespace: "edge-services",
-		Resource:  "cache-stage",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.CreateCacheStageRequest](),
+		Short:      `Create cache stage`,
+		Long:       `Create a new cache stage. You must specify the ` + "`" + `fallback_ttl` + "`" + ` field to customize the TTL of the cache.`,
+		Namespace:  "edge-services",
+		Resource:   "cache-stage",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.CreateCacheStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "fallback-ttl",
@@ -1109,13 +1109,13 @@ func edgeServicesCacheStageCreate() *core.Command {
 
 func edgeServicesCacheStageGet() *core.Command {
 	return &core.Command{
-		Short:     `Get cache stage`,
-		Long:      `Retrieve information about an existing cache stage, specified by its ` + "`" + `cache_stage_id` + "`" + `. Its full details, including Time To Live (TTL), are returned in the response object.`,
-		Namespace: "edge-services",
-		Resource:  "cache-stage",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.GetCacheStageRequest](),
+		Short:      `Get cache stage`,
+		Long:       `Retrieve information about an existing cache stage, specified by its ` + "`" + `cache_stage_id` + "`" + `. Its full details, including Time To Live (TTL), are returned in the response object.`,
+		Namespace:  "edge-services",
+		Resource:   "cache-stage",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.GetCacheStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cache-stage-id",
@@ -1138,13 +1138,13 @@ func edgeServicesCacheStageGet() *core.Command {
 
 func edgeServicesCacheStageUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update cache stage`,
-		Long:      `Update the parameters of an existing cache stage, specified by its ` + "`" + `cache_stage_id` + "`" + `. Parameters which can be updated include the ` + "`" + `fallback_ttl` + "`" + `, ` + "`" + `include_cookies` + "`" + ` and ` + "`" + `backend_stage_id` + "`" + `.`,
-		Namespace: "edge-services",
-		Resource:  "cache-stage",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.UpdateCacheStageRequest](),
+		Short:      `Update cache stage`,
+		Long:       `Update the parameters of an existing cache stage, specified by its ` + "`" + `cache_stage_id` + "`" + `. Parameters which can be updated include the ` + "`" + `fallback_ttl` + "`" + `, ` + "`" + `include_cookies` + "`" + ` and ` + "`" + `backend_stage_id` + "`" + `.`,
+		Namespace:  "edge-services",
+		Resource:   "cache-stage",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.UpdateCacheStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cache-stage-id",
@@ -1200,13 +1200,13 @@ func edgeServicesCacheStageUpdate() *core.Command {
 
 func edgeServicesCacheStageDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete cache stage`,
-		Long:      `Delete an existing cache stage, specified by its ` + "`" + `cache_stage_id` + "`" + `. Deleting a cache stage is permanent, and cannot be undone.`,
-		Namespace: "edge-services",
-		Resource:  "cache-stage",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.DeleteCacheStageRequest](),
+		Short:      `Delete cache stage`,
+		Long:       `Delete an existing cache stage, specified by its ` + "`" + `cache_stage_id` + "`" + `. Deleting a cache stage is permanent, and cannot be undone.`,
+		Namespace:  "edge-services",
+		Resource:   "cache-stage",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.DeleteCacheStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cache-stage-id",
@@ -1236,13 +1236,13 @@ func edgeServicesCacheStageDelete() *core.Command {
 
 func edgeServicesBackendStageList() *core.Command {
 	return &core.Command{
-		Short:     `List backend stages`,
-		Long:      `List all backend stages, for a Scaleway Organization or Scaleway Project. By default, the backend stages returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "edge-services",
-		Resource:  "backend-stage",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.ListBackendStagesRequest](),
+		Short:      `List backend stages`,
+		Long:       `List all backend stages, for a Scaleway Organization or Scaleway Project. By default, the backend stages returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "edge-services",
+		Resource:   "backend-stage",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.ListBackendStagesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1302,13 +1302,13 @@ func edgeServicesBackendStageList() *core.Command {
 
 func edgeServicesBackendStageCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create backend stage`,
-		Long:      `Create a new backend stage. You must specify a type of backend (` + "`" + `scaleway_s3` + "`" + `, ` + "`" + `scaleway_lb` + "`" + `, etc.) to configure the origin.`,
-		Namespace: "edge-services",
-		Resource:  "backend-stage",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.CreateBackendStageRequest](),
+		Short:      `Create backend stage`,
+		Long:       `Create a new backend stage. You must specify a type of backend (` + "`" + `scaleway_s3` + "`" + `, ` + "`" + `scaleway_lb` + "`" + `, etc.) to configure the origin.`,
+		Namespace:  "edge-services",
+		Resource:   "backend-stage",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.CreateBackendStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "scaleway-s3.bucket-name",
@@ -1418,13 +1418,13 @@ func edgeServicesBackendStageCreate() *core.Command {
 
 func edgeServicesBackendStageGet() *core.Command {
 	return &core.Command{
-		Short:     `Get backend stage`,
-		Long:      `Retrieve information about an existing backend stage, specified by its ` + "`" + `backend_stage_id` + "`" + `. Its full details are returned in the response object.`,
-		Namespace: "edge-services",
-		Resource:  "backend-stage",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.GetBackendStageRequest](),
+		Short:      `Get backend stage`,
+		Long:       `Retrieve information about an existing backend stage, specified by its ` + "`" + `backend_stage_id` + "`" + `. Its full details are returned in the response object.`,
+		Namespace:  "edge-services",
+		Resource:   "backend-stage",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.GetBackendStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "backend-stage-id",
@@ -1447,13 +1447,13 @@ func edgeServicesBackendStageGet() *core.Command {
 
 func edgeServicesBackendStageUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update backend stage`,
-		Long:      `Update the parameters of an existing backend stage, specified by its ` + "`" + `backend_stage_id` + "`" + `.`,
-		Namespace: "edge-services",
-		Resource:  "backend-stage",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.UpdateBackendStageRequest](),
+		Short:      `Update backend stage`,
+		Long:       `Update the parameters of an existing backend stage, specified by its ` + "`" + `backend_stage_id` + "`" + `.`,
+		Namespace:  "edge-services",
+		Resource:   "backend-stage",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.UpdateBackendStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "backend-stage-id",
@@ -1570,13 +1570,13 @@ func edgeServicesBackendStageUpdate() *core.Command {
 
 func edgeServicesBackendStageDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete backend stage`,
-		Long:      `Delete an existing backend stage, specified by its ` + "`" + `backend_stage_id` + "`" + `. Deleting a backend stage is permanent, and cannot be undone.`,
-		Namespace: "edge-services",
-		Resource:  "backend-stage",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.DeleteBackendStageRequest](),
+		Short:      `Delete backend stage`,
+		Long:       `Delete an existing backend stage, specified by its ` + "`" + `backend_stage_id` + "`" + `. Deleting a backend stage is permanent, and cannot be undone.`,
+		Namespace:  "edge-services",
+		Resource:   "backend-stage",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.DeleteBackendStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "backend-stage-id",
@@ -1606,13 +1606,13 @@ func edgeServicesBackendStageDelete() *core.Command {
 
 func edgeServicesWafStageList() *core.Command {
 	return &core.Command{
-		Short:     `List WAF stages`,
-		Long:      `List all WAF stages, for a Scaleway Organization or Scaleway Project. By default, the WAF stages returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "edge-services",
-		Resource:  "waf-stage",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.ListWafStagesRequest](),
+		Short:      `List WAF stages`,
+		Long:       `List all WAF stages, for a Scaleway Organization or Scaleway Project. By default, the WAF stages returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "edge-services",
+		Resource:   "waf-stage",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.ListWafStagesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1651,13 +1651,13 @@ func edgeServicesWafStageList() *core.Command {
 
 func edgeServicesWafStageCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create WAF stage`,
-		Long:      `Create a new WAF stage. You must specify the ` + "`" + `mode` + "`" + ` and ` + "`" + `paranoia_level` + "`" + ` fields to customize the WAF.`,
-		Namespace: "edge-services",
-		Resource:  "waf-stage",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.CreateWafStageRequest](),
+		Short:      `Create WAF stage`,
+		Long:       `Create a new WAF stage. You must specify the ` + "`" + `mode` + "`" + ` and ` + "`" + `paranoia_level` + "`" + ` fields to customize the WAF.`,
+		Namespace:  "edge-services",
+		Resource:   "waf-stage",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.CreateWafStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "pipeline-id",
@@ -1713,13 +1713,13 @@ func edgeServicesWafStageCreate() *core.Command {
 
 func edgeServicesWafStageGet() *core.Command {
 	return &core.Command{
-		Short:     `Get WAF stage`,
-		Long:      `Retrieve information about an existing WAF stage, specified by its ` + "`" + `waf_stage_id` + "`" + `. Its full details are returned in the response object.`,
-		Namespace: "edge-services",
-		Resource:  "waf-stage",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.GetWafStageRequest](),
+		Short:      `Get WAF stage`,
+		Long:       `Retrieve information about an existing WAF stage, specified by its ` + "`" + `waf_stage_id` + "`" + `. Its full details are returned in the response object.`,
+		Namespace:  "edge-services",
+		Resource:   "waf-stage",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.GetWafStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "waf-stage-id",
@@ -1742,13 +1742,13 @@ func edgeServicesWafStageGet() *core.Command {
 
 func edgeServicesWafStageUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update WAF stage`,
-		Long:      `Update the parameters of an existing WAF stage, specified by its ` + "`" + `waf_stage_id` + "`" + `. Both ` + "`" + `mode` + "`" + ` and ` + "`" + `paranoia_level` + "`" + ` parameters can be updated.`,
-		Namespace: "edge-services",
-		Resource:  "waf-stage",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.UpdateWafStageRequest](),
+		Short:      `Update WAF stage`,
+		Long:       `Update the parameters of an existing WAF stage, specified by its ` + "`" + `waf_stage_id` + "`" + `. Both ` + "`" + `mode` + "`" + ` and ` + "`" + `paranoia_level` + "`" + ` parameters can be updated.`,
+		Namespace:  "edge-services",
+		Resource:   "waf-stage",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.UpdateWafStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "waf-stage-id",
@@ -1804,13 +1804,13 @@ func edgeServicesWafStageUpdate() *core.Command {
 
 func edgeServicesWafStageDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete WAF stage`,
-		Long:      `Delete an existing WAF stage, specified by its ` + "`" + `waf_stage_id` + "`" + `. Deleting a WAF stage is permanent, and cannot be undone.`,
-		Namespace: "edge-services",
-		Resource:  "waf-stage",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.DeleteWafStageRequest](),
+		Short:      `Delete WAF stage`,
+		Long:       `Delete an existing WAF stage, specified by its ` + "`" + `waf_stage_id` + "`" + `. Deleting a WAF stage is permanent, and cannot be undone.`,
+		Namespace:  "edge-services",
+		Resource:   "waf-stage",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.DeleteWafStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "waf-stage-id",
@@ -1840,13 +1840,13 @@ func edgeServicesWafStageDelete() *core.Command {
 
 func edgeServicesRouteStageList() *core.Command {
 	return &core.Command{
-		Short:     `List route stages`,
-		Long:      `List all route stages, for a given pipeline. By default, the route stages returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "edge-services",
-		Resource:  "route-stage",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.ListRouteStagesRequest](),
+		Short:      `List route stages`,
+		Long:       `List all route stages, for a given pipeline. By default, the route stages returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "edge-services",
+		Resource:   "route-stage",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.ListRouteStagesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1885,13 +1885,13 @@ func edgeServicesRouteStageList() *core.Command {
 
 func edgeServicesRouteStageCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create route stage`,
-		Long:      `Create a new route stage. You must specify the ` + "`" + `waf_stage_id` + "`" + ` or ` + "`" + `backend_stage_id` + "`" + ` fields to customize the route.`,
-		Namespace: "edge-services",
-		Resource:  "route-stage",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.CreateRouteStageRequest](),
+		Short:      `Create route stage`,
+		Long:       `Create a new route stage. You must specify the ` + "`" + `waf_stage_id` + "`" + ` or ` + "`" + `backend_stage_id` + "`" + ` fields to customize the route.`,
+		Namespace:  "edge-services",
+		Resource:   "route-stage",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.CreateRouteStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "pipeline-id",
@@ -1928,13 +1928,13 @@ func edgeServicesRouteStageCreate() *core.Command {
 
 func edgeServicesRouteStageGet() *core.Command {
 	return &core.Command{
-		Short:     `Get route stage`,
-		Long:      `Retrieve information about an existing route stage, specified by its ` + "`" + `route_stage_id` + "`" + `. The summary of the route stage (without route rules) is returned in the response object.`,
-		Namespace: "edge-services",
-		Resource:  "route-stage",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.GetRouteStageRequest](),
+		Short:      `Get route stage`,
+		Long:       `Retrieve information about an existing route stage, specified by its ` + "`" + `route_stage_id` + "`" + `. The summary of the route stage (without route rules) is returned in the response object.`,
+		Namespace:  "edge-services",
+		Resource:   "route-stage",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.GetRouteStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "route-stage-id",
@@ -1957,13 +1957,13 @@ func edgeServicesRouteStageGet() *core.Command {
 
 func edgeServicesRouteStageUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update route stage`,
-		Long:      `Update the parameters of an existing route stage, specified by its ` + "`" + `route_stage_id` + "`" + `.`,
-		Namespace: "edge-services",
-		Resource:  "route-stage",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.UpdateRouteStageRequest](),
+		Short:      `Update route stage`,
+		Long:       `Update the parameters of an existing route stage, specified by its ` + "`" + `route_stage_id` + "`" + `.`,
+		Namespace:  "edge-services",
+		Resource:   "route-stage",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.UpdateRouteStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "route-stage-id",
@@ -2000,13 +2000,13 @@ func edgeServicesRouteStageUpdate() *core.Command {
 
 func edgeServicesRouteStageDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete route stage`,
-		Long:      `Delete an existing route stage, specified by its ` + "`" + `route_stage_id` + "`" + `. Deleting a route stage is permanent, and cannot be undone.`,
-		Namespace: "edge-services",
-		Resource:  "route-stage",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.DeleteRouteStageRequest](),
+		Short:      `Delete route stage`,
+		Long:       `Delete an existing route stage, specified by its ` + "`" + `route_stage_id` + "`" + `. Deleting a route stage is permanent, and cannot be undone.`,
+		Namespace:  "edge-services",
+		Resource:   "route-stage",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.DeleteRouteStageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "route-stage-id",
@@ -2036,13 +2036,13 @@ func edgeServicesRouteStageDelete() *core.Command {
 
 func edgeServicesRouteRulesList() *core.Command {
 	return &core.Command{
-		Short:     `List route rules`,
-		Long:      `List all route rules of an existing route stage, specified by its ` + "`" + `route_stage_id` + "`" + `.`,
-		Namespace: "edge-services",
-		Resource:  "route-rules",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.ListRouteRulesRequest](),
+		Short:      `List route rules`,
+		Long:       `List all route rules of an existing route stage, specified by its ` + "`" + `route_stage_id` + "`" + `.`,
+		Namespace:  "edge-services",
+		Resource:   "route-rules",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.ListRouteRulesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "route-stage-id",
@@ -2065,13 +2065,13 @@ func edgeServicesRouteRulesList() *core.Command {
 
 func edgeServicesRouteRulesSet() *core.Command {
 	return &core.Command{
-		Short:     `Set route rules`,
-		Long:      `Set the rules of an existing route stage, specified by its ` + "`" + `route_stage_id` + "`" + `.`,
-		Namespace: "edge-services",
-		Resource:  "route-rules",
-		Verb:      "set",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.SetRouteRulesRequest](),
+		Short:      `Set route rules`,
+		Long:       `Set the rules of an existing route stage, specified by its ` + "`" + `route_stage_id` + "`" + `.`,
+		Namespace:  "edge-services",
+		Resource:   "route-rules",
+		Verb:       "set",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.SetRouteRulesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "route-stage-id",
@@ -2159,13 +2159,13 @@ func edgeServicesRouteRulesSet() *core.Command {
 
 func edgeServicesRouteRulesAdd() *core.Command {
 	return &core.Command{
-		Short:     `Add route rules`,
-		Long:      `Add route rules to an existing route stage, specified by its ` + "`" + `route_stage_id` + "`" + `.`,
-		Namespace: "edge-services",
-		Resource:  "route-rules",
-		Verb:      "add",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.AddRouteRulesRequest](),
+		Short:      `Add route rules`,
+		Long:       `Add route rules to an existing route stage, specified by its ` + "`" + `route_stage_id` + "`" + `.`,
+		Namespace:  "edge-services",
+		Resource:   "route-rules",
+		Verb:       "add",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.AddRouteRulesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "route-stage-id",
@@ -2267,13 +2267,13 @@ func edgeServicesRouteRulesAdd() *core.Command {
 
 func edgeServicesPurgeRequestList() *core.Command {
 	return &core.Command{
-		Short:     `List purge requests`,
-		Long:      `List all purge requests, for a Scaleway Organization or Scaleway Project. This enables you to retrieve a history of all previously-made purge requests. By default, the purge requests returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "edge-services",
-		Resource:  "purge-request",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.ListPurgeRequestsRequest](),
+		Short:      `List purge requests`,
+		Long:       `List all purge requests, for a Scaleway Organization or Scaleway Project. This enables you to retrieve a history of all previously-made purge requests. By default, the purge requests returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "edge-services",
+		Resource:   "purge-request",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.ListPurgeRequestsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -2326,13 +2326,13 @@ func edgeServicesPurgeRequestList() *core.Command {
 
 func edgeServicesPurgeRequestCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create purge request`,
-		Long:      `Create a new purge request. You must specify either the ` + "`" + `all` + "`" + ` field (to purge all content) or a list of ` + "`" + `assets` + "`" + ` (to define the precise assets to purge).`,
-		Namespace: "edge-services",
-		Resource:  "purge-request",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.CreatePurgeRequestRequest](),
+		Short:      `Create purge request`,
+		Long:       `Create a new purge request. You must specify either the ` + "`" + `all` + "`" + ` field (to purge all content) or a list of ` + "`" + `assets` + "`" + ` (to define the precise assets to purge).`,
+		Namespace:  "edge-services",
+		Resource:   "purge-request",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.CreatePurgeRequestRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "pipeline-id",
@@ -2369,13 +2369,13 @@ func edgeServicesPurgeRequestCreate() *core.Command {
 
 func edgeServicesPurgeRequestGet() *core.Command {
 	return &core.Command{
-		Short:     `Get purge request`,
-		Long:      `Retrieve information about a purge request, specified by its ` + "`" + `purge_request_id` + "`" + `. Its full details, including ` + "`" + `status` + "`" + ` and ` + "`" + `target` + "`" + `, are returned in the response object.`,
-		Namespace: "edge-services",
-		Resource:  "purge-request",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.GetPurgeRequestRequest](),
+		Short:      `Get purge request`,
+		Long:       `Retrieve information about a purge request, specified by its ` + "`" + `purge_request_id` + "`" + `. Its full details, including ` + "`" + `status` + "`" + ` and ` + "`" + `target` + "`" + `, are returned in the response object.`,
+		Namespace:  "edge-services",
+		Resource:   "purge-request",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.GetPurgeRequestRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "purge-request-id",
@@ -2398,13 +2398,13 @@ func edgeServicesPurgeRequestGet() *core.Command {
 
 func edgeServicesPlanList() *core.Command {
 	return &core.Command{
-		Short:     `List plans`,
-		Long:      `List all available Edge Services subscription plans.`,
-		Namespace: "edge-services",
-		Resource:  "plan",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgSpecs: core.ArgSpecs{},
+		Short:      `List plans`,
+		Long:       `List all available Edge Services subscription plans.`,
+		Namespace:  "edge-services",
+		Resource:   "plan",
+		Verb:       "list",
+		Deprecated: false,
+		ArgSpecs:   core.ArgSpecs{},
 		Run: func(ctx context.Context, args any) (i any, e error) {
 
 			client := core.ExtractClient(ctx)
@@ -2417,13 +2417,13 @@ func edgeServicesPlanList() *core.Command {
 
 func edgeServicesPlanSelect() *core.Command {
 	return &core.Command{
-		Short:     `Select plan`,
-		Long:      `Subscribe to the Edge Services subscription plan of your choice, for the given Scaleway Project.`,
-		Namespace: "edge-services",
-		Resource:  "plan",
-		Verb:      "select",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.SelectPlanRequest](),
+		Short:      `Select plan`,
+		Long:       `Subscribe to the Edge Services subscription plan of your choice, for the given Scaleway Project.`,
+		Namespace:  "edge-services",
+		Resource:   "plan",
+		Verb:       "select",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.SelectPlanRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -2452,13 +2452,13 @@ func edgeServicesPlanSelect() *core.Command {
 
 func edgeServicesPlanGet() *core.Command {
 	return &core.Command{
-		Short:     `Get plan`,
-		Long:      `Get the current Edge Services subscription plan for your Scaleway Project.`,
-		Namespace: "edge-services",
-		Resource:  "plan",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.GetCurrentPlanRequest](),
+		Short:      `Get plan`,
+		Long:       `Get the current Edge Services subscription plan for your Scaleway Project.`,
+		Namespace:  "edge-services",
+		Resource:   "plan",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.GetCurrentPlanRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 		},
@@ -2475,13 +2475,13 @@ func edgeServicesPlanGet() *core.Command {
 
 func edgeServicesPlanDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete plan`,
-		Long:      `Unsubscribe from the current Edge Services subscription plan for your Scaleway Project.`,
-		Namespace: "edge-services",
-		Resource:  "plan",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[edge_services.DeleteCurrentPlanRequest](),
+		Short:      `Delete plan`,
+		Long:       `Unsubscribe from the current Edge Services subscription plan for your Scaleway Project.`,
+		Namespace:  "edge-services",
+		Resource:   "plan",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[edge_services.DeleteCurrentPlanRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 		},

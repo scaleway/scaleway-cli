@@ -12,10 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
-	block "github.com/scaleway/scaleway-sdk-go/api/block/v1alpha1"
+	block "github.com/scaleway/scaleway-sdk-go/api/block/v1"
 	"github.com/scaleway/scaleway-sdk-go/api/instance/v1"
 	"github.com/scaleway/scaleway-sdk-go/api/vpc/v2"
 	"github.com/scaleway/scaleway-sdk-go/logger"
@@ -26,104 +24,6 @@ import (
 const (
 	serverActionTimeout = 10 * time.Minute
 )
-
-//
-// Marshalers
-//
-
-// serverStateMarshalSpecs allows to override the displayed instance.ServerState.
-var (
-	serverStateMarshalSpecs = human.EnumMarshalSpecs{
-		instance.ServerStateRunning: &human.EnumMarshalSpec{Attribute: color.FgGreen},
-		instance.ServerStateStopped: &human.EnumMarshalSpec{
-			Attribute: color.Faint,
-			Value:     "archived",
-		},
-		instance.ServerStateStoppedInPlace: &human.EnumMarshalSpec{Attribute: color.Faint},
-		instance.ServerStateStarting:       &human.EnumMarshalSpec{Attribute: color.FgBlue},
-		instance.ServerStateStopping:       &human.EnumMarshalSpec{Attribute: color.FgBlue},
-		instance.ServerStateLocked:         &human.EnumMarshalSpec{Attribute: color.FgRed},
-	}
-)
-
-// serverLocationMarshalerFunc marshals a instance.ServerLocation.
-func serverLocationMarshalerFunc(i any, _ *human.MarshalOpt) (string, error) {
-	location := i.(instance.ServerLocation)
-	zone, err := scw.ParseZone(location.ZoneID)
-	if err != nil {
-		return "", err
-	}
-
-	return string(zone), nil
-}
-
-// serversMarshalerFunc marshals a Server.
-func serversMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) {
-	// humanServerInList is the custom Server type used for list view.
-	type humanServerInList struct {
-		ID                string
-		Name              string
-		Type              string
-		State             instance.ServerState
-		Zone              scw.Zone
-		PublicIP          net.IP
-		PrivateIP         *string
-		Tags              []string
-		ImageName         string
-		RoutedIPEnabled   *bool
-		PlacementGroup    *instance.PlacementGroup
-		ModificationDate  *time.Time
-		CreationDate      *time.Time
-		Volumes           int
-		Protected         bool
-		SecurityGroupName string
-		SecurityGroupID   string
-		StateDetail       string
-		Arch              instance.Arch
-		ImageID           string
-		ProjectID         string
-	}
-
-	servers := i.([]*instance.Server)
-	humanServers := make([]*humanServerInList, 0, len(servers))
-	for _, server := range servers {
-		publicIPAddress := net.IP(nil)
-		if server.PublicIP != nil {
-			publicIPAddress = server.PublicIP.Address
-		}
-		serverImageID := ""
-		serverImageName := ""
-		if server.Image != nil {
-			serverImageID = server.Image.ID
-			serverImageName = server.Image.Name
-		}
-		humanServers = append(humanServers, &humanServerInList{
-			ID:                server.ID,
-			Name:              server.Name,
-			Type:              server.CommercialType,
-			State:             server.State,
-			Zone:              server.Zone,
-			PublicIP:          publicIPAddress,
-			PrivateIP:         server.PrivateIP,
-			Tags:              server.Tags,
-			ImageName:         serverImageName,
-			RoutedIPEnabled:   server.RoutedIPEnabled, //nolint: staticcheck // Field is deprecated but still supported
-			PlacementGroup:    server.PlacementGroup,
-			ModificationDate:  server.ModificationDate,
-			CreationDate:      server.CreationDate,
-			Volumes:           len(server.Volumes),
-			Protected:         server.Protected,
-			SecurityGroupName: server.SecurityGroup.Name,
-			SecurityGroupID:   server.SecurityGroup.ID,
-			StateDetail:       server.StateDetail,
-			Arch:              server.Arch,
-			ImageID:           serverImageID,
-			ProjectID:         server.Project,
-		})
-	}
-
-	return human.Marshal(humanServers, opt)
-}
 
 type customVolume struct {
 	ID               string     `json:"id"`
@@ -158,17 +58,6 @@ type ServerWithWarningsResponse struct {
 	*instance.Server
 	Warnings []string
 }
-
-// serversMarshalerFunc marshals a BootscriptID.
-func bootscriptMarshalerFunc(i any, _ *human.MarshalOpt) (string, error) {
-	bootscript := i.(instance.Bootscript)
-
-	return bootscript.Title, nil
-}
-
-//
-// Builders
-//
 
 func serverListBuilder(c *core.Command) *core.Command {
 	type customListServersRequest struct {
@@ -380,7 +269,6 @@ func serverUpdateBuilder(c *core.Command) *core.Command {
 		Sections: []*core.ViewSection{
 			{
 				FieldName:   "Warnings",
-				Title:       "Warnings",
 				HideIfEmpty: true,
 			},
 		},
@@ -600,11 +488,9 @@ func serverGetBuilder(c *core.Command) *core.Command {
 			},
 			{
 				FieldName: "AllowedActions",
-				Title:     "Allowed Actions",
 			},
 			{
 				FieldName: "Volumes",
-				Title:     "Volumes",
 			},
 			{
 				Title:     "Public IPs",
@@ -616,7 +502,6 @@ func serverGetBuilder(c *core.Command) *core.Command {
 			},
 			{
 				FieldName:   "Warnings",
-				Title:       "Warnings",
 				HideIfEmpty: true,
 			},
 			{
@@ -771,51 +656,6 @@ func serverDetachIPCommand() *core.Command {
 		Examples: []*core.Example{
 			{
 				Short:    "Detach IP from a given server",
-				ArgsJSON: `{"server_id": "11111111-1111-1111-1111-111111111111"}`,
-			},
-		},
-	}
-}
-
-type serverWaitRequest struct {
-	Zone     scw.Zone
-	ServerID string
-	Timeout  time.Duration
-}
-
-func serverWaitCommand() *core.Command {
-	return &core.Command{
-		Short:     `Wait for server to reach a stable state`,
-		Long:      `Wait for server to reach a stable state. This is similar to using --wait flag on other action commands, but without requiring a new action on the server.`,
-		Namespace: "instance",
-		Resource:  "server",
-		Verb:      "wait",
-		Groups:    []string{"workflow"},
-		ArgsType:  reflect.TypeFor[serverWaitRequest](),
-		Run: func(ctx context.Context, argsI any) (i any, err error) {
-			args := argsI.(*serverWaitRequest)
-
-			return instance.NewAPI(core.ExtractClient(ctx)).
-				WaitForServer(&instance.WaitForServerRequest{
-					Zone:          args.Zone,
-					ServerID:      args.ServerID,
-					Timeout:       new(args.Timeout),
-					RetryInterval: core.DefaultRetryInterval,
-				})
-		},
-		ArgSpecs: core.ArgSpecs{
-			core.WaitTimeoutArgSpec(serverActionTimeout),
-			{
-				Name:       "server-id",
-				Short:      `ID of the server affected by the action.`,
-				Required:   true,
-				Positional: true,
-			},
-			core.ZoneArgSpec((*instance.API)(nil).Zones()...),
-		},
-		Examples: []*core.Example{
-			{
-				Short:    "Wait for a server to reach a stable state",
 				ArgsJSON: `{"server_id": "11111111-1111-1111-1111-111111111111"}`,
 			},
 		},

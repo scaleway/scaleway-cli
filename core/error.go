@@ -1,11 +1,14 @@
 package core
 
 import (
-	"encoding/json"
-	"fmt"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"strings"
+	"unicode"
 
-	"github.com/scaleway/scaleway-cli/v2/core/human"
+	"github.com/fatih/color"
+	human "github.com/scaleway/scaleway-cli/v2/core/human"
+	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
 )
 
 // CliError is an all-in-one error structure that can be used in commands to return useful errors to the user.
@@ -34,25 +37,26 @@ func (s *CliError) Error() string {
 	return s.Err.Error()
 }
 
-func (s *CliError) MarshalHuman() (string, error) {
+func (s *CliError) Unwrap() error {
+	return s.Err
+}
+
+// FormatHuman lets human render a CliError as a leaf.
+func (s *CliError) FormatHuman() (string, error) {
 	if s.Empty {
 		return "", nil
 	}
 	sections := []string(nil)
 	if s.Err != nil {
-		humanError := s.Err
+		message := s.Err.Error()
 		if s.Message != "" {
-			humanError = fmt.Errorf("%s", s.Message)
+			message = s.Message
 		}
-		str, err := human.Marshal(humanError, nil)
-		if err != nil {
-			return "", err
-		}
-		sections = append(sections, str)
+		sections = append(sections, terminal.Style(capitalize(message), color.FgRed))
 	}
 
 	if s.Details != "" {
-		str, err := human.Marshal(human.Capitalize(s.Details), &human.MarshalOpt{Title: "Details"})
+		str, err := human.Render(capitalize(s.Details), human.Layout{Title: "Details"})
 		if err != nil {
 			return "", err
 		}
@@ -60,7 +64,7 @@ func (s *CliError) MarshalHuman() (string, error) {
 	}
 
 	if s.Hint != "" {
-		str, err := human.Marshal(human.Capitalize(s.Hint), &human.MarshalOpt{Title: "Hint"})
+		str, err := human.Render(capitalize(s.Hint), human.Layout{Title: "Hint"})
 		if err != nil {
 			return "", err
 		}
@@ -70,11 +74,28 @@ func (s *CliError) MarshalHuman() (string, error) {
 	return strings.Join(sections, "\n\n"), nil
 }
 
+// jsonError returns the JSON representation of e, reproducing the encoding/json v1
+// behavior: an error is marshaled through its exported fields or MarshalJSON, and an
+// error with no exported fields (e.g. errors.errorString) marshals to {}.
+func jsonError(e error) string {
+	b, err := json.Marshal(e, jsontext.EscapeForHTML(true))
+	if err != nil {
+		return "{}"
+	}
+
+	return string(b)
+}
+
+// jsonQuoted returns s as a JSON string literal.
+func jsonQuoted(s string) (string, error) {
+	b, err := json.Marshal(s, jsontext.EscapeForHTML(true))
+
+	return string(b), err
+}
+
 func (s *CliError) MarshalJSON() ([]byte, error) {
 	if s.Empty {
-		type emptyRes struct{}
-
-		return json.Marshal(&emptyRes{})
+		return []byte("{}"), nil
 	}
 
 	message := s.Message
@@ -82,17 +103,51 @@ func (s *CliError) MarshalJSON() ([]byte, error) {
 		message = s.Err.Error()
 	}
 
-	type tmpRes struct {
-		Message string `json:"message,omitempty"`
-		Error   error  `json:"error,omitempty"`
-		Details string `json:"details,omitempty"`
-		Hint    string `json:"hint,omitempty"`
+	// encoding/json v2 refuses to marshal errors with no exported fields and its
+	// omitempty drops them, so the fields are assembled by hand to keep the v1 wire format.
+	parts := make([]string, 0, 4)
+	if message != "" {
+		q, err := jsonQuoted(message)
+		if err != nil {
+			return nil, err
+		}
+
+		parts = append(parts, `"message":`+q)
+	}
+	if s.Err != nil {
+		parts = append(parts, `"error":`+jsonError(s.Err))
+	}
+	if s.Details != "" {
+		q, err := jsonQuoted(s.Details)
+		if err != nil {
+			return nil, err
+		}
+
+		parts = append(parts, `"details":`+q)
+	}
+	if s.Hint != "" {
+		q, err := jsonQuoted(s.Hint)
+		if err != nil {
+			return nil, err
+		}
+
+		parts = append(parts, `"hint":`+q)
 	}
 
-	return json.Marshal(&tmpRes{
-		Message: message,
-		Error:   s.Err,
-		Details: s.Details,
-		Hint:    s.Hint,
-	})
+	return []byte("{" + strings.Join(parts, ",") + "}"), nil
+}
+
+// capitalize returns the given string with a first character in uppercase.
+func capitalize(s string) string {
+	words := strings.Fields(s)
+	if len(words) > 0 && strings.Contains(words[0], "-") {
+		// First word is probably an id, don't capitalize
+		return s
+	}
+
+	for i, c := range s {
+		return string(unicode.ToUpper(c)) + s[i+1:]
+	}
+
+	return ""
 }
