@@ -60,6 +60,7 @@ func GetGeneratedCommands() *core.Commands {
 		instancePrivateNetworkInterfaceGet(),
 		instancePrivateNetworkInterfaceUpdate(),
 		instancePrivateNetworkInterfaceDelete(),
+		instancePrivateNetworkInterfaceDetachAndDelete(),
 		instancePlacementGroupList(),
 		instancePlacementGroupCreate(),
 		instancePlacementGroupGet(),
@@ -846,14 +847,14 @@ func instanceServerDelete() *core.Command {
 			},
 			{
 				Name:       "delete-all-volumes",
-				Short:      `Whether to delete all volumes attached to the server. Deletion of SBS volumes is not supported yet.`,
+				Short:      `Whether to delete all volumes attached to the server.`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
 			},
 			{
 				Name:       "delete-volume-ids.{index}",
-				Short:      `List of volume IDs to delete. Deletion of SBS volumes is not supported yet.`,
+				Short:      `List of volume IDs to delete.`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
@@ -2123,6 +2124,49 @@ func instancePrivateNetworkInterfaceDelete() *core.Command {
 				Resource: "private-network-interface",
 				Verb:     "delete",
 			}, nil
+		},
+	}
+}
+
+func instancePrivateNetworkInterfaceDetachAndDelete() *core.Command {
+	return &core.Command{
+		Short:      `Detach and delete a private network interface`,
+		Long:       `Detach a private network interface from a server and then delete it.`,
+		Namespace:  "instance",
+		Resource:   "private-network-interface",
+		Verb:       "detach-and-delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[instance.DetachAndDeletePrivateNetworkInterfaceRequest](),
+		ArgSpecs: core.ArgSpecs{
+			{
+				Name:       "private-network-interface-id",
+				Short:      `ID of the private network interface to detach and delete`,
+				Required:   true,
+				Deprecated: false,
+				Positional: true,
+			},
+			core.ZoneArgSpec(
+				scw.ZoneFrPar1,
+				scw.ZoneFrPar2,
+				scw.ZoneFrPar3,
+				scw.ZoneNlAms1,
+				scw.ZoneNlAms2,
+				scw.ZoneNlAms3,
+				scw.ZonePlWaw1,
+				scw.ZonePlWaw2,
+				scw.ZonePlWaw3,
+				scw.ZoneItMil1,
+				scw.ZoneItMil2,
+				scw.ZoneItMil3,
+			),
+		},
+		Run: func(ctx context.Context, args any) (i any, e error) {
+			request := args.(*instance.DetachAndDeletePrivateNetworkInterfaceRequest)
+
+			client := core.ExtractClient(ctx)
+			api := instance.NewAPI(client)
+
+			return api.DetachAndDeletePrivateNetworkInterface(request, scw.WithContext(ctx))
 		},
 	}
 }
