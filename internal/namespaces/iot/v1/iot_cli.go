@@ -102,13 +102,13 @@ func iotNetwork() *core.Command {
 
 func iotHubList() *core.Command {
 	return &core.Command{
-		Short:     `List hubs`,
-		Long:      `List all Hubs in the specified zone. By default, returned Hubs are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "iot",
-		Resource:  "hub",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.ListHubsRequest](),
+		Short:      `List hubs`,
+		Long:       `List all Hubs in the specified zone. By default, returned Hubs are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "iot",
+		Resource:   "hub",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.ListHubsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -224,13 +224,13 @@ func iotHubList() *core.Command {
 
 func iotHubCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a hub`,
-		Long:      `Create a new Hub in the targeted region, specifying its configuration including name and product plan.`,
-		Namespace: "iot",
-		Resource:  "hub",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.CreateHubRequest](),
+		Short:      `Create a hub`,
+		Long:       `Create a new Hub in the targeted region, specifying its configuration including name and product plan.`,
+		Namespace:  "iot",
+		Resource:   "hub",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.CreateHubRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -290,13 +290,13 @@ func iotHubCreate() *core.Command {
 
 func iotHubGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a hub`,
-		Long:      `Retrieve information about an existing IoT Hub, specified by its Hub ID. Its full details, including name, status and endpoint, are returned in the response object.`,
-		Namespace: "iot",
-		Resource:  "hub",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.GetHubRequest](),
+		Short:      `Get a hub`,
+		Long:       `Retrieve information about an existing IoT Hub, specified by its Hub ID. Its full details, including name, status and endpoint, are returned in the response object.`,
+		Namespace:  "iot",
+		Resource:   "hub",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.GetHubRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hub-id",
@@ -320,13 +320,13 @@ func iotHubGet() *core.Command {
 
 func iotHubUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a hub`,
-		Long:      `Update the parameters of an existing IoT Hub, specified by its Hub ID.`,
-		Namespace: "iot",
-		Resource:  "hub",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.UpdateHubRequest](),
+		Short:      `Update a hub`,
+		Long:       `Update the parameters of an existing IoT Hub, specified by its Hub ID.`,
+		Namespace:  "iot",
+		Resource:   "hub",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.UpdateHubRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hub-id",
@@ -397,13 +397,13 @@ func iotHubUpdate() *core.Command {
 
 func iotHubEnable() *core.Command {
 	return &core.Command{
-		Short:     `Enable a hub`,
-		Long:      `Enable an existing IoT Hub, specified by its Hub ID.`,
-		Namespace: "iot",
-		Resource:  "hub",
-		Verb:      "enable",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.EnableHubRequest](),
+		Short:      `Enable a hub`,
+		Long:       `Enable an existing IoT Hub, specified by its Hub ID.`,
+		Namespace:  "iot",
+		Resource:   "hub",
+		Verb:       "enable",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.EnableHubRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hub-id",
@@ -427,13 +427,13 @@ func iotHubEnable() *core.Command {
 
 func iotHubDisable() *core.Command {
 	return &core.Command{
-		Short:     `Disable a hub`,
-		Long:      `Disable an existing IoT Hub, specified by its Hub ID.`,
-		Namespace: "iot",
-		Resource:  "hub",
-		Verb:      "disable",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.DisableHubRequest](),
+		Short:      `Disable a hub`,
+		Long:       `Disable an existing IoT Hub, specified by its Hub ID.`,
+		Namespace:  "iot",
+		Resource:   "hub",
+		Verb:       "disable",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.DisableHubRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hub-id",
@@ -457,13 +457,13 @@ func iotHubDisable() *core.Command {
 
 func iotHubDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a hub`,
-		Long:      `Delete an existing IoT Hub, specified by its Hub ID. Deleting a Hub is permanent, and cannot be undone.`,
-		Namespace: "iot",
-		Resource:  "hub",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.DeleteHubRequest](),
+		Short:      `Delete a hub`,
+		Long:       `Delete an existing IoT Hub, specified by its Hub ID. Deleting a Hub is permanent, and cannot be undone.`,
+		Namespace:  "iot",
+		Resource:   "hub",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.DeleteHubRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hub-id",
@@ -501,13 +501,13 @@ func iotHubDelete() *core.Command {
 
 func iotHubSetCa() *core.Command {
 	return &core.Command{
-		Short:     `Set the certificate authority of a hub`,
-		Long:      `Set a particular PEM-encoded certificate, specified by the Hub ID.`,
-		Namespace: "iot",
-		Resource:  "hub",
-		Verb:      "set-ca",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.SetHubCARequest](),
+		Short:      `Set the certificate authority of a hub`,
+		Long:       `Set a particular PEM-encoded certificate, specified by the Hub ID.`,
+		Namespace:  "iot",
+		Resource:   "hub",
+		Verb:       "set-ca",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.SetHubCARequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hub-id",
@@ -545,13 +545,13 @@ func iotHubSetCa() *core.Command {
 
 func iotHubGetCa() *core.Command {
 	return &core.Command{
-		Short:     `Get the certificate authority of a hub`,
-		Long:      `Get information for a particular PEM-encoded certificate, specified by the Hub ID.`,
-		Namespace: "iot",
-		Resource:  "hub",
-		Verb:      "get-ca",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.GetHubCARequest](),
+		Short:      `Get the certificate authority of a hub`,
+		Long:       `Get information for a particular PEM-encoded certificate, specified by the Hub ID.`,
+		Namespace:  "iot",
+		Resource:   "hub",
+		Verb:       "get-ca",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.GetHubCARequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hub-id",
@@ -574,13 +574,13 @@ func iotHubGetCa() *core.Command {
 
 func iotDeviceList() *core.Command {
 	return &core.Command{
-		Short:     `List devices`,
-		Long:      `List all devices in the specified region. By default, returned devices are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "iot",
-		Resource:  "device",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.ListDevicesRequest](),
+		Short:      `List devices`,
+		Long:       `List all devices in the specified region. By default, returned devices are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "iot",
+		Resource:   "device",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.ListDevicesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -702,13 +702,13 @@ func iotDeviceList() *core.Command {
 
 func iotDeviceCreate() *core.Command {
 	return &core.Command{
-		Short:     `Add a device`,
-		Long:      `Attach a device to a given Hub.`,
-		Namespace: "iot",
-		Resource:  "device",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.CreateDeviceRequest](),
+		Short:      `Add a device`,
+		Long:       `Attach a device to a given Hub.`,
+		Namespace:  "iot",
+		Resource:   "device",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.CreateDeviceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -799,13 +799,13 @@ func iotDeviceCreate() *core.Command {
 
 func iotDeviceGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a device`,
-		Long:      `Retrieve information about an existing device, specified by its device ID. Its full details, including name, status and ID, are returned in the response object.`,
-		Namespace: "iot",
-		Resource:  "device",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.GetDeviceRequest](),
+		Short:      `Get a device`,
+		Long:       `Retrieve information about an existing device, specified by its device ID. Its full details, including name, status and ID, are returned in the response object.`,
+		Namespace:  "iot",
+		Resource:   "device",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.GetDeviceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "device-id",
@@ -829,13 +829,13 @@ func iotDeviceGet() *core.Command {
 
 func iotDeviceUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a device`,
-		Long:      `Update the parameters of an existing device, specified by its device ID.`,
-		Namespace: "iot",
-		Resource:  "device",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.UpdateDeviceRequest](),
+		Short:      `Update a device`,
+		Long:       `Update the parameters of an existing device, specified by its device ID.`,
+		Namespace:  "iot",
+		Resource:   "device",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.UpdateDeviceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "device-id",
@@ -925,13 +925,13 @@ func iotDeviceUpdate() *core.Command {
 
 func iotDeviceEnable() *core.Command {
 	return &core.Command{
-		Short:     `Enable a device`,
-		Long:      `Enable a specific device, specified by its device ID.`,
-		Namespace: "iot",
-		Resource:  "device",
-		Verb:      "enable",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.EnableDeviceRequest](),
+		Short:      `Enable a device`,
+		Long:       `Enable a specific device, specified by its device ID.`,
+		Namespace:  "iot",
+		Resource:   "device",
+		Verb:       "enable",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.EnableDeviceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "device-id",
@@ -955,13 +955,13 @@ func iotDeviceEnable() *core.Command {
 
 func iotDeviceDisable() *core.Command {
 	return &core.Command{
-		Short:     `Disable a device`,
-		Long:      `Disable an existing device, specified by its device ID.`,
-		Namespace: "iot",
-		Resource:  "device",
-		Verb:      "disable",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.DisableDeviceRequest](),
+		Short:      `Disable a device`,
+		Long:       `Disable an existing device, specified by its device ID.`,
+		Namespace:  "iot",
+		Resource:   "device",
+		Verb:       "disable",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.DisableDeviceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "device-id",
@@ -985,13 +985,13 @@ func iotDeviceDisable() *core.Command {
 
 func iotDeviceRenewCertificate() *core.Command {
 	return &core.Command{
-		Short:     `Renew a device certificate`,
-		Long:      `Renew the certificate of an existing device, specified by its device ID.`,
-		Namespace: "iot",
-		Resource:  "device",
-		Verb:      "renew-certificate",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.RenewDeviceCertificateRequest](),
+		Short:      `Renew a device certificate`,
+		Long:       `Renew the certificate of an existing device, specified by its device ID.`,
+		Namespace:  "iot",
+		Resource:   "device",
+		Verb:       "renew-certificate",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.RenewDeviceCertificateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "device-id",
@@ -1015,13 +1015,13 @@ func iotDeviceRenewCertificate() *core.Command {
 
 func iotDeviceSetCertificate() *core.Command {
 	return &core.Command{
-		Short:     `Set a custom certificate on a device`,
-		Long:      `Switch the existing certificate of a given device with an EM-encoded custom certificate.`,
-		Namespace: "iot",
-		Resource:  "device",
-		Verb:      "set-certificate",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.SetDeviceCertificateRequest](),
+		Short:      `Set a custom certificate on a device`,
+		Long:       `Switch the existing certificate of a given device with an EM-encoded custom certificate.`,
+		Namespace:  "iot",
+		Resource:   "device",
+		Verb:       "set-certificate",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.SetDeviceCertificateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "device-id",
@@ -1052,13 +1052,13 @@ func iotDeviceSetCertificate() *core.Command {
 
 func iotDeviceGetCertificate() *core.Command {
 	return &core.Command{
-		Short:     `Get a device's certificate`,
-		Long:      `Get information for a particular PEM-encoded certificate, specified by the device ID. The response returns full details of the device, including its type of certificate.`,
-		Namespace: "iot",
-		Resource:  "device",
-		Verb:      "get-certificate",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.GetDeviceCertificateRequest](),
+		Short:      `Get a device's certificate`,
+		Long:       `Get information for a particular PEM-encoded certificate, specified by the device ID. The response returns full details of the device, including its type of certificate.`,
+		Namespace:  "iot",
+		Resource:   "device",
+		Verb:       "get-certificate",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.GetDeviceCertificateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "device-id",
@@ -1082,13 +1082,13 @@ func iotDeviceGetCertificate() *core.Command {
 
 func iotDeviceDelete() *core.Command {
 	return &core.Command{
-		Short:     `Remove a device`,
-		Long:      `Remove a specific device from the specific Hub it is attached to.`,
-		Namespace: "iot",
-		Resource:  "device",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.DeleteDeviceRequest](),
+		Short:      `Remove a device`,
+		Long:       `Remove a specific device from the specific Hub it is attached to.`,
+		Namespace:  "iot",
+		Resource:   "device",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.DeleteDeviceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "device-id",
@@ -1119,13 +1119,13 @@ func iotDeviceDelete() *core.Command {
 
 func iotDeviceGetMetrics() *core.Command {
 	return &core.Command{
-		Short:     `Get a device's metrics`,
-		Long:      `Get the metrics of an existing device, specified by its device ID.`,
-		Namespace: "iot",
-		Resource:  "device",
-		Verb:      "get-metrics",
-		// Deprecated:    true,
-		ArgsType: reflect.TypeFor[iot.GetDeviceMetricsRequest](),
+		Short:      `Get a device's metrics`,
+		Long:       `Get the metrics of an existing device, specified by its device ID.`,
+		Namespace:  "iot",
+		Resource:   "device",
+		Verb:       "get-metrics",
+		Deprecated: true,
+		ArgsType:   reflect.TypeFor[iot.GetDeviceMetricsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "device-id",
@@ -1156,13 +1156,13 @@ func iotDeviceGetMetrics() *core.Command {
 
 func iotRouteList() *core.Command {
 	return &core.Command{
-		Short:     `List routes`,
-		Long:      `List all routes in the specified region. By default, returned routes are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "iot",
-		Resource:  "route",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.ListRoutesRequest](),
+		Short:      `List routes`,
+		Long:       `List all routes in the specified region. By default, returned routes are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "iot",
+		Resource:   "route",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.ListRoutesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1253,11 +1253,11 @@ func iotRouteCreate() *core.Command {
   Create a route that will put subscribed MQTT messages into an Object Storage bucket.
   You need to create the bucket yourself and grant write access.
   Granting can be done with s3cmd (` + "`" + `s3cmd setacl s3://<my-bucket> --acl-grant=write:555c69c3-87d0-4bf8-80f1-99a2f757d031:555c69c3-87d0-4bf8-80f1-99a2f757d031` + "`" + `).`,
-		Namespace: "iot",
-		Resource:  "route",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.CreateRouteRequest](),
+		Namespace:  "iot",
+		Resource:   "route",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.CreateRouteRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -1398,13 +1398,13 @@ func iotRouteCreate() *core.Command {
 
 func iotRouteUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a route`,
-		Long:      `Update the parameters of an existing route, specified by its route ID.`,
-		Namespace: "iot",
-		Resource:  "route",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.UpdateRouteRequest](),
+		Short:      `Update a route`,
+		Long:       `Update the parameters of an existing route, specified by its route ID.`,
+		Namespace:  "iot",
+		Resource:   "route",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.UpdateRouteRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "route-id",
@@ -1544,13 +1544,13 @@ func iotRouteUpdate() *core.Command {
 
 func iotRouteGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a route`,
-		Long:      `Get information for a particular route, specified by the route ID. The response returns full details of the route, including its type, the topic it subscribes to and its configuration.`,
-		Namespace: "iot",
-		Resource:  "route",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.GetRouteRequest](),
+		Short:      `Get a route`,
+		Long:       `Get information for a particular route, specified by the route ID. The response returns full details of the route, including its type, the topic it subscribes to and its configuration.`,
+		Namespace:  "iot",
+		Resource:   "route",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.GetRouteRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "route-id",
@@ -1574,13 +1574,13 @@ func iotRouteGet() *core.Command {
 
 func iotRouteDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a route`,
-		Long:      `Delete an existing route, specified by its route ID. Deleting a route is permanent, and cannot be undone.`,
-		Namespace: "iot",
-		Resource:  "route",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.DeleteRouteRequest](),
+		Short:      `Delete a route`,
+		Long:       `Delete an existing route, specified by its route ID. Deleting a route is permanent, and cannot be undone.`,
+		Namespace:  "iot",
+		Resource:   "route",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.DeleteRouteRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "route-id",
@@ -1611,13 +1611,13 @@ func iotRouteDelete() *core.Command {
 
 func iotNetworkList() *core.Command {
 	return &core.Command{
-		Short:     `List the networks`,
-		Long:      `List the networks.`,
-		Namespace: "iot",
-		Resource:  "network",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.ListNetworksRequest](),
+		Short:      `List the networks`,
+		Long:       `List the networks.`,
+		Namespace:  "iot",
+		Resource:   "network",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.ListNetworksRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1705,13 +1705,13 @@ func iotNetworkList() *core.Command {
 
 func iotNetworkCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new network`,
-		Long:      `Create a new network for an existing hub. Beside the default network, you can add networks for different data providers. Possible network types are Sigfox and REST.`,
-		Namespace: "iot",
-		Resource:  "network",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.CreateNetworkRequest](),
+		Short:      `Create a new network`,
+		Long:       `Create a new network for an existing hub. Beside the default network, you can add networks for different data providers. Possible network types are Sigfox and REST.`,
+		Namespace:  "iot",
+		Resource:   "network",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.CreateNetworkRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -1762,13 +1762,13 @@ func iotNetworkCreate() *core.Command {
 
 func iotNetworkGet() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve a specific network`,
-		Long:      `Retrieve an existing network, specified by its network ID. The response returns full details of the network, including its type, the topic prefix and its endpoint.`,
-		Namespace: "iot",
-		Resource:  "network",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.GetNetworkRequest](),
+		Short:      `Retrieve a specific network`,
+		Long:       `Retrieve an existing network, specified by its network ID. The response returns full details of the network, including its type, the topic prefix and its endpoint.`,
+		Namespace:  "iot",
+		Resource:   "network",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.GetNetworkRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "network-id",
@@ -1792,13 +1792,13 @@ func iotNetworkGet() *core.Command {
 
 func iotNetworkDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a Network`,
-		Long:      `Delete an existing network, specified by its network ID. Deleting a network is permanent, and cannot be undone.`,
-		Namespace: "iot",
-		Resource:  "network",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[iot.DeleteNetworkRequest](),
+		Short:      `Delete a Network`,
+		Long:       `Delete an existing network, specified by its network ID. Deleting a network is permanent, and cannot be undone.`,
+		Namespace:  "iot",
+		Resource:   "network",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[iot.DeleteNetworkRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "network-id",

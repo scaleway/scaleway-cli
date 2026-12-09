@@ -107,13 +107,13 @@ func vpcGwGatewayType() *core.Command {
 
 func vpcGwGatewayList() *core.Command {
 	return &core.Command{
-		Short:     `List Public Gateways`,
-		Long:      `List Public Gateways in a given Scaleway Organization or Project. By default, results are displayed in ascending order of creation date.`,
-		Namespace: "vpc-gw",
-		Resource:  "gateway",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.ListGatewaysRequest](),
+		Short:      `List Public Gateways`,
+		Long:       `List Public Gateways in a given Scaleway Organization or Project. By default, results are displayed in ascending order of creation date.`,
+		Namespace:  "vpc-gw",
+		Resource:   "gateway",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.ListGatewaysRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -234,13 +234,13 @@ func vpcGwGatewayList() *core.Command {
 
 func vpcGwGatewayGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a Public Gateway`,
-		Long:      `Get details of a Public Gateway, specified by its gateway ID. The response object contains full details of the gateway, including its **name**, **type**, **status** and more.`,
-		Namespace: "vpc-gw",
-		Resource:  "gateway",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.GetGatewayRequest](),
+		Short:      `Get a Public Gateway`,
+		Long:       `Get details of a Public Gateway, specified by its gateway ID. The response object contains full details of the gateway, including its **name**, **type**, **status** and more.`,
+		Namespace:  "vpc-gw",
+		Resource:   "gateway",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.GetGatewayRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "gateway-id",
@@ -274,13 +274,13 @@ func vpcGwGatewayGet() *core.Command {
 
 func vpcGwGatewayCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a Public Gateway`,
-		Long:      `Create a new Public Gateway in the specified Scaleway Project, defining its **name**, **type** and other configuration details such as whether to enable SSH bastion.`,
-		Namespace: "vpc-gw",
-		Resource:  "gateway",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.CreateGatewayRequest](),
+		Short:      `Create a Public Gateway`,
+		Long:       `Create a new Public Gateway in the specified Scaleway Project, defining its **name**, **type** and other configuration details such as whether to enable SSH bastion.`,
+		Namespace:  "vpc-gw",
+		Resource:   "gateway",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.CreateGatewayRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -334,6 +334,18 @@ func vpcGwGatewayCreate() *core.Command {
 				Deprecated: false,
 				Positional: false,
 			},
+			{
+				Name:       "routing-type",
+				Short:      `Routing method from resources in the VPC to the gateway`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+				EnumValues: []string{
+					"unknown_routing_type",
+					"local",
+					"vpc",
+				},
+			},
 			core.ZoneArgSpec(
 				scw.ZoneFrPar1,
 				scw.ZoneFrPar2,
@@ -359,13 +371,13 @@ func vpcGwGatewayCreate() *core.Command {
 
 func vpcGwGatewayUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a Public Gateway`,
-		Long:      `Update the parameters of an existing Public Gateway, for example, its **name**, **tags**, **SSH bastion configuration**, and **DNS servers**.`,
-		Namespace: "vpc-gw",
-		Resource:  "gateway",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.UpdateGatewayRequest](),
+		Short:      `Update a Public Gateway`,
+		Long:       `Update the parameters of an existing Public Gateway, for example, its **name**, **tags**, **SSH bastion configuration**, and **DNS servers**.`,
+		Namespace:  "vpc-gw",
+		Resource:   "gateway",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.UpdateGatewayRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "gateway-id",
@@ -434,13 +446,13 @@ func vpcGwGatewayUpdate() *core.Command {
 
 func vpcGwGatewayDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a Public Gateway`,
-		Long:      `Delete an existing Public Gateway, specified by its gateway ID. This action is irreversible.`,
-		Namespace: "vpc-gw",
-		Resource:  "gateway",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.DeleteGatewayRequest](),
+		Short:      `Delete a Public Gateway`,
+		Long:       `Delete an existing Public Gateway, specified by its gateway ID. This action is irreversible.`,
+		Namespace:  "vpc-gw",
+		Resource:   "gateway",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.DeleteGatewayRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "gateway-id",
@@ -481,13 +493,13 @@ func vpcGwGatewayDelete() *core.Command {
 
 func vpcGwGatewayUpgrade() *core.Command {
 	return &core.Command{
-		Short:     `Upgrade a Public Gateway to the latest version and/or to a different commercial offer type`,
-		Long:      `Upgrade a given Public Gateway to the newest software version or to a different commercial offer type. This applies the latest bugfixes and features to your Public Gateway. Note that gateway service will be interrupted during the update.`,
-		Namespace: "vpc-gw",
-		Resource:  "gateway",
-		Verb:      "upgrade",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.UpgradeGatewayRequest](),
+		Short:      `Upgrade a Public Gateway to the latest version and/or to a different commercial offer type`,
+		Long:       `Upgrade a given Public Gateway to the newest software version or to a different commercial offer type. This applies the latest bugfixes and features to your Public Gateway. Note that gateway service will be interrupted during the update.`,
+		Namespace:  "vpc-gw",
+		Resource:   "gateway",
+		Verb:       "upgrade",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.UpgradeGatewayRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "gateway-id",
@@ -528,13 +540,13 @@ func vpcGwGatewayUpgrade() *core.Command {
 
 func vpcGwGatewayNetworkList() *core.Command {
 	return &core.Command{
-		Short:     `List Public Gateway connections to Private Networks`,
-		Long:      `List the connections between Public Gateways and Private Networks (a connection = a GatewayNetwork). You can choose to filter by ` + "`" + `gateway-id` + "`" + ` to list all Private Networks attached to the specified Public Gateway, or by ` + "`" + `private_network_id` + "`" + ` to list all Public Gateways attached to the specified Private Network. Other query parameters are also available. The result is an array of GatewayNetwork objects, each giving details of the connection between a given Public Gateway and a given Private Network.`,
-		Namespace: "vpc-gw",
-		Resource:  "gateway-network",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.ListGatewayNetworksRequest](),
+		Short:      `List Public Gateway connections to Private Networks`,
+		Long:       `List the connections between Public Gateways and Private Networks (a connection = a GatewayNetwork). You can choose to filter by ` + "`" + `gateway-id` + "`" + ` to list all Private Networks attached to the specified Public Gateway, or by ` + "`" + `private_network_id` + "`" + ` to list all Public Gateways attached to the specified Private Network. Other query parameters are also available. The result is an array of GatewayNetwork objects, each giving details of the connection between a given Public Gateway and a given Private Network.`,
+		Namespace:  "vpc-gw",
+		Resource:   "gateway-network",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.ListGatewayNetworksRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -620,13 +632,13 @@ func vpcGwGatewayNetworkList() *core.Command {
 
 func vpcGwGatewayNetworkGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a Public Gateway connection to a Private Network`,
-		Long:      `Get details of a given connection between a Public Gateway and a Private Network (this connection = a GatewayNetwork), specified by its ` + "`" + `gateway_network_id` + "`" + `. The response object contains details of the connection including the IDs of the Public Gateway and Private Network, the dates the connection was created/updated and its configuration settings.`,
-		Namespace: "vpc-gw",
-		Resource:  "gateway-network",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.GetGatewayNetworkRequest](),
+		Short:      `Get a Public Gateway connection to a Private Network`,
+		Long:       `Get details of a given connection between a Public Gateway and a Private Network (this connection = a GatewayNetwork), specified by its ` + "`" + `gateway_network_id` + "`" + `. The response object contains details of the connection including the IDs of the Public Gateway and Private Network, the dates the connection was created/updated and its configuration settings.`,
+		Namespace:  "vpc-gw",
+		Resource:   "gateway-network",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.GetGatewayNetworkRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "gateway-network-id",
@@ -660,13 +672,13 @@ func vpcGwGatewayNetworkGet() *core.Command {
 
 func vpcGwGatewayNetworkCreate() *core.Command {
 	return &core.Command{
-		Short:     `Attach a Public Gateway to a Private Network`,
-		Long:      `Attach a specific Public Gateway to a specific Private Network (create a GatewayNetwork). You can configure parameters for the connection including whether to enable masquerade (dynamic NAT), and more.`,
-		Namespace: "vpc-gw",
-		Resource:  "gateway-network",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.CreateGatewayNetworkRequest](),
+		Short:      `Attach a Public Gateway to a Private Network`,
+		Long:       `Attach a specific Public Gateway to a specific Private Network (create a GatewayNetwork). You can configure parameters for the connection including whether to enable masquerade (dynamic NAT), and more.`,
+		Namespace:  "vpc-gw",
+		Resource:   "gateway-network",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.CreateGatewayNetworkRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "gateway-id",
@@ -728,13 +740,13 @@ func vpcGwGatewayNetworkCreate() *core.Command {
 
 func vpcGwGatewayNetworkUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a Public Gateway's connection to a Private Network`,
-		Long:      `Update the configuration parameters of a connection between a given Public Gateway and Private Network (the connection = a GatewayNetwork). Updatable parameters include whether to enable traffic masquerade (dynamic NAT).`,
-		Namespace: "vpc-gw",
-		Resource:  "gateway-network",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.UpdateGatewayNetworkRequest](),
+		Short:      `Update a Public Gateway's connection to a Private Network`,
+		Long:       `Update the configuration parameters of a connection between a given Public Gateway and Private Network (the connection = a GatewayNetwork). Updatable parameters include whether to enable traffic masquerade (dynamic NAT).`,
+		Namespace:  "vpc-gw",
+		Resource:   "gateway-network",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.UpdateGatewayNetworkRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "gateway-network-id",
@@ -789,13 +801,13 @@ func vpcGwGatewayNetworkUpdate() *core.Command {
 
 func vpcGwGatewayNetworkDelete() *core.Command {
 	return &core.Command{
-		Short:     `Detach a Public Gateway from a Private Network`,
-		Long:      `Detach a given Public Gateway from a given Private Network, i.e. delete a GatewayNetwork specified by a gateway_network_id.`,
-		Namespace: "vpc-gw",
-		Resource:  "gateway-network",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.DeleteGatewayNetworkRequest](),
+		Short:      `Detach a Public Gateway from a Private Network`,
+		Long:       `Detach a given Public Gateway from a given Private Network, i.e. delete a GatewayNetwork specified by a gateway_network_id.`,
+		Namespace:  "vpc-gw",
+		Resource:   "gateway-network",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.DeleteGatewayNetworkRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "gateway-network-id",
@@ -829,13 +841,13 @@ func vpcGwGatewayNetworkDelete() *core.Command {
 
 func vpcGwPatRuleList() *core.Command {
 	return &core.Command{
-		Short:     `List PAT rules`,
-		Long:      `List PAT rules. You can filter by gateway ID to list all PAT rules for a particular gateway, or filter for PAT rules targeting a specific IP address or using a specific protocol.`,
-		Namespace: "vpc-gw",
-		Resource:  "pat-rule",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.ListPatRulesRequest](),
+		Short:      `List PAT rules`,
+		Long:       `List PAT rules. You can filter by gateway ID to list all PAT rules for a particular gateway, or filter for PAT rules targeting a specific IP address or using a specific protocol.`,
+		Namespace:  "vpc-gw",
+		Resource:   "pat-rule",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.ListPatRulesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -912,13 +924,13 @@ func vpcGwPatRuleList() *core.Command {
 
 func vpcGwPatRuleGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a PAT rule`,
-		Long:      `Get a PAT rule, specified by its PAT rule ID. The response object gives full details of the PAT rule, including the Public Gateway it belongs to and the configuration settings in terms of public / private ports, private IP and protocol.`,
-		Namespace: "vpc-gw",
-		Resource:  "pat-rule",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.GetPatRuleRequest](),
+		Short:      `Get a PAT rule`,
+		Long:       `Get a PAT rule, specified by its PAT rule ID. The response object gives full details of the PAT rule, including the Public Gateway it belongs to and the configuration settings in terms of public / private ports, private IP and protocol.`,
+		Namespace:  "vpc-gw",
+		Resource:   "pat-rule",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.GetPatRuleRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "pat-rule-id",
@@ -952,13 +964,13 @@ func vpcGwPatRuleGet() *core.Command {
 
 func vpcGwPatRuleCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a PAT rule`,
-		Long:      `Create a new PAT rule on a specified Public Gateway, defining the protocol to use, public port to listen on, and private port / IP address to map to.`,
-		Namespace: "vpc-gw",
-		Resource:  "pat-rule",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.CreatePatRuleRequest](),
+		Short:      `Create a PAT rule`,
+		Long:       `Create a new PAT rule on a specified Public Gateway, defining the protocol to use, public port to listen on, and private port / IP address to map to.`,
+		Namespace:  "vpc-gw",
+		Resource:   "pat-rule",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.CreatePatRuleRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "gateway-id",
@@ -1026,13 +1038,13 @@ func vpcGwPatRuleCreate() *core.Command {
 
 func vpcGwPatRuleUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a PAT rule`,
-		Long:      `Update a PAT rule, specified by its PAT rule ID. Configuration settings including private/public port, private IP address and protocol can all be updated.`,
-		Namespace: "vpc-gw",
-		Resource:  "pat-rule",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.UpdatePatRuleRequest](),
+		Short:      `Update a PAT rule`,
+		Long:       `Update a PAT rule, specified by its PAT rule ID. Configuration settings including private/public port, private IP address and protocol can all be updated.`,
+		Namespace:  "vpc-gw",
+		Resource:   "pat-rule",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.UpdatePatRuleRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "pat-rule-id",
@@ -1100,13 +1112,13 @@ func vpcGwPatRuleUpdate() *core.Command {
 
 func vpcGwPatRuleSet() *core.Command {
 	return &core.Command{
-		Short:     `Set all PAT rules`,
-		Long:      `Set a definitive list of PAT rules attached to a Public Gateway. Each rule is identified by its public port and protocol. This will sync the current PAT rule list on the gateway with the new list, creating, updating or deleting PAT rules accordingly.`,
-		Namespace: "vpc-gw",
-		Resource:  "pat-rule",
-		Verb:      "set",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.SetPatRulesRequest](),
+		Short:      `Set all PAT rules`,
+		Long:       `Set a definitive list of PAT rules attached to a Public Gateway. Each rule is identified by its public port and protocol. This will sync the current PAT rule list on the gateway with the new list, creating, updating or deleting PAT rules accordingly.`,
+		Namespace:  "vpc-gw",
+		Resource:   "pat-rule",
+		Verb:       "set",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.SetPatRulesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "gateway-id",
@@ -1174,13 +1186,13 @@ func vpcGwPatRuleSet() *core.Command {
 
 func vpcGwPatRuleDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a PAT rule`,
-		Long:      `Delete a PAT rule, identified by its PAT rule ID. This action is irreversible.`,
-		Namespace: "vpc-gw",
-		Resource:  "pat-rule",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.DeletePatRuleRequest](),
+		Short:      `Delete a PAT rule`,
+		Long:       `Delete a PAT rule, identified by its PAT rule ID. This action is irreversible.`,
+		Namespace:  "vpc-gw",
+		Resource:   "pat-rule",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.DeletePatRuleRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "pat-rule-id",
@@ -1221,13 +1233,13 @@ func vpcGwPatRuleDelete() *core.Command {
 
 func vpcGwGatewayTypeList() *core.Command {
 	return &core.Command{
-		Short:     `List Public Gateway types`,
-		Long:      `List the different Public Gateway commercial offer types available at Scaleway. The response is an array of objects describing the name and technical details of each available gateway type.`,
-		Namespace: "vpc-gw",
-		Resource:  "gateway-type",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.ListGatewayTypesRequest](),
+		Short:      `List Public Gateway types`,
+		Long:       `List the different Public Gateway commercial offer types available at Scaleway. The response is an array of objects describing the name and technical details of each available gateway type.`,
+		Namespace:  "vpc-gw",
+		Resource:   "gateway-type",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.ListGatewayTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ZoneArgSpec(
 				scw.ZoneFrPar1,
@@ -1254,13 +1266,13 @@ func vpcGwGatewayTypeList() *core.Command {
 
 func vpcGwIPList() *core.Command {
 	return &core.Command{
-		Short:     `List IPs`,
-		Long:      `List Public Gateway flexible IP addresses. A number of filter options are available for limiting results in the response.`,
-		Namespace: "vpc-gw",
-		Resource:  "ip",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.ListIPsRequest](),
+		Short:      `List IPs`,
+		Long:       `List Public Gateway flexible IP addresses. A number of filter options are available for limiting results in the response.`,
+		Namespace:  "vpc-gw",
+		Resource:   "ip",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.ListIPsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1347,13 +1359,13 @@ func vpcGwIPList() *core.Command {
 
 func vpcGwIPGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an IP`,
-		Long:      `Get details of a Public Gateway flexible IP address, identified by its IP ID. The response object contains information including which (if any) Public Gateway using this IP address, the reverse and various other metadata.`,
-		Namespace: "vpc-gw",
-		Resource:  "ip",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.GetIPRequest](),
+		Short:      `Get an IP`,
+		Long:       `Get details of a Public Gateway flexible IP address, identified by its IP ID. The response object contains information including which (if any) Public Gateway using this IP address, the reverse and various other metadata.`,
+		Namespace:  "vpc-gw",
+		Resource:   "ip",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.GetIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-id",
@@ -1387,13 +1399,13 @@ func vpcGwIPGet() *core.Command {
 
 func vpcGwIPCreate() *core.Command {
 	return &core.Command{
-		Short:     `Reserve an IP`,
-		Long:      `Create (reserve) a new flexible IP address that can be used for a Public Gateway in a specified Scaleway Project.`,
-		Namespace: "vpc-gw",
-		Resource:  "ip",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.CreateIPRequest](),
+		Short:      `Reserve an IP`,
+		Long:       `Create (reserve) a new flexible IP address that can be used for a Public Gateway in a specified Scaleway Project.`,
+		Namespace:  "vpc-gw",
+		Resource:   "ip",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.CreateIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -1428,13 +1440,13 @@ func vpcGwIPCreate() *core.Command {
 
 func vpcGwIPUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an IP`,
-		Long:      `Update details of an existing flexible IP address, including its tags, reverse and the Public Gateway it is assigned to.`,
-		Namespace: "vpc-gw",
-		Resource:  "ip",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.UpdateIPRequest](),
+		Short:      `Update an IP`,
+		Long:       `Update details of an existing flexible IP address, including its tags, reverse and the Public Gateway it is assigned to.`,
+		Namespace:  "vpc-gw",
+		Resource:   "ip",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.UpdateIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-id",
@@ -1489,13 +1501,13 @@ func vpcGwIPUpdate() *core.Command {
 
 func vpcGwIPDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an IP`,
-		Long:      `Delete a flexible IP address from your account. This action is irreversible.`,
-		Namespace: "vpc-gw",
-		Resource:  "ip",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.DeleteIPRequest](),
+		Short:      `Delete an IP`,
+		Long:       `Delete a flexible IP address from your account. This action is irreversible.`,
+		Namespace:  "vpc-gw",
+		Resource:   "ip",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.DeleteIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-id",
@@ -1536,13 +1548,13 @@ func vpcGwIPDelete() *core.Command {
 
 func vpcGwGatewayRefreshSSHKeys() *core.Command {
 	return &core.Command{
-		Short:     `Refresh a Public Gateway's SSH keys`,
-		Long:      `Refresh the SSH keys of a given Public Gateway, specified by its gateway ID. This adds any new SSH keys in the gateway's Scaleway Project to the gateway itself.`,
-		Namespace: "vpc-gw",
-		Resource:  "gateway",
-		Verb:      "refresh-ssh-keys",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpcgw.RefreshSSHKeysRequest](),
+		Short:      `Refresh a Public Gateway's SSH keys`,
+		Long:       `Refresh the SSH keys of a given Public Gateway, specified by its gateway ID. This adds any new SSH keys in the gateway's Scaleway Project to the gateway itself.`,
+		Namespace:  "vpc-gw",
+		Resource:   "gateway",
+		Verb:       "refresh-ssh-keys",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpcgw.RefreshSSHKeysRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "gateway-id",

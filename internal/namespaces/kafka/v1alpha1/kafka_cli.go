@@ -99,13 +99,13 @@ func kafkaUsers() *core.Command {
 
 func kafkaNodeTypeList() *core.Command {
 	return &core.Command{
-		Short:     `List available node types`,
-		Long:      `List available node types.`,
-		Namespace: "kafka",
-		Resource:  "node-type",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[kafka.ListNodeTypesRequest](),
+		Short:      `List available node types`,
+		Long:       `List available node types.`,
+		Namespace:  "kafka",
+		Resource:   "node-type",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[kafka.ListNodeTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "include-disabled-types",
@@ -141,13 +141,13 @@ func kafkaNodeTypeList() *core.Command {
 
 func kafkaVersionList() *core.Command {
 	return &core.Command{
-		Short:     `List Kafka versions`,
-		Long:      `List all available versions of Kafka at the current time.`,
-		Namespace: "kafka",
-		Resource:  "version",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[kafka.ListVersionsRequest](),
+		Short:      `List Kafka versions`,
+		Long:       `List all available versions of Kafka at the current time.`,
+		Namespace:  "kafka",
+		Resource:   "version",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[kafka.ListVersionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "version",
@@ -183,13 +183,13 @@ func kafkaVersionList() *core.Command {
 
 func kafkaClusterList() *core.Command {
 	return &core.Command{
-		Short:     `List Kafka clusters`,
-		Long:      `List all Kafka clusters in the specified region. By default, the clusters returned in the list are ordered by creation date in ascending order, though this can be modified via the order_by field. You can define additional parameters for your query, such as ` + "`" + `tags` + "`" + ` and ` + "`" + `name` + "`" + `. For the ` + "`" + `name` + "`" + ` parameter, the value you include will be checked against the whole name string to see if it includes the string you put in the parameter.`,
-		Namespace: "kafka",
-		Resource:  "cluster",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[kafka.ListClustersRequest](),
+		Short:      `List Kafka clusters`,
+		Long:       `List all Kafka clusters in the specified region. By default, the clusters returned in the list are ordered by creation date in ascending order, though this can be modified via the order_by field. You can define additional parameters for your query, such as ` + "`" + `tags` + "`" + ` and ` + "`" + `name` + "`" + `. For the ` + "`" + `name` + "`" + ` parameter, the value you include will be checked against the whole name string to see if it includes the string you put in the parameter.`,
+		Namespace:  "kafka",
+		Resource:   "cluster",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[kafka.ListClustersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "tags.{index}",
@@ -261,13 +261,13 @@ func kafkaClusterList() *core.Command {
 
 func kafkaClusterGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a Kafka cluster`,
-		Long:      `Retrieve information about a given Kafka cluster, specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `cluster_id` + "`" + ` parameters. Its full details, including name, status, IP address and port, are returned in the response object.`,
-		Namespace: "kafka",
-		Resource:  "cluster",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[kafka.GetClusterRequest](),
+		Short:      `Get a Kafka cluster`,
+		Long:       `Retrieve information about a given Kafka cluster, specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `cluster_id` + "`" + ` parameters. Its full details, including name, status, IP address and port, are returned in the response object.`,
+		Namespace:  "kafka",
+		Resource:   "cluster",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[kafka.GetClusterRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -291,13 +291,13 @@ func kafkaClusterGet() *core.Command {
 
 func kafkaClusterCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a Kafka cluster`,
-		Long:      `Create a new Kafka cluster.`,
-		Namespace: "kafka",
-		Resource:  "cluster",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[kafka.CreateClusterRequest](),
+		Short:      `Create a Kafka cluster`,
+		Long:       `Create a new Kafka cluster.`,
+		Namespace:  "kafka",
+		Resource:   "cluster",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[kafka.CreateClusterRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -411,13 +411,13 @@ func kafkaClusterCreate() *core.Command {
 
 func kafkaClusterUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a Kafka cluster`,
-		Long:      `Update the parameters of a Kafka cluster.`,
-		Namespace: "kafka",
-		Resource:  "cluster",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[kafka.UpdateClusterRequest](),
+		Short:      `Update a Kafka cluster`,
+		Long:       `Update the parameters of a Kafka cluster.`,
+		Namespace:  "kafka",
+		Resource:   "cluster",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[kafka.UpdateClusterRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -469,13 +469,13 @@ func kafkaClusterUpdate() *core.Command {
 
 func kafkaClusterDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a Kafka cluster`,
-		Long:      `Delete a given Kafka cluster, specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `cluster_id` + "`" + ` parameters. Deleting a Kafka cluster is permanent, and cannot be undone. Note that upon deletion all your data will be lost.`,
-		Namespace: "kafka",
-		Resource:  "cluster",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[kafka.DeleteClusterRequest](),
+		Short:      `Delete a Kafka cluster`,
+		Long:       `Delete a given Kafka cluster, specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `cluster_id` + "`" + ` parameters. Deleting a Kafka cluster is permanent, and cannot be undone. Note that upon deletion all your data will be lost.`,
+		Namespace:  "kafka",
+		Resource:   "cluster",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[kafka.DeleteClusterRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -499,13 +499,13 @@ func kafkaClusterDelete() *core.Command {
 
 func kafkaClusterGetCa() *core.Command {
 	return &core.Command{
-		Short:     `Get a Kafka cluster's certificate authority`,
-		Long:      `Retrieve certificate authority for a given Kafka cluster, specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `cluster_id` + "`" + ` parameters. The response object contains the certificate in PEM format. The certificate is required to validate the sever from the client side during TLS connection.`,
-		Namespace: "kafka",
-		Resource:  "cluster",
-		Verb:      "get-ca",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[kafka.GetClusterCertificateAuthorityRequest](),
+		Short:      `Get a Kafka cluster's certificate authority`,
+		Long:       `Retrieve certificate authority for a given Kafka cluster, specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `cluster_id` + "`" + ` parameters. The response object contains the certificate in PEM format. The certificate is required to validate the sever from the client side during TLS connection.`,
+		Namespace:  "kafka",
+		Resource:   "cluster",
+		Verb:       "get-ca",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[kafka.GetClusterCertificateAuthorityRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -529,13 +529,13 @@ func kafkaClusterGetCa() *core.Command {
 
 func kafkaClusterRenewCa() *core.Command {
 	return &core.Command{
-		Short:     `Renew the Kafka cluster's certificate authority`,
-		Long:      `Request to renew the certificate authority for a given Kafka cluster, specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `cluster_id` + "`" + ` parameters. The certificate authority will be renewed within a few minutes.`,
-		Namespace: "kafka",
-		Resource:  "cluster",
-		Verb:      "renew-ca",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[kafka.RenewClusterCertificateAuthorityRequest](),
+		Short:      `Renew the Kafka cluster's certificate authority`,
+		Long:       `Request to renew the certificate authority for a given Kafka cluster, specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `cluster_id` + "`" + ` parameters. The certificate authority will be renewed within a few minutes.`,
+		Namespace:  "kafka",
+		Resource:   "cluster",
+		Verb:       "renew-ca",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[kafka.RenewClusterCertificateAuthorityRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -566,13 +566,13 @@ func kafkaClusterRenewCa() *core.Command {
 
 func kafkaEndpointDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a Kafka cluster endpoint`,
-		Long:      `Delete the endpoint of a Kafka cluster. You must specify the ` + "`" + `endpoint_id` + "`" + ` parameter of the endpoint you want to delete. Note that you might need to update any environment configurations that point to the deleted endpoint.`,
-		Namespace: "kafka",
-		Resource:  "endpoint",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[kafka.DeleteEndpointRequest](),
+		Short:      `Delete a Kafka cluster endpoint`,
+		Long:       `Delete the endpoint of a Kafka cluster. You must specify the ` + "`" + `endpoint_id` + "`" + ` parameter of the endpoint you want to delete. Note that you might need to update any environment configurations that point to the deleted endpoint.`,
+		Namespace:  "kafka",
+		Resource:   "endpoint",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[kafka.DeleteEndpointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "endpoint-id",
@@ -603,13 +603,13 @@ func kafkaEndpointDelete() *core.Command {
 
 func kafkaEndpointCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new Kafka cluster endpoint`,
-		Long:      `Create a new endpoint for a Kafka cluster. You can add ` + "`" + `public_network` + "`" + ` or ` + "`" + `private_network` + "`" + ` specifications to the body of the request. Note that currently only ` + "`" + `private_network` + "`" + ` is supported.`,
-		Namespace: "kafka",
-		Resource:  "endpoint",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[kafka.CreateEndpointRequest](),
+		Short:      `Create a new Kafka cluster endpoint`,
+		Long:       `Create a new endpoint for a Kafka cluster. You can add ` + "`" + `public_network` + "`" + ` or ` + "`" + `private_network` + "`" + ` specifications to the body of the request. Note that currently only ` + "`" + `private_network` + "`" + ` is supported.`,
+		Namespace:  "kafka",
+		Resource:   "endpoint",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[kafka.CreateEndpointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -646,13 +646,13 @@ func kafkaEndpointCreate() *core.Command {
 
 func kafkaUsersList() *core.Command {
 	return &core.Command{
-		Short:     `List kafka resources`,
-		Long:      `List kafka resources.`,
-		Namespace: "kafka",
-		Resource:  "users",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[kafka.ListUsersRequest](),
+		Short:      `List kafka resources`,
+		Long:       `List kafka resources.`,
+		Namespace:  "kafka",
+		Resource:   "users",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[kafka.ListUsersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -703,13 +703,13 @@ func kafkaUsersList() *core.Command {
 
 func kafkaUsersUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update kafka resources`,
-		Long:      `Update kafka resources.`,
-		Namespace: "kafka",
-		Resource:  "users",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[kafka.UpdateUserRequest](),
+		Short:      `Update kafka resources`,
+		Long:       `Update kafka resources.`,
+		Namespace:  "kafka",
+		Resource:   "users",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[kafka.UpdateUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",

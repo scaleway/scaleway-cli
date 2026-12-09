@@ -70,13 +70,13 @@ func secretVersion() *core.Command {
 
 func secretSecretCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a secret`,
-		Long:      `Create a secret in a given region specified by the ` + "`" + `region` + "`" + ` parameter.`,
-		Namespace: "secret",
-		Resource:  "secret",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[secret.CreateSecretRequest](),
+		Short:      `Create a secret`,
+		Long:       `Create a secret in a given region specified by the ` + "`" + `region` + "`" + ` parameter.`,
+		Namespace:  "secret",
+		Resource:   "secret",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[secret.CreateSecretRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -189,13 +189,13 @@ func secretSecretCreate() *core.Command {
 
 func secretSecretGet() *core.Command {
 	return &core.Command{
-		Short:     `Get metadata using the secret's ID`,
-		Long:      `Retrieve the metadata of a secret specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `secret_id` + "`" + ` parameters.`,
-		Namespace: "secret",
-		Resource:  "secret",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[secret.GetSecretRequest](),
+		Short:      `Get metadata using the secret's ID`,
+		Long:       `Retrieve the metadata of a secret specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `secret_id` + "`" + ` parameters.`,
+		Namespace:  "secret",
+		Resource:   "secret",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[secret.GetSecretRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secret-id",
@@ -223,13 +223,13 @@ func secretSecretGet() *core.Command {
 
 func secretSecretUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update metadata of a secret`,
-		Long:      `Edit a secret's metadata such as name, tag(s), description and ephemeral policy. The secret to update is specified by the ` + "`" + `secret_id` + "`" + ` and ` + "`" + `region` + "`" + ` parameters.`,
-		Namespace: "secret",
-		Resource:  "secret",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[secret.UpdateSecretRequest](),
+		Short:      `Update metadata of a secret`,
+		Long:       `Edit a secret's metadata such as name, tag(s), description and ephemeral policy. The secret to update is specified by the ` + "`" + `secret_id` + "`" + ` and ` + "`" + `region` + "`" + ` parameters.`,
+		Namespace:  "secret",
+		Resource:   "secret",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[secret.UpdateSecretRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secret-id",
@@ -311,13 +311,13 @@ func secretSecretUpdate() *core.Command {
 
 func secretSecretDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a secret`,
-		Long:      `Delete a given secret specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `secret_id` + "`" + ` parameters.`,
-		Namespace: "secret",
-		Resource:  "secret",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[secret.DeleteSecretRequest](),
+		Short:      `Delete a secret`,
+		Long:       `Delete a given secret specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `secret_id` + "`" + ` parameters.`,
+		Namespace:  "secret",
+		Resource:   "secret",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[secret.DeleteSecretRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secret-id",
@@ -363,11 +363,11 @@ func secretSecretList() *core.Command {
 If the user has permissions for all current and future projects: Either organization_id or project_id is required.
 If the user has permissions for all current projects or only specific projects: The ` + "`" + `project_id` + "`" + ` is required.
 The ` + "`" + `region` + "`" + ` parameter in path is needed in both case.`,
-		Namespace: "secret",
-		Resource:  "secret",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[secret.ListSecretsRequest](),
+		Namespace:  "secret",
+		Resource:   "secret",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[secret.ListSecretsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -477,13 +477,13 @@ The ` + "`" + `region` + "`" + ` parameter in path is needed in both case.`,
 
 func secretSecretProtect() *core.Command {
 	return &core.Command{
-		Short:     `Enable secret protection`,
-		Long:      `Enable secret protection for a given secret specified by the ` + "`" + `secret_id` + "`" + ` parameter. Enabling secret protection means that your secret can be read and modified, but it cannot be deleted.`,
-		Namespace: "secret",
-		Resource:  "secret",
-		Verb:      "protect",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[secret.ProtectSecretRequest](),
+		Short:      `Enable secret protection`,
+		Long:       `Enable secret protection for a given secret specified by the ` + "`" + `secret_id` + "`" + ` parameter. Enabling secret protection means that your secret can be read and modified, but it cannot be deleted.`,
+		Namespace:  "secret",
+		Resource:   "secret",
+		Verb:       "protect",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[secret.ProtectSecretRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secret-id",
@@ -517,13 +517,13 @@ func secretSecretProtect() *core.Command {
 
 func secretSecretUnprotect() *core.Command {
 	return &core.Command{
-		Short:     `Disable secret protection`,
-		Long:      `Disable secret protection for a given secret specified by the ` + "`" + `secret_id` + "`" + ` parameter. Disabling secret protection means that your secret can be read, modified and deleted.`,
-		Namespace: "secret",
-		Resource:  "secret",
-		Verb:      "unprotect",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[secret.UnprotectSecretRequest](),
+		Short:      `Disable secret protection`,
+		Long:       `Disable secret protection for a given secret specified by the ` + "`" + `secret_id` + "`" + ` parameter. Disabling secret protection means that your secret can be read, modified and deleted.`,
+		Namespace:  "secret",
+		Resource:   "secret",
+		Verb:       "unprotect",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[secret.UnprotectSecretRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secret-id",
@@ -557,13 +557,13 @@ func secretSecretUnprotect() *core.Command {
 
 func secretSecretAddOwner() *core.Command {
 	return &core.Command{
-		Short:     `Allow a product to use the secret`,
-		Long:      `Allow a product to use the secret.`,
-		Namespace: "secret",
-		Resource:  "secret",
-		Verb:      "add-owner",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[secret.AddSecretOwnerRequest](),
+		Short:      `Allow a product to use the secret`,
+		Long:       `Allow a product to use the secret.`,
+		Namespace:  "secret",
+		Resource:   "secret",
+		Verb:       "add-owner",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[secret.AddSecretOwnerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secret-id",
@@ -610,13 +610,13 @@ func secretSecretAddOwner() *core.Command {
 
 func secretVersionCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a version`,
-		Long:      `Create a version of a given secret specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `secret_id` + "`" + ` parameters.`,
-		Namespace: "secret",
-		Resource:  "version",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[secret.CreateSecretVersionRequest](),
+		Short:      `Create a version`,
+		Long:       `Create a version of a given secret specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `secret_id` + "`" + ` parameters.`,
+		Namespace:  "secret",
+		Resource:   "version",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[secret.CreateSecretVersionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secret-id",
@@ -672,13 +672,13 @@ func secretVersionCreate() *core.Command {
 
 func secretVersionGet() *core.Command {
 	return &core.Command{
-		Short:     `Get metadata of a secret's version using the secret's ID`,
-		Long:      `Retrieve the metadata of a secret's given version specified by the ` + "`" + `region` + "`" + `, ` + "`" + `secret_id` + "`" + ` and ` + "`" + `revision` + "`" + ` parameters.`,
-		Namespace: "secret",
-		Resource:  "version",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[secret.GetSecretVersionRequest](),
+		Short:      `Get metadata of a secret's version using the secret's ID`,
+		Long:       `Retrieve the metadata of a secret's given version specified by the ` + "`" + `region` + "`" + `, ` + "`" + `secret_id` + "`" + ` and ` + "`" + `revision` + "`" + ` parameters.`,
+		Namespace:  "secret",
+		Resource:   "version",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[secret.GetSecretVersionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secret-id",
@@ -713,13 +713,13 @@ func secretVersionGet() *core.Command {
 
 func secretVersionUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update metadata of a version`,
-		Long:      `Edit the metadata of a secret's given version, specified by the ` + "`" + `region` + "`" + `, ` + "`" + `secret_id` + "`" + ` and ` + "`" + `revision` + "`" + ` parameters.`,
-		Namespace: "secret",
-		Resource:  "version",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[secret.UpdateSecretVersionRequest](),
+		Short:      `Update metadata of a version`,
+		Long:       `Edit the metadata of a secret's given version, specified by the ` + "`" + `region` + "`" + `, ` + "`" + `secret_id` + "`" + ` and ` + "`" + `revision` + "`" + ` parameters.`,
+		Namespace:  "secret",
+		Resource:   "version",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[secret.UpdateSecretVersionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secret-id",
@@ -787,13 +787,13 @@ func secretVersionUpdate() *core.Command {
 
 func secretVersionDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a version`,
-		Long:      `Delete a secret's version and the sensitive data contained in it. Deleting a version is permanent and cannot be undone.`,
-		Namespace: "secret",
-		Resource:  "version",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[secret.DeleteSecretVersionRequest](),
+		Short:      `Delete a version`,
+		Long:       `Delete a secret's version and the sensitive data contained in it. Deleting a version is permanent and cannot be undone.`,
+		Namespace:  "secret",
+		Resource:   "version",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[secret.DeleteSecretVersionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secret-id",
@@ -841,13 +841,13 @@ func secretVersionDelete() *core.Command {
 
 func secretVersionList() *core.Command {
 	return &core.Command{
-		Short:     `List versions of a secret using the secret's ID`,
-		Long:      `Retrieve the list of a given secret's versions specified by the ` + "`" + `secret_id` + "`" + ` and ` + "`" + `region` + "`" + ` parameters.`,
-		Namespace: "secret",
-		Resource:  "version",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[secret.ListSecretVersionsRequest](),
+		Short:      `List versions of a secret using the secret's ID`,
+		Long:       `Retrieve the list of a given secret's versions specified by the ` + "`" + `secret_id` + "`" + ` and ` + "`" + `region` + "`" + ` parameters.`,
+		Namespace:  "secret",
+		Resource:   "version",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[secret.ListSecretVersionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secret-id",
@@ -899,13 +899,13 @@ func secretVersionList() *core.Command {
 
 func secretVersionAccess() *core.Command {
 	return &core.Command{
-		Short:     `Access a secret's version using the secret's ID`,
-		Long:      `Access sensitive data in a secret's version specified by the ` + "`" + `region` + "`" + `, ` + "`" + `secret_id` + "`" + ` and ` + "`" + `revision` + "`" + ` parameters.`,
-		Namespace: "secret",
-		Resource:  "version",
-		Verb:      "access",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[secret.AccessSecretVersionRequest](),
+		Short:      `Access a secret's version using the secret's ID`,
+		Long:       `Access sensitive data in a secret's version specified by the ` + "`" + `region` + "`" + `, ` + "`" + `secret_id` + "`" + ` and ` + "`" + `revision` + "`" + ` parameters.`,
+		Namespace:  "secret",
+		Resource:   "version",
+		Verb:       "access",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[secret.AccessSecretVersionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secret-id",
@@ -940,13 +940,13 @@ func secretVersionAccess() *core.Command {
 
 func secretVersionAccessByPath() *core.Command {
 	return &core.Command{
-		Short:     `Access a secret's version using the secret's name and path`,
-		Long:      `Access sensitive data in a secret's version specified by the ` + "`" + `region` + "`" + `, ` + "`" + `secret_name` + "`" + `, ` + "`" + `secret_path` + "`" + ` and ` + "`" + `revision` + "`" + ` parameters.`,
-		Namespace: "secret",
-		Resource:  "version",
-		Verb:      "access-by-path",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[secret.AccessSecretVersionByPathRequest](),
+		Short:      `Access a secret's version using the secret's name and path`,
+		Long:       `Access sensitive data in a secret's version specified by the ` + "`" + `region` + "`" + `, ` + "`" + `secret_name` + "`" + `, ` + "`" + `secret_path` + "`" + ` and ` + "`" + `revision` + "`" + ` parameters.`,
+		Namespace:  "secret",
+		Resource:   "version",
+		Verb:       "access-by-path",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[secret.AccessSecretVersionByPathRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secret-path",
@@ -989,13 +989,13 @@ func secretVersionAccessByPath() *core.Command {
 
 func secretVersionEnable() *core.Command {
 	return &core.Command{
-		Short:     `Enable a version`,
-		Long:      `Make a specific version accessible. You must specify the ` + "`" + `region` + "`" + `, ` + "`" + `secret_id` + "`" + ` and ` + "`" + `revision` + "`" + ` parameters.`,
-		Namespace: "secret",
-		Resource:  "version",
-		Verb:      "enable",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[secret.EnableSecretVersionRequest](),
+		Short:      `Enable a version`,
+		Long:       `Make a specific version accessible. You must specify the ` + "`" + `region` + "`" + `, ` + "`" + `secret_id` + "`" + ` and ` + "`" + `revision` + "`" + ` parameters.`,
+		Namespace:  "secret",
+		Resource:   "version",
+		Verb:       "enable",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[secret.EnableSecretVersionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secret-id",
@@ -1030,13 +1030,13 @@ func secretVersionEnable() *core.Command {
 
 func secretVersionDisable() *core.Command {
 	return &core.Command{
-		Short:     `Disable a version`,
-		Long:      `Make a specific version inaccessible. You must specify the ` + "`" + `region` + "`" + `, ` + "`" + `secret_id` + "`" + ` and ` + "`" + `revision` + "`" + ` parameters.`,
-		Namespace: "secret",
-		Resource:  "version",
-		Verb:      "disable",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[secret.DisableSecretVersionRequest](),
+		Short:      `Disable a version`,
+		Long:       `Make a specific version inaccessible. You must specify the ` + "`" + `region` + "`" + `, ` + "`" + `secret_id` + "`" + ` and ` + "`" + `revision` + "`" + ` parameters.`,
+		Namespace:  "secret",
+		Resource:   "version",
+		Verb:       "disable",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[secret.DisableSecretVersionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secret-id",

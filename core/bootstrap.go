@@ -53,10 +53,7 @@ type BootstrapConfig struct {
 	// This is useful for tests as it allows overriding env without relying on global state.
 	OverrideEnv map[string]string
 
-	// OverrideExec allow to override exec.Cmd.Run method. In order for this to work
-	// your code must call le core.ExecCmd function to execute a given command.
-	// If this function is not defined the exec.Cmd.Run function will be called directly.
-	// This function is intended to be use for tests purposes.
+	// OverrideExec replaces subprocess execution through connect.ExecCmd in tests.
 	OverrideExec OverrideExecFunc
 
 	// Optional we use it if defined
@@ -315,7 +312,7 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 	}
 
 	if meta.command != nil {
-		printErr := printer.Print(meta.result, meta.command.getHumanMarshalerOpt())
+		printErr := printer.Print(meta.result, meta.command.getHumanLayout())
 		if printErr != nil {
 			_, _ = fmt.Fprintln(config.Stderr, printErr)
 		}

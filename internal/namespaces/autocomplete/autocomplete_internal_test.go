@@ -1,7 +1,6 @@
 package autocomplete
 
 import (
-	"context"
 	"strings"
 	"testing"
 
@@ -13,7 +12,7 @@ func TestDefaultBasename(t *testing.T) {
 	run := func(binaryName string, expected string) func(*testing.T) {
 		return func(t *testing.T) {
 			t.Helper()
-			ctx := core.InjectMeta(context.Background(), &core.Meta{BinaryName: binaryName})
+			ctx := core.InjectMeta(t.Context(), &core.Meta{BinaryName: binaryName})
 			assert.Equal(t, expected, defaultBasename(ctx))
 		}
 	}
@@ -25,7 +24,7 @@ func TestDefaultBasename(t *testing.T) {
 }
 
 func TestZshScriptRegistersBasename(t *testing.T) {
-	script := TrimText(autocompleteScripts(context.Background(), "scw")["zsh"].CompleteFunc)
+	script := TrimText(autocompleteScripts(t.Context(), "scw")["zsh"].CompleteFunc)
 
 	// compinit only registers an autoloaded _scw file when the first line is a #compdef tag.
 	assert.True(t, strings.HasPrefix(script, "#compdef scw\n"), script)

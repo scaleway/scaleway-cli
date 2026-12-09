@@ -1,7 +1,8 @@
 package core
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
@@ -10,7 +11,7 @@ import (
 	"text/template"
 
 	"github.com/ghodss/yaml"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
+	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-cli/v2/internal/gofields"
 )
 
@@ -169,7 +170,7 @@ func setupWidePrinter(printer *Printer, opts string) {
 	printer.printerType = PrinterTypeWide
 }
 
-func (p *Printer) Print(data any, opt *human.MarshalOpt) error {
+func (p *Printer) Print(data any, opt *human.Layout) error {
 	// No matter the printer type if data is a RawResult we should print it as is.
 	if rawResult, isRawResult := data.(RawResult); isRawResult {
 		_, err := p.stdout.Write(rawResult)
@@ -203,14 +204,15 @@ func (p *Printer) Print(data any, opt *human.MarshalOpt) error {
 	return nil
 }
 
-func (p *Printer) printHuman(data any, opt *human.MarshalOpt) error {
+func (p *Printer) printHuman(data any, opt *human.Layout) error {
 	_, isError := data.(error)
 
-	if !isError {
-		if opt == nil {
-			opt = &human.MarshalOpt{}
-		}
+	if opt == nil {
+		opt = &human.Layout{}
+	}
+	opt.NoHeaders = p.noHeaders
 
+	if !isError {
 		if len(p.humanFields) > 0 && reflect.TypeOf(data).Kind() != reflect.Slice {
 			return p.printHuman(
 				errors.New(
@@ -221,18 +223,21 @@ func (p *Printer) printHuman(data any, opt *human.MarshalOpt) error {
 		}
 
 		if len(p.humanFields) > 0 {
-			opt.Fields = []*human.MarshalFieldOpt(nil)
+			fields := make([]human.Field, 0, len(p.humanFields))
 			for _, field := range p.humanFields {
-				opt.Fields = append(opt.Fields, &human.MarshalFieldOpt{
-					FieldName: field,
-				})
+				fields = append(fields, human.Field{Path: field})
 			}
+			sections := []human.Section{{Path: "", Fields: fields, Main: true}}
+			for _, s := range opt.Sections {
+				if !s.Main {
+					sections = append(sections, s)
+				}
+			}
+			opt.Sections = sections
 		}
-
-		opt.NoHeaders = p.noHeaders
 	}
 
-	str, err := human.Marshal(data, opt)
+	str, err := human.Render(data, *opt)
 	if unknownFieldErr, ok := errors.AsType[*human.UnknownFieldError](err); ok {
 		return p.printHuman(&CliError{
 			Err:  fmt.Errorf("unknown field '%s' in output options", unknownFieldErr.FieldName),
@@ -258,12 +263,12 @@ func (p *Printer) printHuman(data any, opt *human.MarshalOpt) error {
 	return err
 }
 
-func (p *Printer) printWide(data any, opt *human.MarshalOpt) error {
+func (p *Printer) printWide(data any, opt *human.Layout) error {
 	if opt != nil {
-		opt.DisableShrinking = true
+		opt.NoShrinking = true
 	} else {
-		opt = &human.MarshalOpt{
-			DisableShrinking: true,
+		opt = &human.Layout{
+			NoShrinking: true,
 		}
 	}
 
@@ -284,9 +289,14 @@ func (p *Printer) printJSON(data any) error {
 	if isError {
 		writer = p.stderr
 	}
-	encoder := json.NewEncoder(writer)
+	opts := []json.Options{
+		json.Deterministic(true),
+		json.FormatNilSliceAsNull(true),
+		json.FormatNilMapAsNull(true),
+		jsontext.EscapeForHTML(true),
+	}
 	if p.jsonPretty {
-		encoder.SetIndent("", "  ")
+		opts = append(opts, jsontext.WithIndent("  "))
 	}
 
 	// We handle special case to make sure that a nil slice is marshal as `[]`
@@ -296,7 +306,42 @@ func (p *Printer) printJSON(data any) error {
 		return err
 	}
 
-	return encoder.Encode(data)
+	// encoding/json v2 refuses to marshal structs with no exported fields
+	// (e.g. *bytes.Buffer), where v1 encoded them as {}.
+	if noExportedFields(data) {
+		_, err := writer.Write([]byte("{}\n"))
+
+		return err
+	}
+
+	if err := json.MarshalWrite(writer, data, opts...); err != nil {
+		return err
+	}
+	_, err = io.WriteString(writer, "\n")
+
+	return err
+}
+
+// noExportedFields reports whether v (or the value it points to) is a struct with no exported fields.
+func noExportedFields(v any) bool {
+	rv := reflect.ValueOf(v)
+	for rv.Kind() == reflect.Pointer || rv.Kind() == reflect.Interface {
+		if rv.IsNil() {
+			return false
+		}
+		rv = rv.Elem()
+	}
+	if rv.Kind() != reflect.Struct {
+		return false
+	}
+	t := rv.Type()
+	for f := range t.Fields() {
+		if f.PkgPath == "" {
+			return false
+		}
+	}
+
+	return true
 }
 
 func (p *Printer) printYAML(data any) error {

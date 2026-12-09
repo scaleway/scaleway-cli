@@ -1,7 +1,7 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                60c5c271-9aa4-4604-9762-8de60a006eab
-ClusterID         61e9d5e2-18c8-4886-9eae-73e2ceb61e7f
+ID                65347d67-5ccb-4b17-888b-7edda239c7c4
+ClusterID         31fce7c0-7924-49d0-bb38-a661d67e02a3
 CreatedAt         few seconds ago
 UpdatedAt         few seconds ago
 Name              default
@@ -18,8 +18,9 @@ Zone              fr-par-1
 RootVolumeType    l_ssd
 RootVolumeSize    40 GB
 PublicIPDisabled  false
-SecurityGroupID   aa085195-0b80-44df-9c92-8b9c52d8411a
-Srn               srn://k8s.scw.eu/regions/fr-par/pools/60c5c271-9aa4-4604-9762-8de60a006eab
+SecurityGroupID   e2381846-fad4-40b0-9652-65a7879dea74
+PrivateNetworkID  2499bcf8-0253-4fe5-be8c-420a026e12ab
+Srn               srn://k8s.scw.eu/regions/fr-par/pools/65347d67-5ccb-4b17-888b-7edda239c7c4
 Region            fr-par
 
 Upgrade Policy:
@@ -27,7 +28,6 @@ MaxUnavailable  1
 MaxSurge        0
 
 Node labels:
-
 
 Node taints:
 KEY  VALUE  EFFECT
@@ -37,8 +37,8 @@ Node startup taints:
 KEY  VALUE  EFFECT
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "60c5c271-9aa4-4604-9762-8de60a006eab",
-  "cluster_id": "61e9d5e2-18c8-4886-9eae-73e2ceb61e7f",
+  "id": "65347d67-5ccb-4b17-888b-7edda239c7c4",
+  "cluster_id": "31fce7c0-7924-49d0-bb38-a661d67e02a3",
   "created_at": "1970-01-01T00:00:00.0Z",
   "updated_at": "1970-01-01T00:00:00.0Z",
   "name": "default",
@@ -62,7 +62,7 @@ KEY  VALUE  EFFECT
   "root_volume_type": "l_ssd",
   "root_volume_size": 40000000000,
   "public_ip_disabled": false,
-  "security_group_id": "aa085195-0b80-44df-9c92-8b9c52d8411a",
+  "security_group_id": "e2381846-fad4-40b0-9652-65a7879dea74",
   "labels": {},
   "taints": [
     {
@@ -72,9 +72,9 @@ KEY  VALUE  EFFECT
     }
   ],
   "startup_taints": [],
-  "private_network_id": null,
+  "private_network_id": "2499bcf8-0253-4fe5-be8c-420a026e12ab",
   "error_message": null,
   "max_termination_grace_period": null,
-  "srn": "srn://k8s.scw.eu/regions/fr-par/pools/60c5c271-9aa4-4604-9762-8de60a006eab",
+  "srn": "srn://k8s.scw.eu/regions/fr-par/pools/65347d67-5ccb-4b17-888b-7edda239c7c4",
   "region": "fr-par"
 }

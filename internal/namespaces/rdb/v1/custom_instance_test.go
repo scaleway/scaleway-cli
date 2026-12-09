@@ -341,11 +341,18 @@ func Test_UpdateInstance(t *testing.T) {
 func requireInstanceResult(t *testing.T, ctx *core.CheckFuncCtx) *rdbSDK.Instance {
 	t.Helper()
 	require.NotNil(t, ctx.Result, "command returned nil result\nstderr: %s", string(ctx.Stderr))
-	instance, ok := ctx.Result.(*rdbSDK.Instance)
-	require.True(t, ok, "unexpected result type %T", ctx.Result)
-	require.NotNil(t, instance)
+	switch result := ctx.Result.(type) {
+	case *rdbSDK.Instance:
+		return result
+	case *rdb.InstanceView:
+		require.NotNil(t, result.Instance)
 
-	return instance
+		return result.Instance
+	default:
+		require.FailNow(t, "unhandled instance type", "unexpected result type %T", ctx.Result)
+
+		return nil
+	}
 }
 
 func requireSetting(t *testing.T, instance *rdbSDK.Instance, name string) *rdbSDK.InstanceSetting {

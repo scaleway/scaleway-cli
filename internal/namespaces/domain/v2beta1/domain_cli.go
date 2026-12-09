@@ -215,13 +215,13 @@ func domainExternalDomain() *core.Command {
 
 func dnsZoneList() *core.Command {
 	return &core.Command{
-		Short:     `List DNS zones`,
-		Long:      `Retrieve the list of DNS zones you can manage and filter DNS zones associated with specific domain names.`,
-		Namespace: "dns",
-		Resource:  "zone",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.ListDNSZonesRequest](),
+		Short:      `List DNS zones`,
+		Long:       `Retrieve the list of DNS zones you can manage and filter DNS zones associated with specific domain names.`,
+		Namespace:  "dns",
+		Resource:   "zone",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.ListDNSZonesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -354,13 +354,13 @@ func dnsZoneList() *core.Command {
 
 func dnsZoneCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a DNS zone`,
-		Long:      `Create a new DNS zone specified by the domain name, the subdomain and the Project ID.`,
-		Namespace: "dns",
-		Resource:  "zone",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.CreateDNSZoneRequest](),
+		Short:      `Create a DNS zone`,
+		Long:       `Create a new DNS zone specified by the domain name, the subdomain and the Project ID.`,
+		Namespace:  "dns",
+		Resource:   "zone",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.CreateDNSZoneRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -391,13 +391,13 @@ func dnsZoneCreate() *core.Command {
 
 func dnsZoneUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a DNS zone`,
-		Long:      `Update the name and/or the Organizations for a DNS zone.`,
-		Namespace: "dns",
-		Resource:  "zone",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.UpdateDNSZoneRequest](),
+		Short:      `Update a DNS zone`,
+		Long:       `Update the name and/or the Organizations for a DNS zone.`,
+		Namespace:  "dns",
+		Resource:   "zone",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.UpdateDNSZoneRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone",
@@ -428,13 +428,13 @@ func dnsZoneUpdate() *core.Command {
 
 func dnsZoneClone() *core.Command {
 	return &core.Command{
-		Short:     `Clone a DNS zone`,
-		Long:      `Clone an existing DNS zone with all its records into a new DNS zone.`,
-		Namespace: "dns",
-		Resource:  "zone",
-		Verb:      "clone",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.CloneDNSZoneRequest](),
+		Short:      `Clone a DNS zone`,
+		Long:       `Clone an existing DNS zone with all its records into a new DNS zone.`,
+		Namespace:  "dns",
+		Resource:   "zone",
+		Verb:       "clone",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.CloneDNSZoneRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone",
@@ -478,13 +478,13 @@ func dnsZoneClone() *core.Command {
 
 func dnsZoneDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a DNS zone`,
-		Long:      `Delete a DNS zone and all its records.`,
-		Namespace: "dns",
-		Resource:  "zone",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.DeleteDNSZoneRequest](),
+		Short:      `Delete a DNS zone`,
+		Long:       `Delete a DNS zone and all its records.`,
+		Namespace:  "dns",
+		Resource:   "zone",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.DeleteDNSZoneRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone",
@@ -511,11 +511,11 @@ func dnsRecordList() *core.Command {
 		Short: `List records within a DNS zone`,
 		Long: `Retrieve a list of DNS records within a DNS zone that has default name servers.
 You can filter records by type and name.`,
-		Namespace: "dns",
-		Resource:  "record",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.ListDNSZoneRecordsRequest](),
+		Namespace:  "dns",
+		Resource:   "record",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.ListDNSZoneRecordsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -642,11 +642,11 @@ Actions include:
  - clear: allows you to delete all records from a DNS zone
 
 All edits will be versioned.`,
-		Namespace: "dns",
-		Resource:  "record",
-		Verb:      "bulk-update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.UpdateDNSZoneRecordsRequest](),
+		Namespace:  "dns",
+		Resource:   "record",
+		Verb:       "bulk-update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.UpdateDNSZoneRecordsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone",
@@ -1114,13 +1114,13 @@ All edits will be versioned.`,
 
 func dnsRecordListNameservers() *core.Command {
 	return &core.Command{
-		Short:     `List name servers within a DNS zone`,
-		Long:      `Retrieve a list of name servers within a DNS zone and their optional glue records.`,
-		Namespace: "dns",
-		Resource:  "record",
-		Verb:      "list-nameservers",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.ListDNSZoneNameserversRequest](),
+		Short:      `List name servers within a DNS zone`,
+		Long:       `Retrieve a list of name servers within a DNS zone and their optional glue records.`,
+		Namespace:  "dns",
+		Resource:   "record",
+		Verb:       "list-nameservers",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.ListDNSZoneNameserversRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -1150,13 +1150,13 @@ func dnsRecordListNameservers() *core.Command {
 
 func dnsRecordUpdateNameservers() *core.Command {
 	return &core.Command{
-		Short:     `Update name servers within a DNS zone`,
-		Long:      `Update name servers within a DNS zone and set optional glue records.`,
-		Namespace: "dns",
-		Resource:  "record",
-		Verb:      "update-nameservers",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.UpdateDNSZoneNameserversRequest](),
+		Short:      `Update name servers within a DNS zone`,
+		Long:       `Update name servers within a DNS zone and set optional glue records.`,
+		Namespace:  "dns",
+		Resource:   "record",
+		Verb:       "update-nameservers",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.UpdateDNSZoneNameserversRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone",
@@ -1194,11 +1194,11 @@ func dnsRecordClear() *core.Command {
 		Short: `Clear records within a DNS zone`,
 		Long: `Delete all records within a DNS zone that has default name servers.<br/>
 All edits will be versioned.`,
-		Namespace: "dns",
-		Resource:  "record",
-		Verb:      "clear",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.ClearDNSZoneRecordsRequest](),
+		Namespace:  "dns",
+		Resource:   "record",
+		Verb:       "clear",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.ClearDNSZoneRecordsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone",
@@ -1221,13 +1221,13 @@ All edits will be versioned.`,
 
 func dnsZoneExport() *core.Command {
 	return &core.Command{
-		Short:     `Export a raw DNS zone`,
-		Long:      `Export a DNS zone with default name servers, in a specific format.`,
-		Namespace: "dns",
-		Resource:  "zone",
-		Verb:      "export",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.ExportRawDNSZoneRequest](),
+		Short:      `Export a raw DNS zone`,
+		Long:       `Export a DNS zone with default name servers, in a specific format.`,
+		Namespace:  "dns",
+		Resource:   "zone",
+		Verb:       "export",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.ExportRawDNSZoneRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone",
@@ -1262,13 +1262,13 @@ func dnsZoneExport() *core.Command {
 
 func dnsZoneImport() *core.Command {
 	return &core.Command{
-		Short:     `Import a raw DNS zone`,
-		Long:      `Import and replace the format of records from a given provider, with default name servers.`,
-		Namespace: "dns",
-		Resource:  "zone",
-		Verb:      "import",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.ImportRawDNSZoneRequest](),
+		Short:      `Import a raw DNS zone`,
+		Long:       `Import and replace the format of records from a given provider, with default name servers.`,
+		Namespace:  "dns",
+		Resource:   "zone",
+		Verb:       "import",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.ImportRawDNSZoneRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone",
@@ -1341,11 +1341,11 @@ func dnsZoneRefresh() *core.Command {
 		Short: `Refresh a DNS zone`,
 		Long: `Refresh an SOA DNS zone to reload the records in the DNS zone and update the SOA serial.
 You can recreate the given DNS zone and its sub DNS zone if needed.`,
-		Namespace: "dns",
-		Resource:  "zone",
-		Verb:      "refresh",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RefreshDNSZoneRequest](),
+		Namespace:  "dns",
+		Resource:   "zone",
+		Verb:       "refresh",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RefreshDNSZoneRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone",
@@ -1385,11 +1385,11 @@ func dnsVersionList() *core.Command {
 		Short: `List versions of a DNS zone`,
 		Long: `Retrieve a list of a DNS zone's versions.<br/>
 The maximum version count is 100. If the count reaches this limit, the oldest version will be deleted after each new modification.`,
-		Namespace: "dns",
-		Resource:  "version",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.ListDNSZoneVersionsRequest](),
+		Namespace:  "dns",
+		Resource:   "version",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.ListDNSZoneVersionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone",
@@ -1424,13 +1424,13 @@ The maximum version count is 100. If the count reaches this limit, the oldest ve
 
 func dnsVersionShow() *core.Command {
 	return &core.Command{
-		Short:     `List records from a given version of a specific DNS zone`,
-		Long:      `Retrieve a list of records from a specific DNS zone version.`,
-		Namespace: "dns",
-		Resource:  "version",
-		Verb:      "show",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.ListDNSZoneVersionRecordsRequest](),
+		Short:      `List records from a given version of a specific DNS zone`,
+		Long:       `Retrieve a list of records from a specific DNS zone version.`,
+		Namespace:  "dns",
+		Resource:   "version",
+		Verb:       "show",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.ListDNSZoneVersionRecordsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone-version-id",
@@ -1457,13 +1457,13 @@ func dnsVersionShow() *core.Command {
 
 func dnsVersionDiff() *core.Command {
 	return &core.Command{
-		Short:     `Access differences from a specific DNS zone version`,
-		Long:      `Access a previous DNS zone version to see the differences from another specific version.`,
-		Namespace: "dns",
-		Resource:  "version",
-		Verb:      "diff",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.GetDNSZoneVersionDiffRequest](),
+		Short:      `Access differences from a specific DNS zone version`,
+		Long:       `Access a previous DNS zone version to see the differences from another specific version.`,
+		Namespace:  "dns",
+		Resource:   "version",
+		Verb:       "diff",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.GetDNSZoneVersionDiffRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone-version-id",
@@ -1485,13 +1485,13 @@ func dnsVersionDiff() *core.Command {
 
 func dnsVersionRestore() *core.Command {
 	return &core.Command{
-		Short:     `Restore a DNS zone version`,
-		Long:      `Restore and activate a version of a specific DNS zone.`,
-		Namespace: "dns",
-		Resource:  "version",
-		Verb:      "restore",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RestoreDNSZoneVersionRequest](),
+		Short:      `Restore a DNS zone version`,
+		Long:       `Restore and activate a version of a specific DNS zone.`,
+		Namespace:  "dns",
+		Resource:   "version",
+		Verb:       "restore",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RestoreDNSZoneVersionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone-version-id",
@@ -1513,13 +1513,13 @@ func dnsVersionRestore() *core.Command {
 
 func dnsCertificateGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a DNS zone's TLS certificate`,
-		Long:      `Get the DNS zone's TLS certificate. If you do not have a certificate, the output returns ` + "`" + `no certificate found` + "`" + `.`,
-		Namespace: "dns",
-		Resource:  "certificate",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.GetSSLCertificateRequest](),
+		Short:      `Get a DNS zone's TLS certificate`,
+		Long:       `Get the DNS zone's TLS certificate. If you do not have a certificate, the output returns ` + "`" + `no certificate found` + "`" + `.`,
+		Namespace:  "dns",
+		Resource:   "certificate",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.GetSSLCertificateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone",
@@ -1541,13 +1541,13 @@ func dnsCertificateGet() *core.Command {
 
 func dnsCertificateCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create or get the DNS zone's TLS certificate`,
-		Long:      `Create a new TLS certificate or retrieve information about an existing TLS certificate.`,
-		Namespace: "dns",
-		Resource:  "certificate",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.CreateSSLCertificateRequest](),
+		Short:      `Create or get the DNS zone's TLS certificate`,
+		Long:       `Create a new TLS certificate or retrieve information about an existing TLS certificate.`,
+		Namespace:  "dns",
+		Resource:   "certificate",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.CreateSSLCertificateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone",
@@ -1575,13 +1575,13 @@ func dnsCertificateCreate() *core.Command {
 
 func dnsCertificateList() *core.Command {
 	return &core.Command{
-		Short:     `List a user's TLS certificates`,
-		Long:      `List all the TLS certificates a user has created, specified by the user's Project ID and the DNS zone.`,
-		Namespace: "dns",
-		Resource:  "certificate",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.ListSSLCertificatesRequest](),
+		Short:      `List a user's TLS certificates`,
+		Long:       `List all the TLS certificates a user has created, specified by the user's Project ID and the DNS zone.`,
+		Namespace:  "dns",
+		Resource:   "certificate",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.ListSSLCertificatesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone",
@@ -1614,13 +1614,13 @@ func dnsCertificateList() *core.Command {
 
 func dnsCertificateDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a TLS certificate`,
-		Long:      `Delete an existing TLS certificate specified by its DNS zone. Deleting a TLS certificate is permanent and cannot be undone.`,
-		Namespace: "dns",
-		Resource:  "certificate",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.DeleteSSLCertificateRequest](),
+		Short:      `Delete a TLS certificate`,
+		Long:       `Delete an existing TLS certificate specified by its DNS zone. Deleting a TLS certificate is permanent and cannot be undone.`,
+		Namespace:  "dns",
+		Resource:   "certificate",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.DeleteSSLCertificateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone",
@@ -1642,13 +1642,13 @@ func dnsCertificateDelete() *core.Command {
 
 func dnsTsigKeyGet() *core.Command {
 	return &core.Command{
-		Short:     `Get the DNS zone's TSIG key`,
-		Long:      `Retrieve information about the TSIG key of a given DNS zone to allow AXFR requests.`,
-		Namespace: "dns",
-		Resource:  "tsig-key",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.GetDNSZoneTsigKeyRequest](),
+		Short:      `Get the DNS zone's TSIG key`,
+		Long:       `Retrieve information about the TSIG key of a given DNS zone to allow AXFR requests.`,
+		Namespace:  "dns",
+		Resource:   "tsig-key",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.GetDNSZoneTsigKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone",
@@ -1670,13 +1670,13 @@ func dnsTsigKeyGet() *core.Command {
 
 func dnsTsigKeyDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete the DNS zone's TSIG key`,
-		Long:      `Delete an existing TSIG key specified by its DNS zone. Deleting a TSIG key is permanent and cannot be undone.`,
-		Namespace: "dns",
-		Resource:  "tsig-key",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.DeleteDNSZoneTsigKeyRequest](),
+		Short:      `Delete the DNS zone's TSIG key`,
+		Long:       `Delete an existing TSIG key specified by its DNS zone. Deleting a TSIG key is permanent and cannot be undone.`,
+		Namespace:  "dns",
+		Resource:   "tsig-key",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.DeleteDNSZoneTsigKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "dns-zone",
@@ -1708,11 +1708,11 @@ func domainTaskList() *core.Command {
 		Short: `List tasks`,
 		Long: `List all operations performed on the account.
 You can filter the list of tasks by domain name.`,
-		Namespace: "domain",
-		Resource:  "task",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIListTasksRequest](),
+		Namespace:  "domain",
+		Resource:   "task",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIListTasksRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -1822,11 +1822,11 @@ func domainTaskListInboundTransfers() *core.Command {
 		Short: `List inbound domain transfers`,
 		Long: `List all inbound transfer operations on the account.
 You can filter the list of inbound transfers by domain name.`,
-		Namespace: "domain",
-		Resource:  "task",
-		Verb:      "list-inbound-transfers",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIListInboundTransfersRequest](),
+		Namespace:  "domain",
+		Resource:   "task",
+		Verb:       "list-inbound-transfers",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIListInboundTransfersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -1856,13 +1856,13 @@ You can filter the list of inbound transfers by domain name.`,
 
 func domainTaskRetryInboundTransfer() *core.Command {
 	return &core.Command{
-		Short:     `Retry the inbound transfer of a domain`,
-		Long:      `Request a retry for the transfer of a domain from another registrar to Scaleway Domains and DNS.`,
-		Namespace: "domain",
-		Resource:  "task",
-		Verb:      "retry-inbound-transfer",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIRetryInboundTransferRequest](),
+		Short:      `Retry the inbound transfer of a domain`,
+		Long:       `Request a retry for the transfer of a domain from another registrar to Scaleway Domains and DNS.`,
+		Namespace:  "domain",
+		Resource:   "task",
+		Verb:       "retry-inbound-transfer",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIRetryInboundTransferRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -1896,11 +1896,11 @@ func domainOrderBuy() *core.Command {
 		Short: `Purchase domains`,
 		Long: `Request the registration of domain names.
 You can provide a domain's already existing contact or a new contact.`,
-		Namespace: "domain",
-		Resource:  "order",
-		Verb:      "buy",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIBuyDomainsRequest](),
+		Namespace:  "domain",
+		Resource:   "order",
+		Verb:       "buy",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIBuyDomainsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domains.{index}",
@@ -2790,13 +2790,13 @@ You can provide a domain's already existing contact or a new contact.`,
 
 func domainOrderRenew() *core.Command {
 	return &core.Command{
-		Short:     `Renew domains`,
-		Long:      `Request the renewal of one or more domain names.`,
-		Namespace: "domain",
-		Resource:  "order",
-		Verb:      "renew",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIRenewDomainsRequest](),
+		Short:      `Renew domains`,
+		Long:       `Request the renewal of one or more domain names.`,
+		Namespace:  "domain",
+		Resource:   "order",
+		Verb:       "renew",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIRenewDomainsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domains.{index}",
@@ -2833,13 +2833,13 @@ func domainOrderRenew() *core.Command {
 
 func domainOrderTransfer() *core.Command {
 	return &core.Command{
-		Short:     `Transfer a domain`,
-		Long:      `Request the transfer of a domain from another registrar to Scaleway Domains and DNS.`,
-		Namespace: "domain",
-		Resource:  "order",
-		Verb:      "transfer",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPITransferInDomainRequest](),
+		Short:      `Transfer a domain`,
+		Long:       `Request the transfer of a domain from another registrar to Scaleway Domains and DNS.`,
+		Namespace:  "domain",
+		Resource:   "order",
+		Verb:       "transfer",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPITransferInDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domains.{index}.domain",
@@ -3725,11 +3725,11 @@ func domainOrderTrade() *core.Command {
 If you specify the ` + "`" + `organization_id` + "`" + ` of the domain's new owner, the contact will change from the current owner's Scaleway account to the new owner's Scaleway account.<br/>
 If the new owner's current contact information is not available, the first ever contact they have created for previous domains is taken into account to operate the change.<br/>
 If the new owner has never created a contact to register domains before, an error message displays.`,
-		Namespace: "domain",
-		Resource:  "order",
-		Verb:      "trade",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPITradeDomainRequest](),
+		Namespace:  "domain",
+		Resource:   "order",
+		Verb:       "trade",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPITradeDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -4043,13 +4043,13 @@ If the new owner has never created a contact to register domains before, an erro
 
 func domainExternalDomainRegister() *core.Command {
 	return &core.Command{
-		Short:     `Register an external domain`,
-		Long:      `Request the registration of an external domain name.`,
-		Namespace: "domain",
-		Resource:  "external-domain",
-		Verb:      "register",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIRegisterExternalDomainRequest](),
+		Short:      `Register an external domain`,
+		Long:       `Request the registration of an external domain name.`,
+		Namespace:  "domain",
+		Resource:   "external-domain",
+		Verb:       "register",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIRegisterExternalDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -4073,13 +4073,13 @@ func domainExternalDomainRegister() *core.Command {
 
 func domainExternalDomainDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an external domain`,
-		Long:      `Delete an external domain name.`,
-		Namespace: "domain",
-		Resource:  "external-domain",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIDeleteExternalDomainRequest](),
+		Short:      `Delete an external domain`,
+		Long:       `Delete an external domain name.`,
+		Namespace:  "domain",
+		Resource:   "external-domain",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIDeleteExternalDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -4105,11 +4105,11 @@ func domainContactCheckCompatibility() *core.Command {
 		Short: `Check if contacts are compatible with a domain or a TLD`,
 		Long: `Check whether contacts are compatible with a domain or a TLD.
 If contacts are not compatible with either the domain or the TLD, the information that needs to be corrected is returned.`,
-		Namespace: "domain",
-		Resource:  "contact",
-		Verb:      "check-compatibility",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPICheckContactsCompatibilityRequest](),
+		Namespace:  "domain",
+		Resource:   "contact",
+		Verb:       "check-compatibility",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPICheckContactsCompatibilityRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domains.{index}",
@@ -4994,11 +4994,11 @@ func domainContactList() *core.Command {
 		Short: `List contacts`,
 		Long: `Retrieve the list of contacts and their associated domains and roles.
 You can filter the list by domain name.`,
-		Namespace: "domain",
-		Resource:  "contact",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIListContactsRequest](),
+		Namespace:  "domain",
+		Resource:   "contact",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIListContactsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -5119,13 +5119,13 @@ You can filter the list by domain name.`,
 
 func domainContactGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a contact`,
-		Long:      `Retrieve a contact's details from the registrar using the given contact's ID.`,
-		Namespace: "domain",
-		Resource:  "contact",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIGetContactRequest](),
+		Short:      `Get a contact`,
+		Long:       `Retrieve a contact's details from the registrar using the given contact's ID.`,
+		Namespace:  "domain",
+		Resource:   "contact",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIGetContactRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "contact-id",
@@ -5148,13 +5148,13 @@ func domainContactGet() *core.Command {
 
 func domainContactUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update contact`,
-		Long:      `Edit the contact's information.`,
-		Namespace: "domain",
-		Resource:  "contact",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIUpdateContactRequest](),
+		Short:      `Update contact`,
+		Long:       `Edit the contact's information.`,
+		Namespace:  "domain",
+		Resource:   "contact",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIUpdateContactRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "contact-id",
@@ -5419,13 +5419,13 @@ func domainContactUpdate() *core.Command {
 
 func domainDomainList() *core.Command {
 	return &core.Command{
-		Short:     `List domains`,
-		Long:      `Retrieve the list of domains you own.`,
-		Namespace: "domain",
-		Resource:  "domain",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIListDomainsRequest](),
+		Short:      `List domains`,
+		Long:       `Retrieve the list of domains you own.`,
+		Namespace:  "domain",
+		Resource:   "domain",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIListDomainsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -5515,13 +5515,13 @@ func domainDomainList() *core.Command {
 
 func domainDomainListRenewable() *core.Command {
 	return &core.Command{
-		Short:     `List domains that can be renewed`,
-		Long:      `Retrieve the list of domains you own that can be renewed. You can also see the maximum renewal duration in years for your domains that are renewable.`,
-		Namespace: "domain",
-		Resource:  "domain",
-		Verb:      "list-renewable",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIListRenewableDomainsRequest](),
+		Short:      `List domains that can be renewed`,
+		Long:       `Retrieve the list of domains you own that can be renewed. You can also see the maximum renewal duration in years for your domains that are renewable.`,
+		Namespace:  "domain",
+		Resource:   "domain",
+		Verb:       "list-renewable",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIListRenewableDomainsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -5567,13 +5567,13 @@ func domainDomainListRenewable() *core.Command {
 
 func domainDomainGet() *core.Command {
 	return &core.Command{
-		Short:     `Get domain`,
-		Long:      `Retrieve a specific domain and display the domain's information.`,
-		Namespace: "domain",
-		Resource:  "domain",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIGetDomainRequest](),
+		Short:      `Get domain`,
+		Long:       `Retrieve a specific domain and display the domain's information.`,
+		Namespace:  "domain",
+		Resource:   "domain",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIGetDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -5599,11 +5599,11 @@ func domainDomainUpdate() *core.Command {
 		Short: `Update a domain's contacts`,
 		Long: `Update contacts for a specific domain or create a new contact.<br/>
 If you add the same contact for multiple roles (owner, administrative, technical), only one ID will be created and used for all of the roles.`,
-		Namespace: "domain",
-		Resource:  "domain",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIUpdateDomainRequest](),
+		Namespace:  "domain",
+		Resource:   "domain",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIUpdateDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -6478,13 +6478,13 @@ If you add the same contact for multiple roles (owner, administrative, technical
 
 func domainDomainLockTransfer() *core.Command {
 	return &core.Command{
-		Short:     `Lock the transfer of a domain`,
-		Long:      `Lock the transfer of a domain. This means that the domain cannot be transferred and the authorization code cannot be requested to your current registrar.`,
-		Namespace: "domain",
-		Resource:  "domain",
-		Verb:      "lock-transfer",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPILockDomainTransferRequest](),
+		Short:      `Lock the transfer of a domain`,
+		Long:       `Lock the transfer of a domain. This means that the domain cannot be transferred and the authorization code cannot be requested to your current registrar.`,
+		Namespace:  "domain",
+		Resource:   "domain",
+		Verb:       "lock-transfer",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPILockDomainTransferRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -6507,13 +6507,13 @@ func domainDomainLockTransfer() *core.Command {
 
 func domainDomainUnlockTransfer() *core.Command {
 	return &core.Command{
-		Short:     `Unlock the transfer of a domain`,
-		Long:      `Unlock the transfer of a domain. This means that the domain can be transferred and the authorization code can be requested to your current registrar.`,
-		Namespace: "domain",
-		Resource:  "domain",
-		Verb:      "unlock-transfer",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIUnlockDomainTransferRequest](),
+		Short:      `Unlock the transfer of a domain`,
+		Long:       `Unlock the transfer of a domain. This means that the domain can be transferred and the authorization code can be requested to your current registrar.`,
+		Namespace:  "domain",
+		Resource:   "domain",
+		Verb:       "unlock-transfer",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIUnlockDomainTransferRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -6536,13 +6536,13 @@ func domainDomainUnlockTransfer() *core.Command {
 
 func domainDomainEnableAutoRenew() *core.Command {
 	return &core.Command{
-		Short:     `Enable auto renew`,
-		Long:      `Enable the ` + "`" + `auto renew` + "`" + ` feature for a domain. This means the domain will be automatically renewed before its expiry date.`,
-		Namespace: "domain",
-		Resource:  "domain",
-		Verb:      "enable-auto-renew",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIEnableDomainAutoRenewRequest](),
+		Short:      `Enable auto renew`,
+		Long:       `Enable the ` + "`" + `auto renew` + "`" + ` feature for a domain. This means the domain will be automatically renewed before its expiry date.`,
+		Namespace:  "domain",
+		Resource:   "domain",
+		Verb:       "enable-auto-renew",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIEnableDomainAutoRenewRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -6565,13 +6565,13 @@ func domainDomainEnableAutoRenew() *core.Command {
 
 func domainDomainDisableAutoRenew() *core.Command {
 	return &core.Command{
-		Short:     `Disable auto renew`,
-		Long:      `Disable the ` + "`" + `auto renew` + "`" + ` feature for a domain. This means the domain will not be renewed before its expiry date.`,
-		Namespace: "domain",
-		Resource:  "domain",
-		Verb:      "disable-auto-renew",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIDisableDomainAutoRenewRequest](),
+		Short:      `Disable auto renew`,
+		Long:       `Disable the ` + "`" + `auto renew` + "`" + ` feature for a domain. This means the domain will not be renewed before its expiry date.`,
+		Namespace:  "domain",
+		Resource:   "domain",
+		Verb:       "disable-auto-renew",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIDisableDomainAutoRenewRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -6597,11 +6597,11 @@ func domainDomainGetAuthCode() *core.Command {
 		Short: `Get a domain's authorization code`,
 		Long: `Retrieve the authorization code to transfer an unlocked domain. The output returns an error if the domain is locked.
 Some TLDs may have a different procedure to retrieve the authorization code. In that case, the information displays in the message field.`,
-		Namespace: "domain",
-		Resource:  "domain",
-		Verb:      "get-auth-code",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIGetDomainAuthCodeRequest](),
+		Namespace:  "domain",
+		Resource:   "domain",
+		Verb:       "get-auth-code",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIGetDomainAuthCodeRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -6624,13 +6624,13 @@ Some TLDs may have a different procedure to retrieve the authorization code. In 
 
 func domainDomainEnableDnssec() *core.Command {
 	return &core.Command{
-		Short:     `Update domain DNSSEC`,
-		Long:      `If your domain uses another registrar and has the default Scaleway NS, you have to **update the DS record at your registrar**.`,
-		Namespace: "domain",
-		Resource:  "domain",
-		Verb:      "enable-dnssec",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIEnableDomainDNSSECRequest](),
+		Short:      `Update domain DNSSEC`,
+		Long:       `If your domain uses another registrar and has the default Scaleway NS, you have to **update the DS record at your registrar**.`,
+		Namespace:  "domain",
+		Resource:   "domain",
+		Verb:       "enable-dnssec",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIEnableDomainDNSSECRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -6716,13 +6716,13 @@ func domainDomainEnableDnssec() *core.Command {
 
 func domainDomainDisableDnssec() *core.Command {
 	return &core.Command{
-		Short:     `Disable a domain's DNSSEC`,
-		Long:      `Disable DNSSEC for a domain.`,
-		Namespace: "domain",
-		Resource:  "domain",
-		Verb:      "disable-dnssec",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIDisableDomainDNSSECRequest](),
+		Short:      `Disable a domain's DNSSEC`,
+		Long:       `Disable DNSSEC for a domain.`,
+		Namespace:  "domain",
+		Resource:   "domain",
+		Verb:       "disable-dnssec",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIDisableDomainDNSSECRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -6749,11 +6749,11 @@ func domainDomainSearch() *core.Command {
 		Long: `Search a domain or a maximum of 10 domains that are available.
 
 If the TLD list is empty or not set, the search returns the results from the most popular TLDs.`,
-		Namespace: "domain",
-		Resource:  "domain",
-		Verb:      "search",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPISearchAvailableDomainsRequest](),
+		Namespace:  "domain",
+		Resource:   "domain",
+		Verb:       "search",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPISearchAvailableDomainsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domains.{index}",
@@ -6797,13 +6797,13 @@ If the TLD list is empty or not set, the search returns the results from the mos
 
 func domainTldList() *core.Command {
 	return &core.Command{
-		Short:     `List TLD offers`,
-		Long:      `Retrieve the list of TLDs and offers associated with them.`,
-		Namespace: "domain",
-		Resource:  "tld",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIListTldsRequest](),
+		Short:      `List TLD offers`,
+		Long:       `Retrieve the list of TLDs and offers associated with them.`,
+		Namespace:  "domain",
+		Resource:   "tld",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIListTldsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "tlds.{index}",
@@ -6842,13 +6842,13 @@ func domainTldList() *core.Command {
 
 func domainHostCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a hostname for a domain`,
-		Long:      `Create a hostname for a domain with glue IPs.`,
-		Namespace: "domain",
-		Resource:  "host",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPICreateDomainHostRequest](),
+		Short:      `Create a hostname for a domain`,
+		Long:       `Create a hostname for a domain with glue IPs.`,
+		Namespace:  "domain",
+		Resource:   "host",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPICreateDomainHostRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -6885,13 +6885,13 @@ func domainHostCreate() *core.Command {
 
 func domainHostList() *core.Command {
 	return &core.Command{
-		Short:     `List a domain's hostnames`,
-		Long:      `List a domain's hostnames using their glue IPs.`,
-		Namespace: "domain",
-		Resource:  "host",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIListDomainHostsRequest](),
+		Short:      `List a domain's hostnames`,
+		Long:       `List a domain's hostnames using their glue IPs.`,
+		Namespace:  "domain",
+		Resource:   "host",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIListDomainHostsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -6919,13 +6919,13 @@ func domainHostList() *core.Command {
 
 func domainHostUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a domain's hostname`,
-		Long:      `Update a domain's hostname with glue IPs.`,
-		Namespace: "domain",
-		Resource:  "host",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIUpdateDomainHostRequest](),
+		Short:      `Update a domain's hostname`,
+		Long:       `Update a domain's hostname with glue IPs.`,
+		Namespace:  "domain",
+		Resource:   "host",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIUpdateDomainHostRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -6962,13 +6962,13 @@ func domainHostUpdate() *core.Command {
 
 func domainHostDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a domain's hostname`,
-		Long:      `Delete a domain's hostname.`,
-		Namespace: "domain",
-		Resource:  "host",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[domain.RegistrarAPIDeleteDomainHostRequest](),
+		Short:      `Delete a domain's hostname`,
+		Long:       `Delete a domain's hostname.`,
+		Namespace:  "domain",
+		Resource:   "host",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[domain.RegistrarAPIDeleteDomainHostRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",

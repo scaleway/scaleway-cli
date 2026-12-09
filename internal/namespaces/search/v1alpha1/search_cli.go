@@ -44,13 +44,13 @@ func searchResource() *core.Command {
 
 func searchResourceSearch() *core.Command {
 	return &core.Command{
-		Short:     `Search API`,
-		Long:      `Search API.`,
-		Namespace: "search",
-		Resource:  "resource",
-		Verb:      "search",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[search.SearchResourcesRequest](),
+		Short:      `Search API`,
+		Long:       `Search API.`,
+		Namespace:  "search",
+		Resource:   "resource",
+		Verb:       "search",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[search.SearchResourcesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "query",

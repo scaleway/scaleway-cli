@@ -21,15 +21,12 @@ func productListBuilder(c *core.Command) *core.Command {
 	c.View = &core.View{
 		Fields: []*core.ViewField{
 			{
-				Label:     "Name",
 				FieldName: "Name",
 			},
 			{
-				Label:     "Service",
 				FieldName: "Service",
 			},
 			{
-				Label:     "Method",
 				FieldName: "Method",
 			},
 		},

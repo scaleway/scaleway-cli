@@ -62,13 +62,13 @@ func ipamIPSet() *core.Command {
 
 func ipamIPCreate() *core.Command {
 	return &core.Command{
-		Short:     `Reserve a new IP`,
-		Long:      `Reserve a new IP from the specified source. Currently IPs can only be reserved from a Private Network.`,
-		Namespace: "ipam",
-		Resource:  "ip",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[ipam.BookIPRequest](),
+		Short:      `Reserve a new IP`,
+		Long:       `Reserve a new IP from the specified source. Currently IPs can only be reserved from a Private Network.`,
+		Namespace:  "ipam",
+		Resource:   "ip",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[ipam.BookIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -160,13 +160,13 @@ func ipamIPCreate() *core.Command {
 
 func ipamIPDelete() *core.Command {
 	return &core.Command{
-		Short:     `Release an IP`,
-		Long:      `Release an IP not currently attached to a resource, and returns it to the available IP pool.`,
-		Namespace: "ipam",
-		Resource:  "ip",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[ipam.ReleaseIPRequest](),
+		Short:      `Release an IP`,
+		Long:       `Release an IP not currently attached to a resource, and returns it to the available IP pool.`,
+		Namespace:  "ipam",
+		Resource:   "ip",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[ipam.ReleaseIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-id",
@@ -202,13 +202,13 @@ func ipamIPDelete() *core.Command {
 
 func ipamIPSetRelease() *core.Command {
 	return &core.Command{
-		Short:     `Release ipam resources`,
-		Long:      `Release ipam resources.`,
-		Namespace: "ipam",
-		Resource:  "ip-set",
-		Verb:      "release",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[ipam.ReleaseIPSetRequest](),
+		Short:      `Release ipam resources`,
+		Long:       `Release ipam resources.`,
+		Namespace:  "ipam",
+		Resource:   "ip-set",
+		Verb:       "release",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[ipam.ReleaseIPSetRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-ids.{index}",
@@ -243,13 +243,13 @@ func ipamIPSetRelease() *core.Command {
 
 func ipamIPGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an IP`,
-		Long:      `Retrieve details of an existing IP, specified by its IP ID.`,
-		Namespace: "ipam",
-		Resource:  "ip",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[ipam.GetIPRequest](),
+		Short:      `Get an IP`,
+		Long:       `Retrieve details of an existing IP, specified by its IP ID.`,
+		Namespace:  "ipam",
+		Resource:   "ip",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[ipam.GetIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-id",
@@ -278,13 +278,13 @@ func ipamIPGet() *core.Command {
 
 func ipamIPUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an IP`,
-		Long:      `Update parameters including tags of the specified IP.`,
-		Namespace: "ipam",
-		Resource:  "ip",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[ipam.UpdateIPRequest](),
+		Short:      `Update an IP`,
+		Long:       `Update parameters including tags of the specified IP.`,
+		Namespace:  "ipam",
+		Resource:   "ip",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[ipam.UpdateIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-id",
@@ -334,13 +334,13 @@ func ipamIPUpdate() *core.Command {
 
 func ipamIPList() *core.Command {
 	return &core.Command{
-		Short:     `List existing IPs`,
-		Long:      `List existing IPs in the specified region using various filters. For example, you can filter for IPs within a specified Private Network, or for public IPs within a specified Project. By default, the IPs returned in the list are ordered by creation date in ascending order, though this can be modified via the order_by field.`,
-		Namespace: "ipam",
-		Resource:  "ip",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[ipam.ListIPsRequest](),
+		Short:      `List existing IPs`,
+		Long:       `List existing IPs in the specified region using various filters. For example, you can filter for IPs within a specified Private Network, or for public IPs within a specified Project. By default, the IPs returned in the list are ordered by creation date in ascending order, though this can be modified via the order_by field.`,
+		Namespace:  "ipam",
+		Resource:   "ip",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[ipam.ListIPsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -472,6 +472,7 @@ func ipamIPList() *core.Command {
 					"edge_vpc_endpoint",
 					"dviz_cluster",
 					"nats_cluster",
+					"kvdb_instance",
 				},
 			},
 			{
@@ -515,6 +516,7 @@ func ipamIPList() *core.Command {
 					"edge_vpc_endpoint",
 					"dviz_cluster",
 					"nats_cluster",
+					"kvdb_instance",
 				},
 			},
 			{
@@ -588,13 +590,13 @@ func ipamIPList() *core.Command {
 
 func ipamIPAttach() *core.Command {
 	return &core.Command{
-		Short:     `Attach private IP to custom resource`,
-		Long:      `Attach an existing reserved private IP from a Private Network subnet to a custom, named resource via its MAC address. An example of a custom resource is a virtual machine hosted on an Elastic Metal server. Do not use this method for attaching IP addresses to standard Scaleway resources as it will fail - see the relevant product API for an equivalent method.`,
-		Namespace: "ipam",
-		Resource:  "ip",
-		Verb:      "attach",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[ipam.AttachIPRequest](),
+		Short:      `Attach private IP to custom resource`,
+		Long:       `Attach an existing reserved private IP from a Private Network subnet to a custom, named resource via its MAC address. An example of a custom resource is a virtual machine hosted on an Elastic Metal server. Do not use this method for attaching IP addresses to standard Scaleway resources as it will fail - see the relevant product API for an equivalent method.`,
+		Namespace:  "ipam",
+		Resource:   "ip",
+		Verb:       "attach",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[ipam.AttachIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-id",
@@ -637,13 +639,13 @@ func ipamIPAttach() *core.Command {
 
 func ipamIPDetach() *core.Command {
 	return &core.Command{
-		Short:     `Detach private IP from a custom resource`,
-		Long:      `Detach a private IP from a custom resource. An example of a custom resource is a virtual machine hosted on an Elastic Metal server. Do not use this method for detaching IP addresses from standard Scaleway resources (e.g. Instances, Load Balancers) as it will fail - see the relevant product API for an equivalent method.`,
-		Namespace: "ipam",
-		Resource:  "ip",
-		Verb:      "detach",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[ipam.DetachIPRequest](),
+		Short:      `Detach private IP from a custom resource`,
+		Long:       `Detach a private IP from a custom resource. An example of a custom resource is a virtual machine hosted on an Elastic Metal server. Do not use this method for detaching IP addresses from standard Scaleway resources (e.g. Instances, Load Balancers) as it will fail - see the relevant product API for an equivalent method.`,
+		Namespace:  "ipam",
+		Resource:   "ip",
+		Verb:       "detach",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[ipam.DetachIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-id",
@@ -686,13 +688,13 @@ func ipamIPDetach() *core.Command {
 
 func ipamIPMove() *core.Command {
 	return &core.Command{
-		Short:     `Move private IP to a custom resource`,
-		Long:      `Move an existing reserved private IP from one custom resource (e.g. a virtual machine hosted on an Elastic Metal server) to another custom resource. This will detach it from the first resource, and attach it to the second. Do not use this method for moving IP addresses between standard Scaleway resources (e.g. Instances, Load Balancers) as it will fail - see the relevant product API for an equivalent method.`,
-		Namespace: "ipam",
-		Resource:  "ip",
-		Verb:      "move",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[ipam.MoveIPRequest](),
+		Short:      `Move private IP to a custom resource`,
+		Long:       `Move an existing reserved private IP from one custom resource (e.g. a virtual machine hosted on an Elastic Metal server) to another custom resource. This will detach it from the first resource, and attach it to the second. Do not use this method for moving IP addresses between standard Scaleway resources (e.g. Instances, Load Balancers) as it will fail - see the relevant product API for an equivalent method.`,
+		Namespace:  "ipam",
+		Resource:   "ip",
+		Verb:       "move",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[ipam.MoveIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-id",

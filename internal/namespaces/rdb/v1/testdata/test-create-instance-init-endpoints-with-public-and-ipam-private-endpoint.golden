@@ -36,10 +36,10 @@ Size   5.0 GB
 Class  lssd
 
 Backup Schedule:
-Disabled   false
-NextRunAt  few seconds ago
 Frequency  1 days
 Retention  7 days
+Disabled   false
+NextRunAt  few seconds ago
 
 Settings:
 NAME                             VALUE
@@ -72,8 +72,7 @@ Password:
     "id": "02229f84-eb4c-4ba6-a94a-f8f07131ae21",
     "ip": "195.154.70.203",
     "port": 4837,
-    "name": null,
-    "load_balancer": {}
+    "name": null
   },
   "tags": [],
   "settings": [
@@ -102,12 +101,6 @@ Password:
       "value": "4"
     }
   ],
-  "backup_schedule": {
-    "frequency": 24,
-    "retention": 7,
-    "disabled": false,
-    "next_run_at": "1970-01-01T00:00:00.0Z"
-  },
   "is_ha_cluster": false,
   "high_availability_mode": "unknown_high_availability_mode",
   "read_replicas": [],
@@ -130,8 +123,7 @@ Password:
       "id": "02229f84-eb4c-4ba6-a94a-f8f07131ae21",
       "ip": "195.154.70.203",
       "port": 4837,
-      "name": null,
-      "load_balancer": {}
+      "name": null
     }
   ],
   "logs_policy": {
@@ -144,5 +136,11 @@ Password:
     "enabled": false,
     "kms_key_id": null
   },
-  "password": "{4xdl*#QOoP+\u00263XRkGA)]"
+  "password": "{4xdl*#QOoP+\u00263XRkGA)]",
+  "backup_schedule": {
+    "frequency": 24,
+    "retention": 7,
+    "disabled": false,
+    "next_run_at": "1970-01-01T00:00:00.0Z"
+  }
 }

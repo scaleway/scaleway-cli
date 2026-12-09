@@ -108,13 +108,13 @@ Note that a resource can be a part of multiple Private Networks.`,
 
 func appleSiliconServerTypeList() *core.Command {
 	return &core.Command{
-		Short:     `List server types`,
-		Long:      `List all technical details about Apple silicon server types available in the specified zone. Since there is only one Availability Zone for Apple silicon servers, the targeted value is ` + "`" + `fr-par-3` + "`" + `.`,
-		Namespace: "apple-silicon",
-		Resource:  "server-type",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.ListServerTypesRequest](),
+		Short:      `List server types`,
+		Long:       `List all technical details about Apple silicon server types available in the specified zone. Since there is only one Availability Zone for Apple silicon servers, the targeted value is ` + "`" + `fr-par-3` + "`" + `.`,
+		Namespace:  "apple-silicon",
+		Resource:   "server-type",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.ListServerTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ZoneArgSpec(scw.ZoneFrPar3),
 		},
@@ -131,13 +131,13 @@ func appleSiliconServerTypeList() *core.Command {
 
 func appleSiliconServerTypeGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a server type`,
-		Long:      `Get technical details (CPU, disk size etc.) of a server type.`,
-		Namespace: "apple-silicon",
-		Resource:  "server-type",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.GetServerTypeRequest](),
+		Short:      `Get a server type`,
+		Long:       `Get technical details (CPU, disk size etc.) of a server type.`,
+		Namespace:  "apple-silicon",
+		Resource:   "server-type",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.GetServerTypeRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-type",
@@ -161,13 +161,13 @@ func appleSiliconServerTypeGet() *core.Command {
 
 func appleSiliconServerCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a server`,
-		Long:      `Create a new server in the targeted zone, specifying its configuration including name and type.`,
-		Namespace: "apple-silicon",
-		Resource:  "server",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.CreateServerRequest](),
+		Short:      `Create a server`,
+		Long:       `Create a new server in the targeted zone, specifying its configuration including name and type.`,
+		Namespace:  "apple-silicon",
+		Resource:   "server",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.CreateServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -305,13 +305,13 @@ func appleSiliconServerCreate() *core.Command {
 
 func appleSiliconServerList() *core.Command {
 	return &core.Command{
-		Short:     `List all servers`,
-		Long:      `List all servers in the specified zone. By default, returned servers in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "apple-silicon",
-		Resource:  "server",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.ListServersRequest](),
+		Short:      `List all servers`,
+		Long:       `List all servers in the specified zone. By default, returned servers in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "apple-silicon",
+		Resource:   "server",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.ListServersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -365,13 +365,13 @@ func appleSiliconServerList() *core.Command {
 
 func appleSiliconOsList() *core.Command {
 	return &core.Command{
-		Short:     `List all Operating Systems (OS)`,
-		Long:      `List all Operating Systems (OS). The response will include the total number of OS as well as their associated IDs, names and labels.`,
-		Namespace: "apple-silicon",
-		Resource:  "os",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.ListOSRequest](),
+		Short:      `List all Operating Systems (OS)`,
+		Long:       `List all Operating Systems (OS). The response will include the total number of OS as well as their associated IDs, names and labels.`,
+		Namespace:  "apple-silicon",
+		Resource:   "os",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.ListOSRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-type",
@@ -414,13 +414,13 @@ func appleSiliconOsList() *core.Command {
 
 func appleSiliconOsGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an Operating System (OS)`,
-		Long:      `Get an Operating System (OS). The response will include the OS's unique ID as well as its name and label.`,
-		Namespace: "apple-silicon",
-		Resource:  "os",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.GetOSRequest](),
+		Short:      `Get an Operating System (OS)`,
+		Long:       `Get an Operating System (OS). The response will include the OS's unique ID as well as its name and label.`,
+		Namespace:  "apple-silicon",
+		Resource:   "os",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.GetOSRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "os-id",
@@ -444,13 +444,13 @@ func appleSiliconOsGet() *core.Command {
 
 func appleSiliconServerGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a server`,
-		Long:      `Retrieve information about an existing Apple silicon server, specified by its server ID. Its full details, including name, status and IP address, are returned in the response object.`,
-		Namespace: "apple-silicon",
-		Resource:  "server",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.GetServerRequest](),
+		Short:      `Get a server`,
+		Long:       `Retrieve information about an existing Apple silicon server, specified by its server ID. Its full details, including name, status and IP address, are returned in the response object.`,
+		Namespace:  "apple-silicon",
+		Resource:   "server",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.GetServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -474,13 +474,13 @@ func appleSiliconServerGet() *core.Command {
 
 func appleSiliconServerUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a server`,
-		Long:      `Update the parameters of an existing Apple silicon server, specified by its server ID.`,
-		Namespace: "apple-silicon",
-		Resource:  "server",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.UpdateServerRequest](),
+		Short:      `Update a server`,
+		Long:       `Update the parameters of an existing Apple silicon server, specified by its server ID.`,
+		Namespace:  "apple-silicon",
+		Resource:   "server",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.UpdateServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -549,13 +549,13 @@ func appleSiliconServerUpdate() *core.Command {
 
 func appleSiliconServerDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a server`,
-		Long:      `Delete an existing Apple silicon server, specified by its server ID. Deleting a server is permanent, and cannot be undone. Note that the minimum allocation period for Apple silicon-as-a-service is 24 hours, meaning you cannot delete your server prior to that.`,
-		Namespace: "apple-silicon",
-		Resource:  "server",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.DeleteServerRequest](),
+		Short:      `Delete a server`,
+		Long:       `Delete an existing Apple silicon server, specified by its server ID. Deleting a server is permanent, and cannot be undone. Note that the minimum allocation period for Apple silicon-as-a-service is 24 hours, meaning you cannot delete your server prior to that.`,
+		Namespace:  "apple-silicon",
+		Resource:   "server",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.DeleteServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -586,13 +586,13 @@ func appleSiliconServerDelete() *core.Command {
 
 func appleSiliconServerReboot() *core.Command {
 	return &core.Command{
-		Short:     `Reboot a server`,
-		Long:      `Reboot an existing Apple silicon server, specified by its server ID.`,
-		Namespace: "apple-silicon",
-		Resource:  "server",
-		Verb:      "reboot",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.RebootServerRequest](),
+		Short:      `Reboot a server`,
+		Long:       `Reboot an existing Apple silicon server, specified by its server ID.`,
+		Namespace:  "apple-silicon",
+		Resource:   "server",
+		Verb:       "reboot",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.RebootServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -616,13 +616,13 @@ func appleSiliconServerReboot() *core.Command {
 
 func appleSiliconServerReinstall() *core.Command {
 	return &core.Command{
-		Short:     `Reinstall a server`,
-		Long:      `Reinstall an existing Apple silicon server (specified by its server ID) from a new image (OS). All the data on the disk is deleted and all configuration is reset to the default configuration values of the image (OS).`,
-		Namespace: "apple-silicon",
-		Resource:  "server",
-		Verb:      "reinstall",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.ReinstallServerRequest](),
+		Short:      `Reinstall a server`,
+		Long:       `Reinstall an existing Apple silicon server (specified by its server ID) from a new image (OS). All the data on the disk is deleted and all configuration is reset to the default configuration values of the image (OS).`,
+		Namespace:  "apple-silicon",
+		Resource:   "server",
+		Verb:       "reinstall",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.ReinstallServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -660,13 +660,13 @@ func appleSiliconServerReinstall() *core.Command {
 
 func appleSiliconRunnerCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new runner configuration`,
-		Long:      `Create a new runner configuration.`,
-		Namespace: "apple-silicon",
-		Resource:  "runner",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.CreateRunnerRequest](),
+		Short:      `Create a new runner configuration`,
+		Long:       `Create a new runner configuration.`,
+		Namespace:  "apple-silicon",
+		Resource:   "runner",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.CreateRunnerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -731,13 +731,13 @@ func appleSiliconRunnerCreate() *core.Command {
 
 func appleSiliconRunnerGet() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve a runner configuration`,
-		Long:      `Retrieve a runner configuration.`,
-		Namespace: "apple-silicon",
-		Resource:  "runner",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.GetRunnerRequest](),
+		Short:      `Retrieve a runner configuration`,
+		Long:       `Retrieve a runner configuration.`,
+		Namespace:  "apple-silicon",
+		Resource:   "runner",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.GetRunnerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "runner-id",
@@ -761,13 +761,13 @@ func appleSiliconRunnerGet() *core.Command {
 
 func appleSiliconRunnerList() *core.Command {
 	return &core.Command{
-		Short:     `List runner configurations associated with a server`,
-		Long:      `List runner configurations associated with a server.`,
-		Namespace: "apple-silicon",
-		Resource:  "runner",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.ListRunnersRequest](),
+		Short:      `List runner configurations associated with a server`,
+		Long:       `List runner configurations associated with a server.`,
+		Namespace:  "apple-silicon",
+		Resource:   "runner",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.ListRunnersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -817,13 +817,13 @@ func appleSiliconRunnerList() *core.Command {
 
 func appleSiliconRunnerUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new runner configuration`,
-		Long:      `Create a new runner configuration.`,
-		Namespace: "apple-silicon",
-		Resource:  "runner",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.UpdateRunnerRequest](),
+		Short:      `Create a new runner configuration`,
+		Long:       `Create a new runner configuration.`,
+		Namespace:  "apple-silicon",
+		Resource:   "runner",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.UpdateRunnerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "runner-id",
@@ -894,13 +894,13 @@ func appleSiliconRunnerUpdate() *core.Command {
 
 func appleSiliconRunnerDelete() *core.Command {
 	return &core.Command{
-		Short:     `Create a new runner configuration`,
-		Long:      `Create a new runner configuration.`,
-		Namespace: "apple-silicon",
-		Resource:  "runner",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.DeleteRunnerRequest](),
+		Short:      `Create a new runner configuration`,
+		Long:       `Create a new runner configuration.`,
+		Namespace:  "apple-silicon",
+		Resource:   "runner",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.DeleteRunnerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "runner-id",
@@ -931,13 +931,13 @@ func appleSiliconRunnerDelete() *core.Command {
 
 func appleSiliconPrivateNetworkAdd() *core.Command {
 	return &core.Command{
-		Short:     `Add a server to a Private Network`,
-		Long:      `Add an Apple silicon server to a Private Network.`,
-		Namespace: "apple-silicon",
-		Resource:  "private-network",
-		Verb:      "add",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.PrivateNetworkAPIAddServerPrivateNetworkRequest](),
+		Short:      `Add a server to a Private Network`,
+		Long:       `Add an Apple silicon server to a Private Network.`,
+		Namespace:  "apple-silicon",
+		Resource:   "private-network",
+		Verb:       "add",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.PrivateNetworkAPIAddServerPrivateNetworkRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -978,13 +978,13 @@ func appleSiliconPrivateNetworkAdd() *core.Command {
 
 func appleSiliconPrivateNetworkSet() *core.Command {
 	return &core.Command{
-		Short:     `Set multiple Private Networks on a server`,
-		Long:      `Configure multiple Private Networks on an Apple silicon server.`,
-		Namespace: "apple-silicon",
-		Resource:  "private-network",
-		Verb:      "set",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.PrivateNetworkAPISetServerPrivateNetworksRequest](),
+		Short:      `Set multiple Private Networks on a server`,
+		Long:       `Configure multiple Private Networks on an Apple silicon server.`,
+		Namespace:  "apple-silicon",
+		Resource:   "private-network",
+		Verb:       "set",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.PrivateNetworkAPISetServerPrivateNetworksRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1018,13 +1018,13 @@ func appleSiliconPrivateNetworkSet() *core.Command {
 
 func appleSiliconPrivateNetworkList() *core.Command {
 	return &core.Command{
-		Short:     `List the Private Networks of a server`,
-		Long:      `List the Private Networks of an Apple silicon server.`,
-		Namespace: "apple-silicon",
-		Resource:  "private-network",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.PrivateNetworkAPIListServerPrivateNetworksRequest](),
+		Short:      `List the Private Networks of a server`,
+		Long:       `List the Private Networks of an Apple silicon server.`,
+		Namespace:  "apple-silicon",
+		Resource:   "private-network",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.PrivateNetworkAPIListServerPrivateNetworksRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1102,13 +1102,13 @@ func appleSiliconPrivateNetworkList() *core.Command {
 
 func appleSiliconPrivateNetworkDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a Private Network`,
-		Long:      `Delete a Private Network.`,
-		Namespace: "apple-silicon",
-		Resource:  "private-network",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[applesilicon.PrivateNetworkAPIDeleteServerPrivateNetworkRequest](),
+		Short:      `Delete a Private Network`,
+		Long:       `Delete a Private Network.`,
+		Namespace:  "apple-silicon",
+		Resource:   "private-network",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[applesilicon.PrivateNetworkAPIDeleteServerPrivateNetworkRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",

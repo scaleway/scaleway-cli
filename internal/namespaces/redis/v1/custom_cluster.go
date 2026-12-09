@@ -239,56 +239,13 @@ func redisSettingAddBuilder(c *core.Command) *core.Command {
 	return c
 }
 
-func redisClusterGetMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) {
-	type tmp redis.Cluster
-	redisClusterResponse := tmp(i.(redis.Cluster))
-	opt.Sections = []*human.MarshalSection{
-		{
-			FieldName: "Endpoints",
-			Title:     "Endpoints",
-		},
-		{
-			FieldName: "ACLRules",
-			Title:     "ACLRules",
-		},
-	}
-	opt.SubOptions = map[string]*human.MarshalOpt{
-		"Endpoints": {
-			Fields: []*human.MarshalFieldOpt{
-				{
-					FieldName: "ID",
-					Label:     "ID",
-				},
-				{
-					FieldName: "Port",
-					Label:     "Port",
-				},
-				{
-					FieldName: "IPs",
-					Label:     "IPs",
-				},
-			},
-		},
-	}
-	str, err := human.Marshal(redisClusterResponse, opt)
-	if err != nil {
-		return "", err
+func (result ClusterResult) FormatHuman() (string, error) {
+	out, err := human.Render(result.Cluster)
+	if err != nil || result.Password == "" {
+		return out, err
 	}
 
-	return str, nil
-}
-
-func clusterResultMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) {
-	result := i.(ClusterResult)
-	str, err := redisClusterGetMarshalerFunc(*result.Cluster, opt)
-	if err != nil {
-		return "", err
-	}
-	if result.Password == "" {
-		return str, nil
-	}
-
-	return str + "\nPassword  " + result.Password, nil
+	return out + "\nPassword  " + result.Password, nil
 }
 
 var completeClusterCache *redis.Cluster
