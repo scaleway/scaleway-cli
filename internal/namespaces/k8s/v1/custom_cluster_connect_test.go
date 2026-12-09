@@ -88,7 +88,11 @@ func Test_ClusterConnect(t *testing.T) {
 			func(t *testing.T, _ *core.CheckFuncCtx) {
 				t.Helper()
 
-				pattern := filepath.Join(os.TempDir(), "scw-k8s-kubeconfig-*.yaml")
+				// The connect command writes the kubeconfig to os.TempDir() (custom_cluster_connect.go).
+				pattern := filepath.Join(
+					os.TempDir(), //nolint:usetesting
+					"scw-k8s-kubeconfig-*.yaml",
+				)
 				leftovers, err := filepath.Glob(pattern)
 				require.NoError(t, err)
 
