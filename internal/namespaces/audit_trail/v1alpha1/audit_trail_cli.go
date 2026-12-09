@@ -199,6 +199,10 @@ func auditTrailEventList() *core.Command {
 					"annotations_key",
 					"annotations_value",
 					"annotations_binding",
+					"serverless_jobs_job_definition",
+					"serverless_jobs_job_run",
+					"serverless_jobs_secret",
+					"serverless_jobs_trigger",
 				},
 			},
 			{
