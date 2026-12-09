@@ -1,103 +1,103 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
 Current Server Type:
-NAME    HOURLY PRICE  SUPPORTED STORAGE  CPU  GPU  RAM      ARCH    BANDWIDTH  AVAILABILITY  SPOT AVAILABILITY     MAX FILE SYSTEMS
-DEV1-S  € 0.008976    Local, Block       2    0    2.0 GiB  x86_64  200 MB     available     unknown_availability  0
+NAME    HOURLY PRICE  SUPPORTED STORAGE  CPU  GPU  RAM      ARCH    BANDWIDTH  AVAILABILITY  SPOT AVAILABILITY     MAX FILE SYSTEMS  LOCAL VOLUME MAX SIZE
+DEV1-S  € 0.008976    Local, Block       2    0    2.0 GiB  x86_64  200 MB     available     unknown_availability  0                 0 B
 
 Compatible Server Types:
-NAME                 HOURLY PRICE   SUPPORTED STORAGE  CPU  GPU  RAM      ARCH    BANDWIDTH  AVAILABILITY  SPOT AVAILABILITY     MAX FILE SYSTEMS
-PLAY2-NANO           € 0.02754      Block              2    0    4.0 GiB  x86_64  200 MB     available     unknown_availability  0
-PLAY2-PICO           € 0.01428      Block              1    0    2.0 GiB  x86_64  100 MB     available     unknown_availability  0
-PLAY2-MICRO          € 0.05508      Block              4    0    8.0 GiB  x86_64  400 MB     available     unknown_availability  0
-BASIC3-X2C-4G        € 0.039449     Block              2    0    4.0 GiB  x86_64  350 MB     low_stock     unknown_availability  1
-BASIC3-X2C-8G        € 0.059225     Block              2    0    8.0 GiB  x86_64  350 MB     low_stock     unknown_availability  1
-BASIC3-X4C-8G        € 0.079001     Block              4    0    8.0 GiB  x86_64  700 MB     out_of_stock  unknown_availability  1
-BASIC3-X4C-16G       € 0.11845      Block              4    0    16 GiB   x86_64  700 MB     out_of_stock  unknown_availability  2
-BASIC3-X6C-12G       € 0.1356       Block              6    0    12 GiB   x86_64  1.1 GB     out_of_stock  unknown_availability  2
-BASIC3-X6C-24G       € 0.1553       Block              6    0    24 GiB   x86_64  1.1 GB     out_of_stock  unknown_availability  2
-BASIC3-X8C-16G       € 0.177675     Block              8    0    16 GiB   x86_64  1.5 GB     out_of_stock  unknown_availability  2
-BASIC3-X8C-32G       € 0.236797     Block              8    0    32 GiB   x86_64  1.5 GB     out_of_stock  unknown_availability  4
-BASIC3-X12C-24G      € 0.2711       Block              12   0    24 GiB   x86_64  2.3 GB     out_of_stock  unknown_availability  4
-BASIC3-X12C-48G      € 0.3104       Block              12   0    48 GiB   x86_64  2.3 GB     out_of_stock  unknown_availability  4
-BASIC3-X16C-32G      € 0.355247     Block              16   0    32 GiB   x86_64  3.0 GB     out_of_stock  unknown_availability  4
-BASIC3-X16C-64G      € 0.473285     Block              16   0    64 GiB   x86_64  3.0 GB     out_of_stock  unknown_availability  8
-COMPUTE3-X2C-4G      € 0.0585       Block              2    0    4.0 GiB  x86_64  500 MB     available     unknown_availability  1
-COMPUTE3-X4C-8G      € 0.117        Block              4    0    8.0 GiB  x86_64  1.0 GB     available     unknown_availability  2
-COMPUTE3-X6C-12G     € 0.1756       Block              6    0    12 GiB   x86_64  1.5 GB     available     unknown_availability  3
-COMPUTE3-X8C-16G     € 0.2341       Block              8    0    16 GiB   x86_64  2.0 GB     available     unknown_availability  4
-COMPUTE3-X12C-24G    € 0.3511       Block              12   0    24 GiB   x86_64  4.0 GB     available     unknown_availability  4
-COMPUTE3-X16C-32G    € 0.4682       Block              16   0    32 GiB   x86_64  4.0 GB     low_stock     unknown_availability  4
-COMPUTE3-X24C-48G    € 0.7022       Block              24   0    48 GiB   x86_64  6.0 GB     low_stock     unknown_availability  4
-COMPUTE3-X32C-64G    € 0.9363       Block              32   0    64 GiB   x86_64  8.0 GB     low_stock     unknown_availability  8
-COMPUTE3-X48C-96G    € 1.397        Block              48   0    96 GiB   x86_64  16 GB      low_stock     unknown_availability  8
-COMPUTE3-X64C-128G   € 1.8726       Block              64   0    128 GiB  x86_64  16 GB      low_stock     unknown_availability  8
-COMPUTE3-X96C-192G   € 2.794        Block              96   0    192 GiB  x86_64  16 GB      out_of_stock  unknown_availability  8
-DEV1-M               € 0.020196     Local, Block       3    0    4.0 GiB  x86_64  300 MB     available     unknown_availability  0
-DEV1-L               € 0.04284      Local, Block       4    0    8.0 GiB  x86_64  400 MB     available     unknown_availability  0
-DEV1-XL              € 0.065075999  Local, Block       4    0    12 GiB   x86_64  500 MB     available     unknown_availability  0
-GP1-XS               € 0.09282      Local, Block       4    0    16 GiB   x86_64  500 MB     available     unknown_availability  0
-GP1-S                € 0.19074      Local, Block       8    0    32 GiB   x86_64  800 MB     available     unknown_availability  0
-GP1-M                € 0.38352      Local, Block       16   0    64 GiB   x86_64  1.5 GB     available     unknown_availability  0
-GP1-L                € 0.77418      Local, Block       32   0    128 GiB  x86_64  5.0 GB     available     unknown_availability  0
-GP1-XL               € 1.67382      Local, Block       48   0    256 GiB  x86_64  10 GB      available     unknown_availability  0
-MEMORY3-X2C-16G      € 0.1133       Block              2    0    16 GiB   x86_64  500 MB     available     unknown_availability  1
-MEMORY3-X4C-32G      € 0.2266       Block              4    0    32 GiB   x86_64  1.0 GB     available     unknown_availability  2
-MEMORY3-X6C-48G      € 0.3399       Block              6    0    48 GiB   x86_64  1.5 GB     available     unknown_availability  3
-MEMORY3-X8C-64G      € 0.4532       Block              8    0    64 GiB   x86_64  2.0 GB     available     unknown_availability  4
-MEMORY3-X12C-96G     € 0.6798       Block              12   0    96 GiB   x86_64  4.0 GB     available     unknown_availability  4
-MEMORY3-X16C-128G    € 0.9064       Block              16   0    128 GiB  x86_64  4.0 GB     available     unknown_availability  4
-MEMORY3-X24C-192G    € 1.3596       Block              24   0    192 GiB  x86_64  6.0 GB     low_stock     unknown_availability  6
-MEMORY3-X32C-256G    € 1.8128       Block              32   0    256 GiB  x86_64  8.0 GB     low_stock     unknown_availability  8
-MEMORY3-X48C-384G    € 2.717        Block              48   0    384 GiB  x86_64  16 GB      out_of_stock  unknown_availability  8
-POP2-2C-8G           € 0.0735       Block              2    0    8.0 GiB  x86_64  400 MB     low_stock     unknown_availability  1
-POP2-4C-16G          € 0.147        Block              4    0    16 GiB   x86_64  800 MB     low_stock     unknown_availability  1
-POP2-6C-24G          € 0.2205       Block              6    0    24 GiB   x86_64  1.2 GB     out_of_stock  unknown_availability  1
-POP2-8C-32G          € 0.29         Block              8    0    32 GiB   x86_64  1.6 GB     out_of_stock  unknown_availability  2
-POP2-12C-48G         € 0.435        Block              12   0    48 GiB   x86_64  2.4 GB     out_of_stock  unknown_availability  3
-POP2-16C-64G         € 0.59         Block              16   0    64 GiB   x86_64  3.2 GB     out_of_stock  unknown_availability  4
-POP2-24C-96G         € 0.885        Block              24   0    96 GiB   x86_64  4.8 GB     out_of_stock  unknown_availability  6
-POP2-32C-128G        € 1.18         Block              32   0    128 GiB  x86_64  6.4 GB     out_of_stock  unknown_availability  8
-POP2-48C-192G        € 1.77         Block              48   0    192 GiB  x86_64  9.6 GB     out_of_stock  unknown_availability  12
-POP2-64C-256G        € 2.35         Block              64   0    256 GiB  x86_64  13 GB      out_of_stock  unknown_availability  16
-POP2-HC-2C-4G        € 0.0532       Block              2    0    4.0 GiB  x86_64  400 MB     low_stock     unknown_availability  1
-POP2-HC-4C-8G        € 0.1064       Block              4    0    8.0 GiB  x86_64  800 MB     low_stock     unknown_availability  1
-POP2-HC-6C-12G       € 0.1596       Block              6    0    12 GiB   x86_64  1.2 GB     out_of_stock  unknown_availability  1
-POP2-HC-8C-16G       € 0.2128       Block              8    0    16 GiB   x86_64  1.6 GB     out_of_stock  unknown_availability  2
-POP2-HC-12C-24G      € 0.3192       Block              12   0    24 GiB   x86_64  2.4 GB     out_of_stock  unknown_availability  3
-POP2-HC-16C-32G      € 0.4256       Block              16   0    32 GiB   x86_64  3.2 GB     out_of_stock  unknown_availability  4
-POP2-HC-24C-48G      € 0.6384       Block              24   0    48 GiB   x86_64  4.8 GB     out_of_stock  unknown_availability  6
-POP2-HC-32C-64G      € 0.8512       Block              32   0    64 GiB   x86_64  6.4 GB     out_of_stock  unknown_availability  8
-POP2-HC-48C-96G      € 1.27         Block              48   0    96 GiB   x86_64  9.6 GB     out_of_stock  unknown_availability  12
-POP2-HC-64C-128G     € 1.7024       Block              64   0    128 GiB  x86_64  13 GB      out_of_stock  unknown_availability  16
-POP2-HM-2C-16G       € 0.103        Block              2    0    16 GiB   x86_64  400 MB     low_stock     unknown_availability  2
-POP2-HM-4C-32G       € 0.206        Block              4    0    32 GiB   x86_64  800 MB     low_stock     unknown_availability  1
-POP2-HM-6C-48G       € 0.309        Block              6    0    48 GiB   x86_64  1.2 GB     out_of_stock  unknown_availability  1
-POP2-HM-8C-64G       € 0.412        Block              8    0    64 GiB   x86_64  1.6 GB     out_of_stock  unknown_availability  2
-POP2-HM-12C-96G      € 0.618        Block              12   0    96 GiB   x86_64  2.4 GB     out_of_stock  unknown_availability  3
-POP2-HM-16C-128G     € 0.824        Block              16   0    128 GiB  x86_64  3.2 GB     out_of_stock  unknown_availability  4
-POP2-HM-24C-192G     € 1.236        Block              24   0    192 GiB  x86_64  4.8 GB     out_of_stock  unknown_availability  6
-POP2-HM-32C-256G     € 1.648        Block              32   0    256 GiB  x86_64  6.4 GB     out_of_stock  unknown_availability  8
-POP2-HM-48C-384G     € 2.47         Block              48   0    384 GiB  x86_64  9.6 GB     out_of_stock  unknown_availability  12
-POP2-HM-64C-512G     € 3.296        Block              64   0    512 GiB  x86_64  13 GB      out_of_stock  unknown_availability  16
-POP2-HN-3            € 0.2554       Block              2    0    4.0 GiB  x86_64  3.0 GB     available     unknown_availability  1
-POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x86_64  10 GB      low_stock     unknown_availability  1
-POP2-HN-5            € 0.4524       Block              4    0    8.0 GiB  x86_64  5.0 GB     low_stock     unknown_availability  1
-PRO2-XXS             € 0.0561       Block              2    0    8.0 GiB  x86_64  350 MB     low_stock     unknown_availability  0
-PRO2-XS              € 0.1122       Block              4    0    16 GiB   x86_64  700 MB     low_stock     unknown_availability  0
-PRO2-S               € 0.22338      Block              8    0    32 GiB   x86_64  1.5 GB     out_of_stock  unknown_availability  0
-PRO2-M               € 0.44676      Block              16   0    64 GiB   x86_64  3.0 GB     out_of_stock  unknown_availability  0
-PRO2-L               € 0.89454      Block              32   0    128 GiB  x86_64  6.0 GB     out_of_stock  unknown_availability  0
-STANDARD3-X2C-8G     € 0.0809       Block              2    0    8.0 GiB  x86_64  500 MB     available     unknown_availability  1
-STANDARD3-X4C-16G    € 0.1617       Block              4    0    16 GiB   x86_64  1.0 GB     available     unknown_availability  2
-STANDARD3-X6C-24G    € 0.2345       Block              6    0    24 GiB   x86_64  1.5 GB     available     unknown_availability  3
-STANDARD3-X8C-32G    € 0.319        Block              8    0    32 GiB   x86_64  2.0 GB     low_stock     unknown_availability  4
-STANDARD3-X12C-48G   € 0.4626       Block              12   0    48 GiB   x86_64  4.0 GB     low_stock     unknown_availability  4
-STANDARD3-X16C-64G   € 0.649        Block              16   0    64 GiB   x86_64  4.0 GB     low_stock     unknown_availability  4
-STANDARD3-X24C-96G   € 0.9411       Block              24   0    96 GiB   x86_64  6.0 GB     low_stock     unknown_availability  6
-STANDARD3-X32C-128G  € 1.298        Block              32   0    128 GiB  x86_64  8.0 GB     low_stock     unknown_availability  8
-STANDARD3-X48C-192G  € 1.947        Block              48   0    192 GiB  x86_64  16 GB      low_stock     unknown_availability  8
-STANDARD3-X64C-256G  € 2.585        Block              64   0    256 GiB  x86_64  16 GB      out_of_stock  unknown_availability  8
-STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_64  100 MB     out_of_stock  unknown_availability  0
+NAME                 HOURLY PRICE   SUPPORTED STORAGE  CPU  GPU  RAM      ARCH    BANDWIDTH  AVAILABILITY  SPOT AVAILABILITY     MAX FILE SYSTEMS  LOCAL VOLUME MAX SIZE
+PLAY2-NANO           € 0.02754      Block              2    0    4.0 GiB  x86_64  200 MB     available     unknown_availability  0                 0 B
+PLAY2-PICO           € 0.01428      Block              1    0    2.0 GiB  x86_64  100 MB     available     unknown_availability  0                 0 B
+PLAY2-MICRO          € 0.05508      Block              4    0    8.0 GiB  x86_64  400 MB     available     unknown_availability  0                 0 B
+BASIC3-X2C-4G        € 0.039449     Block              2    0    4.0 GiB  x86_64  350 MB     low_stock     unknown_availability  1                 0 B
+BASIC3-X2C-8G        € 0.059225     Block              2    0    8.0 GiB  x86_64  350 MB     low_stock     unknown_availability  1                 0 B
+BASIC3-X4C-8G        € 0.079001     Block              4    0    8.0 GiB  x86_64  700 MB     out_of_stock  unknown_availability  1                 0 B
+BASIC3-X4C-16G       € 0.11845      Block              4    0    16 GiB   x86_64  700 MB     out_of_stock  unknown_availability  2                 0 B
+BASIC3-X6C-12G       € 0.1356       Block              6    0    12 GiB   x86_64  1.1 GB     out_of_stock  unknown_availability  2                 0 B
+BASIC3-X6C-24G       € 0.1553       Block              6    0    24 GiB   x86_64  1.1 GB     out_of_stock  unknown_availability  2                 0 B
+BASIC3-X8C-16G       € 0.177675     Block              8    0    16 GiB   x86_64  1.5 GB     out_of_stock  unknown_availability  2                 0 B
+BASIC3-X8C-32G       € 0.236797     Block              8    0    32 GiB   x86_64  1.5 GB     out_of_stock  unknown_availability  4                 0 B
+BASIC3-X12C-24G      € 0.2711       Block              12   0    24 GiB   x86_64  2.3 GB     out_of_stock  unknown_availability  4                 0 B
+BASIC3-X12C-48G      € 0.3104       Block              12   0    48 GiB   x86_64  2.3 GB     out_of_stock  unknown_availability  4                 0 B
+BASIC3-X16C-32G      € 0.355247     Block              16   0    32 GiB   x86_64  3.0 GB     out_of_stock  unknown_availability  4                 0 B
+BASIC3-X16C-64G      € 0.473285     Block              16   0    64 GiB   x86_64  3.0 GB     out_of_stock  unknown_availability  8                 0 B
+COMPUTE3-X2C-4G      € 0.0585       Block              2    0    4.0 GiB  x86_64  500 MB     available     unknown_availability  1                 0 B
+COMPUTE3-X4C-8G      € 0.117        Block              4    0    8.0 GiB  x86_64  1.0 GB     available     unknown_availability  2                 0 B
+COMPUTE3-X6C-12G     € 0.1756       Block              6    0    12 GiB   x86_64  1.5 GB     available     unknown_availability  3                 0 B
+COMPUTE3-X8C-16G     € 0.2341       Block              8    0    16 GiB   x86_64  2.0 GB     available     unknown_availability  4                 0 B
+COMPUTE3-X12C-24G    € 0.3511       Block              12   0    24 GiB   x86_64  4.0 GB     available     unknown_availability  4                 0 B
+COMPUTE3-X16C-32G    € 0.4682       Block              16   0    32 GiB   x86_64  4.0 GB     low_stock     unknown_availability  4                 0 B
+COMPUTE3-X24C-48G    € 0.7022       Block              24   0    48 GiB   x86_64  6.0 GB     low_stock     unknown_availability  4                 0 B
+COMPUTE3-X32C-64G    € 0.9363       Block              32   0    64 GiB   x86_64  8.0 GB     low_stock     unknown_availability  8                 0 B
+COMPUTE3-X48C-96G    € 1.397        Block              48   0    96 GiB   x86_64  16 GB      low_stock     unknown_availability  8                 0 B
+COMPUTE3-X64C-128G   € 1.8726       Block              64   0    128 GiB  x86_64  16 GB      low_stock     unknown_availability  8                 0 B
+COMPUTE3-X96C-192G   € 2.794        Block              96   0    192 GiB  x86_64  16 GB      out_of_stock  unknown_availability  8                 0 B
+DEV1-M               € 0.020196     Local, Block       3    0    4.0 GiB  x86_64  300 MB     available     unknown_availability  0                 0 B
+DEV1-L               € 0.04284      Local, Block       4    0    8.0 GiB  x86_64  400 MB     available     unknown_availability  0                 0 B
+DEV1-XL              € 0.065075999  Local, Block       4    0    12 GiB   x86_64  500 MB     available     unknown_availability  0                 0 B
+GP1-XS               € 0.09282      Local, Block       4    0    16 GiB   x86_64  500 MB     available     unknown_availability  0                 0 B
+GP1-S                € 0.19074      Local, Block       8    0    32 GiB   x86_64  800 MB     available     unknown_availability  0                 0 B
+GP1-M                € 0.38352      Local, Block       16   0    64 GiB   x86_64  1.5 GB     available     unknown_availability  0                 0 B
+GP1-L                € 0.77418      Local, Block       32   0    128 GiB  x86_64  5.0 GB     available     unknown_availability  0                 0 B
+GP1-XL               € 1.67382      Local, Block       48   0    256 GiB  x86_64  10 GB      available     unknown_availability  0                 0 B
+MEMORY3-X2C-16G      € 0.1133       Block              2    0    16 GiB   x86_64  500 MB     available     unknown_availability  1                 0 B
+MEMORY3-X4C-32G      € 0.2266       Block              4    0    32 GiB   x86_64  1.0 GB     available     unknown_availability  2                 0 B
+MEMORY3-X6C-48G      € 0.3399       Block              6    0    48 GiB   x86_64  1.5 GB     available     unknown_availability  3                 0 B
+MEMORY3-X8C-64G      € 0.4532       Block              8    0    64 GiB   x86_64  2.0 GB     available     unknown_availability  4                 0 B
+MEMORY3-X12C-96G     € 0.6798       Block              12   0    96 GiB   x86_64  4.0 GB     available     unknown_availability  4                 0 B
+MEMORY3-X16C-128G    € 0.9064       Block              16   0    128 GiB  x86_64  4.0 GB     available     unknown_availability  4                 0 B
+MEMORY3-X24C-192G    € 1.3596       Block              24   0    192 GiB  x86_64  6.0 GB     low_stock     unknown_availability  6                 0 B
+MEMORY3-X32C-256G    € 1.8128       Block              32   0    256 GiB  x86_64  8.0 GB     low_stock     unknown_availability  8                 0 B
+MEMORY3-X48C-384G    € 2.717        Block              48   0    384 GiB  x86_64  16 GB      out_of_stock  unknown_availability  8                 0 B
+POP2-2C-8G           € 0.0735       Block              2    0    8.0 GiB  x86_64  400 MB     low_stock     unknown_availability  1                 0 B
+POP2-4C-16G          € 0.147        Block              4    0    16 GiB   x86_64  800 MB     low_stock     unknown_availability  1                 0 B
+POP2-6C-24G          € 0.2205       Block              6    0    24 GiB   x86_64  1.2 GB     out_of_stock  unknown_availability  1                 0 B
+POP2-8C-32G          € 0.29         Block              8    0    32 GiB   x86_64  1.6 GB     out_of_stock  unknown_availability  2                 0 B
+POP2-12C-48G         € 0.435        Block              12   0    48 GiB   x86_64  2.4 GB     out_of_stock  unknown_availability  3                 0 B
+POP2-16C-64G         € 0.59         Block              16   0    64 GiB   x86_64  3.2 GB     out_of_stock  unknown_availability  4                 0 B
+POP2-24C-96G         € 0.885        Block              24   0    96 GiB   x86_64  4.8 GB     out_of_stock  unknown_availability  6                 0 B
+POP2-32C-128G        € 1.18         Block              32   0    128 GiB  x86_64  6.4 GB     out_of_stock  unknown_availability  8                 0 B
+POP2-48C-192G        € 1.77         Block              48   0    192 GiB  x86_64  9.6 GB     out_of_stock  unknown_availability  12                0 B
+POP2-64C-256G        € 2.35         Block              64   0    256 GiB  x86_64  13 GB      out_of_stock  unknown_availability  16                0 B
+POP2-HC-2C-4G        € 0.0532       Block              2    0    4.0 GiB  x86_64  400 MB     low_stock     unknown_availability  1                 0 B
+POP2-HC-4C-8G        € 0.1064       Block              4    0    8.0 GiB  x86_64  800 MB     low_stock     unknown_availability  1                 0 B
+POP2-HC-6C-12G       € 0.1596       Block              6    0    12 GiB   x86_64  1.2 GB     out_of_stock  unknown_availability  1                 0 B
+POP2-HC-8C-16G       € 0.2128       Block              8    0    16 GiB   x86_64  1.6 GB     out_of_stock  unknown_availability  2                 0 B
+POP2-HC-12C-24G      € 0.3192       Block              12   0    24 GiB   x86_64  2.4 GB     out_of_stock  unknown_availability  3                 0 B
+POP2-HC-16C-32G      € 0.4256       Block              16   0    32 GiB   x86_64  3.2 GB     out_of_stock  unknown_availability  4                 0 B
+POP2-HC-24C-48G      € 0.6384       Block              24   0    48 GiB   x86_64  4.8 GB     out_of_stock  unknown_availability  6                 0 B
+POP2-HC-32C-64G      € 0.8512       Block              32   0    64 GiB   x86_64  6.4 GB     out_of_stock  unknown_availability  8                 0 B
+POP2-HC-48C-96G      € 1.27         Block              48   0    96 GiB   x86_64  9.6 GB     out_of_stock  unknown_availability  12                0 B
+POP2-HC-64C-128G     € 1.7024       Block              64   0    128 GiB  x86_64  13 GB      out_of_stock  unknown_availability  16                0 B
+POP2-HM-2C-16G       € 0.103        Block              2    0    16 GiB   x86_64  400 MB     low_stock     unknown_availability  2                 0 B
+POP2-HM-4C-32G       € 0.206        Block              4    0    32 GiB   x86_64  800 MB     low_stock     unknown_availability  1                 0 B
+POP2-HM-6C-48G       € 0.309        Block              6    0    48 GiB   x86_64  1.2 GB     out_of_stock  unknown_availability  1                 0 B
+POP2-HM-8C-64G       € 0.412        Block              8    0    64 GiB   x86_64  1.6 GB     out_of_stock  unknown_availability  2                 0 B
+POP2-HM-12C-96G      € 0.618        Block              12   0    96 GiB   x86_64  2.4 GB     out_of_stock  unknown_availability  3                 0 B
+POP2-HM-16C-128G     € 0.824        Block              16   0    128 GiB  x86_64  3.2 GB     out_of_stock  unknown_availability  4                 0 B
+POP2-HM-24C-192G     € 1.236        Block              24   0    192 GiB  x86_64  4.8 GB     out_of_stock  unknown_availability  6                 0 B
+POP2-HM-32C-256G     € 1.648        Block              32   0    256 GiB  x86_64  6.4 GB     out_of_stock  unknown_availability  8                 0 B
+POP2-HM-48C-384G     € 2.47         Block              48   0    384 GiB  x86_64  9.6 GB     out_of_stock  unknown_availability  12                0 B
+POP2-HM-64C-512G     € 3.296        Block              64   0    512 GiB  x86_64  13 GB      out_of_stock  unknown_availability  16                0 B
+POP2-HN-3            € 0.2554       Block              2    0    4.0 GiB  x86_64  3.0 GB     available     unknown_availability  1                 0 B
+POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x86_64  10 GB      low_stock     unknown_availability  1                 0 B
+POP2-HN-5            € 0.4524       Block              4    0    8.0 GiB  x86_64  5.0 GB     low_stock     unknown_availability  1                 0 B
+PRO2-XXS             € 0.0561       Block              2    0    8.0 GiB  x86_64  350 MB     low_stock     unknown_availability  0                 0 B
+PRO2-XS              € 0.1122       Block              4    0    16 GiB   x86_64  700 MB     low_stock     unknown_availability  0                 0 B
+PRO2-S               € 0.22338      Block              8    0    32 GiB   x86_64  1.5 GB     out_of_stock  unknown_availability  0                 0 B
+PRO2-M               € 0.44676      Block              16   0    64 GiB   x86_64  3.0 GB     out_of_stock  unknown_availability  0                 0 B
+PRO2-L               € 0.89454      Block              32   0    128 GiB  x86_64  6.0 GB     out_of_stock  unknown_availability  0                 0 B
+STANDARD3-X2C-8G     € 0.0809       Block              2    0    8.0 GiB  x86_64  500 MB     available     unknown_availability  1                 0 B
+STANDARD3-X4C-16G    € 0.1617       Block              4    0    16 GiB   x86_64  1.0 GB     available     unknown_availability  2                 0 B
+STANDARD3-X6C-24G    € 0.2345       Block              6    0    24 GiB   x86_64  1.5 GB     available     unknown_availability  3                 0 B
+STANDARD3-X8C-32G    € 0.319        Block              8    0    32 GiB   x86_64  2.0 GB     low_stock     unknown_availability  4                 0 B
+STANDARD3-X12C-48G   € 0.4626       Block              12   0    48 GiB   x86_64  4.0 GB     low_stock     unknown_availability  4                 0 B
+STANDARD3-X16C-64G   € 0.649        Block              16   0    64 GiB   x86_64  4.0 GB     low_stock     unknown_availability  4                 0 B
+STANDARD3-X24C-96G   € 0.9411       Block              24   0    96 GiB   x86_64  6.0 GB     low_stock     unknown_availability  6                 0 B
+STANDARD3-X32C-128G  € 1.298        Block              32   0    128 GiB  x86_64  8.0 GB     low_stock     unknown_availability  8                 0 B
+STANDARD3-X48C-192G  € 1.947        Block              48   0    192 GiB  x86_64  16 GB      low_stock     unknown_availability  8                 0 B
+STANDARD3-X64C-256G  € 2.585        Block              64   0    256 GiB  x86_64  16 GB      out_of_stock  unknown_availability  8                 0 B
+STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_64  100 MB     out_of_stock  unknown_availability  0                 0 B
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
   "CurrentServerType": [
@@ -108,7 +108,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 8976000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Local, Block",
       "cpu": 2,
       "gpu": 0,
@@ -117,7 +116,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 200000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 0
+      "max_file_systems": 0,
+      "local_volume_max_size": 0
     }
   ],
   "CompatibleServerTypes": [
@@ -128,7 +128,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 27540000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 2,
       "gpu": 0,
@@ -137,7 +136,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 200000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 0
+      "max_file_systems": 0,
+      "local_volume_max_size": 0
     },
     {
       "name": "PLAY2-PICO",
@@ -146,7 +146,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 14280000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 1,
       "gpu": 0,
@@ -155,7 +154,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 100000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 0
+      "max_file_systems": 0,
+      "local_volume_max_size": 0
     },
     {
       "name": "PLAY2-MICRO",
@@ -164,7 +164,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 55080000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 4,
       "gpu": 0,
@@ -173,7 +172,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 400000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 0
+      "max_file_systems": 0,
+      "local_volume_max_size": 0
     },
     {
       "name": "BASIC3-X2C-4G",
@@ -182,7 +182,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 39449000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 2,
       "gpu": 0,
@@ -191,7 +190,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 350000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 1
+      "max_file_systems": 1,
+      "local_volume_max_size": 0
     },
     {
       "name": "BASIC3-X2C-8G",
@@ -200,7 +200,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 59225000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 2,
       "gpu": 0,
@@ -209,7 +208,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 350000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 1
+      "max_file_systems": 1,
+      "local_volume_max_size": 0
     },
     {
       "name": "BASIC3-X4C-8G",
@@ -218,7 +218,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 79001000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 4,
       "gpu": 0,
@@ -227,7 +226,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 700000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 1
+      "max_file_systems": 1,
+      "local_volume_max_size": 0
     },
     {
       "name": "BASIC3-X4C-16G",
@@ -236,7 +236,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 118450000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 4,
       "gpu": 0,
@@ -245,7 +244,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 700000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 2
+      "max_file_systems": 2,
+      "local_volume_max_size": 0
     },
     {
       "name": "BASIC3-X6C-12G",
@@ -254,7 +254,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 135600000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 6,
       "gpu": 0,
@@ -263,7 +262,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 1050000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 2
+      "max_file_systems": 2,
+      "local_volume_max_size": 0
     },
     {
       "name": "BASIC3-X6C-24G",
@@ -272,7 +272,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 155300000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 6,
       "gpu": 0,
@@ -281,7 +280,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 1050000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 2
+      "max_file_systems": 2,
+      "local_volume_max_size": 0
     },
     {
       "name": "BASIC3-X8C-16G",
@@ -290,7 +290,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 177675000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 8,
       "gpu": 0,
@@ -299,7 +298,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 1500000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 2
+      "max_file_systems": 2,
+      "local_volume_max_size": 0
     },
     {
       "name": "BASIC3-X8C-32G",
@@ -308,7 +308,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 236797000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 8,
       "gpu": 0,
@@ -317,7 +316,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 1500000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 4
+      "max_file_systems": 4,
+      "local_volume_max_size": 0
     },
     {
       "name": "BASIC3-X12C-24G",
@@ -326,7 +326,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 271100000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 12,
       "gpu": 0,
@@ -335,7 +334,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 2250000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 4
+      "max_file_systems": 4,
+      "local_volume_max_size": 0
     },
     {
       "name": "BASIC3-X12C-48G",
@@ -344,7 +344,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 310400000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 12,
       "gpu": 0,
@@ -353,7 +352,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 2250000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 4
+      "max_file_systems": 4,
+      "local_volume_max_size": 0
     },
     {
       "name": "BASIC3-X16C-32G",
@@ -362,7 +362,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 355247000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 16,
       "gpu": 0,
@@ -371,7 +370,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 3000000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 4
+      "max_file_systems": 4,
+      "local_volume_max_size": 0
     },
     {
       "name": "BASIC3-X16C-64G",
@@ -380,7 +380,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 473285000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 16,
       "gpu": 0,
@@ -389,7 +388,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 3000000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 8
+      "max_file_systems": 8,
+      "local_volume_max_size": 0
     },
     {
       "name": "COMPUTE3-X2C-4G",
@@ -398,7 +398,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 58500000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 2,
       "gpu": 0,
@@ -407,7 +406,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 500000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 1
+      "max_file_systems": 1,
+      "local_volume_max_size": 0
     },
     {
       "name": "COMPUTE3-X4C-8G",
@@ -416,7 +416,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 117000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 4,
       "gpu": 0,
@@ -425,7 +424,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 1000000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 2
+      "max_file_systems": 2,
+      "local_volume_max_size": 0
     },
     {
       "name": "COMPUTE3-X6C-12G",
@@ -434,7 +434,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 175600000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 6,
       "gpu": 0,
@@ -443,7 +442,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 1500000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 3
+      "max_file_systems": 3,
+      "local_volume_max_size": 0
     },
     {
       "name": "COMPUTE3-X8C-16G",
@@ -452,7 +452,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 234100000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 8,
       "gpu": 0,
@@ -461,7 +460,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 2000000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 4
+      "max_file_systems": 4,
+      "local_volume_max_size": 0
     },
     {
       "name": "COMPUTE3-X12C-24G",
@@ -470,7 +470,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 351100000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 12,
       "gpu": 0,
@@ -479,7 +478,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 4000000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 4
+      "max_file_systems": 4,
+      "local_volume_max_size": 0
     },
     {
       "name": "COMPUTE3-X16C-32G",
@@ -488,7 +488,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 468200000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 16,
       "gpu": 0,
@@ -497,7 +496,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 4000000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 4
+      "max_file_systems": 4,
+      "local_volume_max_size": 0
     },
     {
       "name": "COMPUTE3-X24C-48G",
@@ -506,7 +506,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 702200000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 24,
       "gpu": 0,
@@ -515,7 +514,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 6000000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 4
+      "max_file_systems": 4,
+      "local_volume_max_size": 0
     },
     {
       "name": "COMPUTE3-X32C-64G",
@@ -524,7 +524,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 936300000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 32,
       "gpu": 0,
@@ -533,7 +532,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 8000000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 8
+      "max_file_systems": 8,
+      "local_volume_max_size": 0
     },
     {
       "name": "COMPUTE3-X48C-96G",
@@ -542,7 +542,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 1,
         "nanos": 397000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 48,
       "gpu": 0,
@@ -551,7 +550,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 16000000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 8
+      "max_file_systems": 8,
+      "local_volume_max_size": 0
     },
     {
       "name": "COMPUTE3-X64C-128G",
@@ -560,7 +560,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 1,
         "nanos": 872600000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 64,
       "gpu": 0,
@@ -569,7 +568,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 16000000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 8
+      "max_file_systems": 8,
+      "local_volume_max_size": 0
     },
     {
       "name": "COMPUTE3-X96C-192G",
@@ -578,7 +578,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 2,
         "nanos": 794000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 96,
       "gpu": 0,
@@ -587,7 +586,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 16000000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 8
+      "max_file_systems": 8,
+      "local_volume_max_size": 0
     },
     {
       "name": "DEV1-M",
@@ -596,7 +596,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 20196000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Local, Block",
       "cpu": 3,
       "gpu": 0,
@@ -605,7 +604,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 300000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 0
+      "max_file_systems": 0,
+      "local_volume_max_size": 0
     },
     {
       "name": "DEV1-L",
@@ -614,7 +614,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 42840000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Local, Block",
       "cpu": 4,
       "gpu": 0,
@@ -623,7 +622,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 400000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 0
+      "max_file_systems": 0,
+      "local_volume_max_size": 0
     },
     {
       "name": "DEV1-XL",
@@ -632,7 +632,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 65075999
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Local, Block",
       "cpu": 4,
       "gpu": 0,
@@ -641,7 +640,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 500000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 0
+      "max_file_systems": 0,
+      "local_volume_max_size": 0
     },
     {
       "name": "GP1-XS",
@@ -650,7 +650,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 92820000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Local, Block",
       "cpu": 4,
       "gpu": 0,
@@ -659,7 +658,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 500000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 0
+      "max_file_systems": 0,
+      "local_volume_max_size": 0
     },
     {
       "name": "GP1-S",
@@ -668,7 +668,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 190740000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Local, Block",
       "cpu": 8,
       "gpu": 0,
@@ -677,7 +676,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 800000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 0
+      "max_file_systems": 0,
+      "local_volume_max_size": 0
     },
     {
       "name": "GP1-M",
@@ -686,7 +686,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 383520000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Local, Block",
       "cpu": 16,
       "gpu": 0,
@@ -695,7 +694,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 1500000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 0
+      "max_file_systems": 0,
+      "local_volume_max_size": 0
     },
     {
       "name": "GP1-L",
@@ -704,7 +704,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 774180000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Local, Block",
       "cpu": 32,
       "gpu": 0,
@@ -713,7 +712,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 5000000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 0
+      "max_file_systems": 0,
+      "local_volume_max_size": 0
     },
     {
       "name": "GP1-XL",
@@ -722,7 +722,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 1,
         "nanos": 673820000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Local, Block",
       "cpu": 48,
       "gpu": 0,
@@ -731,7 +730,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 10000000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 0
+      "max_file_systems": 0,
+      "local_volume_max_size": 0
     },
     {
       "name": "MEMORY3-X2C-16G",
@@ -740,7 +740,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 113300000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 2,
       "gpu": 0,
@@ -749,7 +748,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 500000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 1
+      "max_file_systems": 1,
+      "local_volume_max_size": 0
     },
     {
       "name": "MEMORY3-X4C-32G",
@@ -758,7 +758,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 226600000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 4,
       "gpu": 0,
@@ -767,7 +766,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 1000000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 2
+      "max_file_systems": 2,
+      "local_volume_max_size": 0
     },
     {
       "name": "MEMORY3-X6C-48G",
@@ -776,7 +776,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 339900000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 6,
       "gpu": 0,
@@ -785,7 +784,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 1500000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 3
+      "max_file_systems": 3,
+      "local_volume_max_size": 0
     },
     {
       "name": "MEMORY3-X8C-64G",
@@ -794,7 +794,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 453200000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 8,
       "gpu": 0,
@@ -803,7 +802,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 2000000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 4
+      "max_file_systems": 4,
+      "local_volume_max_size": 0
     },
     {
       "name": "MEMORY3-X12C-96G",
@@ -812,7 +812,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 679800000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 12,
       "gpu": 0,
@@ -821,7 +820,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 4000000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 4
+      "max_file_systems": 4,
+      "local_volume_max_size": 0
     },
     {
       "name": "MEMORY3-X16C-128G",
@@ -830,7 +830,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 906400000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 16,
       "gpu": 0,
@@ -839,7 +838,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 4000000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 4
+      "max_file_systems": 4,
+      "local_volume_max_size": 0
     },
     {
       "name": "MEMORY3-X24C-192G",
@@ -848,7 +848,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 1,
         "nanos": 359600000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 24,
       "gpu": 0,
@@ -857,7 +856,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 6000000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 6
+      "max_file_systems": 6,
+      "local_volume_max_size": 0
     },
     {
       "name": "MEMORY3-X32C-256G",
@@ -866,7 +866,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 1,
         "nanos": 812800000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 32,
       "gpu": 0,
@@ -875,7 +874,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 8000000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 8
+      "max_file_systems": 8,
+      "local_volume_max_size": 0
     },
     {
       "name": "MEMORY3-X48C-384G",
@@ -884,7 +884,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 2,
         "nanos": 717000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 48,
       "gpu": 0,
@@ -893,7 +892,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 16000000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 8
+      "max_file_systems": 8,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-2C-8G",
@@ -902,7 +902,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 73500000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 2,
       "gpu": 0,
@@ -911,7 +910,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 400000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 1
+      "max_file_systems": 1,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-4C-16G",
@@ -920,7 +920,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 147000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 4,
       "gpu": 0,
@@ -929,7 +928,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 800000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 1
+      "max_file_systems": 1,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-6C-24G",
@@ -938,7 +938,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 220500000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 6,
       "gpu": 0,
@@ -947,7 +946,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 1200000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 1
+      "max_file_systems": 1,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-8C-32G",
@@ -956,7 +956,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 290000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 8,
       "gpu": 0,
@@ -965,7 +964,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 1600000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 2
+      "max_file_systems": 2,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-12C-48G",
@@ -974,7 +974,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 435000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 12,
       "gpu": 0,
@@ -983,7 +982,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 2400000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 3
+      "max_file_systems": 3,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-16C-64G",
@@ -992,7 +992,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 590000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 16,
       "gpu": 0,
@@ -1001,7 +1000,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 3200000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 4
+      "max_file_systems": 4,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-24C-96G",
@@ -1010,7 +1010,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 885000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 24,
       "gpu": 0,
@@ -1019,7 +1018,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 4800000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 6
+      "max_file_systems": 6,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-32C-128G",
@@ -1028,7 +1028,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 1,
         "nanos": 180000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 32,
       "gpu": 0,
@@ -1037,7 +1036,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 6400000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 8
+      "max_file_systems": 8,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-48C-192G",
@@ -1046,7 +1046,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 1,
         "nanos": 770000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 48,
       "gpu": 0,
@@ -1055,7 +1054,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 9600000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 12
+      "max_file_systems": 12,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-64C-256G",
@@ -1064,7 +1064,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 2,
         "nanos": 350000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 64,
       "gpu": 0,
@@ -1073,7 +1072,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 12800000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 16
+      "max_file_systems": 16,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HC-2C-4G",
@@ -1082,7 +1082,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 53200000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 2,
       "gpu": 0,
@@ -1091,7 +1090,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 400000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 1
+      "max_file_systems": 1,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HC-4C-8G",
@@ -1100,7 +1100,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 106400000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 4,
       "gpu": 0,
@@ -1109,7 +1108,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 800000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 1
+      "max_file_systems": 1,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HC-6C-12G",
@@ -1118,7 +1118,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 159600000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 6,
       "gpu": 0,
@@ -1127,7 +1126,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 1200000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 1
+      "max_file_systems": 1,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HC-8C-16G",
@@ -1136,7 +1136,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 212800000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 8,
       "gpu": 0,
@@ -1145,7 +1144,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 1600000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 2
+      "max_file_systems": 2,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HC-12C-24G",
@@ -1154,7 +1154,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 319200000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 12,
       "gpu": 0,
@@ -1163,7 +1162,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 2400000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 3
+      "max_file_systems": 3,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HC-16C-32G",
@@ -1172,7 +1172,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 425600000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 16,
       "gpu": 0,
@@ -1181,7 +1180,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 3200000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 4
+      "max_file_systems": 4,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HC-24C-48G",
@@ -1190,7 +1190,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 638400000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 24,
       "gpu": 0,
@@ -1199,7 +1198,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 4800000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 6
+      "max_file_systems": 6,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HC-32C-64G",
@@ -1208,7 +1208,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 851200000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 32,
       "gpu": 0,
@@ -1217,7 +1216,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 6400000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 8
+      "max_file_systems": 8,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HC-48C-96G",
@@ -1226,7 +1226,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 1,
         "nanos": 270000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 48,
       "gpu": 0,
@@ -1235,7 +1234,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 9600000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 12
+      "max_file_systems": 12,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HC-64C-128G",
@@ -1244,7 +1244,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 1,
         "nanos": 702400000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 64,
       "gpu": 0,
@@ -1253,7 +1252,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 12800000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 16
+      "max_file_systems": 16,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HM-2C-16G",
@@ -1262,7 +1262,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 103000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 2,
       "gpu": 0,
@@ -1271,7 +1270,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 400000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 2
+      "max_file_systems": 2,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HM-4C-32G",
@@ -1280,7 +1280,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 206000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 4,
       "gpu": 0,
@@ -1289,7 +1288,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 800000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 1
+      "max_file_systems": 1,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HM-6C-48G",
@@ -1298,7 +1298,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 309000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 6,
       "gpu": 0,
@@ -1307,7 +1306,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 1200000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 1
+      "max_file_systems": 1,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HM-8C-64G",
@@ -1316,7 +1316,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 412000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 8,
       "gpu": 0,
@@ -1325,7 +1324,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 1600000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 2
+      "max_file_systems": 2,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HM-12C-96G",
@@ -1334,7 +1334,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 618000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 12,
       "gpu": 0,
@@ -1343,7 +1342,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 2400000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 3
+      "max_file_systems": 3,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HM-16C-128G",
@@ -1352,7 +1352,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 824000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 16,
       "gpu": 0,
@@ -1361,7 +1360,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 3200000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 4
+      "max_file_systems": 4,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HM-24C-192G",
@@ -1370,7 +1370,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 1,
         "nanos": 236000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 24,
       "gpu": 0,
@@ -1379,7 +1378,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 4800000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 6
+      "max_file_systems": 6,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HM-32C-256G",
@@ -1388,7 +1388,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 1,
         "nanos": 648000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 32,
       "gpu": 0,
@@ -1397,7 +1396,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 6400000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 8
+      "max_file_systems": 8,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HM-48C-384G",
@@ -1406,7 +1406,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 2,
         "nanos": 470000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 48,
       "gpu": 0,
@@ -1415,7 +1414,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 9600000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 12
+      "max_file_systems": 12,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HM-64C-512G",
@@ -1424,7 +1424,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 3,
         "nanos": 296000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 64,
       "gpu": 0,
@@ -1433,7 +1432,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 12800000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 16
+      "max_file_systems": 16,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HN-3",
@@ -1442,7 +1442,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 255400000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 2,
       "gpu": 0,
@@ -1451,7 +1450,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 3000000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 1
+      "max_file_systems": 1,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HN-10",
@@ -1460,7 +1460,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 726400000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 4,
       "gpu": 0,
@@ -1469,7 +1468,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 10000000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 1
+      "max_file_systems": 1,
+      "local_volume_max_size": 0
     },
     {
       "name": "POP2-HN-5",
@@ -1478,7 +1478,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 452400000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 4,
       "gpu": 0,
@@ -1487,7 +1486,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 5000000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 1
+      "max_file_systems": 1,
+      "local_volume_max_size": 0
     },
     {
       "name": "PRO2-XXS",
@@ -1496,7 +1496,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 56100000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 2,
       "gpu": 0,
@@ -1505,7 +1504,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 350000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 0
+      "max_file_systems": 0,
+      "local_volume_max_size": 0
     },
     {
       "name": "PRO2-XS",
@@ -1514,7 +1514,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 112200000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 4,
       "gpu": 0,
@@ -1523,7 +1522,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 700000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 0
+      "max_file_systems": 0,
+      "local_volume_max_size": 0
     },
     {
       "name": "PRO2-S",
@@ -1532,7 +1532,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 223380000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 8,
       "gpu": 0,
@@ -1541,7 +1540,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 1500000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 0
+      "max_file_systems": 0,
+      "local_volume_max_size": 0
     },
     {
       "name": "PRO2-M",
@@ -1550,7 +1550,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 446760000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 16,
       "gpu": 0,
@@ -1559,7 +1558,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 3000000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 0
+      "max_file_systems": 0,
+      "local_volume_max_size": 0
     },
     {
       "name": "PRO2-L",
@@ -1568,7 +1568,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 894540000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 32,
       "gpu": 0,
@@ -1577,7 +1576,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 6000000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 0
+      "max_file_systems": 0,
+      "local_volume_max_size": 0
     },
     {
       "name": "STANDARD3-X2C-8G",
@@ -1586,7 +1586,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 80900000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 2,
       "gpu": 0,
@@ -1595,7 +1594,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 500000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 1
+      "max_file_systems": 1,
+      "local_volume_max_size": 0
     },
     {
       "name": "STANDARD3-X4C-16G",
@@ -1604,7 +1604,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 161700000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 4,
       "gpu": 0,
@@ -1613,7 +1612,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 1000000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 2
+      "max_file_systems": 2,
+      "local_volume_max_size": 0
     },
     {
       "name": "STANDARD3-X6C-24G",
@@ -1622,7 +1622,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 234500000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 6,
       "gpu": 0,
@@ -1631,7 +1630,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 1500000000,
       "availability": "available",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 3
+      "max_file_systems": 3,
+      "local_volume_max_size": 0
     },
     {
       "name": "STANDARD3-X8C-32G",
@@ -1640,7 +1640,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 319000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 8,
       "gpu": 0,
@@ -1649,7 +1648,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 2000000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 4
+      "max_file_systems": 4,
+      "local_volume_max_size": 0
     },
     {
       "name": "STANDARD3-X12C-48G",
@@ -1658,7 +1658,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 462600000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 12,
       "gpu": 0,
@@ -1667,7 +1666,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 4000000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 4
+      "max_file_systems": 4,
+      "local_volume_max_size": 0
     },
     {
       "name": "STANDARD3-X16C-64G",
@@ -1676,7 +1676,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 649000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 16,
       "gpu": 0,
@@ -1685,7 +1684,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 4000000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 4
+      "max_file_systems": 4,
+      "local_volume_max_size": 0
     },
     {
       "name": "STANDARD3-X24C-96G",
@@ -1694,7 +1694,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 941100000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 24,
       "gpu": 0,
@@ -1703,7 +1702,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 6000000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 6
+      "max_file_systems": 6,
+      "local_volume_max_size": 0
     },
     {
       "name": "STANDARD3-X32C-128G",
@@ -1712,7 +1712,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 1,
         "nanos": 298000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 32,
       "gpu": 0,
@@ -1721,7 +1720,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 8000000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 8
+      "max_file_systems": 8,
+      "local_volume_max_size": 0
     },
     {
       "name": "STANDARD3-X48C-192G",
@@ -1730,7 +1730,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 1,
         "nanos": 947000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 48,
       "gpu": 0,
@@ -1739,7 +1738,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 16000000000,
       "availability": "low_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 8
+      "max_file_systems": 8,
+      "local_volume_max_size": 0
     },
     {
       "name": "STANDARD3-X64C-256G",
@@ -1748,7 +1748,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 2,
         "nanos": 585000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 64,
       "gpu": 0,
@@ -1757,7 +1756,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 16000000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 8
+      "max_file_systems": 8,
+      "local_volume_max_size": 0
     },
     {
       "name": "STARDUST1-S",
@@ -1766,7 +1766,6 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
         "units": 0,
         "nanos": 600000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Local, Block",
       "cpu": 1,
       "gpu": 0,
@@ -1775,7 +1774,8 @@ STARDUST1-S          € 0.0006       Local, Block       1    0    1.0 GiB  x86_
       "bandwidth": 100000000,
       "availability": "out_of_stock",
       "spot_availability": "unknown_availability",
-      "max_file_systems": 0
+      "max_file_systems": 0,
+      "local_volume_max_size": 0
     }
   ]
 }

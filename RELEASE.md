@@ -29,10 +29,12 @@ When a **specific version's** notes are asked for, draft that version only.
      ```
 3. **Redact** the result by hand (see [Redaction style](#redaction-style)): drop chore/ci/build/`test`
    and dependency-bot items, rewrite the rest as prose with "why" and usage examples.
-4. Keep the **end-result** notes in `docs/release_notes/v<version>.md` — one file per
-   released version, named after the tag, in the `docs/release_notes/` directory.
-5. **Prerelease tags (`rc`, `beta`, debug/`-dbg`) are never given notes** — only final releases
-   get a `v<version>.md` file.
+4. **Draft** the note in `release_notes.md` at the repository root, and **leave it
+   uncommitted** — the file is a working draft that becomes the GitHub Release body,
+   not a per-version artifact kept in the tree. There is a single `release_notes.md`,
+   holding the current release's notes; it is replaced by the next release's draft.
+5. **Prerelease tags (`rc`, `beta`, debug/`-dbg`) are never given notes** — only final
+   releases are drafted into `release_notes.md`.
 
 ## What to include and what to skip
 
@@ -45,9 +47,9 @@ When a **specific version's** notes are asked for, draft that version only.
 
 ### Include
 
-- `feat(scope)` — new or improved behavior                        
-- `fix(scope)` — bugs users can hit, with the symptom             
-- migrations, renames, deprecations (as breaking changes) 
+- `feat(scope)` — new or improved behavior
+- `fix(scope)` — bugs users can hit, with the symptom
+- migrations, renames, deprecations (as breaking changes)
 - New namespaces/products
 
 ### Exclude
@@ -166,9 +168,82 @@ order for the steps that remain.
   directly under a namespace heading — e.g. `## Kafka` must contain
   `### Volume resize`, not a lone bullet. Bullets are reserved for the meta
   sections (Highlights, Breaking changes, Bug fixes, Contributors, Internal).
-- Use fenced code blocks (```sh) for usage examples.
-- Prefer dashes/backticks from the real command (`scw instance server list`)
-  over paraphrasing.
+- Use fenced code blocks (```go) for usage examples.
+- Prefer the real identifiers over paraphrase: backtick Go symbols
+  (`server.MaintenanceInfo`) and real commands (`scw instance server get`).
+
+## Template
+
+Copy this skeleton and fill it in — it is the exact layout every note must
+follow.
+
+````markdown
+# v<version>
+
+[**v<prev> → v<version>**](https://github.com/<owner>/<repository>/compare/v<prev>...v<version>)
+
+- [Highlights](#highlights)
+- [Breaking changes and migrations](#breaking-changes-and-migrations)
+- [<Namespace>](#<namespace>)
+  - [<change>](#<change>)
+  - [Other change](#other-change)
+- [Bug fixes](#bug-fixes)
+- [Contributors](#contributors)
+- [Internal and tooling](#internal-and-tooling)
+
+## Highlights
+
+- **<win in the release's own words>**: <why it matters, one sentence>. [#NNNN](https://github.com/scaleway/scaleway-sdk-go/pull/NNNN), [commit abcd123](https://github.com/scaleway/scaleway-sdk-go/commit/<full-sha>)
+
+## Breaking changes and migrations
+
+- **<Namespace>**: <the action the user must take>; <what changed>. [#NNNN](https://github.com/scaleway/scaleway-sdk-go/pull/NNNN), [commit abcd123](https://github.com/scaleway/scaleway-sdk-go/commit/<full-sha>)
+
+## <Namespace>
+
+### <change>
+
+<why it exists and what problem it solves, one or two sentences. Use the real
+identifiers and commands.>
+
+```go
+// barebones usage example
+```
+
+[#NNNN](https://github.com/scaleway/scaleway-sdk-go/pull/NNNN), [commit abcd123](https://github.com/scaleway/scaleway-sdk-go/commit/<full-sha>)
+
+## Bug fixes
+
+- <observable symptom first>; <internal cause after, if useful>. [#NNNN](https://github.com/scaleway/scaleway-sdk-go/pull/NNNN), [commit abcd123](https://github.com/scaleway/scaleway-sdk-go/commit/<full-sha>)
+
+## Contributors
+
+Sorted alphabetically by login.
+
+- [@login](https://github.com/login)
+- [@first-time](https://github.com/first-time) (new) — first contribution: <short description>, [#NNNN](https://github.com/scaleway/scaleway-sdk-go/pull/NNNN), [commit abcd123](https://github.com/scaleway/scaleway-sdk-go/commit/<full-sha>)
+
+## Internal and tooling
+
+One short paragraph summarizing dependency bumps, CI and documentation chores.
+````
+
+Fill-in rules this template enforces:
+
+- The **header** is a single `# v<version>` H1, followed by the range link, then
+  the ToC — nothing else between them.
+- The **ToC lists every `##` and `###` heading** in file order; `###` entries are
+  indented two spaces under their section and every anchor matches its heading's
+  GitHub slug.
+- Sections with nothing to report are **dropped from the ToC and the body**; the
+  order of what remains is fixed: Highlights, Breaking changes and migrations,
+  namespaces (alphabetical), Bug fixes, Contributors, Internal and tooling.
+- Every namespace change sits in its own `###` subsection — never a bare bullet
+  under a `##` namespace heading.
+- **Every referred change carries both links** — the PR and the commit with its
+  full SHA — in `[#NNNN](...), [commit abcd123](...)` form.
+- **No emoji** anywhere; headings avoid `&` (write "and"), flags and slashes.
+- **`go` code fences** for examples; backticks for identifiers and commands in prose.
 
 ## Verification checklist
 
@@ -199,6 +274,7 @@ Before publishing, verify:
 
 ## Maintaining this file
 
-- This file lives at the repo root; the end-result notes live in `docs/release_notes/`.
+- This file lives at the repo root; each release's notes are drafted in the root
+  `release_notes.md` (uncommitted) and posted to the GitHub Release.
 - Keep this guide in sync with how release notes are actually produced: update
   it when the structure, tooling or conventions change.

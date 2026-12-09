@@ -1,17 +1,12 @@
 package registry
 
 import (
+	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
+	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-sdk-go/api/registry/v1"
 )
 
-// GetCommands returns registry commands.
-//
-// This function:
-// - Gets the generated commands
-// - Register handwritten marshalers
-// - Apply handwritten overrides (of Command.Run)
 func GetCommands() *core.Commands {
 	cmds := GetGeneratedCommands()
 
@@ -34,18 +29,26 @@ func GetCommands() *core.Commands {
 	cmds.MustFind("registry", "image", "get").Override(imageGetBuilder)
 	cmds.MustFind("registry", "image", "list").Override(imageListBuilder)
 
-	human.RegisterMarshalerFunc(
-		registry.NamespaceStatus(""),
-		human.EnumMarshalFunc(namespaceStatusMarshalSpecs),
-	)
-	human.RegisterMarshalerFunc(
-		registry.ImageStatus(""),
-		human.EnumMarshalFunc(imageStatusMarshalSpecs),
-	)
-	human.RegisterMarshalerFunc(
-		registry.TagStatus(""),
-		human.EnumMarshalFunc(tagStatusMarshalSpecs),
-	)
+	human.RegisterEnumFormat(human.EnumFormats[registry.NamespaceStatus]{
+		registry.NamespaceStatusReady:    {Color: color.FgGreen},
+		registry.NamespaceStatusLocked:   {Color: color.FgRed},
+		registry.NamespaceStatusError:    {Color: color.FgRed},
+		registry.NamespaceStatusDeleting: {Color: color.FgBlue},
+	})
+
+	human.RegisterEnumFormat(human.EnumFormats[registry.ImageStatus]{
+		registry.ImageStatusReady:    {Color: color.FgGreen},
+		registry.ImageStatusLocked:   {Color: color.FgRed},
+		registry.ImageStatusError:    {Color: color.FgRed},
+		registry.ImageStatusDeleting: {Color: color.FgBlue},
+	})
+
+	human.RegisterEnumFormat(human.EnumFormats[registry.TagStatus]{
+		registry.TagStatusReady:    {Color: color.FgGreen},
+		registry.TagStatusLocked:   {Color: color.FgRed},
+		registry.TagStatusError:    {Color: color.FgRed},
+		registry.TagStatusDeleting: {Color: color.FgBlue},
+	})
 
 	return cmds
 }
