@@ -3,6 +3,7 @@ package rdb
 import (
 	"context"
 	"errors"
+	"fmt"
 	"io"
 	"net/url"
 	"os"
@@ -12,7 +13,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/karrick/tparse/v2"
 	"github.com/scaleway/scaleway-cli/v2/core"
+	"github.com/scaleway/scaleway-cli/v2/internal/args"
 	"github.com/scaleway/scaleway-cli/v2/internal/interactive"
 	"github.com/scaleway/scaleway-sdk-go/api/rdb/v1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
@@ -483,25 +486,24 @@ type backupPruneResult struct {
 	Backups    []backupPruneItem `json:"backups"`
 }
 
-func backupPruneResultMarshalerFunc(i any, _ *human.MarshalOpt) (string, error) {
-	res := i.(backupPruneResult)
+func (result backupPruneResult) FormatHuman() (string, error) {
 	action := "Deleted"
 	idsLabel := "Deleted"
-	if res.DryRun {
+	if result.DryRun {
 		action = "Would delete"
 		idsLabel = "Would delete"
 	}
 
 	var b strings.Builder
-	fmt.Fprintf(&b, "%s %d backup(s), %d remaining\n", action, res.Deleted, res.Remaining)
-	if len(res.Backups) == 0 {
+	fmt.Fprintf(&b, "%s %d backup(s), %d remaining\n", action, result.Deleted, result.Remaining)
+	if len(result.Backups) == 0 {
 		fmt.Fprintf(&b, "%s:\n  (none)", idsLabel)
 
 		return b.String(), nil
 	}
 
 	fmt.Fprintf(&b, "%s:\n", idsLabel)
-	for _, item := range res.Backups {
+	for _, item := range result.Backups {
 		createdAt := "-"
 		if item.CreatedAt != nil {
 			createdAt = item.CreatedAt.Format(time.RFC3339)
