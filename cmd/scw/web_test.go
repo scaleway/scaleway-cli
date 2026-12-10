@@ -2,7 +2,6 @@ package main
 
 import (
 	"bytes"
-	"context"
 	"reflect"
 	"strings"
 	"testing"
@@ -12,7 +11,7 @@ import (
 )
 
 func Test_WebValidateTemplates(t *testing.T) {
-	cmds := commands.GetCommands(context.Background())
+	cmds := commands.GetCommands(t.Context())
 
 	// Test that web urls are valid templates
 	type failedTemplate struct {
@@ -39,7 +38,7 @@ func Test_WebValidateTemplates(t *testing.T) {
 }
 
 func Test_WebValidateTemplatesVariables(t *testing.T) {
-	cmds := commands.GetCommands(context.Background())
+	cmds := commands.GetCommands(t.Context())
 
 	// Test that web urls are valid templates
 	type failedTemplate struct {
