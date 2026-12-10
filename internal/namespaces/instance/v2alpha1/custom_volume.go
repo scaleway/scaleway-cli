@@ -6,31 +6,12 @@ import (
 	"reflect"
 	"time"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
 
 const volumeCreateTimeout = 10 * time.Minute
-
-//
-// Marshalers
-//
-
-var volumeStatusMarshalSpecs = human.EnumMarshalSpecs{
-	instance.VolumeStatusAvailable:     &human.EnumMarshalSpec{Attribute: color.FgGreen},
-	instance.VolumeStatusSnapshotting:  &human.EnumMarshalSpec{Attribute: color.FgBlue},
-	instance.VolumeStatusAttaching:     &human.EnumMarshalSpec{Attribute: color.FgBlue},
-	instance.VolumeStatusDetaching:     &human.EnumMarshalSpec{Attribute: color.FgBlue},
-	instance.VolumeStatusCreating:      &human.EnumMarshalSpec{Attribute: color.FgBlue},
-	instance.VolumeStatusMigrating:     &human.EnumMarshalSpec{Attribute: color.FgBlue},
-	instance.VolumeStatusError:         &human.EnumMarshalSpec{Attribute: color.FgRed},
-	instance.VolumeStatusUnknownStatus: &human.EnumMarshalSpec{Attribute: color.Faint},
-}
-
-// Builders
 
 func volumeCreateBuilder(c *core.Command) *core.Command {
 	c.ArgSpecs.GetByName("name").Default = core.RandomValueGenerator("vol")
@@ -106,19 +87,19 @@ func volumeListBuilder(c *core.Command) *core.Command {
 
 	c.View = &core.View{
 		Fields: []*core.ViewField{
-			{Label: "ID", FieldName: "ID"},
-			{Label: "NAME", FieldName: "Name"},
-			{Label: "SIZE", FieldName: "Size"},
-			{Label: "BASE SNAPSHOT ID", FieldName: "BaseSnapshotID"},
-			{Label: "VOLUME TYPE", FieldName: "VolumeType"},
-			{Label: "STATUS", FieldName: "Status"},
-			{Label: "TAGS", FieldName: "Tags"},
-			{Label: "SERVER ID", FieldName: "ServerID"},
-			{Label: "ZONE", FieldName: "Zone"},
-			{Label: "PROJECT ID", FieldName: "ProjectID"},
-			{Label: "CREATED AT", FieldName: "CreatedAt"},
-			{Label: "UPDATED AT", FieldName: "UpdatedAt"},
-			{Label: "SRN", FieldName: "Srn"},
+			{FieldName: "ID"},
+			{FieldName: "Name"},
+			{FieldName: "Size"},
+			{FieldName: "BaseSnapshotID"},
+			{FieldName: "VolumeType"},
+			{FieldName: "Status"},
+			{FieldName: "Tags"},
+			{FieldName: "ServerID"},
+			{FieldName: "Zone"},
+			{FieldName: "ProjectID"},
+			{FieldName: "CreatedAt"},
+			{FieldName: "UpdatedAt"},
+			{FieldName: "Srn"},
 		},
 	}
 

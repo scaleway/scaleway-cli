@@ -1,9 +1,14 @@
 package instance
 
 import (
+	"fmt"
+	"reflect"
+	"strconv"
+
+	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
-	instanceSDK "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
+	human "github.com/scaleway/scaleway-cli/v2/core/human"
+	instance "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 )
 
 // GetCommands returns instance commands.
@@ -96,10 +101,6 @@ func GetCommands() *core.Commands {
 	//
 	// Private Network Interfaces
 	//
-	human.RegisterMarshalerFunc(
-		instanceSDK.PrivateNetworkInterfaceStatus(""),
-		human.EnumMarshalFunc(privateNetworkInterfaceStateMarshalSpecs),
-	)
 
 	cmds.MustFind("instance", "private-network-interface", "create").
 		Override(privateNetworkInterfaceCreateBuilder)
@@ -112,23 +113,17 @@ func GetCommands() *core.Commands {
 	cmds.MustFind("instance", "private-network-interface", "delete").
 		Override(privateNetworkInterfaceDeleteBuilder)
 
+	human.RegisterEnumFormat(human.EnumFormats[instance.PrivateNetworkInterfaceStatus]{
+		instance.PrivateNetworkInterfaceStatusAttaching:     {Color: color.FgBlue},
+		instance.PrivateNetworkInterfaceStatusAvailable:     {Color: color.FgGreen},
+		instance.PrivateNetworkInterfaceStatusDetaching:     {Color: color.FgBlue},
+		instance.PrivateNetworkInterfaceStatusSyncing:       {Color: color.FgBlue},
+		instance.PrivateNetworkInterfaceStatusUnknownStatus: {Color: color.Faint},
+	})
+
 	//
 	// Security Group
 	//
-	human.RegisterMarshalerFunc(instanceSDK.SecurityGroup{}, securityGroupMarshalerFunc)
-	human.RegisterMarshalerFunc([]*instanceSDK.SecurityGroupRule{}, securityGroupRulesMarshalerFunc)
-	human.RegisterMarshalerFunc(
-		instanceSDK.SecurityGroupRulePortRange{},
-		securityGroupRulePortRangeMarshalerFunc,
-	)
-	human.RegisterMarshalerFunc(
-		instanceSDK.SecurityGroupAction(""),
-		human.EnumMarshalFunc(securityGroupActionMarshalSpecs),
-	)
-	human.RegisterMarshalerFunc(
-		instanceSDK.SecurityGroupRuleAction(""),
-		human.EnumMarshalFunc(securityGroupRuleActionMarshalSpecs),
-	)
 
 	cmds.MustFind("instance", "security-group", "create").Override(securityGroupCreateBuilder)
 	cmds.MustFind("instance", "security-group", "get").Override(securityGroupGetBuilder)
@@ -143,22 +138,92 @@ func GetCommands() *core.Commands {
 		securityGroupEditCommand(),
 	))
 
+	human.RegisterEnumFormat(human.EnumFormats[instance.SecurityGroupAction]{
+		instance.SecurityGroupActionDrop:   {Color: color.FgRed},
+		instance.SecurityGroupActionAccept: {Color: color.FgGreen},
+	})
+
+	human.RegisterEnumFormat(human.EnumFormats[instance.SecurityGroupRuleAction]{
+		instance.SecurityGroupRuleActionDrop:   {Color: color.FgRed},
+		instance.SecurityGroupRuleActionAccept: {Color: color.FgGreen},
+	})
+
+	securityGroupRuleFields := []human.Field{
+		{Path: "ID"},
+		{Path: "Protocol"},
+		{Path: "Direction"},
+		{Path: "Action"},
+		{Path: "SourceIPRange"},
+		{Path: "SourcePorts"},
+		{Path: "DestinationIPRange", Label: "Dest IP Range"},
+		{Path: "DestinationPorts", Label: "Dest Ports"},
+	}
+	human.RegisterLayout(reflect.TypeFor[instance.SecurityGroup](), human.Layout{
+		Sections: []human.Section{
+			{Path: "Tags"},
+			{Path: "Rules", Fields: securityGroupRuleFields},
+			{Path: "DefaultRules", Fields: securityGroupRuleFields},
+		},
+	})
+
+	human.RegisterFormatFunc(func(r instance.SecurityGroupRulePortRange) (string, error) {
+		if r.Start == SecurityGroupRulePortMin && r.End == SecurityGroupRulePortMax {
+			return "ALL", nil
+		}
+
+		if r.Start == r.End {
+			return strconv.Itoa(int(r.Start)), nil
+		}
+
+		return fmt.Sprintf("%d-%d", r.Start, r.End), nil
+	})
+
 	//
 	// Server
 	//
-	human.RegisterMarshalerFunc(instanceSDK.Server{}, serverMarshalerFunc)
-	human.RegisterMarshalerFunc(
-		instanceSDK.ServerStatus(""),
-		human.EnumMarshalFunc(serverStatusMarshalSpecs),
-	)
-	human.RegisterMarshalerFunc(
-		instanceSDK.ServerPublicNetworkInterfaceStatus(""),
-		human.EnumMarshalFunc(serverPublicNetworkInterfaceStatusMarshalSpecs),
-	)
-	human.RegisterMarshalerFunc(
-		instanceSDK.ServerPrivateNetworkInterfaceStatus(""),
-		human.EnumMarshalFunc(serverPrivateNetworkInterfaceStatusMarshalSpecs),
-	)
+
+	human.RegisterLayout(reflect.TypeFor[instance.Server](), human.Layout{
+		Sections: []human.Section{
+			{Path: "Volumes"},
+			{Path: "PublicNetworkInterface"},
+			{
+				Path:      "PrivateNetworkInterfaces",
+				Omittable: true,
+			},
+			{Path: "Filesystems", Title: "Server Filesystems", Omittable: true},
+			{Path: "Tags", Omittable: true},
+			{Path: "RuntimeInfo"},
+		},
+	})
+
+	human.RegisterEnumFormat(human.EnumFormats[instance.ServerStatus]{
+		instance.ServerStatusStarted:       {Color: color.FgGreen},
+		instance.ServerStatusStarting:      {Color: color.FgBlue},
+		instance.ServerStatusStopping:      {Color: color.FgBlue},
+		instance.ServerStatusPausing:       {Color: color.FgBlue},
+		instance.ServerStatusRebooting:     {Color: color.FgBlue},
+		instance.ServerStatusLocked:        {Color: color.FgRed},
+		instance.ServerStatusStopped:       {Color: color.Faint},
+		instance.ServerStatusPaused:        {Color: color.Faint},
+		instance.ServerStatusUnknownStatus: {Color: color.Faint},
+	})
+
+	human.RegisterEnumFormat(human.EnumFormats[instance.ServerPublicNetworkInterfaceStatus]{
+		instance.ServerPublicNetworkInterfaceStatusAvailable:     {Color: color.FgGreen},
+		instance.ServerPublicNetworkInterfaceStatusSyncing:       {Color: color.FgBlue},
+		instance.ServerPublicNetworkInterfaceStatusUnknownStatus: {Color: color.Faint},
+	})
+
+	human.RegisterEnumFormat(human.EnumFormats[instance.ServerPrivateNetworkInterfaceStatus]{
+		instance.ServerPrivateNetworkInterfaceStatusAvailable:     {Color: color.FgGreen},
+		instance.ServerPrivateNetworkInterfaceStatusAttaching:     {Color: color.FgBlue},
+		instance.ServerPrivateNetworkInterfaceStatusDetaching:     {Color: color.FgBlue},
+		instance.ServerPrivateNetworkInterfaceStatusSyncing:       {Color: color.FgBlue},
+		instance.ServerPrivateNetworkInterfaceStatusDeleting:      {Color: color.FgBlue},
+		instance.ServerPrivateNetworkInterfaceStatusDetachError:   {Color: color.FgRed},
+		instance.ServerPrivateNetworkInterfaceStatusDeleteError:   {Color: color.FgRed},
+		instance.ServerPrivateNetworkInterfaceStatusUnknownStatus: {Color: color.Faint},
+	})
 
 	cmds.MustFind("instance", "server", "start").Override(serverStartBuilder)
 	cmds.MustFind("instance", "server", "reboot").Override(serverRebootBuilder)
@@ -174,17 +239,28 @@ func GetCommands() *core.Commands {
 	//
 	// Server-Type
 	//
-	human.RegisterMarshalerFunc(
-		instanceSDK.ServerTypeAvailability(""),
-		human.EnumMarshalFunc(serverTypesAvailabilityMarshalSpecs),
-	)
-	human.RegisterMarshalerFunc([]*customServerType{}, serverTypesListMarshalerFunc)
+
+	human.RegisterEnumFormat(human.EnumFormats[instance.ServerTypeAvailability]{
+		instance.ServerTypeAvailabilityAvailable:           {Color: color.FgGreen},
+		instance.ServerTypeAvailabilityLowStock:            {Color: color.FgYellow},
+		instance.ServerTypeAvailabilityOutOfStock:          {Color: color.FgRed},
+		instance.ServerTypeAvailabilityUnavailable:         {Color: color.FgRed},
+		instance.ServerTypeAvailabilityUnknownAvailability: {Color: color.Faint},
+	})
 
 	cmds.MustFind("instance", "server-type", "list").Override(serverTypeListBuilder)
 
 	//
 	// Get-Compatible-Types
 	//
+
+	human.RegisterLayout(reflect.TypeFor[customCompatibleTypesResponse](), human.Layout{
+		Sections: []human.Section{
+			{Main: true, Title: "Current Server Type", Path: "CurrentServerType"},
+			{Path: "CompatibleServerTypes"},
+		},
+	})
+
 	cmds.MustFind("instance", "server", "get-compatible-types").Override(getCompatibleTypesBuilder)
 
 	//
@@ -206,7 +282,15 @@ func GetCommands() *core.Commands {
 	//
 	// Templates
 	//
-	human.RegisterMarshalerFunc(instanceSDK.Template{}, templateMarshalerFunc)
+	human.RegisterLayout(reflect.TypeFor[instance.Template](), human.Layout{
+		Sections: []human.Section{
+			{Path: "Tags", Omittable: true},
+			{Path: "ServerTags", Omittable: true},
+			{Path: "Volumes", Omittable: true},
+			{Path: "PrivateNetworks", Omittable: true},
+			{Path: "FilesystemIDs", Omittable: true, Title: "Filesystems"},
+		},
+	})
 
 	cmds.MustFind("instance", "template", "create").Override(TemplateCreateBuilder)
 	cmds.MustFind("instance", "template", "get").Override(TemplateGetBuilder)
@@ -240,10 +324,17 @@ func GetCommands() *core.Commands {
 	//
 	// Volume
 	//
-	human.RegisterMarshalerFunc(
-		instanceSDK.VolumeStatus(""),
-		human.EnumMarshalFunc(volumeStatusMarshalSpecs),
-	)
+
+	human.RegisterEnumFormat(human.EnumFormats[instance.VolumeStatus]{
+		instance.VolumeStatusAvailable:     {Color: color.FgGreen},
+		instance.VolumeStatusSnapshotting:  {Color: color.FgBlue},
+		instance.VolumeStatusAttaching:     {Color: color.FgBlue},
+		instance.VolumeStatusDetaching:     {Color: color.FgBlue},
+		instance.VolumeStatusCreating:      {Color: color.FgBlue},
+		instance.VolumeStatusMigrating:     {Color: color.FgBlue},
+		instance.VolumeStatusError:         {Color: color.FgRed},
+		instance.VolumeStatusUnknownStatus: {Color: color.Faint},
+	})
 
 	cmds.MustFind("instance", "volume", "create").Override(volumeCreateBuilder)
 	cmds.MustFind("instance", "volume", "update").Override(volumeUpdateBuilder)

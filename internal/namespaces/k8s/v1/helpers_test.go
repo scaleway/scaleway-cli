@@ -73,8 +73,14 @@ func fetchPoolMetadata(clusterMetaKey, poolMetaKey, poolName string) core.Before
 }
 
 // fetchClusterKubeconfigMetadata fetch kubeconfig of previously created cluster.
-func fetchClusterKubeconfigMetadata(
-	redacted bool,
+func fetchClusterKubeconfigMetadata() core.BeforeFunc {
+	return fetchClusterKubeconfigMetadataWithEndpoint(k8s.GetClusterKubeConfigRequestEndpointPublic)
+}
+
+// fetchClusterKubeconfigMetadataWithEndpoint fetches the kubeconfig of the previously created
+// cluster using the given endpoint and stores it in the context Meta at kubeconfigMetaKey.
+func fetchClusterKubeconfigMetadataWithEndpoint(
+	endpoint k8s.GetClusterKubeConfigRequestEndpoint,
 ) core.BeforeFunc {
 	return func(ctx *core.BeforeFuncCtx) error {
 		cluster := ctx.Meta[clusterMetaKey].(*k8s.Cluster)
@@ -83,8 +89,8 @@ func fetchClusterKubeconfigMetadata(
 			GetClusterKubeConfig(&k8s.GetClusterKubeConfigRequest{
 				Region:    cluster.Region,
 				ClusterID: cluster.ID,
-				Redacted:  new(redacted),
-				Endpoint:  k8s.GetClusterKubeConfigRequestEndpointPublic,
+				Redacted:  new(true),
+				Endpoint:  endpoint,
 			})
 		if err != nil {
 			return err
