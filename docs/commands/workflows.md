@@ -117,11 +117,12 @@ scw workflows definition start [arg=value ...]
 
 **Arguments:**
 
-| Name                        | Description                                                                 | Argument Specifications                 |
-|-----------------------------|-----------------------------------------------------------------------------|-----------------------------------------|
-| workflow-definition-id      | UUID of the workflow definition to start                                    | Required                                |
-| environment-variables.{key} | Contextual environment variables for this specific workflow run             |                                         |
-| region                      | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par` |
+| Name                        | Description                                                                                   | Argument Specifications                 |
+|-----------------------------|-----------------------------------------------------------------------------------------------|-----------------------------------------|
+| workflow-definition-id      | UUID of the workflow definition to start                                                      | Required                                |
+| environment-variables.{key} | Contextual environment variables for this specific workflow run                               |                                         |
+| debug                       | Defines whether to start the workflow run in debug mode, exposing the input of every task run |                                         |
+| region                      | Region to target. If none is passed will use default region from the config                   | Default: `fr-par`<br />One of: `fr-par` |
 
 
 
