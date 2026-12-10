@@ -50,7 +50,7 @@ func Test_InstallKubeconfig(t *testing.T) {
 		TmpHomeDir: true,
 		BeforeFunc: core.BeforeFuncCombine(
 			createCluster("install-kubeconfig-simple", true),
-			fetchClusterKubeconfigMetadata(true),
+			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw k8s kubeconfig install {{ ." + clusterMetaKey + ".ID }}",
 		Check: core.TestCheckCombine(
@@ -105,7 +105,7 @@ func Test_InstallKubeconfig(t *testing.T) {
 		BeforeFunc: core.BeforeFuncCombine(
 			writeKubeconfigFile([]byte(existingKubeconfig)),
 			createCluster("install-kubeconfig-merge", true),
-			fetchClusterKubeconfigMetadata(true),
+			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw k8s kubeconfig install {{ ." + clusterMetaKey + ".ID }}",
 		Check: core.TestCheckCombine(
@@ -170,7 +170,7 @@ func Test_InstallKubeconfig(t *testing.T) {
 		BeforeFunc: core.BeforeFuncCombine(
 			writeKubeconfigFile([]byte(existingKubeconfig)),
 			createCluster("install-kubeconfig-merge-keep", true),
-			fetchClusterKubeconfigMetadata(true),
+			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw k8s kubeconfig install {{ ." + clusterMetaKey + ".ID }} keep-current-context=true",
 		Check: core.TestCheckCombine(
@@ -247,7 +247,7 @@ func Test_InstallKubeconfig(t *testing.T) {
 			BeforeFunc: core.BeforeFuncCombine(
 				writeKubeconfigFile([]byte(existingKubeconfig)),
 				createCluster("install-kubeconfig-merge-kubeconfig", true),
-				fetchClusterKubeconfigMetadata(true),
+				fetchClusterKubeconfigMetadata(),
 			),
 			Cmd: "scw k8s kubeconfig install {{ ." + clusterMetaKey + ".ID }}",
 			Check: core.TestCheckCombine(
@@ -305,6 +305,73 @@ func Test_InstallKubeconfig(t *testing.T) {
 		}
 		core.Test(testConfig)(t)
 	})
+
+	////
+	// VPC endpoint: installed kubeconfig must point to the VPC endpoint of the apiserver
+	////
+	t.Run("vpc-endpoint", core.Test(&core.TestConfig{
+		Commands:   k8s.GetCommands(),
+		TmpHomeDir: true,
+		BeforeFunc: core.BeforeFuncCombine(
+			createCluster("install-kubeconfig-vpc-endpoint", true),
+			fetchClusterKubeconfigMetadataWithEndpoint(
+				k8sSDK.GetClusterKubeConfigRequestEndpointVpc,
+			),
+		),
+		Cmd: "scw k8s kubeconfig install {{ ." + clusterMetaKey + ".ID }} endpoint=vpc",
+		Check: core.TestCheckCombine(
+			// no golden tests since it's os specific
+			func(t *testing.T, ctx *core.CheckFuncCtx) {
+				t.Helper()
+
+				kubeconfigPath := path.Join(ctx.Meta["HOME"].(string), ".kube", "config")
+				fileKubeconfig, err := os.ReadFile(kubeconfigPath)
+				require.NoError(t, err)
+
+				var finalKubeconfig api.Config
+				err = yaml.Unmarshal(fileKubeconfig, &finalKubeconfig)
+				require.NoError(t, err)
+
+				cluster := ctx.Meta[clusterMetaKey].(*k8sSDK.Cluster)
+				suffix := "-" + cluster.ID
+				assertKubeconfigClusterHasSuffix(t, finalKubeconfig, suffix)
+				assertKubeconfigContextHasSuffix(t, finalKubeconfig, suffix)
+
+				vpcKubeconfig := ctx.Meta[kubeconfigMetaKey].(api.Config)
+				require.Len(t, vpcKubeconfig.Clusters, 1)
+				require.Len(t, finalKubeconfig.Clusters, 1)
+				assert.Equal(t,
+					vpcKubeconfig.Clusters[0].Cluster.Server,
+					finalKubeconfig.Clusters[0].Cluster.Server,
+				)
+				assert.NotEqual(t,
+					cluster.ClusterURL,
+					finalKubeconfig.Clusters[0].Cluster.Server,
+					"expected vpc endpoint to differ from public cluster url",
+				)
+
+				authInfo := api.NamedAuthInfo{
+					Name: "cli-config-00000000",
+					AuthInfo: api.AuthInfo{
+						Exec: &api.ExecConfig{
+							APIVersion:      "client.authentication.k8s.io/v1",
+							Command:         "scw",
+							Args:            []string{"k8s", "exec-credential"},
+							InstallHint:     k8s.InstallHint,
+							InteractiveMode: "Never",
+						},
+					},
+				}
+				assertKubeconfigAuthUserContains(t, finalKubeconfig, authInfo)
+			},
+			core.TestCheckExitCode(0),
+		),
+		AfterFunc: deleteCluster(),
+		OverrideEnv: map[string]string{
+			scw.ScwAccessKeyEnv: "", // Hide keys in test env
+			scw.ScwSecretKeyEnv: "", // Hide keys in test env
+		},
+	}))
 }
 
 func assertKubeconfigClusterHasSuffix(
