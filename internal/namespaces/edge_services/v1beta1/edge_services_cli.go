@@ -1374,6 +1374,18 @@ func edgeServicesBackendStageCreate() *core.Command {
 				Positional: false,
 			},
 			{
+				Name:       "scaleway-lb.health-check-mode",
+				Short:      `Health check mode used to probe the Load Balancer to determine whether it is reachable (` + "`" + `tcp` + "`" + ` or ` + "`" + `http` + "`" + `). By default (` + "`" + `tcp` + "`" + `), health checks establish a TCP connection to the Load Balancer. In ` + "`" + `http` + "`" + ` mode, health checks send an HTTP request to the Load Balancer`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+				EnumValues: []string{
+					"unknown_healthcheck",
+					"tcp",
+					"http",
+				},
+			},
+			{
 				Name:       "pipeline-id",
 				Short:      `Pipeline ID the Backend stage belongs to`,
 				Required:   true,
@@ -1524,6 +1536,18 @@ func edgeServicesBackendStageUpdate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+			},
+			{
+				Name:       "scaleway-lb.health-check-mode",
+				Short:      `Health check mode used to probe the Load Balancer to determine whether it is reachable (` + "`" + `tcp` + "`" + ` or ` + "`" + `http` + "`" + `). By default (` + "`" + `tcp` + "`" + `), health checks establish a TCP connection to the Load Balancer. In ` + "`" + `http` + "`" + ` mode, health checks send an HTTP request to the Load Balancer`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+				EnumValues: []string{
+					"unknown_healthcheck",
+					"tcp",
+					"http",
+				},
 			},
 			{
 				Name:       "scaleway-serverless-container.region",
