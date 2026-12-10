@@ -49,7 +49,7 @@ func cleanup(buildInfo *core.BuildInfo) {
 		fmt.Println("stacktrace from panic: \n" + string(debug.Stack()))
 
 		// This will send an anonymous report on Scaleway's sentry.
-		if buildInfo.IsRelease() {
+		if buildInfo.IsRelease() && sentry.IsTelemetryEnabled() {
 			sentry.RecoverPanicAndSendReport(buildInfo.Tags(), buildInfo.Version.String(), err)
 		}
 	}
