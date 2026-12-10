@@ -99,55 +99,42 @@ func snapshotListBuilder(c *core.Command) *core.Command {
 	c.View = &core.View{
 		Fields: []*core.ViewField{
 			{
-				Label:     "ID",
 				FieldName: "ID",
 			},
 			{
-				Label:     "NAME",
 				FieldName: "Name",
 			},
 			{
-				Label:     "SIZE",
 				FieldName: "Size",
 			},
 			{
-				Label:     "BASE VOLUME ID",
 				FieldName: "BaseVolumeID",
 			},
 			{
-				Label:     "VOLUME TYPE",
 				FieldName: "VolumeType",
 			},
 			{
-				Label:     "PUBLIC",
 				FieldName: "Public",
 			},
 			{
-				Label:     "STATUS",
 				FieldName: "Status",
 			},
 			{
-				Label:     "TAGS",
 				FieldName: "Tags",
 			},
 			{
-				Label:     "ZONE",
 				FieldName: "Zone",
 			},
 			{
-				Label:     "PROJECT ID",
 				FieldName: "ProjectID",
 			},
 			{
-				Label:     "CREATED AT",
 				FieldName: "CreatedAt",
 			},
 			{
-				Label:     "UPDATED AT",
 				FieldName: "UpdatedAt",
 			},
 			{
-				Label:     "SRN",
 				FieldName: "Srn",
 			},
 		},

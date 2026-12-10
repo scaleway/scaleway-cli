@@ -3,7 +3,7 @@ package searchdb
 import (
 	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
+	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	searchdb "github.com/scaleway/scaleway-sdk-go/api/searchdb/v1alpha1"
 )
 
@@ -11,78 +11,25 @@ func GetCommands() *core.Commands {
 	cmds := GetGeneratedCommands()
 
 	cmds.MustFind("searchdb").Groups = []string{"database"}
+	human.RegisterEnumFormat(human.EnumFormats[searchdb.DeploymentStatus]{
+		searchdb.DeploymentStatusUnknownStatus: {Color: color.Faint, Value: "unknown"},
+		searchdb.DeploymentStatusReady:         {Color: color.FgGreen, Value: "ready"},
+		searchdb.DeploymentStatusCreating:      {Color: color.FgBlue, Value: "creating"},
+		searchdb.DeploymentStatusInitializing:  {Color: color.FgBlue, Value: "initializing"},
+		searchdb.DeploymentStatusUpgrading:     {Color: color.FgBlue, Value: "upgrading"},
+		searchdb.DeploymentStatusDeleting:      {Color: color.FgBlue, Value: "deleting"},
+		searchdb.DeploymentStatusError:         {Color: color.FgRed, Value: "error"},
+		searchdb.DeploymentStatusLocked:        {Color: color.FgRed, Value: "locked"},
+		searchdb.DeploymentStatusLocking:       {Color: color.FgBlue, Value: "locking"},
+		searchdb.DeploymentStatusUnlocking:     {Color: color.FgBlue, Value: "unlocking"},
+	})
 
-	deploymentStatusMarshalSpecs := human.EnumMarshalSpecs{
-		searchdb.DeploymentStatusUnknownStatus: &human.EnumMarshalSpec{
-			Attribute: color.Faint,
-			Value:     "unknown",
-		},
-		searchdb.DeploymentStatusReady: {
-			Attribute: color.FgGreen,
-			Value:     "ready",
-		},
-		searchdb.DeploymentStatusCreating: {
-			Attribute: color.FgBlue,
-			Value:     "creating",
-		},
-		searchdb.DeploymentStatusInitializing: {
-			Attribute: color.FgBlue,
-			Value:     "initializing",
-		},
-		searchdb.DeploymentStatusUpgrading: {
-			Attribute: color.FgBlue,
-			Value:     "upgrading",
-		},
-		searchdb.DeploymentStatusDeleting: {
-			Attribute: color.FgBlue,
-			Value:     "deleting",
-		},
-		searchdb.DeploymentStatusError: {
-			Attribute: color.FgRed,
-			Value:     "error",
-		},
-		searchdb.DeploymentStatusLocked: {
-			Attribute: color.FgRed,
-			Value:     "locked",
-		},
-		searchdb.DeploymentStatusLocking: {
-			Attribute: color.FgBlue,
-			Value:     "locking",
-		},
-		searchdb.DeploymentStatusUnlocking: {
-			Attribute: color.FgBlue,
-			Value:     "unlocking",
-		},
-	}
-
-	nodeStatusMarshalSpecs := human.EnumMarshalSpecs{
-		searchdb.NodeTypeStockStatusUnknownStock: &human.EnumMarshalSpec{
-			Attribute: color.Faint,
-			Value:     "unknown",
-		},
-		searchdb.NodeTypeStockStatusLowStock: &human.EnumMarshalSpec{
-			Attribute: color.FgYellow,
-			Value:     "low_stock",
-		},
-		searchdb.NodeTypeStockStatusOutOfStock: &human.EnumMarshalSpec{
-			Attribute: color.FgRed,
-			Value:     "out_of_stock",
-		},
-		searchdb.NodeTypeStockStatusAvailable: &human.EnumMarshalSpec{
-			Attribute: color.FgGreen,
-			Value:     "available",
-		},
-	}
-
-	human.RegisterMarshalerFunc(
-		searchdb.DeploymentStatus(""),
-		human.EnumMarshalFunc(deploymentStatusMarshalSpecs),
-	)
-
-	human.RegisterMarshalerFunc(
-		searchdb.NodeTypeStockStatus(""),
-		human.EnumMarshalFunc(nodeStatusMarshalSpecs),
-	)
+	human.RegisterEnumFormat(human.EnumFormats[searchdb.NodeTypeStockStatus]{
+		searchdb.NodeTypeStockStatusUnknownStock: {Color: color.Faint, Value: "unknown"},
+		searchdb.NodeTypeStockStatusLowStock:     {Color: color.FgYellow, Value: "low_stock"},
+		searchdb.NodeTypeStockStatusOutOfStock:   {Color: color.FgRed, Value: "out_of_stock"},
+		searchdb.NodeTypeStockStatusAvailable:    {Color: color.FgGreen, Value: "available"},
+	})
 
 	return cmds
 }

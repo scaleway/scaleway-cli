@@ -106,6 +106,11 @@ linters:
     modernize:
       disable:
         - reflecttypefor
+    usetesting:
+      os-temp-dir: true
+      os-chdir: true
+      context-background: true
+      context-todo: true
 
   exclusions:
     # Mode of the generated files analysis.

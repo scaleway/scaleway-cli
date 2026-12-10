@@ -29,10 +29,10 @@ Size   5.0 GB
 Class  lssd
 
 Backup Schedule:
-Disabled   false
-NextRunAt  few seconds ago
 Frequency  1 days
 Retention  7 days
+Disabled   false
+NextRunAt  few seconds ago
 
 Settings:
 NAME                             VALUE
@@ -96,12 +96,6 @@ work_mem                         4
       "value": "4"
     }
   ],
-  "backup_schedule": {
-    "frequency": 24,
-    "retention": 7,
-    "disabled": false,
-    "next_run_at": "1970-01-01T00:00:00.0Z"
-  },
   "is_ha_cluster": false,
   "high_availability_mode": "unknown_high_availability_mode",
   "read_replicas": [],
@@ -124,5 +118,11 @@ work_mem                         4
   "encryption": {
     "enabled": false,
     "kms_key_id": null
+  },
+  "backup_schedule": {
+    "frequency": 24,
+    "retention": 7,
+    "disabled": false,
+    "next_run_at": "1970-01-01T00:00:00.0Z"
   }
 }

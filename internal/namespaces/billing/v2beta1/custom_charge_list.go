@@ -16,15 +16,15 @@ import (
 func chargeListBuilder(c *core.Command) *core.Command {
 	c.View = &core.View{
 		Fields: []*core.ViewField{
-			{Label: "Resource Name", FieldName: "ResourceName"},
-			{Label: "Resource ID", FieldName: "ResourceID"},
-			{Label: "Price", FieldName: "Price"},
-			{Label: "SKU", FieldName: "Sku"},
-			{Label: "Start Date", FieldName: "StartDate"},
-			{Label: "End Date", FieldName: "EndDate"},
-			{Label: "Invoice ID", FieldName: "InvoiceID"},
-			{Label: "Project Name", FieldName: "ProjectName"},
-			{Label: "Project ID", FieldName: "ProjectID"},
+			{FieldName: "ResourceName"},
+			{FieldName: "ResourceID"},
+			{FieldName: "Price"},
+			{FieldName: "Sku"},
+			{FieldName: "StartDate"},
+			{FieldName: "EndDate"},
+			{FieldName: "InvoiceID"},
+			{FieldName: "ProjectName"},
+			{FieldName: "ProjectID"},
 		},
 	}
 
