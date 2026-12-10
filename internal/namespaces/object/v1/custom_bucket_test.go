@@ -268,7 +268,7 @@ func Test_BucketGet(t *testing.T) {
 
 	t.Run("With size and many objects", core.Test(&core.TestConfig{
 		Commands:   object.GetCommands(),
-		BeforeFunc: createBucketWithManyObjects(t.Context(), bucketName4, 3000),
+		BeforeFunc: createBucketWithManyObjects(bucketName4, 3000),
 		Cmd:        fmt.Sprintf("scw object bucket get %s with-size=true", bucketName4),
 		Check: core.TestCheckCombine(
 			core.TestCheckS3Golden(),
@@ -419,7 +419,7 @@ func createBucket(name string) core.BeforeFunc {
 	return core.ExecStoreBeforeCmd("Bucket", "scw object bucket create "+name)
 }
 
-func createBucketWithManyObjects(ctx context.Context, name string, count int) core.BeforeFunc {
+func createBucketWithManyObjects(name string, count int) core.BeforeFunc {
 	return core.BeforeFuncCombine(
 		createBucket(name),
 		core.BeforeFuncWhenUpdatingCassette(uploadManyObjects(name, count)),
@@ -433,7 +433,7 @@ func uploadManyObjects(bucketName string, count int) core.BeforeFunc {
 			return err
 		}
 
-		for i := 0; i < count; i++ {
+		for i := range count {
 			key := fmt.Sprintf("object-%05d", i)
 			_, err := client.PutObject(ctx.T.Context(), &s3.PutObjectInput{
 				Bucket: aws.String(bucketName),
