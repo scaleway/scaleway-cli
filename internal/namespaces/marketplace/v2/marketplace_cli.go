@@ -81,13 +81,13 @@ func marketplaceCategory() *core.Command {
 
 func marketplaceImageList() *core.Command {
 	return &core.Command{
-		Short:     `List marketplace images`,
-		Long:      `List all available images on the marketplace, their UUID, CPU architecture and description.`,
-		Namespace: "marketplace",
-		Resource:  "image",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[marketplace.ListImagesRequest](),
+		Short:      `List marketplace images`,
+		Long:       `List all available images on the marketplace, their UUID, CPU architecture and description.`,
+		Namespace:  "marketplace",
+		Resource:   "image",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[marketplace.ListImagesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -179,13 +179,13 @@ func marketplaceImageList() *core.Command {
 
 func marketplaceImageGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a specific marketplace image`,
-		Long:      `Get detailed information about a marketplace image, specified by its ` + "`" + `image_id` + "`" + ` (UUID format).`,
-		Namespace: "marketplace",
-		Resource:  "image",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[marketplace.GetImageRequest](),
+		Short:      `Get a specific marketplace image`,
+		Long:       `Get detailed information about a marketplace image, specified by its ` + "`" + `image_id` + "`" + ` (UUID format).`,
+		Namespace:  "marketplace",
+		Resource:   "image",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[marketplace.GetImageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "image-id",
@@ -208,13 +208,13 @@ func marketplaceImageGet() *core.Command {
 
 func marketplaceVersionList() *core.Command {
 	return &core.Command{
-		Short:     `List versions of an Image`,
-		Long:      `Get a list of all available version of an image, specified by its ` + "`" + `image_id` + "`" + ` (UUID format).`,
-		Namespace: "marketplace",
-		Resource:  "version",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[marketplace.ListVersionsRequest](),
+		Short:      `List versions of an Image`,
+		Long:       `Get a list of all available version of an image, specified by its ` + "`" + `image_id` + "`" + ` (UUID format).`,
+		Namespace:  "marketplace",
+		Resource:   "version",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[marketplace.ListVersionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "image-id",
@@ -251,13 +251,13 @@ func marketplaceVersionList() *core.Command {
 
 func marketplaceVersionGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a specific image version`,
-		Long:      `Get information such as the name, creation date, last update and published date for an image version specified by its ` + "`" + `version_id` + "`" + ` (UUID format).`,
-		Namespace: "marketplace",
-		Resource:  "version",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[marketplace.GetVersionRequest](),
+		Short:      `Get a specific image version`,
+		Long:       `Get information such as the name, creation date, last update and published date for an image version specified by its ` + "`" + `version_id` + "`" + ` (UUID format).`,
+		Namespace:  "marketplace",
+		Resource:   "version",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[marketplace.GetVersionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "version-id",
@@ -279,13 +279,13 @@ func marketplaceVersionGet() *core.Command {
 
 func marketplaceLocalImageList() *core.Command {
 	return &core.Command{
-		Short:     `List local images from a specific image or version`,
-		Long:      `List information about local images in a specific Availability Zone, specified by its ` + "`" + `image_id` + "`" + ` (UUID format), ` + "`" + `version_id` + "`" + ` (UUID format) or ` + "`" + `image_label` + "`" + `. Only one of these three parameters may be set.`,
-		Namespace: "marketplace",
-		Resource:  "local-image",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[marketplace.ListLocalImagesRequest](),
+		Short:      `List local images from a specific image or version`,
+		Long:       `List information about local images in a specific Availability Zone, specified by its ` + "`" + `image_id` + "`" + ` (UUID format), ` + "`" + `version_id` + "`" + ` (UUID format) or ` + "`" + `image_label` + "`" + `. Only one of these three parameters may be set.`,
+		Namespace:  "marketplace",
+		Resource:   "local-image",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[marketplace.ListLocalImagesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -386,13 +386,13 @@ func marketplaceLocalImageList() *core.Command {
 
 func marketplaceLocalImageGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a specific local image by ID`,
-		Long:      `Get detailed information about a local image, including compatible commercial types, supported architecture, labels and the Availability Zone of the image, specified by its ` + "`" + `local_image_id` + "`" + ` (UUID format).`,
-		Namespace: "marketplace",
-		Resource:  "local-image",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[marketplace.GetLocalImageRequest](),
+		Short:      `Get a specific local image by ID`,
+		Long:       `Get detailed information about a local image, including compatible commercial types, supported architecture, labels and the Availability Zone of the image, specified by its ` + "`" + `local_image_id` + "`" + ` (UUID format).`,
+		Namespace:  "marketplace",
+		Resource:   "local-image",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[marketplace.GetLocalImageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "local-image-id",
@@ -414,14 +414,14 @@ func marketplaceLocalImageGet() *core.Command {
 
 func marketplaceCategoryList() *core.Command {
 	return &core.Command{
-		Short:     `List existing image categories`,
-		Long:      `Get a list of all existing categories. The output can be paginated.`,
-		Namespace: "marketplace",
-		Resource:  "category",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[marketplace.ListCategoriesRequest](),
-		ArgSpecs: core.ArgSpecs{},
+		Short:      `List existing image categories`,
+		Long:       `Get a list of all existing categories. The output can be paginated.`,
+		Namespace:  "marketplace",
+		Resource:   "category",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[marketplace.ListCategoriesRequest](),
+		ArgSpecs:   core.ArgSpecs{},
 		Run: func(ctx context.Context, args any) (i any, e error) {
 			request := args.(*marketplace.ListCategoriesRequest)
 
@@ -440,13 +440,13 @@ func marketplaceCategoryList() *core.Command {
 
 func marketplaceCategoryGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a specific category`,
-		Long:      `Get information about a specific category of the marketplace catalog, specified by its ` + "`" + `category_id` + "`" + ` (UUID format).`,
-		Namespace: "marketplace",
-		Resource:  "category",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[marketplace.GetCategoryRequest](),
+		Short:      `Get a specific category`,
+		Long:       `Get information about a specific category of the marketplace catalog, specified by its ` + "`" + `category_id` + "`" + ` (UUID format).`,
+		Namespace:  "marketplace",
+		Resource:   "category",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[marketplace.GetCategoryRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "category-id",

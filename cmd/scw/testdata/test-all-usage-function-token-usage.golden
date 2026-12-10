@@ -6,10 +6,10 @@ USAGE:
   scw function token <command>
 
 AVAILABLE COMMANDS:
-  create      Create a new revocable token
   delete      Delete a token
   get         Get a token
   list        List all tokens
+  create      Create a new revocable token (Deprecated)
 
 FLAGS:
   -h, --help[=true|false]                help for token
