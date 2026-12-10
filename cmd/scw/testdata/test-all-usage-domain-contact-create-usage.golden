@@ -1,0 +1,56 @@
+🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
+🟩🟩🟩 STDOUT️ 🟩🟩🟩️
+Create a new contact with the provided information.
+
+USAGE:
+  scw domain contact create [arg=value ...]
+
+ARGS:
+  [project-id]                                          Project ID to use. If none is passed the default project ID will be used
+  [legal-form]                                          Legal form of the contact (individual, corporate, association, other). (legal_form_unknown | individual | corporate | association | other)
+  [firstname]                                           First name of the contact.
+  [lastname]                                            Last name of the contact.
+  [company-name]                                        Company name of the contact (required for corporate legal forms).
+  [email]                                               Email address of the contact.
+  [email-alt]                                           Alternative email address of the contact.
+  [phone-number]                                        Phone number of the contact, normalized to +CC.NationalNumber format.
+  [fax-number]                                          Fax number of the contact, normalized to +CC.NationalNumber format.
+  [address-line-1]                                      First line of the contact's address.
+  [address-line-2]                                      Second line of the contact's address.
+  [zip]                                                 Postal code of the contact.
+  [city]                                                City of the contact.
+  [state]                                               State or region of the contact.
+  [country]                                             Country code of the contact (ISO 3166-1 alpha-2 format).
+  [vat-identification-code]                             VAT identification code of the contact.
+  [company-identification-code]                         Company identification code of the contact (SIRET/SIREN for French contacts, any format for others).
+  [lang]                                                Preferred language of the contact. (unknown_language_code | en_US | fr_FR | de_DE)
+  [resale]                                              Indicates whether the contact's information can be resold.
+  [whois-opt-in]                                        Indicates whether the contact's information is published in the WHOIS database.
+  [extension-fr.mode]                                    (mode_unknown | individual | company_identification_code | duns | local | association | trademark | code_auth_afnic)
+  [extension-fr.individual-info.whois-opt-in]           
+  [extension-fr.duns-info.duns-id]                      
+  [extension-fr.duns-info.local-id]                     
+  [extension-fr.association-info.publication-jo]        
+  [extension-fr.association-info.publication-jo-page]   
+  [extension-fr.trademark-info.trademark-inpi]          
+  [extension-fr.code-auth-afnic-info.code-auth-afnic]   
+  [extension-eu.european-citizenship]                   
+  [extension-nl.legal-form]                              (legal_form_unknown | other | non_dutch_eu_company | non_dutch_legal_form_enterprise_subsidiary | limited_company | limited_company_in_formation | cooperative | limited_partnership | sole_company | european_economic_interest_group | religious_entity | partnership | public_company | mutual_benefit_company | residential | shipping_company | foundation | association | trading_partnership | natural_person)
+  [extension-nl.legal-form-registration-number]         
+  [extension-it.pin]                                    Domain name registrant's Taxcode (mandatory / only optional when the trustee is used)
+
+DEPRECATED ARGS:
+  [extension-it.european-citizenship]   This option is useless anymore
+  [extension-it.tax-code]               Tax_code is renamed to pin
+
+FLAGS:
+  -h, --help[=true|false]                help for create
+      --list-sub-commands[=true|false]   List all subcommands
+
+GLOBAL FLAGS:
+  -B, --beta[=true|false]         Enable beta mode
+  -c, --config string             The path to the config file
+  -D, --debug[=true|false]        Enable debug mode
+  -H, --no-headers[=true|false]   Skip headers in human output
+  -o, --output string             Output format: json or human, see 'scw help output' for more info (default "human")
+  -p, --profile string            The config profile to use
