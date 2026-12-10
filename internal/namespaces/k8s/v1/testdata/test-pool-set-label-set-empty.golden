@@ -1,12 +1,12 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                6b6b7611-0ab6-4045-ad86-79300335fded
-ClusterID         1eb95a2d-c059-4a63-987f-fe2e66fc9e04
+ID                8d4c0bfe-b7f6-458c-abc9-79734acddf70
+ClusterID         85d915b5-2530-4992-b749-d801923c6c4e
 CreatedAt         few seconds ago
 UpdatedAt         few seconds ago
 Name              default
 Status            scaling
-Version           1.35.3
+Version           1.37.4
 NodeType          dev1_m
 Autoscaling       false
 Size              1
@@ -18,9 +18,9 @@ Zone              fr-par-1
 RootVolumeType    l_ssd
 RootVolumeSize    40 GB
 PublicIPDisabled  false
-SecurityGroupID   e2381846-fad4-40b0-9652-65a7879dea74
-PrivateNetworkID  5da7f8a7-d3f6-4413-a9b7-4b5e9cccd2ca
-Srn               srn://k8s.scw.eu/regions/fr-par/pools/6b6b7611-0ab6-4045-ad86-79300335fded
+SecurityGroupID   d3497f47-f9b3-46b1-8429-e215a6deebdd
+PrivateNetworkID  b8fcd54c-8e2e-46bb-b187-bc4d50b191aa
+Srn               srn://k8s.scw.eu/regions/fr-par/pools/8d4c0bfe-b7f6-458c-abc9-79734acddf70
 Region            fr-par
 
 Upgrade Policy:
@@ -37,13 +37,13 @@ Node startup taints:
 KEY  VALUE  EFFECT
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "6b6b7611-0ab6-4045-ad86-79300335fded",
-  "cluster_id": "1eb95a2d-c059-4a63-987f-fe2e66fc9e04",
+  "id": "8d4c0bfe-b7f6-458c-abc9-79734acddf70",
+  "cluster_id": "85d915b5-2530-4992-b749-d801923c6c4e",
   "created_at": "1970-01-01T00:00:00.0Z",
   "updated_at": "1970-01-01T00:00:00.0Z",
   "name": "default",
   "status": "scaling",
-  "version": "1.35.3",
+  "version": "1.37.4",
   "node_type": "dev1_m",
   "autoscaling": false,
   "size": 1,
@@ -62,15 +62,15 @@ KEY  VALUE  EFFECT
   "root_volume_type": "l_ssd",
   "root_volume_size": 40000000000,
   "public_ip_disabled": false,
-  "security_group_id": "e2381846-fad4-40b0-9652-65a7879dea74",
+  "security_group_id": "d3497f47-f9b3-46b1-8429-e215a6deebdd",
   "labels": {
     "foo": "bar"
   },
   "taints": [],
   "startup_taints": [],
-  "private_network_id": "5da7f8a7-d3f6-4413-a9b7-4b5e9cccd2ca",
+  "private_network_id": "b8fcd54c-8e2e-46bb-b187-bc4d50b191aa",
   "error_message": null,
   "max_termination_grace_period": null,
-  "srn": "srn://k8s.scw.eu/regions/fr-par/pools/6b6b7611-0ab6-4045-ad86-79300335fded",
+  "srn": "srn://k8s.scw.eu/regions/fr-par/pools/8d4c0bfe-b7f6-458c-abc9-79734acddf70",
   "region": "fr-par"
 }
