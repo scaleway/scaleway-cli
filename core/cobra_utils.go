@@ -263,7 +263,7 @@ func runStream(ctx context.Context, cmd *Command, argsI any) (any, error) {
 
 	printer := ExtractMeta(ctx).printer
 	err := cmd.StreamFunc(ctx, argsI, func(data any) error {
-		return printer.Print(data, cmd.getHumanMarshalerOpt())
+		return printer.Print(data, cmd.getHumanLayout())
 	})
 	if err != nil && !errors.Is(err, context.Canceled) {
 		return nil, err

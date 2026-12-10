@@ -1,0 +1,26 @@
+🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
+🟩🟩🟩 STDOUT️ 🟩🟩🟩️
+To create a snapshot, the filesystem must be in the `available` status.
+If your filesystem is in a transient state, you need to wait until the end of the current operation.
+
+USAGE:
+  scw file snapshot create [arg=value ...]
+
+ARGS:
+  filesystem-id     UUID of the filesystem to snapshot
+  name              Name of the snapshot
+  [project-id]      Project ID to use. If none is passed the default project ID will be used
+  [tags.{index}]    List of tags assigned to the snapshot
+  [region=fr-par]   Region to target. If none is passed will use default region from the config (fr-par)
+
+FLAGS:
+  -h, --help[=true|false]                help for create
+      --list-sub-commands[=true|false]   List all subcommands
+
+GLOBAL FLAGS:
+  -B, --beta[=true|false]         Enable beta mode
+  -c, --config string             The path to the config file
+  -D, --debug[=true|false]        Enable debug mode
+  -H, --no-headers[=true|false]   Skip headers in human output
+  -o, --output string             Output format: json or human, see 'scw help output' for more info (default "human")
+  -p, --profile string            The config profile to use

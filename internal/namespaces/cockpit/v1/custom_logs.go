@@ -36,17 +36,17 @@ type Entry struct {
 	Message          string    `json:"message"`
 }
 
-func (e Entry) MarshalHuman() (string, error) {
+func (e Entry) FormatHuman() (string, error) {
 	return e.Timestamp.UTC().Format(time.RFC3339) + " " + e.ResourceInstance + " " + e.Message, nil
 }
 
 // Lines is a batch of log entries. Human and JSON match stream=true (one line / object per entry).
 type Lines []Entry
 
-func (l Lines) MarshalHuman() (string, error) {
+func (l Lines) FormatHuman() (string, error) {
 	lines := make([]string, 0, len(l))
 	for _, e := range l {
-		line, err := e.MarshalHuman()
+		line, err := e.FormatHuman()
 		if err != nil {
 			return "", err
 		}

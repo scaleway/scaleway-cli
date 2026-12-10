@@ -6,81 +6,15 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 	pcu "github.com/scaleway/scaleway-sdk-go/api/product_catalog/v2alpha1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
 
-//
-// Marshalers
-//
-
-var serverTypesAvailabilityMarshalSpecs = human.EnumMarshalSpecs{
-	instance.ServerTypeAvailabilityAvailable: &human.EnumMarshalSpec{
-		Attribute: color.FgGreen,
-	},
-	instance.ServerTypeAvailabilityLowStock: &human.EnumMarshalSpec{
-		Attribute: color.FgYellow,
-	},
-	instance.ServerTypeAvailabilityOutOfStock: &human.EnumMarshalSpec{
-		Attribute: color.FgRed,
-	},
-	instance.ServerTypeAvailabilityUnavailable: &human.EnumMarshalSpec{
-		Attribute: color.FgRed,
-	},
-	instance.ServerTypeAvailabilityUnknownAvailability: &human.EnumMarshalSpec{
-		Attribute: color.Faint,
-	},
-}
-
-// serverTypesListMarshalerFunc marshals a Server Type for the list view.
-// This is mostly done to discard local_volume_max_size from the human output but keep it in other outputs.
-func serverTypesListMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) {
-	// humanServerTypeInList is the custom ServerType type used for list view.
-	type humanServerTypeInList struct {
-		Name             string
-		HourlyPrice      *scw.Money
-		SupportedStorage string
-		CPU              uint32
-		GPU              uint32
-		RAM              scw.Size
-		Arch             string
-		Bandwidth        scw.Size
-		Availability     instance.ServerTypeAvailability
-		MaxFileSystems   *uint32
-	}
-
-	customServerTypes := i.([]*customServerType)
-	humanServerTypes := make([]*humanServerTypeInList, 0, len(customServerTypes))
-	for _, serverType := range customServerTypes {
-		humanServerTypes = append(humanServerTypes, &humanServerTypeInList{
-			Name:             serverType.Name,
-			HourlyPrice:      serverType.HourlyPrice,
-			SupportedStorage: serverType.SupportedStorage,
-			CPU:              serverType.CPU,
-			GPU:              serverType.GPU,
-			RAM:              serverType.RAM,
-			Arch:             serverType.Arch,
-			Bandwidth:        serverType.Bandwidth,
-			Availability:     serverType.Availability,
-			MaxFileSystems:   serverType.MaxFileSystems,
-		})
-	}
-
-	return human.Marshal(humanServerTypes, opt)
-}
-
-//
-// Builders
-//
-
 type customServerType struct {
 	Name               string                          `json:"name"`
 	HourlyPrice        *scw.Money                      `json:"hourly_price"`
-	LocalVolumeMaxSize scw.Size                        `json:"local_volume_max_size"`
 	SupportedStorage   string                          `json:"supported_storage"`
 	CPU                uint32                          `json:"cpu"`
 	GPU                uint32                          `json:"gpu"`
@@ -88,7 +22,9 @@ type customServerType struct {
 	Arch               string                          `json:"arch"`
 	Bandwidth          scw.Size                        `json:"bandwidth"`
 	Availability       instance.ServerTypeAvailability `json:"availability"`
+	SpotAvailability   instance.ServerTypeAvailability `json:"spot_availability"`
 	MaxFileSystems     *uint32                         `json:"max_file_systems"`
+	LocalVolumeMaxSize scw.Size                        `json:"local_volume_max_size"`
 }
 
 // serverTypeListBuilder transforms the server map into a list to display a
@@ -218,6 +154,14 @@ func (s *customServerType) setInstanceProperties(instanceServerType *instance.Se
 	s.MaxFileSystems = new(instanceServerType.Limits.FileSystemCount)
 	s.LocalVolumeMaxSize = instanceServerType.Limits.LSSDSize
 	s.Availability = instanceServerType.Availability
+	if instanceServerType.SpotInfo != nil {
+		s.SpotAvailability = instanceServerType.SpotInfo.Availability
+	}
+}
+
+type customCompatibleTypesResponse struct {
+	CurrentServerType     []*customServerType
+	CompatibleServerTypes []*customServerType
 }
 
 func getCompatibleTypesBuilder(c *core.Command) *core.Command {
@@ -229,11 +173,6 @@ func getCompatibleTypesBuilder(c *core.Command) *core.Command {
 			return rawResp, err
 		}
 		listCompatibleTypesResp := rawResp.(*instance.ListServerCompatibleTypesResponse)
-
-		type customCompatibleTypesResponse struct {
-			CurrentServerType     []*customServerType
-			CompatibleServerTypes []*customServerType
-		}
 
 		request := argsI.(*instance.ListServerCompatibleTypesRequest)
 		client := core.ExtractClient(ctx)
@@ -303,19 +242,6 @@ func getCompatibleTypesBuilder(c *core.Command) *core.Command {
 			[]*customServerType{currentServerTypeCustom},
 			compatibleServerTypesCustom,
 		}, errors.Join(warnings...)
-	}
-
-	c.View = &core.View{
-		Sections: []*core.ViewSection{
-			{
-				Title:     "Current Server Type",
-				FieldName: "CurrentServerType",
-			},
-			{
-				Title:     "Compatible Server Types",
-				FieldName: "CompatibleServerTypes",
-			},
-		},
 	}
 
 	return c

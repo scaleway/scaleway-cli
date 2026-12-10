@@ -13,6 +13,7 @@ import (
 	"github.com/ghodss/yaml"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	api "github.com/scaleway/scaleway-cli/v2/internal/namespaces/k8s/v1/types"
+	"github.com/scaleway/scaleway-sdk-go/api/k8s/v1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
 
@@ -26,9 +27,30 @@ func k8sKubeconfigCommand() *core.Command {
 
 type authMethods string
 
+func kubeconfigEndpointEnums() []string {
+	values := k8s.GetClusterKubeConfigRequestEndpoint("").Values()
+	enums := make([]string, 0, len(values))
+	for _, v := range values {
+		if v == k8s.GetClusterKubeConfigRequestEndpointUnknownEndpoint {
+			continue
+		}
+		enums = append(enums, v.String())
+	}
+
+	return enums
+}
+
+// kubeconfigEndpoint converts the endpoint arg to its SDK value, defaulting to the public endpoint
+// when unset (e.g. when the run func is called directly by another command).
+func kubeconfigEndpoint(endpoint string) k8s.GetClusterKubeConfigRequestEndpoint {
+	if endpoint == "" {
+		return k8s.GetClusterKubeConfigRequestEndpointPublic
+	}
+
+	return k8s.GetClusterKubeConfigRequestEndpoint(endpoint)
+}
+
 const (
-	// Deprecated: authMethodLegacy uses the legacy admin token in the kubeconfig
-	authMethodLegacy = authMethods("legacy")
 	// authMethodCLI uses the scaleway-cli as credential provider in the kubeconfig
 	authMethodCLI = authMethods("cli")
 	// authMethodCopyCLIToken copies the scw_secret_key used for the command to the kubeconfig
@@ -45,11 +67,13 @@ var (
 	enumAuthMethods = []string{
 		string(authMethodCLI),
 		string(authMethodCopyCLIToken),
-		string(authMethodLegacy),
 	}
 
 	// defaultAuthMethod is the default choice
 	defaultAuthMethod = string(authMethodCLI)
+
+	// defaultEndpoint is the default endpoint used to reach the apiserver
+	defaultEndpoint = k8s.GetClusterKubeConfigRequestEndpointPublic.String()
 )
 
 // get the path to the wanted kubeconfig on disk
@@ -102,8 +126,6 @@ func generateNamedAuthInfo(ctx context.Context, method authMethods) (*api.NamedA
 		return generateTokenNamedAuthInfo(ctx)
 	case authMethodCLI:
 		return generateCLINamedAuthInfo(ctx)
-	case authMethodLegacy:
-		return nil, errors.New("legacy method is not handled by generateNamedAuthInfo")
 	}
 
 	return nil, fmt.Errorf("unknown auth method: %s", method)

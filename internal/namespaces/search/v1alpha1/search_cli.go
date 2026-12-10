@@ -44,13 +44,13 @@ func searchResource() *core.Command {
 
 func searchResourceSearch() *core.Command {
 	return &core.Command{
-		Short:     `Search API`,
-		Long:      `Search API.`,
-		Namespace: "search",
-		Resource:  "resource",
-		Verb:      "search",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[search.SearchResourcesRequest](),
+		Short:      `Search API`,
+		Long:       `Search API.`,
+		Namespace:  "search",
+		Resource:   "resource",
+		Verb:       "search",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[search.SearchResourcesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "query",
@@ -110,6 +110,7 @@ func searchResourceSearch() *core.Command {
 					"mnq_nats_account",
 					"sbs_volume",
 					"sbs_snapshot",
+					"iam_ssh_key",
 					"serverless_job_definition",
 					"serverless_sqldb_database",
 					"serverless_sqldb_backup",

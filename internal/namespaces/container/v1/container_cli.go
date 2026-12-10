@@ -95,13 +95,13 @@ func containerTrigger() *core.Command {
 
 func containerNamespaceCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new namespace.`,
-		Long:      `Namespace name must be unique inside a project.`,
-		Namespace: "container",
-		Resource:  "namespace",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.CreateNamespaceRequest](),
+		Short:      `Create a new namespace.`,
+		Long:       `Namespace name must be unique inside a project.`,
+		Namespace:  "container",
+		Resource:   "namespace",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.CreateNamespaceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -159,13 +159,13 @@ func containerNamespaceCreate() *core.Command {
 
 func containerNamespaceGet() *core.Command {
 	return &core.Command{
-		Short:     `Get the namespace associated with the specified ID.`,
-		Long:      `Get the namespace associated with the specified ID.`,
-		Namespace: "container",
-		Resource:  "namespace",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.GetNamespaceRequest](),
+		Short:      `Get the namespace associated with the specified ID.`,
+		Long:       `Get the namespace associated with the specified ID.`,
+		Namespace:  "container",
+		Resource:   "namespace",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.GetNamespaceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "namespace-id",
@@ -198,11 +198,11 @@ func containerNamespaceList() *core.Command {
 		Long: `By default, the namespaces listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field.
 
 Additional parameters can be set in the query to filter, such as ` + "`" + `organization_id` + "`" + `, ` + "`" + `project_id` + "`" + `, and ` + "`" + `name` + "`" + `.`,
-		Namespace: "container",
-		Resource:  "namespace",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.ListNamespacesRequest](),
+		Namespace:  "container",
+		Resource:   "namespace",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.ListNamespacesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -264,13 +264,13 @@ Additional parameters can be set in the query to filter, such as ` + "`" + `orga
 
 func containerNamespaceUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update the namespace associated with the specified ID.`,
-		Long:      `Only fields present in the request are updated; others are left untouched.`,
-		Namespace: "container",
-		Resource:  "namespace",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.UpdateNamespaceRequest](),
+		Short:      `Update the namespace associated with the specified ID.`,
+		Long:       `Only fields present in the request are updated; others are left untouched.`,
+		Namespace:  "container",
+		Resource:   "namespace",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.UpdateNamespaceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "namespace-id",
@@ -331,11 +331,11 @@ func containerNamespaceDelete() *core.Command {
 		Long: `It also deletes in cascade any resource inside the namespace.
 
 This action **cannot** be undone.`,
-		Namespace: "container",
-		Resource:  "namespace",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.DeleteNamespaceRequest](),
+		Namespace:  "container",
+		Resource:   "namespace",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.DeleteNamespaceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "namespace-id",
@@ -364,13 +364,13 @@ This action **cannot** be undone.`,
 
 func containerContainerCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new container in a namespace.`,
-		Long:      `Name must be unique inside the given namespace.`,
-		Namespace: "container",
-		Resource:  "container",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.CreateContainerRequest](),
+		Short:      `Create a new container in a namespace.`,
+		Long:       `Name must be unique inside the given namespace.`,
+		Namespace:  "container",
+		Resource:   "container",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.CreateContainerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "namespace-id",
@@ -664,13 +664,13 @@ func containerContainerCreate() *core.Command {
 
 func containerContainerGet() *core.Command {
 	return &core.Command{
-		Short:     `Get the container associated with the specified ID.`,
-		Long:      `Get the container associated with the specified ID.`,
-		Namespace: "container",
-		Resource:  "container",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.GetContainerRequest](),
+		Short:      `Get the container associated with the specified ID.`,
+		Long:       `Get the container associated with the specified ID.`,
+		Namespace:  "container",
+		Resource:   "container",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.GetContainerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "container-id",
@@ -703,11 +703,11 @@ func containerContainerList() *core.Command {
 		Long: `By default, the containers listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field.
 
 Additional parameters can be set in the query to filter, such as ` + "`" + `organization_id` + "`" + `, ` + "`" + `project_id` + "`" + `, and ` + "`" + `name` + "`" + `.`,
-		Namespace: "container",
-		Resource:  "container",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.ListContainersRequest](),
+		Namespace:  "container",
+		Resource:   "container",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.ListContainersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -775,13 +775,13 @@ Additional parameters can be set in the query to filter, such as ` + "`" + `orga
 
 func containerContainerUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update the container associated with the specified ID.`,
-		Long:      `Only fields present in the request are updated; others are left untouched.`,
-		Namespace: "container",
-		Resource:  "container",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.UpdateContainerRequest](),
+		Short:      `Update the container associated with the specified ID.`,
+		Long:       `Only fields present in the request are updated; others are left untouched.`,
+		Namespace:  "container",
+		Resource:   "container",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.UpdateContainerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "container-id",
@@ -1062,11 +1062,11 @@ func containerContainerDelete() *core.Command {
 		Long: `It also deletes in cascade any resource linked to the container (crons, tokens, etc.).
 
 This action **cannot** be undone.`,
-		Namespace: "container",
-		Resource:  "container",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.DeleteContainerRequest](),
+		Namespace:  "container",
+		Resource:   "container",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.DeleteContainerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "container-id",
@@ -1095,13 +1095,13 @@ This action **cannot** be undone.`,
 
 func containerContainerGetPrivateEndpointCa() *core.Command {
 	return &core.Command{
-		Short:     `Get the private endpoint certificate authority.`,
-		Long:      `When enabling private endpoints for your containers, you need to trust this CA to establish HTTPS connections to them.`,
-		Namespace: "container",
-		Resource:  "container",
-		Verb:      "get-private-endpoint-ca",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.GetPrivateEndpointCertificateAuthorityRequest](),
+		Short:      `Get the private endpoint certificate authority.`,
+		Long:       `When enabling private endpoints for your containers, you need to trust this CA to establish HTTPS connections to them.`,
+		Namespace:  "container",
+		Resource:   "container",
+		Verb:       "get-private-endpoint-ca",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.GetPrivateEndpointCertificateAuthorityRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.RegionArgSpec(
 				scw.RegionFrPar,
@@ -1123,13 +1123,13 @@ func containerContainerGetPrivateEndpointCa() *core.Command {
 
 func containerDomainCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new custom domain for the container with the specified ID.`,
-		Long:      `Create a new custom domain for the container with the specified ID.`,
-		Namespace: "container",
-		Resource:  "domain",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.CreateDomainRequest](),
+		Short:      `Create a new custom domain for the container with the specified ID.`,
+		Long:       `Create a new custom domain for the container with the specified ID.`,
+		Namespace:  "container",
+		Resource:   "domain",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.CreateDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "container-id",
@@ -1172,13 +1172,13 @@ func containerDomainCreate() *core.Command {
 
 func containerDomainGet() *core.Command {
 	return &core.Command{
-		Short:     `Get the custom domain associated with the specified ID.`,
-		Long:      `Get the custom domain associated with the specified ID.`,
-		Namespace: "container",
-		Resource:  "domain",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.GetDomainRequest](),
+		Short:      `Get the custom domain associated with the specified ID.`,
+		Long:       `Get the custom domain associated with the specified ID.`,
+		Namespace:  "container",
+		Resource:   "domain",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.GetDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain-id",
@@ -1211,11 +1211,11 @@ func containerDomainList() *core.Command {
 		Long: `By default, the custom domains listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field.
 
 Additional parameters can be set in the query to filter the output, such as ` + "`" + `organization_id` + "`" + `, ` + "`" + `project_id` + "`" + `, ` + "`" + `namespace_id` + "`" + `, or ` + "`" + `container_id` + "`" + `.`,
-		Namespace: "container",
-		Resource:  "domain",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.ListDomainsRequest](),
+		Namespace:  "container",
+		Resource:   "domain",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.ListDomainsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1283,13 +1283,13 @@ Additional parameters can be set in the query to filter the output, such as ` + 
 
 func containerDomainUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update the domain associated with the specified ID.`,
-		Long:      `Only fields present in the request are updated; others are left untouched.`,
-		Namespace: "container",
-		Resource:  "domain",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.UpdateDomainRequest](),
+		Short:      `Update the domain associated with the specified ID.`,
+		Long:       `Only fields present in the request are updated; others are left untouched.`,
+		Namespace:  "container",
+		Resource:   "domain",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.UpdateDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain-id",
@@ -1325,13 +1325,13 @@ func containerDomainUpdate() *core.Command {
 
 func containerDomainDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete the custom domain associated with the specified ID.`,
-		Long:      `Delete the custom domain associated with the specified ID.`,
-		Namespace: "container",
-		Resource:  "domain",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.DeleteDomainRequest](),
+		Short:      `Delete the custom domain associated with the specified ID.`,
+		Long:       `Delete the custom domain associated with the specified ID.`,
+		Namespace:  "container",
+		Resource:   "domain",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.DeleteDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain-id",
@@ -1364,11 +1364,11 @@ func containerContainerRedeploy() *core.Command {
 		Long: `Performs a rollout of the container by creating new instances with the latest image version and terminating the old instances.
 When using mutable registry image references (e.g. ` + "`" + `my-registry-namespace/image:tag` + "`" + `), this endpoint can be used to force the container to use
 the most recent image version available in the registry.`,
-		Namespace: "container",
-		Resource:  "container",
-		Verb:      "redeploy",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.RedeployContainerRequest](),
+		Namespace:  "container",
+		Resource:   "container",
+		Verb:       "redeploy",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.RedeployContainerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "container-id",
@@ -1397,13 +1397,13 @@ the most recent image version available in the registry.`,
 
 func containerTriggerCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new trigger for the container with the specified ID.`,
-		Long:      `Create a new trigger for the container with the specified ID.`,
-		Namespace: "container",
-		Resource:  "trigger",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.CreateTriggerRequest](),
+		Short:      `Create a new trigger for the container with the specified ID.`,
+		Long:       `Create a new trigger for the container with the specified ID.`,
+		Namespace:  "container",
+		Resource:   "trigger",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.CreateTriggerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "container-id",
@@ -1559,13 +1559,13 @@ func containerTriggerCreate() *core.Command {
 
 func containerTriggerGet() *core.Command {
 	return &core.Command{
-		Short:     `Get the trigger associated with the specified ID.`,
-		Long:      `Get the trigger associated with the specified ID.`,
-		Namespace: "container",
-		Resource:  "trigger",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.GetTriggerRequest](),
+		Short:      `Get the trigger associated with the specified ID.`,
+		Long:       `Get the trigger associated with the specified ID.`,
+		Namespace:  "container",
+		Resource:   "trigger",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.GetTriggerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "trigger-id",
@@ -1598,11 +1598,11 @@ func containerTriggerList() *core.Command {
 		Long: `By default, the triggers listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field.
 
 Additional parameters can be set in the query to filter, such as ` + "`" + `organization_id` + "`" + `, ` + "`" + `project_id` + "`" + `, ` + "`" + `namespace_id` + "`" + `, ` + "`" + `container_id` + "`" + ` or ` + "`" + `trigger_type` + "`" + `.`,
-		Namespace: "container",
-		Resource:  "trigger",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.ListTriggersRequest](),
+		Namespace:  "container",
+		Resource:   "trigger",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.ListTriggersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1685,11 +1685,11 @@ func containerTriggerUpdate() *core.Command {
 		Short: `Update the trigger associated with the specified ID.`,
 		Long: `When updating a trigger, you cannot specify a different source type than the one already set.
 Only fields present in the request are updated; others are left untouched.`,
-		Namespace: "container",
-		Resource:  "trigger",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.UpdateTriggerRequest](),
+		Namespace:  "container",
+		Resource:   "trigger",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.UpdateTriggerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "trigger-id",
@@ -1845,13 +1845,13 @@ Only fields present in the request are updated; others are left untouched.`,
 
 func containerTriggerDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete the trigger associated with the specified ID.`,
-		Long:      `This action **cannot** be undone.`,
-		Namespace: "container",
-		Resource:  "trigger",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[container.DeleteTriggerRequest](),
+		Short:      `Delete the trigger associated with the specified ID.`,
+		Long:       `This action **cannot** be undone.`,
+		Namespace:  "container",
+		Resource:   "trigger",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[container.DeleteTriggerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "trigger-id",
