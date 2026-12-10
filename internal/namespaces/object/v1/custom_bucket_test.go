@@ -453,7 +453,7 @@ func uploadManyObjects(bucketName string, count int) core.BeforeFunc {
 			_, err := client.PutObject(ctx.T.Context(), &s3.PutObjectInput{
 				Bucket: aws.String(bucketName),
 				Key:    aws.String(key),
-				Body:   bytes.NewReader([]byte("x")), // 1 byte each → Size = 5000
+				Body:   bytes.NewReader([]byte("x")),
 			})
 			if err != nil {
 				return fmt.Errorf("could not upload %s: %w", key, err)
@@ -470,7 +470,7 @@ func deleteBucket(name string) core.AfterFunc {
 
 func deleteBucketWithObjects(name string) core.AfterFunc {
 	return core.AfterFuncCombine(
-		deleteBucketObjects(name),
+		core.AfterFuncWhenUpdatingCassette(deleteBucketObjects(name)),
 		deleteBucket(name),
 	)
 }
