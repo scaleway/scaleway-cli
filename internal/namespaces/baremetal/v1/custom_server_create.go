@@ -7,26 +7,13 @@ import (
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	baremetal "github.com/scaleway/scaleway-sdk-go/api/baremetal/v1"
-	"github.com/scaleway/scaleway-sdk-go/scw"
 )
 
 func serverCreateBuilder(c *core.Command) *core.Command {
 	type baremetalCreateServerRequestCustom struct {
-		Zone scw.Zone `json:"-"`
-		// OrganizationID with which the server will be created
-		OrganizationID *string `json:"organization_id"`
-		// ProjectID with which the server will be created
-		ProjectID *string `json:"project_id"`
-		// Name of the server (≠hostname)
-		Name string `json:"name"`
-		// Description associated to the server, max 255 characters
-		Description string `json:"description"`
-		// Tags associated with the server
-		Tags []string `json:"tags"`
+		baremetal.CreateServerRequest
 		// Type of the server
 		Type string
-		// Installation configuration
-		Install *baremetal.CreateServerRequestInstall
 	}
 
 	c.ArgsType = reflect.TypeFor[baremetalCreateServerRequestCustom]()
@@ -46,15 +33,7 @@ func serverCreateBuilder(c *core.Command) *core.Command {
 		api := baremetal.NewAPI(client)
 
 		tmpRequest := argsI.(*baremetalCreateServerRequestCustom)
-		request := &baremetal.CreateServerRequest{
-			Zone:           tmpRequest.Zone,
-			OrganizationID: tmpRequest.OrganizationID,
-			ProjectID:      tmpRequest.ProjectID,
-			Name:           tmpRequest.Name,
-			Description:    tmpRequest.Description,
-			Tags:           tmpRequest.Tags,
-			Install:        tmpRequest.Install,
-		}
+		request := &tmpRequest.CreateServerRequest
 
 		// We need to find the offer ID.
 		// While baremetal does not have list offer name filter we are forced to iterate

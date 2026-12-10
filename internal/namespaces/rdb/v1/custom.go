@@ -169,6 +169,7 @@ func GetCommands() *core.Commands {
 		rdbConfigGetCommand(),
 		aclEditCommand(),
 		backupDownloadCommand(),
+		backupPruneCommand(),
 		backupWaitCommand(),
 		databaseGetURLCommand(),
 		endpointListCommand(),

@@ -17,10 +17,10 @@ STANDARD3-X2C-8G     € 0.0809       Block, Scratch     2    0    8.0 GiB  x64 
 STANDARD3-X4C-16G    € 0.1617       Block, Scratch     4    0    16 GiB   x64    1.0 GB     available             unavailable           2                 0 B
 STANDARD3-X6C-24G    € 0.2345       Block, Scratch     6    0    24 GiB   x64    1.5 GB     available             unavailable           3                 0 B
 STANDARD3-X8C-32G    € 0.319        Block, Scratch     8    0    32 GiB   x64    2.0 GB     available             unavailable           4                 0 B
-STANDARD3-X12C-48G   € 0.4626       Block, Scratch     12   0    48 GiB   x64    4.0 GB     available             unavailable           4                 0 B
+STANDARD3-X12C-48G   € 0.4626       Block, Scratch     12   0    48 GiB   x64    4.0 GB     low_stock             unavailable           4                 0 B
 STANDARD3-X16C-64G   € 0.649        Block, Scratch     16   0    64 GiB   x64    4.0 GB     available             unavailable           4                 0 B
-STANDARD3-X24C-96G   € 0.9411       Block, Scratch     24   0    96 GiB   x64    6.0 GB     available             unavailable           6                 0 B
-STANDARD3-X32C-128G  € 1.298        Block, Scratch     32   0    128 GiB  x64    8.0 GB     available             unavailable           8                 0 B
+STANDARD3-X24C-96G   € 0.9411       Block, Scratch     24   0    96 GiB   x64    6.0 GB     out_of_stock          unavailable           6                 0 B
+STANDARD3-X32C-128G  € 1.298        Block, Scratch     32   0    128 GiB  x64    8.0 GB     out_of_stock          unavailable           8                 0 B
 STANDARD3-X48C-192G  € 1.947        Block, Scratch     48   0    192 GiB  x64    16 GB      out_of_stock          unavailable           8                 0 B
 STANDARD3-X64C-256G  € 2.585        Block, Scratch     64   0    256 GiB  x64    16 GB      out_of_stock          unavailable           8                 0 B
 POP2-2C-8G           € 0.0735       Block              2    0    8.0 GiB  x64    400 MB     available             unavailable           1                 0 B
@@ -28,11 +28,11 @@ POP2-4C-16G          € 0.147        Block              4    0    16 GiB   x64 
 POP2-6C-24G          € 0.2205       Block              6    0    24 GiB   x64    1.2 GB     available             unavailable           1                 0 B
 POP2-8C-32G          € 0.29         Block              8    0    32 GiB   x64    1.6 GB     available             unavailable           2                 0 B
 POP2-12C-48G         € 0.435        Block              12   0    48 GiB   x64    2.4 GB     available             unavailable           3                 0 B
-POP2-16C-64G         € 0.59         Block              16   0    64 GiB   x64    3.2 GB     available             unavailable           4                 0 B
-POP2-24C-96G         € 0.885        Block              24   0    96 GiB   x64    4.8 GB     available             unavailable           6                 0 B
-POP2-32C-128G        € 1.18         Block              32   0    128 GiB  x64    6.4 GB     available             unavailable           8                 0 B
-POP2-48C-192G        € 1.77         Block              48   0    192 GiB  x64    9.6 GB     available             unavailable           12                0 B
-POP2-64C-256G        € 2.35         Block              64   0    256 GiB  x64    13 GB      available             unavailable           16                0 B
+POP2-16C-64G         € 0.59         Block              16   0    64 GiB   x64    3.2 GB     low_stock             unavailable           4                 0 B
+POP2-24C-96G         € 0.885        Block              24   0    96 GiB   x64    4.8 GB     low_stock             unavailable           6                 0 B
+POP2-32C-128G        € 1.18         Block              32   0    128 GiB  x64    6.4 GB     low_stock             unavailable           8                 0 B
+POP2-48C-192G        € 1.77         Block              48   0    192 GiB  x64    9.6 GB     out_of_stock          unavailable           12                0 B
+POP2-64C-256G        € 2.35         Block              64   0    256 GiB  x64    13 GB      out_of_stock          unavailable           16                0 B
 BASIC2-A6C-12G       € 0.0789       Block              6    0    12 GiB   arm64  600 MB     unknown_availability  unknown_availability  -                 0 B
 BASIC2-A6C-24G       € 0.0903       Block              6    0    24 GiB   arm64  600 MB     unknown_availability  unknown_availability  -                 0 B
 BASIC2-A12C-24G      € 0.1578       Block              12   0    24 GiB   arm64  1.2 GB     unknown_availability  unknown_availability  -                 0 B
@@ -63,27 +63,27 @@ MEMORY3-X6C-48G      € 0.3399       Block, Scratch     6    0    48 GiB   x64 
 MEMORY3-X8C-64G      € 0.4532       Block, Scratch     8    0    64 GiB   x64    2.0 GB     available             unavailable           4                 0 B
 MEMORY3-X12C-96G     € 0.6798       Block, Scratch     12   0    96 GiB   x64    4.0 GB     available             unavailable           4                 0 B
 MEMORY3-X16C-128G    € 0.9064       Block, Scratch     16   0    128 GiB  x64    4.0 GB     available             unavailable           4                 0 B
-MEMORY3-X24C-192G    € 1.3596       Block, Scratch     24   0    192 GiB  x64    6.0 GB     available             unavailable           6                 0 B
+MEMORY3-X24C-192G    € 1.3596       Block, Scratch     24   0    192 GiB  x64    6.0 GB     out_of_stock          unavailable           6                 0 B
 MEMORY3-X32C-256G    € 1.8128       Block, Scratch     32   0    256 GiB  x64    8.0 GB     out_of_stock          unavailable           8                 0 B
 MEMORY3-X48C-384G    € 2.717        Block, Scratch     48   0    384 GiB  x64    16 GB      out_of_stock          unavailable           8                 0 B
 POP2-HM-2C-16G       € 0.103        Block              2    0    16 GiB   x64    400 MB     available             unavailable           2                 0 B
 POP2-HM-4C-32G       € 0.206        Block              4    0    32 GiB   x64    800 MB     available             unavailable           1                 0 B
 POP2-HM-6C-48G       € 0.309        Block              6    0    48 GiB   x64    1.2 GB     available             unavailable           1                 0 B
 POP2-HM-8C-64G       € 0.412        Block              8    0    64 GiB   x64    1.6 GB     available             unavailable           2                 0 B
-POP2-HM-12C-96G      € 0.618        Block              12   0    96 GiB   x64    2.4 GB     available             unavailable           3                 0 B
-POP2-HM-16C-128G     € 0.824        Block              16   0    128 GiB  x64    3.2 GB     available             unavailable           4                 0 B
-POP2-HM-24C-192G     € 1.236        Block              24   0    192 GiB  x64    4.8 GB     available             unavailable           6                 0 B
-POP2-HM-32C-256G     € 1.648        Block              32   0    256 GiB  x64    6.4 GB     available             unavailable           8                 0 B
-POP2-HM-48C-384G     € 2.47         Block              48   0    384 GiB  x64    9.6 GB     available             unavailable           12                0 B
-POP2-HM-64C-512G     € 3.296        Block              64   0    512 GiB  x64    13 GB      available             unavailable           16                0 B
+POP2-HM-12C-96G      € 0.618        Block              12   0    96 GiB   x64    2.4 GB     low_stock             unavailable           3                 0 B
+POP2-HM-16C-128G     € 0.824        Block              16   0    128 GiB  x64    3.2 GB     low_stock             unavailable           4                 0 B
+POP2-HM-24C-192G     € 1.236        Block              24   0    192 GiB  x64    4.8 GB     low_stock             unavailable           6                 0 B
+POP2-HM-32C-256G     € 1.648        Block              32   0    256 GiB  x64    6.4 GB     low_stock             unavailable           8                 0 B
+POP2-HM-48C-384G     € 2.47         Block              48   0    384 GiB  x64    9.6 GB     out_of_stock          unavailable           12                0 B
+POP2-HM-64C-512G     € 3.296        Block              64   0    512 GiB  x64    13 GB      out_of_stock          unavailable           16                0 B
 COMPUTE3-X2C-4G      € 0.0585       Block, Scratch     2    0    4.0 GiB  x64    500 MB     available             unavailable           1                 0 B
 COMPUTE3-X4C-8G      € 0.117        Block, Scratch     4    0    8.0 GiB  x64    1.0 GB     available             unavailable           2                 0 B
 COMPUTE3-X6C-12G     € 0.1756       Block, Scratch     6    0    12 GiB   x64    1.5 GB     available             unavailable           3                 0 B
 COMPUTE3-X8C-16G     € 0.2341       Block, Scratch     8    0    16 GiB   x64    2.0 GB     available             unavailable           4                 0 B
-COMPUTE3-X12C-24G    € 0.3511       Block, Scratch     12   0    24 GiB   x64    4.0 GB     available             unavailable           4                 0 B
+COMPUTE3-X12C-24G    € 0.3511       Block, Scratch     12   0    24 GiB   x64    4.0 GB     low_stock             unavailable           4                 0 B
 COMPUTE3-X16C-32G    € 0.4682       Block, Scratch     16   0    32 GiB   x64    4.0 GB     available             unavailable           4                 0 B
-COMPUTE3-X24C-48G    € 0.7022       Block, Scratch     24   0    48 GiB   x64    6.0 GB     available             unavailable           4                 0 B
-COMPUTE3-X32C-64G    € 0.9363       Block, Scratch     32   0    64 GiB   x64    8.0 GB     available             unavailable           8                 0 B
+COMPUTE3-X24C-48G    € 0.7022       Block, Scratch     24   0    48 GiB   x64    6.0 GB     out_of_stock          unavailable           4                 0 B
+COMPUTE3-X32C-64G    € 0.9363       Block, Scratch     32   0    64 GiB   x64    8.0 GB     out_of_stock          unavailable           8                 0 B
 COMPUTE3-X48C-96G    € 1.397        Block, Scratch     48   0    96 GiB   x64    16 GB      out_of_stock          unavailable           8                 0 B
 COMPUTE3-X64C-128G   € 1.8726       Block, Scratch     64   0    128 GiB  x64    16 GB      out_of_stock          unavailable           8                 0 B
 COMPUTE3-X96C-192G   € 2.794        Block, Scratch     96   0    192 GiB  x64    16 GB      out_of_stock          unavailable           8                 0 B
@@ -92,11 +92,11 @@ POP2-HC-4C-8G        € 0.1064       Block              4    0    8.0 GiB  x64 
 POP2-HC-6C-12G       € 0.1596       Block              6    0    12 GiB   x64    1.2 GB     available             unavailable           1                 0 B
 POP2-HC-8C-16G       € 0.2128       Block              8    0    16 GiB   x64    1.6 GB     available             unavailable           2                 0 B
 POP2-HC-12C-24G      € 0.3192       Block              12   0    24 GiB   x64    2.4 GB     available             unavailable           3                 0 B
-POP2-HC-16C-32G      € 0.4256       Block              16   0    32 GiB   x64    3.2 GB     available             unavailable           4                 0 B
-POP2-HC-24C-48G      € 0.6384       Block              24   0    48 GiB   x64    4.8 GB     available             unavailable           6                 0 B
-POP2-HC-32C-64G      € 0.8512       Block              32   0    64 GiB   x64    6.4 GB     available             unavailable           8                 0 B
-POP2-HC-48C-96G      € 1.27         Block              48   0    96 GiB   x64    9.6 GB     available             unavailable           12                0 B
-POP2-HC-64C-128G     € 1.7024       Block              64   0    128 GiB  x64    13 GB      available             unavailable           16                0 B
+POP2-HC-16C-32G      € 0.4256       Block              16   0    32 GiB   x64    3.2 GB     low_stock             unavailable           4                 0 B
+POP2-HC-24C-48G      € 0.6384       Block              24   0    48 GiB   x64    4.8 GB     low_stock             unavailable           6                 0 B
+POP2-HC-32C-64G      € 0.8512       Block              32   0    64 GiB   x64    6.4 GB     low_stock             unavailable           8                 0 B
+POP2-HC-48C-96G      € 1.27         Block              48   0    96 GiB   x64    9.6 GB     out_of_stock          unavailable           12                0 B
+POP2-HC-64C-128G     € 1.7024       Block              64   0    128 GiB  x64    13 GB      out_of_stock          unavailable           16                0 B
 POP2-HN-3            € 0.2554       Block              2    0    4.0 GiB  x64    3.0 GB     available             unavailable           1                 0 B
 POP2-HN-5            € 0.4524       Block              4    0    8.0 GiB  x64    5.0 GB     available             unavailable           1                 0 B
 POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64    10 GB      available             unavailable           1                 0 B
@@ -403,7 +403,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 51539607552,
     "arch": "x64",
     "bandwidth": 4000000000,
-    "availability": "available",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 4,
     "local_volume_max_size": 0
@@ -439,7 +439,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 103079215104,
     "arch": "x64",
     "bandwidth": 6000000000,
-    "availability": "available",
+    "availability": "out_of_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 6,
     "local_volume_max_size": 0
@@ -457,7 +457,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 137438953472,
     "arch": "x64",
     "bandwidth": 8000000000,
-    "availability": "available",
+    "availability": "out_of_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 8,
     "local_volume_max_size": 0
@@ -601,7 +601,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 68719476736,
     "arch": "x64",
     "bandwidth": 3200000000,
-    "availability": "available",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 4,
     "local_volume_max_size": 0
@@ -619,7 +619,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 103079215104,
     "arch": "x64",
     "bandwidth": 4800000000,
-    "availability": "available",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 6,
     "local_volume_max_size": 0
@@ -637,7 +637,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 137438953472,
     "arch": "x64",
     "bandwidth": 6400000000,
-    "availability": "available",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 8,
     "local_volume_max_size": 0
@@ -655,7 +655,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 206158430208,
     "arch": "x64",
     "bandwidth": 9600000000,
-    "availability": "available",
+    "availability": "out_of_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 12,
     "local_volume_max_size": 0
@@ -673,7 +673,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 274877906944,
     "arch": "x64",
     "bandwidth": 12800000000,
-    "availability": "available",
+    "availability": "out_of_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 16,
     "local_volume_max_size": 0
@@ -1231,7 +1231,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 206158430208,
     "arch": "x64",
     "bandwidth": 6000000000,
-    "availability": "available",
+    "availability": "out_of_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 6,
     "local_volume_max_size": 0
@@ -1357,7 +1357,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 103079215104,
     "arch": "x64",
     "bandwidth": 2400000000,
-    "availability": "available",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 3,
     "local_volume_max_size": 0
@@ -1375,7 +1375,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 137438953472,
     "arch": "x64",
     "bandwidth": 3200000000,
-    "availability": "available",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 4,
     "local_volume_max_size": 0
@@ -1393,7 +1393,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 206158430208,
     "arch": "x64",
     "bandwidth": 4800000000,
-    "availability": "available",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 6,
     "local_volume_max_size": 0
@@ -1411,7 +1411,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 274877906944,
     "arch": "x64",
     "bandwidth": 6400000000,
-    "availability": "available",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 8,
     "local_volume_max_size": 0
@@ -1429,7 +1429,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 412316860416,
     "arch": "x64",
     "bandwidth": 9600000000,
-    "availability": "available",
+    "availability": "out_of_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 12,
     "local_volume_max_size": 0
@@ -1447,7 +1447,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 549755813888,
     "arch": "x64",
     "bandwidth": 12800000000,
-    "availability": "available",
+    "availability": "out_of_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 16,
     "local_volume_max_size": 0
@@ -1537,7 +1537,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 25769803776,
     "arch": "x64",
     "bandwidth": 4000000000,
-    "availability": "available",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 4,
     "local_volume_max_size": 0
@@ -1573,7 +1573,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 51539607552,
     "arch": "x64",
     "bandwidth": 6000000000,
-    "availability": "available",
+    "availability": "out_of_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 4,
     "local_volume_max_size": 0
@@ -1591,7 +1591,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 68719476736,
     "arch": "x64",
     "bandwidth": 8000000000,
-    "availability": "available",
+    "availability": "out_of_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 8,
     "local_volume_max_size": 0
@@ -1753,7 +1753,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 34359738368,
     "arch": "x64",
     "bandwidth": 3200000000,
-    "availability": "available",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 4,
     "local_volume_max_size": 0
@@ -1771,7 +1771,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 51539607552,
     "arch": "x64",
     "bandwidth": 4800000000,
-    "availability": "available",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 6,
     "local_volume_max_size": 0
@@ -1789,7 +1789,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 68719476736,
     "arch": "x64",
     "bandwidth": 6400000000,
-    "availability": "available",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 8,
     "local_volume_max_size": 0
@@ -1807,7 +1807,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 103079215104,
     "arch": "x64",
     "bandwidth": 9600000000,
-    "availability": "available",
+    "availability": "out_of_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 12,
     "local_volume_max_size": 0
@@ -1825,7 +1825,7 @@ POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64 
     "ram": 137438953472,
     "arch": "x64",
     "bandwidth": 12800000000,
-    "availability": "available",
+    "availability": "out_of_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 16,
     "local_volume_max_size": 0
