@@ -71,9 +71,8 @@ func containerDeployCommand() *core.Command {
 				Default: core.DefaultValueSetter("paketobuildpacks/builder-jammy-base:latest"),
 			},
 			{
-				Name:    "run-image",
-				Short:   "Run image to use",
-				Default: core.DefaultValueSetter("paketobuildpacks/run-jammy-base:latest"),
+				Name:  "run-image",
+				Short: "Run image to use in place of the builder's default image",
 			},
 			{
 				Name:    "dockerfile",
