@@ -16,7 +16,7 @@ import (
 
 // bucketAutoCompleteArgs exposes the fields needed by autocompleteBucketName
 type bucketAutoCompleteArgs interface {
-	newS3Client(ctx context.Context) (client *s3.Client, err error)
+	NewS3Client(ctx context.Context) (client *s3.Client, err error)
 }
 
 func s3EndpointArgSpec() *core.ArgSpec {
@@ -86,7 +86,7 @@ func bucketCreateCommand() *core.Command {
 		Run: func(ctx context.Context, argsI any) (any, error) {
 			args := argsI.(*bucketConfigArgs)
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}
@@ -166,7 +166,7 @@ func bucketDeleteCommand() *core.Command {
 		Run: func(ctx context.Context, argsI any) (any, error) {
 			args := argsI.(*bucketDeleteArgs)
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}
@@ -217,7 +217,7 @@ func bucketGetCommand() *core.Command {
 		Run: func(ctx context.Context, argsI any) (any, error) {
 			args := argsI.(*bucketGetArgs)
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}
@@ -277,7 +277,7 @@ func bucketListCommand() *core.Command {
 		Run: func(ctx context.Context, argsI any) (any, error) {
 			args := argsI.(*bucketListArgs)
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}
@@ -337,7 +337,7 @@ func bucketUpdateCommand() *core.Command {
 		Run: func(ctx context.Context, argsI any) (any, error) {
 			args := argsI.(*bucketConfigArgs)
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}
@@ -499,7 +499,7 @@ func autocompleteBucketName(
 	}
 
 	suggestions := core.AutocompleteSuggestions{}
-	client, err := args.newS3Client(ctx)
+	client, err := args.NewS3Client(ctx)
 	if err != nil {
 		return nil
 	}

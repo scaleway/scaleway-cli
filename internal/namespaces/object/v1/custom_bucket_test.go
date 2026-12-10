@@ -12,6 +12,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
 	"github.com/aws/aws-sdk-go-v2/service/s3/types"
+	"github.com/hashicorp/go-version"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/object/v1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
@@ -427,26 +428,10 @@ func createBucketWithManyObjects(ctx context.Context, name string, count int) co
 
 func uploadManyObjects(bucketName string, count int) core.BeforeFunc {
 	return func(ctx *core.BeforeFuncCtx) error {
-		scwClient := ctx.Client
-
-		accessKey, _ := scwClient.GetAccessKey()
-		secretKey, _ := scwClient.GetSecretKey()
-		projectID, _ := scwClient.GetDefaultProjectID()
-
-		if accessKey == "" || secretKey == "" {
-			return fmt.Errorf("missing S3 credentials to record cassette")
+		client, err := newTestS3Client(ctx.T.Context(), ctx.Client)
+		if err != nil {
+			return err
 		}
-
-		client := s3.New(s3.Options{
-			Credentials: aws.CredentialsProviderFunc(func(_ context.Context) (aws.Credentials, error) {
-				return aws.Credentials{
-					AccessKeyID:     object.FormatAccessKey(accessKey, "", projectID),
-					SecretAccessKey: secretKey,
-				}, nil
-			}),
-			BaseEndpoint: aws.String("https://s3.fr-par.scw.cloud"),
-			Region:       "fr-par",
-		})
 
 		for i := 0; i < count; i++ {
 			key := fmt.Sprintf("object-%05d", i)
@@ -464,6 +449,15 @@ func uploadManyObjects(bucketName string, count int) core.BeforeFunc {
 	}
 }
 
+func newTestS3Client(ctx context.Context, scwClient *scw.Client) (*s3.Client, error) {
+	ctx = core.InjectMeta(ctx, &core.Meta{
+		Client:    scwClient,
+		BuildInfo: &core.BuildInfo{Version: version.Must(version.NewSemver("0.0.0"))},
+	})
+
+	return object.S3Args{Region: scw.RegionFrPar}.NewS3Client(ctx)
+}
+
 func deleteBucket(name string) core.AfterFunc {
 	return core.ExecAfterCmd("scw object bucket delete " + name)
 }
@@ -477,26 +471,10 @@ func deleteBucketWithObjects(name string) core.AfterFunc {
 
 func deleteBucketObjects(name string) core.AfterFunc {
 	return func(ctx *core.AfterFuncCtx) error {
-		scwClient := ctx.Client
-
-		accessKey, _ := scwClient.GetAccessKey()
-		secretKey, _ := scwClient.GetSecretKey()
-		projectID, _ := scwClient.GetDefaultProjectID()
-
-		if accessKey == "" || secretKey == "" {
-			return fmt.Errorf("missing S3 credentials to record cassette")
+		client, err := newTestS3Client(ctx.T.Context(), ctx.Client)
+		if err != nil {
+			return err
 		}
-
-		client := s3.New(s3.Options{
-			Credentials: aws.CredentialsProviderFunc(func(_ context.Context) (aws.Credentials, error) {
-				return aws.Credentials{
-					AccessKeyID:     object.FormatAccessKey(accessKey, "", projectID),
-					SecretAccessKey: secretKey,
-				}, nil
-			}),
-			BaseEndpoint: aws.String("https://s3.fr-par.scw.cloud"),
-			Region:       "fr-par",
-		})
 
 		paginator := s3.NewListObjectsV2Paginator(client, &s3.ListObjectsV2Input{
 			Bucket: aws.String(name),
