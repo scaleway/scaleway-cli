@@ -228,13 +228,13 @@ func webhostingWebsite() *core.Command {
 
 func webhostingBackupList() *core.Command {
 	return &core.Command{
-		Short:     `List all available backups for a hosting account.`,
-		Long:      `List all available backups for a hosting account.`,
-		Namespace: "webhosting",
-		Resource:  "backup",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.BackupAPIListBackupsRequest](),
+		Short:      `List all available backups for a hosting account.`,
+		Long:       `List all available backups for a hosting account.`,
+		Namespace:  "webhosting",
+		Resource:   "backup",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.BackupAPIListBackupsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -283,13 +283,13 @@ func webhostingBackupList() *core.Command {
 
 func webhostingBackupGet() *core.Command {
 	return &core.Command{
-		Short:     `Get info about a backup specified by the backup ID.`,
-		Long:      `Get info about a backup specified by the backup ID.`,
-		Namespace: "webhosting",
-		Resource:  "backup",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.BackupAPIGetBackupRequest](),
+		Short:      `Get info about a backup specified by the backup ID.`,
+		Long:       `Get info about a backup specified by the backup ID.`,
+		Namespace:  "webhosting",
+		Resource:   "backup",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.BackupAPIGetBackupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -324,13 +324,13 @@ func webhostingBackupGet() *core.Command {
 
 func webhostingBackupRestore() *core.Command {
 	return &core.Command{
-		Short:     `Restore an entire backup to your hosting environment.`,
-		Long:      `Restore an entire backup to your hosting environment.`,
-		Namespace: "webhosting",
-		Resource:  "backup",
-		Verb:      "restore",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.BackupAPIRestoreBackupRequest](),
+		Short:      `Restore an entire backup to your hosting environment.`,
+		Long:       `Restore an entire backup to your hosting environment.`,
+		Namespace:  "webhosting",
+		Resource:   "backup",
+		Verb:       "restore",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.BackupAPIRestoreBackupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -365,13 +365,13 @@ func webhostingBackupRestore() *core.Command {
 
 func webhostingBackupItemList() *core.Command {
 	return &core.Command{
-		Short:     `List items within a specific backup, grouped by type.`,
-		Long:      `List items within a specific backup, grouped by type.`,
-		Namespace: "webhosting",
-		Resource:  "backup-item",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.BackupAPIListBackupItemsRequest](),
+		Short:      `List items within a specific backup, grouped by type.`,
+		Long:       `List items within a specific backup, grouped by type.`,
+		Namespace:  "webhosting",
+		Resource:   "backup-item",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.BackupAPIListBackupItemsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -406,13 +406,13 @@ func webhostingBackupItemList() *core.Command {
 
 func webhostingBackupItemRestore() *core.Command {
 	return &core.Command{
-		Short:     `Restore specific items from a backup (e.g., a database or mailbox).`,
-		Long:      `Restore specific items from a backup (e.g., a database or mailbox).`,
-		Namespace: "webhosting",
-		Resource:  "backup-item",
-		Verb:      "restore",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.BackupAPIRestoreBackupItemsRequest](),
+		Short:      `Restore specific items from a backup (e.g., a database or mailbox).`,
+		Long:       `Restore specific items from a backup (e.g., a database or mailbox).`,
+		Namespace:  "webhosting",
+		Resource:   "backup-item",
+		Verb:       "restore",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.BackupAPIRestoreBackupItemsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -447,13 +447,13 @@ func webhostingBackupItemRestore() *core.Command {
 
 func webhostingProgressGet() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve detailed information about a specific progress by its ID.`,
-		Long:      `Retrieve detailed information about a specific progress by its ID.`,
-		Namespace: "webhosting",
-		Resource:  "progress",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.BackupAPIGetProgressRequest](),
+		Short:      `Retrieve detailed information about a specific progress by its ID.`,
+		Long:       `Retrieve detailed information about a specific progress by its ID.`,
+		Namespace:  "webhosting",
+		Resource:   "progress",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.BackupAPIGetProgressRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -488,13 +488,13 @@ func webhostingProgressGet() *core.Command {
 
 func webhostingProgressList() *core.Command {
 	return &core.Command{
-		Short:     `List recent progresses associated with a specific backup, grouped by type.`,
-		Long:      `List recent progresses associated with a specific backup, grouped by type.`,
-		Namespace: "webhosting",
-		Resource:  "progress",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.BackupAPIListRecentProgressesRequest](),
+		Short:      `List recent progresses associated with a specific backup, grouped by type.`,
+		Long:       `List recent progresses associated with a specific backup, grouped by type.`,
+		Namespace:  "webhosting",
+		Resource:   "progress",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.BackupAPIListRecentProgressesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -522,13 +522,13 @@ func webhostingProgressList() *core.Command {
 
 func webhostingControlPanelList() *core.Command {
 	return &core.Command{
-		Short:     `"List the control panels type: cpanel or plesk."`,
-		Long:      `"List the control panels type: cpanel or plesk.".`,
-		Namespace: "webhosting",
-		Resource:  "control-panel",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.ControlPanelAPIListControlPanelsRequest](),
+		Short:      `"List the control panels type: cpanel or plesk."`,
+		Long:       `"List the control panels type: cpanel or plesk.".`,
+		Namespace:  "webhosting",
+		Resource:   "control-panel",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.ControlPanelAPIListControlPanelsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.RegionArgSpec(
 				scw.RegionFrPar,
@@ -559,13 +559,13 @@ func webhostingControlPanelList() *core.Command {
 
 func webhostingDatabaseCreate() *core.Command {
 	return &core.Command{
-		Short:     `"Create a new database within your hosting plan"`,
-		Long:      `"Create a new database within your hosting plan".`,
-		Namespace: "webhosting",
-		Resource:  "database",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.DatabaseAPICreateDatabaseRequest](),
+		Short:      `"Create a new database within your hosting plan"`,
+		Long:       `"Create a new database within your hosting plan".`,
+		Namespace:  "webhosting",
+		Resource:   "database",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.DatabaseAPICreateDatabaseRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -619,13 +619,13 @@ func webhostingDatabaseCreate() *core.Command {
 
 func webhostingDatabaseList() *core.Command {
 	return &core.Command{
-		Short:     `"List all databases within your hosting plan"`,
-		Long:      `"List all databases within your hosting plan".`,
-		Namespace: "webhosting",
-		Resource:  "database",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.DatabaseAPIListDatabasesRequest](),
+		Short:      `"List all databases within your hosting plan"`,
+		Long:       `"List all databases within your hosting plan".`,
+		Namespace:  "webhosting",
+		Resource:   "database",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.DatabaseAPIListDatabasesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -674,13 +674,13 @@ func webhostingDatabaseList() *core.Command {
 
 func webhostingDatabaseGet() *core.Command {
 	return &core.Command{
-		Short:     `"Get details of a database within your hosting plan"`,
-		Long:      `"Get details of a database within your hosting plan".`,
-		Namespace: "webhosting",
-		Resource:  "database",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.DatabaseAPIGetDatabaseRequest](),
+		Short:      `"Get details of a database within your hosting plan"`,
+		Long:       `"Get details of a database within your hosting plan".`,
+		Namespace:  "webhosting",
+		Resource:   "database",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.DatabaseAPIGetDatabaseRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -715,13 +715,13 @@ func webhostingDatabaseGet() *core.Command {
 
 func webhostingDatabaseDelete() *core.Command {
 	return &core.Command{
-		Short:     `"Delete a database within your hosting plan"`,
-		Long:      `"Delete a database within your hosting plan".`,
-		Namespace: "webhosting",
-		Resource:  "database",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.DatabaseAPIDeleteDatabaseRequest](),
+		Short:      `"Delete a database within your hosting plan"`,
+		Long:       `"Delete a database within your hosting plan".`,
+		Namespace:  "webhosting",
+		Resource:   "database",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.DatabaseAPIDeleteDatabaseRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -756,13 +756,13 @@ func webhostingDatabaseDelete() *core.Command {
 
 func webhostingDatabaseUserCreate() *core.Command {
 	return &core.Command{
-		Short:     `"Create a new database user"`,
-		Long:      `"Create a new database user".`,
-		Namespace: "webhosting",
-		Resource:  "database-user",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.DatabaseAPICreateDatabaseUserRequest](),
+		Short:      `"Create a new database user"`,
+		Long:       `"Create a new database user".`,
+		Namespace:  "webhosting",
+		Resource:   "database-user",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.DatabaseAPICreateDatabaseUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -804,13 +804,13 @@ func webhostingDatabaseUserCreate() *core.Command {
 
 func webhostingDatabaseUserList() *core.Command {
 	return &core.Command{
-		Short:     `"List all database users"`,
-		Long:      `"List all database users".`,
-		Namespace: "webhosting",
-		Resource:  "database-user",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.DatabaseAPIListDatabaseUsersRequest](),
+		Short:      `"List all database users"`,
+		Long:       `"List all database users".`,
+		Namespace:  "webhosting",
+		Resource:   "database-user",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.DatabaseAPIListDatabaseUsersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -859,13 +859,13 @@ func webhostingDatabaseUserList() *core.Command {
 
 func webhostingDatabaseUserGet() *core.Command {
 	return &core.Command{
-		Short:     `"Get details of a database user"`,
-		Long:      `"Get details of a database user".`,
-		Namespace: "webhosting",
-		Resource:  "database-user",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.DatabaseAPIGetDatabaseUserRequest](),
+		Short:      `"Get details of a database user"`,
+		Long:       `"Get details of a database user".`,
+		Namespace:  "webhosting",
+		Resource:   "database-user",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.DatabaseAPIGetDatabaseUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -900,13 +900,13 @@ func webhostingDatabaseUserGet() *core.Command {
 
 func webhostingDatabaseUserDelete() *core.Command {
 	return &core.Command{
-		Short:     `"Delete a database user"`,
-		Long:      `"Delete a database user".`,
-		Namespace: "webhosting",
-		Resource:  "database-user",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.DatabaseAPIDeleteDatabaseUserRequest](),
+		Short:      `"Delete a database user"`,
+		Long:       `"Delete a database user".`,
+		Namespace:  "webhosting",
+		Resource:   "database-user",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.DatabaseAPIDeleteDatabaseUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -941,13 +941,13 @@ func webhostingDatabaseUserDelete() *core.Command {
 
 func webhostingDatabaseUserChangePassword() *core.Command {
 	return &core.Command{
-		Short:     `"Change the password of a database user"`,
-		Long:      `"Change the password of a database user".`,
-		Namespace: "webhosting",
-		Resource:  "database-user",
-		Verb:      "change-password",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.DatabaseAPIChangeDatabaseUserPasswordRequest](),
+		Short:      `"Change the password of a database user"`,
+		Long:       `"Change the password of a database user".`,
+		Namespace:  "webhosting",
+		Resource:   "database-user",
+		Verb:       "change-password",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.DatabaseAPIChangeDatabaseUserPasswordRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -989,13 +989,13 @@ func webhostingDatabaseUserChangePassword() *core.Command {
 
 func webhostingDatabaseUserAssign() *core.Command {
 	return &core.Command{
-		Short:     `"Assign a database user to a database"`,
-		Long:      `"Assign a database user to a database".`,
-		Namespace: "webhosting",
-		Resource:  "database-user",
-		Verb:      "assign",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.DatabaseAPIAssignDatabaseUserRequest](),
+		Short:      `"Assign a database user to a database"`,
+		Long:       `"Assign a database user to a database".`,
+		Namespace:  "webhosting",
+		Resource:   "database-user",
+		Verb:       "assign",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.DatabaseAPIAssignDatabaseUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -1037,13 +1037,13 @@ func webhostingDatabaseUserAssign() *core.Command {
 
 func webhostingDatabaseUserUnassign() *core.Command {
 	return &core.Command{
-		Short:     `"Unassign a database user from a database"`,
-		Long:      `"Unassign a database user from a database".`,
-		Namespace: "webhosting",
-		Resource:  "database-user",
-		Verb:      "unassign",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.DatabaseAPIUnassignDatabaseUserRequest](),
+		Short:      `"Unassign a database user from a database"`,
+		Long:       `"Unassign a database user from a database".`,
+		Namespace:  "webhosting",
+		Resource:   "database-user",
+		Verb:       "unassign",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.DatabaseAPIUnassignDatabaseUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -1085,13 +1085,13 @@ func webhostingDatabaseUserUnassign() *core.Command {
 
 func webhostingDNSRecordsGetDNSRecords() *core.Command {
 	return &core.Command{
-		Short:     `Get DNS records`,
-		Long:      `Get the set of DNS records of a specified domain associated with a Web Hosting plan's domain.`,
-		Namespace: "webhosting",
-		Resource:  "dns-records",
-		Verb:      "get-dns-records",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.DNSAPIGetDomainDNSRecordsRequest](),
+		Short:      `Get DNS records`,
+		Long:       `Get the set of DNS records of a specified domain associated with a Web Hosting plan's domain.`,
+		Namespace:  "webhosting",
+		Resource:   "dns-records",
+		Verb:       "get-dns-records",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.DNSAPIGetDomainDNSRecordsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -1125,13 +1125,13 @@ func webhostingDNSRecordsGetDNSRecords() *core.Command {
 
 func webhostingDomainCheckOwnership() *core.Command {
 	return &core.Command{
-		Short:     `Check whether you own this domain or not.`,
-		Long:      `Check whether you own this domain or not.`,
-		Namespace: "webhosting",
-		Resource:  "domain",
-		Verb:      "check-ownership",
-		// Deprecated:    true,
-		ArgsType: reflect.TypeFor[webhosting.DNSAPICheckUserOwnsDomainRequest](),
+		Short:      `Check whether you own this domain or not.`,
+		Long:       `Check whether you own this domain or not.`,
+		Namespace:  "webhosting",
+		Resource:   "domain",
+		Verb:       "check-ownership",
+		Deprecated: true,
+		ArgsType:   reflect.TypeFor[webhosting.DNSAPICheckUserOwnsDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -1160,13 +1160,13 @@ func webhostingDomainCheckOwnership() *core.Command {
 
 func webhostingDomainSyncDNSRecords() *core.Command {
 	return &core.Command{
-		Short:     `Synchronize your DNS records on the Elements Console and on cPanel.`,
-		Long:      `Synchronize your DNS records on the Elements Console and on cPanel.`,
-		Namespace: "webhosting",
-		Resource:  "domain",
-		Verb:      "sync-dns-records",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.DNSAPISyncDomainDNSRecordsRequest](),
+		Short:      `Synchronize your DNS records on the Elements Console and on cPanel.`,
+		Long:       `Synchronize your DNS records on the Elements Console and on cPanel.`,
+		Namespace:  "webhosting",
+		Resource:   "domain",
+		Verb:       "sync-dns-records",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.DNSAPISyncDomainDNSRecordsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain",
@@ -1278,13 +1278,13 @@ func webhostingDomainSyncDNSRecords() *core.Command {
 
 func webhostingDomainAvailabilitySearch() *core.Command {
 	return &core.Command{
-		Short:     `Search for available domains based on domain name.`,
-		Long:      `Search for available domains based on domain name.`,
-		Namespace: "webhosting",
-		Resource:  "domain-availability",
-		Verb:      "search",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.DNSAPISearchDomainsRequest](),
+		Short:      `Search for available domains based on domain name.`,
+		Long:       `Search for available domains based on domain name.`,
+		Namespace:  "webhosting",
+		Resource:   "domain-availability",
+		Verb:       "search",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.DNSAPISearchDomainsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain-name",
@@ -1313,13 +1313,13 @@ func webhostingDomainAvailabilitySearch() *core.Command {
 
 func webhostingDomainGet() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve detailed information about a specific domain, including its status, DNS configuration, and ownership.`,
-		Long:      `Retrieve detailed information about a specific domain, including its status, DNS configuration, and ownership.`,
-		Namespace: "webhosting",
-		Resource:  "domain",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.DNSAPIGetDomainRequest](),
+		Short:      `Retrieve detailed information about a specific domain, including its status, DNS configuration, and ownership.`,
+		Long:       `Retrieve detailed information about a specific domain, including its status, DNS configuration, and ownership.`,
+		Namespace:  "webhosting",
+		Resource:   "domain",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.DNSAPIGetDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain-name",
@@ -1348,13 +1348,13 @@ func webhostingDomainGet() *core.Command {
 
 func webhostingOfferList() *core.Command {
 	return &core.Command{
-		Short:     `List all available hosting offers along with their specific options.`,
-		Long:      `List all available hosting offers along with their specific options.`,
-		Namespace: "webhosting",
-		Resource:  "offer",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.OfferAPIListOffersRequest](),
+		Short:      `List all available hosting offers along with their specific options.`,
+		Long:       `List all available hosting offers along with their specific options.`,
+		Namespace:  "webhosting",
+		Resource:   "offer",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.OfferAPIListOffersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1409,13 +1409,13 @@ func webhostingOfferList() *core.Command {
 
 func webhostingHostingCreate() *core.Command {
 	return &core.Command{
-		Short:     `Order a Web Hosting plan`,
-		Long:      `Order a Web Hosting plan, specifying the offer type required via the ` + "`" + `offer_id` + "`" + ` parameter.`,
-		Namespace: "webhosting",
-		Resource:  "hosting",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.HostingAPICreateHostingRequest](),
+		Short:      `Order a Web Hosting plan`,
+		Long:       `Order a Web Hosting plan, specifying the offer type required via the ` + "`" + `offer_id` + "`" + ` parameter.`,
+		Namespace:  "webhosting",
+		Resource:   "hosting",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.HostingAPICreateHostingRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "offer-id",
@@ -1572,13 +1572,13 @@ func webhostingHostingCreate() *core.Command {
 
 func webhostingHostingList() *core.Command {
 	return &core.Command{
-		Short:     `List all Web Hosting plans`,
-		Long:      `List all of your existing Web Hosting plans. Various filters are available to limit the results, including filtering by domain, status, tag and Project ID.`,
-		Namespace: "webhosting",
-		Resource:  "hosting",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.HostingAPIListHostingsRequest](),
+		Short:      `List all Web Hosting plans`,
+		Long:       `List all of your existing Web Hosting plans. Various filters are available to limit the results, including filtering by domain, status, tag and Project ID.`,
+		Namespace:  "webhosting",
+		Resource:   "hosting",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.HostingAPIListHostingsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1687,13 +1687,13 @@ func webhostingHostingList() *core.Command {
 
 func webhostingHostingGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a Web Hosting plan`,
-		Long:      `Get the details of one of your existing Web Hosting plans, specified by its ` + "`" + `hosting_id` + "`" + `.`,
-		Namespace: "webhosting",
-		Resource:  "hosting",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.HostingAPIGetHostingRequest](),
+		Short:      `Get a Web Hosting plan`,
+		Long:       `Get the details of one of your existing Web Hosting plans, specified by its ` + "`" + `hosting_id` + "`" + `.`,
+		Namespace:  "webhosting",
+		Resource:   "hosting",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.HostingAPIGetHostingRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -1727,13 +1727,13 @@ func webhostingHostingGet() *core.Command {
 
 func webhostingHostingUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a Web Hosting plan`,
-		Long:      `Update the details of one of your existing Web Hosting plans, specified by its ` + "`" + `hosting_id` + "`" + `. You can update parameters including the contact email address, tags, options and offer.`,
-		Namespace: "webhosting",
-		Resource:  "hosting",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.HostingAPIUpdateHostingRequest](),
+		Short:      `Update a Web Hosting plan`,
+		Long:       `Update the details of one of your existing Web Hosting plans, specified by its ` + "`" + `hosting_id` + "`" + `. You can update parameters including the contact email address, tags, options and offer.`,
+		Namespace:  "webhosting",
+		Resource:   "hosting",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.HostingAPIUpdateHostingRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -1820,13 +1820,13 @@ func webhostingHostingUpdate() *core.Command {
 
 func webhostingHostingDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a Web Hosting plan`,
-		Long:      `Delete a Web Hosting plan, specified by its ` + "`" + `hosting_id` + "`" + `. Note that deletion is not immediate: it will take place at the end of the calendar month, after which time your Web Hosting plan and all its data (files and emails) will be irreversibly lost.`,
-		Namespace: "webhosting",
-		Resource:  "hosting",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.HostingAPIDeleteHostingRequest](),
+		Short:      `Delete a Web Hosting plan`,
+		Long:       `Delete a Web Hosting plan, specified by its ` + "`" + `hosting_id` + "`" + `. Note that deletion is not immediate: it will take place at the end of the calendar month, after which time your Web Hosting plan and all its data (files and emails) will be irreversibly lost.`,
+		Namespace:  "webhosting",
+		Resource:   "hosting",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.HostingAPIDeleteHostingRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -1860,13 +1860,13 @@ func webhostingHostingDelete() *core.Command {
 
 func webhostingHostingCreateSession() *core.Command {
 	return &core.Command{
-		Short:     `Create a user session`,
-		Long:      `Create a user session.`,
-		Namespace: "webhosting",
-		Resource:  "hosting",
-		Verb:      "create-session",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.HostingAPICreateSessionRequest](),
+		Short:      `Create a user session`,
+		Long:       `Create a user session.`,
+		Namespace:  "webhosting",
+		Resource:   "hosting",
+		Verb:       "create-session",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.HostingAPICreateSessionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -1894,13 +1894,13 @@ func webhostingHostingCreateSession() *core.Command {
 
 func webhostingFreedomainCheckAvailability() *core.Command {
 	return &core.Command{
-		Short:     `Check whether a given slug and free domain combination is available.`,
-		Long:      `Check whether a given slug and free domain combination is available.`,
-		Namespace: "webhosting",
-		Resource:  "freedomain",
-		Verb:      "check-availability",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.FreeDomainAPICheckFreeDomainAvailabilityRequest](),
+		Short:      `Check whether a given slug and free domain combination is available.`,
+		Long:       `Check whether a given slug and free domain combination is available.`,
+		Namespace:  "webhosting",
+		Resource:   "freedomain",
+		Verb:       "check-availability",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.FreeDomainAPICheckFreeDomainAvailabilityRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "slug",
@@ -1935,13 +1935,13 @@ func webhostingFreedomainCheckAvailability() *core.Command {
 
 func webhostingFreedomainList() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve the list of free root domains available for a Web Hosting.`,
-		Long:      `Retrieve the list of free root domains available for a Web Hosting.`,
-		Namespace: "webhosting",
-		Resource:  "freedomain",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.FreeDomainAPIListFreeRootDomainsRequest](),
+		Short:      `Retrieve the list of free root domains available for a Web Hosting.`,
+		Long:       `Retrieve the list of free root domains available for a Web Hosting.`,
+		Namespace:  "webhosting",
+		Resource:   "freedomain",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.FreeDomainAPIListFreeRootDomainsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.RegionArgSpec(
 				scw.RegionFrPar,
@@ -1972,13 +1972,13 @@ func webhostingFreedomainList() *core.Command {
 
 func webhostingFtpAccountCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new FTP account within your hosting plan.`,
-		Long:      `Create a new FTP account within your hosting plan.`,
-		Namespace: "webhosting",
-		Resource:  "ftp-account",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.FtpAccountAPICreateFtpAccountRequest](),
+		Short:      `Create a new FTP account within your hosting plan.`,
+		Long:       `Create a new FTP account within your hosting plan.`,
+		Namespace:  "webhosting",
+		Resource:   "ftp-account",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.FtpAccountAPICreateFtpAccountRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -2027,13 +2027,13 @@ func webhostingFtpAccountCreate() *core.Command {
 
 func webhostingFtpAccountList() *core.Command {
 	return &core.Command{
-		Short:     `List all FTP accounts within your hosting plan.`,
-		Long:      `List all FTP accounts within your hosting plan.`,
-		Namespace: "webhosting",
-		Resource:  "ftp-account",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.FtpAccountAPIListFtpAccountsRequest](),
+		Short:      `List all FTP accounts within your hosting plan.`,
+		Long:       `List all FTP accounts within your hosting plan.`,
+		Namespace:  "webhosting",
+		Resource:   "ftp-account",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.FtpAccountAPIListFtpAccountsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -2089,13 +2089,13 @@ func webhostingFtpAccountList() *core.Command {
 
 func webhostingFtpAccountDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a specific FTP account within your hosting plan.`,
-		Long:      `Delete a specific FTP account within your hosting plan.`,
-		Namespace: "webhosting",
-		Resource:  "ftp-account",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.FtpAccountAPIRemoveFtpAccountRequest](),
+		Short:      `Delete a specific FTP account within your hosting plan.`,
+		Long:       `Delete a specific FTP account within your hosting plan.`,
+		Namespace:  "webhosting",
+		Resource:   "ftp-account",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.FtpAccountAPIRemoveFtpAccountRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -2130,13 +2130,13 @@ func webhostingFtpAccountDelete() *core.Command {
 
 func webhostingMailAccountCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new mail account within your hosting plan.`,
-		Long:      `Create a new mail account within your hosting plan.`,
-		Namespace: "webhosting",
-		Resource:  "mail-account",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.MailAccountAPICreateMailAccountRequest](),
+		Short:      `Create a new mail account within your hosting plan.`,
+		Long:       `Create a new mail account within your hosting plan.`,
+		Namespace:  "webhosting",
+		Resource:   "mail-account",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.MailAccountAPICreateMailAccountRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -2185,13 +2185,13 @@ func webhostingMailAccountCreate() *core.Command {
 
 func webhostingMailAccountList() *core.Command {
 	return &core.Command{
-		Short:     `List all mail accounts within your hosting plan.`,
-		Long:      `List all mail accounts within your hosting plan.`,
-		Namespace: "webhosting",
-		Resource:  "mail-account",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.MailAccountAPIListMailAccountsRequest](),
+		Short:      `List all mail accounts within your hosting plan.`,
+		Long:       `List all mail accounts within your hosting plan.`,
+		Namespace:  "webhosting",
+		Resource:   "mail-account",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.MailAccountAPIListMailAccountsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -2249,13 +2249,13 @@ func webhostingMailAccountList() *core.Command {
 
 func webhostingMailAccountDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a mail account within your hosting plan.`,
-		Long:      `Delete a mail account within your hosting plan.`,
-		Namespace: "webhosting",
-		Resource:  "mail-account",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.MailAccountAPIRemoveMailAccountRequest](),
+		Short:      `Delete a mail account within your hosting plan.`,
+		Long:       `Delete a mail account within your hosting plan.`,
+		Namespace:  "webhosting",
+		Resource:   "mail-account",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.MailAccountAPIRemoveMailAccountRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -2297,13 +2297,13 @@ func webhostingMailAccountDelete() *core.Command {
 
 func webhostingMailAccountChangePassword() *core.Command {
 	return &core.Command{
-		Short:     `Update the password of a mail account within your hosting plan.`,
-		Long:      `Update the password of a mail account within your hosting plan.`,
-		Namespace: "webhosting",
-		Resource:  "mail-account",
-		Verb:      "change-password",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.MailAccountAPIChangeMailAccountPasswordRequest](),
+		Short:      `Update the password of a mail account within your hosting plan.`,
+		Long:       `Update the password of a mail account within your hosting plan.`,
+		Namespace:  "webhosting",
+		Resource:   "mail-account",
+		Verb:       "change-password",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.MailAccountAPIChangeMailAccountPasswordRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",
@@ -2352,13 +2352,13 @@ func webhostingMailAccountChangePassword() *core.Command {
 
 func webhostingWebsiteList() *core.Command {
 	return &core.Command{
-		Short:     `List all websites for a specific hosting.`,
-		Long:      `List all websites for a specific hosting.`,
-		Namespace: "webhosting",
-		Resource:  "website",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[webhosting.WebsiteAPIListWebsitesRequest](),
+		Short:      `List all websites for a specific hosting.`,
+		Long:       `List all websites for a specific hosting.`,
+		Namespace:  "webhosting",
+		Resource:   "website",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[webhosting.WebsiteAPIListWebsitesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hosting-id",

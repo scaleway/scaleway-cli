@@ -97,13 +97,13 @@ func messageqEndpoint() *core.Command {
 
 func messageqDeploymentCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new MessageQ deployment`,
-		Long:      `Create a new MessageQ deployment.`,
-		Namespace: "messageq",
-		Resource:  "deployment",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[messageq.CreateDeploymentRequest](),
+		Short:      `Create a new MessageQ deployment`,
+		Long:       `Create a new MessageQ deployment.`,
+		Namespace:  "messageq",
+		Resource:   "deployment",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[messageq.CreateDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -201,13 +201,13 @@ func messageqDeploymentCreate() *core.Command {
 
 func messageqDeploymentUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a MessageQ deployment`,
-		Long:      `Update a MessageQ deployment.`,
-		Namespace: "messageq",
-		Resource:  "deployment",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[messageq.UpdateDeploymentRequest](),
+		Short:      `Update a MessageQ deployment`,
+		Long:       `Update a MessageQ deployment.`,
+		Namespace:  "messageq",
+		Resource:   "deployment",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[messageq.UpdateDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -245,13 +245,13 @@ func messageqDeploymentUpdate() *core.Command {
 
 func messageqDeploymentUpgrade() *core.Command {
 	return &core.Command{
-		Short:     `Upgrade a MessageQ deployment`,
-		Long:      `Upgrade a MessageQ deployment.`,
-		Namespace: "messageq",
-		Resource:  "deployment",
-		Verb:      "upgrade",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[messageq.UpgradeDeploymentRequest](),
+		Short:      `Upgrade a MessageQ deployment`,
+		Long:       `Upgrade a MessageQ deployment.`,
+		Namespace:  "messageq",
+		Resource:   "deployment",
+		Verb:       "upgrade",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[messageq.UpgradeDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -289,13 +289,13 @@ func messageqDeploymentUpgrade() *core.Command {
 
 func messageqDeploymentGet() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve a specific MessageQ deployment`,
-		Long:      `Retrieve a specific MessageQ deployment.`,
-		Namespace: "messageq",
-		Resource:  "deployment",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[messageq.GetDeploymentRequest](),
+		Short:      `Retrieve a specific MessageQ deployment`,
+		Long:       `Retrieve a specific MessageQ deployment.`,
+		Namespace:  "messageq",
+		Resource:   "deployment",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[messageq.GetDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -319,13 +319,13 @@ func messageqDeploymentGet() *core.Command {
 
 func messageqDeploymentDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a MessageQ deployment`,
-		Long:      `Delete a MessageQ deployment.`,
-		Namespace: "messageq",
-		Resource:  "deployment",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[messageq.DeleteDeploymentRequest](),
+		Short:      `Delete a MessageQ deployment`,
+		Long:       `Delete a MessageQ deployment.`,
+		Namespace:  "messageq",
+		Resource:   "deployment",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[messageq.DeleteDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -349,13 +349,13 @@ func messageqDeploymentDelete() *core.Command {
 
 func messageqDeploymentList() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve a list of MessageQ deployments`,
-		Long:      `Retrieve a list of MessageQ deployments.`,
-		Namespace: "messageq",
-		Resource:  "deployment",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[messageq.ListDeploymentsRequest](),
+		Short:      `Retrieve a list of MessageQ deployments`,
+		Long:       `Retrieve a list of MessageQ deployments.`,
+		Namespace:  "messageq",
+		Resource:   "deployment",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[messageq.ListDeploymentsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -427,13 +427,13 @@ func messageqDeploymentList() *core.Command {
 
 func messageqVersionList() *core.Command {
 	return &core.Command{
-		Short:     `List available MessageQ versions`,
-		Long:      `List available MessageQ versions.`,
-		Namespace: "messageq",
-		Resource:  "version",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[messageq.ListVersionsRequest](),
+		Short:      `List available MessageQ versions`,
+		Long:       `List available MessageQ versions.`,
+		Namespace:  "messageq",
+		Resource:   "version",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[messageq.ListVersionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -480,13 +480,13 @@ func messageqVersionList() *core.Command {
 
 func messageqNodeTypeList() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve a list of available node types`,
-		Long:      `Retrieve a list of available node types.`,
-		Namespace: "messageq",
-		Resource:  "node-type",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[messageq.ListNodeTypesRequest](),
+		Short:      `Retrieve a list of available node types`,
+		Long:       `Retrieve a list of available node types.`,
+		Namespace:  "messageq",
+		Resource:   "node-type",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[messageq.ListNodeTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -530,13 +530,13 @@ func messageqNodeTypeList() *core.Command {
 
 func messageqEndpointCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new endpoint for a deployment`,
-		Long:      `Create a new endpoint for a deployment.`,
-		Namespace: "messageq",
-		Resource:  "endpoint",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[messageq.CreateEndpointRequest](),
+		Short:      `Create a new endpoint for a deployment`,
+		Long:       `Create a new endpoint for a deployment.`,
+		Namespace:  "messageq",
+		Resource:   "endpoint",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[messageq.CreateEndpointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -572,13 +572,13 @@ func messageqEndpointCreate() *core.Command {
 
 func messageqEndpointDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an existing endpoint`,
-		Long:      `Delete an existing endpoint.`,
-		Namespace: "messageq",
-		Resource:  "endpoint",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[messageq.DeleteEndpointRequest](),
+		Short:      `Delete an existing endpoint`,
+		Long:       `Delete an existing endpoint.`,
+		Namespace:  "messageq",
+		Resource:   "endpoint",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[messageq.DeleteEndpointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "endpoint-id",
@@ -609,13 +609,13 @@ func messageqEndpointDelete() *core.Command {
 
 func messageqUserList() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve a list of deployment users`,
-		Long:      `Retrieve a list of deployment users.`,
-		Namespace: "messageq",
-		Resource:  "user",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[messageq.ListUsersRequest](),
+		Short:      `Retrieve a list of deployment users`,
+		Long:       `Retrieve a list of deployment users.`,
+		Namespace:  "messageq",
+		Resource:   "user",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[messageq.ListUsersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -666,13 +666,13 @@ func messageqUserList() *core.Command {
 
 func messageqUserCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new user`,
-		Long:      `Create a new user.`,
-		Namespace: "messageq",
-		Resource:  "user",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[messageq.CreateUserRequest](),
+		Short:      `Create a new user`,
+		Long:       `Create a new user.`,
+		Namespace:  "messageq",
+		Resource:   "user",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[messageq.CreateUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -710,13 +710,13 @@ func messageqUserCreate() *core.Command {
 
 func messageqUserUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an existing user`,
-		Long:      `Update an existing user.`,
-		Namespace: "messageq",
-		Resource:  "user",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[messageq.UpdateUserRequest](),
+		Short:      `Update an existing user`,
+		Long:       `Update an existing user.`,
+		Namespace:  "messageq",
+		Resource:   "user",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[messageq.UpdateUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -754,13 +754,13 @@ func messageqUserUpdate() *core.Command {
 
 func messageqUserDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an existing user`,
-		Long:      `Delete an existing user.`,
-		Namespace: "messageq",
-		Resource:  "user",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[messageq.DeleteUserRequest](),
+		Short:      `Delete an existing user`,
+		Long:       `Delete an existing user.`,
+		Namespace:  "messageq",
+		Resource:   "user",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[messageq.DeleteUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",

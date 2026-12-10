@@ -1,14 +1,14 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
 Current Server Type:
-NAME      HOURLY PRICE  SUPPORTED STORAGE  CPU  GPU  RAM     ARCH    BANDWIDTH  AVAILABILITY  MAX FILE SYSTEMS
-L4-2-24G  € 0.02625     Block              16   2    96 GiB  x86_64  5.0 GB     out_of_stock  4
+NAME      HOURLY PRICE  SUPPORTED STORAGE  CPU  GPU  RAM     ARCH    BANDWIDTH  AVAILABILITY  SPOT AVAILABILITY     MAX FILE SYSTEMS  LOCAL VOLUME MAX SIZE
+L4-2-24G  € 0.02625     Block              16   2    96 GiB  x86_64  5.0 GB     out_of_stock  unknown_availability  4                 0 B
 
 Compatible Server Types:
-NAME      HOURLY PRICE  SUPPORTED STORAGE  CPU  GPU  RAM      ARCH    BANDWIDTH  AVAILABILITY  MAX FILE SYSTEMS
-L4-4-24G  € 0.0525      Block              32   4    192 GiB  x86_64  10 GB      out_of_stock  8
-L4-1-24G  € 0.013125    Block              8    1    48 GiB   x86_64  2.5 GB     low_stock     2
-L4-8-24G  € 0.105       Block              64   8    384 GiB  x86_64  20 GB      out_of_stock  16
+NAME      HOURLY PRICE  SUPPORTED STORAGE  CPU  GPU  RAM      ARCH    BANDWIDTH  AVAILABILITY  SPOT AVAILABILITY     MAX FILE SYSTEMS  LOCAL VOLUME MAX SIZE
+L4-4-24G  € 0.0525      Block              32   4    192 GiB  x86_64  10 GB      out_of_stock  unknown_availability  8                 0 B
+L4-1-24G  € 0.013125    Block              8    1    48 GiB   x86_64  2.5 GB     out_of_stock  unknown_availability  2                 0 B
+L4-8-24G  € 0.105       Block              64   8    384 GiB  x86_64  20 GB      out_of_stock  unknown_availability  16                0 B
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
   "CurrentServerType": [
@@ -19,7 +19,6 @@ L4-8-24G  € 0.105       Block              64   8    384 GiB  x86_64  20 GB   
         "units": 0,
         "nanos": 26250000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 16,
       "gpu": 2,
@@ -27,7 +26,9 @@ L4-8-24G  € 0.105       Block              64   8    384 GiB  x86_64  20 GB   
       "arch": "x86_64",
       "bandwidth": 5000000000,
       "availability": "out_of_stock",
-      "max_file_systems": 4
+      "spot_availability": "unknown_availability",
+      "max_file_systems": 4,
+      "local_volume_max_size": 0
     }
   ],
   "CompatibleServerTypes": [
@@ -38,7 +39,6 @@ L4-8-24G  € 0.105       Block              64   8    384 GiB  x86_64  20 GB   
         "units": 0,
         "nanos": 52500000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 32,
       "gpu": 4,
@@ -46,7 +46,9 @@ L4-8-24G  € 0.105       Block              64   8    384 GiB  x86_64  20 GB   
       "arch": "x86_64",
       "bandwidth": 10000000000,
       "availability": "out_of_stock",
-      "max_file_systems": 8
+      "spot_availability": "unknown_availability",
+      "max_file_systems": 8,
+      "local_volume_max_size": 0
     },
     {
       "name": "L4-1-24G",
@@ -55,15 +57,16 @@ L4-8-24G  € 0.105       Block              64   8    384 GiB  x86_64  20 GB   
         "units": 0,
         "nanos": 13125000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 8,
       "gpu": 1,
       "ram": 51539607552,
       "arch": "x86_64",
       "bandwidth": 2500000000,
-      "availability": "low_stock",
-      "max_file_systems": 2
+      "availability": "out_of_stock",
+      "spot_availability": "unknown_availability",
+      "max_file_systems": 2,
+      "local_volume_max_size": 0
     },
     {
       "name": "L4-8-24G",
@@ -72,7 +75,6 @@ L4-8-24G  € 0.105       Block              64   8    384 GiB  x86_64  20 GB   
         "units": 0,
         "nanos": 105000000
       },
-      "local_volume_max_size": 0,
       "supported_storage": "Block",
       "cpu": 64,
       "gpu": 8,
@@ -80,7 +82,9 @@ L4-8-24G  € 0.105       Block              64   8    384 GiB  x86_64  20 GB   
       "arch": "x86_64",
       "bandwidth": 20000000000,
       "availability": "out_of_stock",
-      "max_file_systems": 16
+      "spot_availability": "unknown_availability",
+      "max_file_systems": 16,
+      "local_volume_max_size": 0
     }
   ]
 }

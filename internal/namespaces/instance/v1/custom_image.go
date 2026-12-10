@@ -8,10 +8,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
-	block "github.com/scaleway/scaleway-sdk-go/api/block/v1alpha1"
+	block "github.com/scaleway/scaleway-sdk-go/api/block/v1"
 	"github.com/scaleway/scaleway-sdk-go/api/instance/v1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
@@ -19,77 +17,6 @@ import (
 const (
 	imageActionTimeout = 60 * time.Minute
 )
-
-//
-// Marshalers
-//
-
-// imageStateMarshalSpecs allows to override the displayed instance.ImageState.
-var (
-	imageStateMarshalSpecs = human.EnumMarshalSpecs{
-		instance.ImageStateCreating:  &human.EnumMarshalSpec{Attribute: color.FgBlue},
-		instance.ImageStateAvailable: &human.EnumMarshalSpec{Attribute: color.FgGreen},
-		instance.ImageStateError:     &human.EnumMarshalSpec{Attribute: color.FgRed},
-	}
-)
-
-func imagesMarshalerFunc(i any, _ *human.MarshalOpt) (string, error) {
-	type humanImage struct {
-		ID               string
-		Name             string
-		State            instance.ImageState
-		Zone             scw.Zone
-		Volumes          []scw.Size
-		ServerName       string
-		ServerID         string
-		Arch             instance.Arch
-		OrganizationID   string
-		ProjectID        string
-		CreationDate     *time.Time
-		ModificationDate *time.Time
-	}
-
-	images := i.([]*imageListItem)
-	humanImages := make([]*humanImage, 0, len(images))
-	for _, image := range images {
-		// We must sort map key to make sure volume size are in the correct order.
-		extraVolumeKeys := make([]string, 0, len(image.ExtraVolumes))
-		for key := range image.ExtraVolumes {
-			extraVolumeKeys = append(extraVolumeKeys, key)
-		}
-		sort.Strings(extraVolumeKeys)
-
-		// For each image we want to display a list of volume size separated with `,`
-		// e.g: 10 GB, 20 GB
-		volumes := make([]scw.Size, 0, len(extraVolumeKeys)+1)
-		volumes = append(volumes, image.RootVolume.Size)
-
-		for _, key := range extraVolumeKeys {
-			volumes = append(volumes, image.ExtraVolumes[key].Size)
-		}
-
-		humanImages = append(humanImages, &humanImage{
-			ID:               image.ID,
-			Name:             image.Name,
-			State:            image.State,
-			Zone:             image.Zone,
-			Volumes:          volumes,
-			ServerName:       image.ServerName,
-			ServerID:         image.ServerID,
-			Arch:             image.Arch,
-			OrganizationID:   image.Organization,
-			ProjectID:        image.Project,
-			CreationDate:     image.CreationDate,
-			ModificationDate: image.ModificationDate,
-		})
-	}
-
-	return human.Marshal(humanImages, nil)
-}
-
-//
-// Builders
-//
 
 // imageCreateBuilder overrides 'instance image create' to
 // - rename extra-volumes arguments into additional-volumes
@@ -160,6 +87,10 @@ type imageListItem struct {
 	// Replace Image.FromServer
 	ServerID   string `json:"server_id"`
 	ServerName string `json:"server_name"`
+
+	// This is the v2 format, and what we actually want in the human table. Root
+	// volume first, then extra ones. Kept out of JSON to preserve the API contract.
+	Volumes []*instance.VolumeSummary `json:"-"`
 }
 
 // imageListBuilder list the images for a given organization/project.
@@ -230,8 +161,18 @@ func imageListBuilder(c *core.Command) *core.Command {
 
 				newCustomImage.Image.RootVolume.Size = blockVolume.Size
 			}
+			newCustomImage.Volumes = append(newCustomImage.Volumes, newCustomImage.Image.RootVolume)
 
-			for index, volume := range image.ExtraVolumes {
+			// Sort keys so extra volumes render in a deterministic order (map
+			// iteration order is random).
+			extraVolumeKeys := make([]string, 0, len(image.ExtraVolumes))
+			for key := range image.ExtraVolumes {
+				extraVolumeKeys = append(extraVolumeKeys, key)
+			}
+			sort.Strings(extraVolumeKeys)
+
+			for _, index := range extraVolumeKeys {
+				volume := image.ExtraVolumes[index]
 				if volume.VolumeType == instance.VolumeVolumeTypeSbsSnapshot {
 					blockVolume, err := blockAPI.GetSnapshot(&block.GetSnapshotRequest{
 						SnapshotID: volume.ID,
@@ -243,6 +184,13 @@ func imageListBuilder(c *core.Command) *core.Command {
 
 					newCustomImage.Image.ExtraVolumes[index].Size = blockVolume.Size
 				}
+
+				newCustomImage.Volumes = append(newCustomImage.Volumes, &instance.VolumeSummary{
+					ID:         image.ExtraVolumes[index].ID,
+					Name:       image.ExtraVolumes[index].Name,
+					Size:       image.ExtraVolumes[index].Size,
+					VolumeType: image.ExtraVolumes[index].VolumeType,
+				})
 			}
 
 			customImages = append(customImages, newCustomImage)

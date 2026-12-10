@@ -174,13 +174,23 @@ func executeWithCtx(
 	cobraCmd.SetUsageFunc(nil)
 }
 
+func deprecatedSummary(summary string) string {
+	lowerSummary := strings.ToLower(summary)
+	if strings.Contains(lowerSummary, "(deprecated)") ||
+		strings.Contains(lowerSummary, "[deprecated]") {
+		return summary
+	}
+
+	return summary + " (Deprecated)"
+}
+
 func orderCobraCommands(cobraCommands []*cobra.Command) []*cobra.Command {
 	commands := make([]*cobra.Command, len(cobraCommands))
 	copy(commands, cobraCommands)
 
 	sort.Slice(commands, func(i, j int) bool {
-		deprecatedI := commands[i].Deprecated != ""
-		deprecatedJ := commands[j].Deprecated != ""
+		deprecatedI := commands[i].Annotations["Deprecated"] == "true"
+		deprecatedJ := commands[j].Annotations["Deprecated"] == "true"
 		if deprecatedI == deprecatedJ {
 			return commands[i].Use < commands[j].Use
 		}

@@ -187,13 +187,13 @@ func lbSubscriber() *core.Command {
 
 func lbLBList() *core.Command {
 	return &core.Command{
-		Short:     `List Load Balancers`,
-		Long:      `List all Load Balancers in the specified zone, for a Scaleway Organization or Scaleway Project. By default, the Load Balancers returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "lb",
-		Resource:  "lb",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIListLBsRequest](),
+		Short:      `List Load Balancers`,
+		Long:       `List all Load Balancers in the specified zone, for a Scaleway Organization or Scaleway Project. By default, the Load Balancers returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "lb",
+		Resource:   "lb",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIListLBsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -277,13 +277,13 @@ func lbLBList() *core.Command {
 
 func lbLBCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a Load Balancer`,
-		Long:      `Create a new Load Balancer. Note that the Load Balancer will be created without frontends or backends; these must be created separately via the dedicated endpoints.`,
-		Namespace: "lb",
-		Resource:  "lb",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPICreateLBRequest](),
+		Short:      `Create a Load Balancer`,
+		Long:       `Create a new Load Balancer. Note that the Load Balancer will be created without frontends or backends; these must be created separately via the dedicated endpoints.`,
+		Namespace:  "lb",
+		Resource:   "lb",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPICreateLBRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -383,13 +383,13 @@ func lbLBCreate() *core.Command {
 
 func lbLBGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a Load Balancer`,
-		Long:      `Retrieve information about an existing Load Balancer, specified by its Load Balancer ID. Its full details, including name, status and IP address, are returned in the response object.`,
-		Namespace: "lb",
-		Resource:  "lb",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIGetLBRequest](),
+		Short:      `Get a Load Balancer`,
+		Long:       `Retrieve information about an existing Load Balancer, specified by its Load Balancer ID. Its full details, including name, status and IP address, are returned in the response object.`,
+		Namespace:  "lb",
+		Resource:   "lb",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIGetLBRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "lb-id",
@@ -422,13 +422,13 @@ func lbLBGet() *core.Command {
 
 func lbLBUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a Load Balancer`,
-		Long:      `Update the parameters of an existing Load Balancer, specified by its Load Balancer ID. Note that the request type is PUT and not PATCH. You must set all parameters.`,
-		Namespace: "lb",
-		Resource:  "lb",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIUpdateLBRequest](),
+		Short:      `Update a Load Balancer`,
+		Long:       `Update the parameters of an existing Load Balancer, specified by its Load Balancer ID. Note that the request type is PUT and not PATCH. You must set all parameters.`,
+		Namespace:  "lb",
+		Resource:   "lb",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIUpdateLBRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "lb-id",
@@ -495,13 +495,13 @@ func lbLBUpdate() *core.Command {
 
 func lbLBDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a Load Balancer`,
-		Long:      `Delete an existing Load Balancer, specified by its Load Balancer ID. Deleting a Load Balancer is permanent, and cannot be undone. The Load Balancer's flexible IP address can either be deleted with the Load Balancer, or kept in your account for future use.`,
-		Namespace: "lb",
-		Resource:  "lb",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIDeleteLBRequest](),
+		Short:      `Delete a Load Balancer`,
+		Long:       `Delete an existing Load Balancer, specified by its Load Balancer ID. Deleting a Load Balancer is permanent, and cannot be undone. The Load Balancer's flexible IP address can either be deleted with the Load Balancer, or kept in your account for future use.`,
+		Namespace:  "lb",
+		Resource:   "lb",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIDeleteLBRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "lb-id",
@@ -512,7 +512,7 @@ func lbLBDelete() *core.Command {
 			},
 			{
 				Name:       "release-ip",
-				Short:      `Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers`,
+				Short:      `Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers. This flag only works for Flexible IPs; IPAM IPs are only detached regardless.`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
@@ -548,13 +548,13 @@ func lbLBDelete() *core.Command {
 
 func lbLBMigrate() *core.Command {
 	return &core.Command{
-		Short:     `Migrate a Load Balancer`,
-		Long:      `Migrate an existing Load Balancer from one commercial type to another. Allows you to scale your Load Balancer up or down in terms of bandwidth or multi-cloud provision.`,
-		Namespace: "lb",
-		Resource:  "lb",
-		Verb:      "migrate",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIMigrateLBRequest](),
+		Short:      `Migrate a Load Balancer`,
+		Long:       `Migrate an existing Load Balancer from one commercial type to another. Allows you to scale your Load Balancer up or down in terms of bandwidth or multi-cloud provision.`,
+		Namespace:  "lb",
+		Resource:   "lb",
+		Verb:       "migrate",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIMigrateLBRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "lb-id",
@@ -594,13 +594,13 @@ func lbLBMigrate() *core.Command {
 
 func lbIPList() *core.Command {
 	return &core.Command{
-		Short:     `List IP addresses`,
-		Long:      `List the Load Balancer flexible IP addresses held in the account (filtered by Organization ID or Project ID). It is also possible to search for a specific IP address.`,
-		Namespace: "lb",
-		Resource:  "ip",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIListIPsRequest](),
+		Short:      `List IP addresses`,
+		Long:       `List the Load Balancer flexible IP addresses held in the account (filtered by Organization ID or Project ID). It is also possible to search for a specific IP address.`,
+		Namespace:  "lb",
+		Resource:   "ip",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIListIPsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-address",
@@ -676,13 +676,13 @@ func lbIPList() *core.Command {
 
 func lbIPCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create an IP address`,
-		Long:      `Create a new Load Balancer flexible IP address, in the specified Scaleway Project. This can be attached to new Load Balancers created in the future.`,
-		Namespace: "lb",
-		Resource:  "ip",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPICreateIPRequest](),
+		Short:      `Create an IP address`,
+		Long:       `Create a new Load Balancer flexible IP address, in the specified Scaleway Project. This can be attached to new Load Balancers created in the future.`,
+		Namespace:  "lb",
+		Resource:   "ip",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPICreateIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -731,13 +731,13 @@ func lbIPCreate() *core.Command {
 
 func lbIPGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an IP address`,
-		Long:      `Retrieve the full details of a Load Balancer flexible IP address.`,
-		Namespace: "lb",
-		Resource:  "ip",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIGetIPRequest](),
+		Short:      `Get an IP address`,
+		Long:       `Retrieve the full details of a Load Balancer flexible IP address.`,
+		Namespace:  "lb",
+		Resource:   "ip",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIGetIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-id",
@@ -770,13 +770,13 @@ func lbIPGet() *core.Command {
 
 func lbIPDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an IP address`,
-		Long:      `Delete a Load Balancer flexible IP address. This action is irreversible, and cannot be undone.`,
-		Namespace: "lb",
-		Resource:  "ip",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIReleaseIPRequest](),
+		Short:      `Delete an IP address`,
+		Long:       `Delete a Load Balancer flexible IP address. This action is irreversible, and cannot be undone.`,
+		Namespace:  "lb",
+		Resource:   "ip",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIReleaseIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-id",
@@ -816,13 +816,13 @@ func lbIPDelete() *core.Command {
 
 func lbIPUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an IP address`,
-		Long:      `Update the reverse DNS of a Load Balancer flexible IP address.`,
-		Namespace: "lb",
-		Resource:  "ip",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIUpdateIPRequest](),
+		Short:      `Update an IP address`,
+		Long:       `Update the reverse DNS of a Load Balancer flexible IP address.`,
+		Namespace:  "lb",
+		Resource:   "ip",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIUpdateIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-id",
@@ -876,13 +876,13 @@ func lbIPUpdate() *core.Command {
 
 func lbBackendList() *core.Command {
 	return &core.Command{
-		Short:     `List the backends of a given Load Balancer`,
-		Long:      `List all the backends of a Load Balancer, specified by its Load Balancer ID. By default, results are returned in ascending order by the creation date of each backend. The response is an array of backend objects, containing full details of each one including their configuration parameters such as protocol, port and forwarding algorithm.`,
-		Namespace: "lb",
-		Resource:  "backend",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIListBackendsRequest](),
+		Short:      `List the backends of a given Load Balancer`,
+		Long:       `List all the backends of a Load Balancer, specified by its Load Balancer ID. By default, results are returned in ascending order by the creation date of each backend. The response is an array of backend objects, containing full details of each one including their configuration parameters such as protocol, port and forwarding algorithm.`,
+		Namespace:  "lb",
+		Resource:   "backend",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIListBackendsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "lb-id",
@@ -945,13 +945,13 @@ func lbBackendList() *core.Command {
 
 func lbBackendCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a backend for a given Load Balancer`,
-		Long:      `Create a new backend for a given Load Balancer, specifying its full configuration including protocol, port and forwarding algorithm.`,
-		Namespace: "lb",
-		Resource:  "backend",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPICreateBackendRequest](),
+		Short:      `Create a backend for a given Load Balancer`,
+		Long:       `Create a new backend for a given Load Balancer, specifying its full configuration including protocol, port and forwarding algorithm.`,
+		Namespace:  "lb",
+		Resource:   "backend",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPICreateBackendRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -1306,13 +1306,13 @@ func lbBackendCreate() *core.Command {
 
 func lbBackendGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a backend of a given Load Balancer`,
-		Long:      `Get the full details of a given backend, specified by its backend ID. The response contains the backend's full configuration parameters including protocol, port and forwarding algorithm.`,
-		Namespace: "lb",
-		Resource:  "backend",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIGetBackendRequest](),
+		Short:      `Get a backend of a given Load Balancer`,
+		Long:       `Get the full details of a given backend, specified by its backend ID. The response contains the backend's full configuration parameters including protocol, port and forwarding algorithm.`,
+		Namespace:  "lb",
+		Resource:   "backend",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIGetBackendRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "backend-id",
@@ -1345,13 +1345,13 @@ func lbBackendGet() *core.Command {
 
 func lbBackendUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a backend of a given Load Balancer`,
-		Long:      `Update a backend of a given Load Balancer, specified by its backend ID. Note that the request type is PUT and not PATCH. You must set all parameters.`,
-		Namespace: "lb",
-		Resource:  "backend",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIUpdateBackendRequest](),
+		Short:      `Update a backend of a given Load Balancer`,
+		Long:       `Update a backend of a given Load Balancer, specified by its backend ID. Note that the request type is PUT and not PATCH. You must set all parameters.`,
+		Namespace:  "lb",
+		Resource:   "backend",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIUpdateBackendRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "backend-id",
@@ -1553,13 +1553,13 @@ func lbBackendUpdate() *core.Command {
 
 func lbBackendDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a backend of a given Load Balancer`,
-		Long:      `Delete a backend of a given Load Balancer, specified by its backend ID. This action is irreversible and cannot be undone.`,
-		Namespace: "lb",
-		Resource:  "backend",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIDeleteBackendRequest](),
+		Short:      `Delete a backend of a given Load Balancer`,
+		Long:       `Delete a backend of a given Load Balancer, specified by its backend ID. This action is irreversible and cannot be undone.`,
+		Namespace:  "lb",
+		Resource:   "backend",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIDeleteBackendRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "backend-id",
@@ -1599,13 +1599,13 @@ func lbBackendDelete() *core.Command {
 
 func lbBackendAddServers() *core.Command {
 	return &core.Command{
-		Short:     `Add a set of backend servers to a given backend`,
-		Long:      `For a given backend specified by its backend ID, add a set of backend servers (identified by their IP addresses) it should forward traffic to. These will be appended to any existing set of backend servers for this backend.`,
-		Namespace: "lb",
-		Resource:  "backend",
-		Verb:      "add-servers",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIAddBackendServersRequest](),
+		Short:      `Add a set of backend servers to a given backend`,
+		Long:       `For a given backend specified by its backend ID, add a set of backend servers (identified by their IP addresses) it should forward traffic to. These will be appended to any existing set of backend servers for this backend.`,
+		Namespace:  "lb",
+		Resource:   "backend",
+		Verb:       "add-servers",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIAddBackendServersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "backend-id",
@@ -1645,13 +1645,13 @@ func lbBackendAddServers() *core.Command {
 
 func lbBackendRemoveServers() *core.Command {
 	return &core.Command{
-		Short:     `Remove a set of servers for a given backend`,
-		Long:      `For a given backend specified by its backend ID, remove the specified backend servers (identified by their IP addresses) so that it no longer forwards traffic to them.`,
-		Namespace: "lb",
-		Resource:  "backend",
-		Verb:      "remove-servers",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIRemoveBackendServersRequest](),
+		Short:      `Remove a set of servers for a given backend`,
+		Long:       `For a given backend specified by its backend ID, remove the specified backend servers (identified by their IP addresses) so that it no longer forwards traffic to them.`,
+		Namespace:  "lb",
+		Resource:   "backend",
+		Verb:       "remove-servers",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIRemoveBackendServersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "backend-id",
@@ -1691,13 +1691,13 @@ func lbBackendRemoveServers() *core.Command {
 
 func lbBackendSetServers() *core.Command {
 	return &core.Command{
-		Short:     `Define all backend servers for a given backend`,
-		Long:      `For a given backend specified by its backend ID, define the set of backend servers (identified by their IP addresses) that it should forward traffic to. Any existing backend servers configured for this backend will be removed.`,
-		Namespace: "lb",
-		Resource:  "backend",
-		Verb:      "set-servers",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPISetBackendServersRequest](),
+		Short:      `Define all backend servers for a given backend`,
+		Long:       `For a given backend specified by its backend ID, define the set of backend servers (identified by their IP addresses) that it should forward traffic to. Any existing backend servers configured for this backend will be removed.`,
+		Namespace:  "lb",
+		Resource:   "backend",
+		Verb:       "set-servers",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPISetBackendServersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "backend-id",
@@ -1737,13 +1737,13 @@ func lbBackendSetServers() *core.Command {
 
 func lbBackendUpdateHealthcheck() *core.Command {
 	return &core.Command{
-		Short:     `Update a health check for a given backend`,
-		Long:      `Update the configuration of the health check performed by a given backend to verify the health of its backend servers, identified by its backend ID. Note that the request type is PUT and not PATCH. You must set all parameters.`,
-		Namespace: "lb",
-		Resource:  "backend",
-		Verb:      "update-healthcheck",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIUpdateHealthCheckRequest](),
+		Short:      `Update a health check for a given backend`,
+		Long:       `Update the configuration of the health check performed by a given backend to verify the health of its backend servers, identified by its backend ID. Note that the request type is PUT and not PATCH. You must set all parameters.`,
+		Namespace:  "lb",
+		Resource:   "backend",
+		Verb:       "update-healthcheck",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIUpdateHealthCheckRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "port",
@@ -1917,13 +1917,13 @@ func lbBackendUpdateHealthcheck() *core.Command {
 
 func lbFrontendList() *core.Command {
 	return &core.Command{
-		Short:     `List frontends of a given Load Balancer`,
-		Long:      `List all the frontends of a Load Balancer, specified by its Load Balancer ID. By default, results are returned in ascending order by the creation date of each frontend. The response is an array of frontend objects, containing full details of each one including the port they listen on and the backend they are attached to.`,
-		Namespace: "lb",
-		Resource:  "frontend",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIListFrontendsRequest](),
+		Short:      `List frontends of a given Load Balancer`,
+		Long:       `List all the frontends of a Load Balancer, specified by its Load Balancer ID. By default, results are returned in ascending order by the creation date of each frontend. The response is an array of frontend objects, containing full details of each one including the port they listen on and the backend they are attached to.`,
+		Namespace:  "lb",
+		Resource:   "frontend",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIListFrontendsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "lb-id",
@@ -1986,13 +1986,13 @@ func lbFrontendList() *core.Command {
 
 func lbFrontendCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a frontend in a given Load Balancer`,
-		Long:      `Create a new frontend for a given Load Balancer, specifying its configuration including the port it should listen on and the backend to attach it to.`,
-		Namespace: "lb",
-		Resource:  "frontend",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPICreateFrontendRequest](),
+		Short:      `Create a frontend in a given Load Balancer`,
+		Long:       `Create a new frontend for a given Load Balancer, specifying its configuration including the port it should listen on and the backend to attach it to.`,
+		Namespace:  "lb",
+		Resource:   "frontend",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPICreateFrontendRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -2090,13 +2090,13 @@ func lbFrontendCreate() *core.Command {
 
 func lbFrontendGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a frontend`,
-		Long:      `Get the full details of a given frontend, specified by its frontend ID. The response contains the frontend's full configuration parameters including the backend it is attached to, the port it listens on, and any certificates it has.`,
-		Namespace: "lb",
-		Resource:  "frontend",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIGetFrontendRequest](),
+		Short:      `Get a frontend`,
+		Long:       `Get the full details of a given frontend, specified by its frontend ID. The response contains the frontend's full configuration parameters including the backend it is attached to, the port it listens on, and any certificates it has.`,
+		Namespace:  "lb",
+		Resource:   "frontend",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIGetFrontendRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "frontend-id",
@@ -2129,13 +2129,13 @@ func lbFrontendGet() *core.Command {
 
 func lbFrontendUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a frontend`,
-		Long:      `Update a given frontend, specified by its frontend ID. You can update configuration parameters including its name and the port it listens on. Note that the request type is PUT and not PATCH. You must set all parameters.`,
-		Namespace: "lb",
-		Resource:  "frontend",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIUpdateFrontendRequest](),
+		Short:      `Update a frontend`,
+		Long:       `Update a given frontend, specified by its frontend ID. You can update configuration parameters including its name and the port it listens on. Note that the request type is PUT and not PATCH. You must set all parameters.`,
+		Namespace:  "lb",
+		Resource:   "frontend",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIUpdateFrontendRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "frontend-id",
@@ -2232,13 +2232,13 @@ func lbFrontendUpdate() *core.Command {
 
 func lbFrontendDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a frontend`,
-		Long:      `Delete a given frontend, specified by its frontend ID. This action is irreversible and cannot be undone.`,
-		Namespace: "lb",
-		Resource:  "frontend",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIDeleteFrontendRequest](),
+		Short:      `Delete a frontend`,
+		Long:       `Delete a given frontend, specified by its frontend ID. This action is irreversible and cannot be undone.`,
+		Namespace:  "lb",
+		Resource:   "frontend",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIDeleteFrontendRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "frontend-id",
@@ -2278,13 +2278,13 @@ func lbFrontendDelete() *core.Command {
 
 func lbRouteList() *core.Command {
 	return &core.Command{
-		Short:     `List all routes`,
-		Long:      `List all routes for a given frontend. The response is an array of routes, each one with a specified backend to direct to if a certain condition is matched (based on the value of the SNI field or HTTP Host header).`,
-		Namespace: "lb",
-		Resource:  "route",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIListRoutesRequest](),
+		Short:      `List all routes`,
+		Long:       `List all routes for a given frontend. The response is an array of routes, each one with a specified backend to direct to if a certain condition is matched (based on the value of the SNI field or HTTP Host header).`,
+		Namespace:  "lb",
+		Resource:   "route",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIListRoutesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -2338,13 +2338,13 @@ func lbRouteList() *core.Command {
 
 func lbRouteCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a route`,
-		Long:      `Create a new route on a given frontend. To configure a route, specify the backend to direct to if a certain condition is matched (based on the value of the SNI field or HTTP Host header).`,
-		Namespace: "lb",
-		Resource:  "route",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPICreateRouteRequest](),
+		Short:      `Create a route`,
+		Long:       `Create a new route on a given frontend. To configure a route, specify the backend to direct to if a certain condition is matched (based on the value of the SNI field or HTTP Host header).`,
+		Namespace:  "lb",
+		Resource:   "route",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPICreateRouteRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "frontend-id",
@@ -2412,13 +2412,13 @@ func lbRouteCreate() *core.Command {
 
 func lbRouteGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a route`,
-		Long:      `Retrieve information about an existing route, specified by its route ID. Its full details, origin frontend, target backend and match condition, are returned in the response object.`,
-		Namespace: "lb",
-		Resource:  "route",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIGetRouteRequest](),
+		Short:      `Get a route`,
+		Long:       `Retrieve information about an existing route, specified by its route ID. Its full details, origin frontend, target backend and match condition, are returned in the response object.`,
+		Namespace:  "lb",
+		Resource:   "route",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIGetRouteRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "route-id",
@@ -2451,13 +2451,13 @@ func lbRouteGet() *core.Command {
 
 func lbRouteUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a route`,
-		Long:      `Update the configuration of an existing route, specified by its route ID.`,
-		Namespace: "lb",
-		Resource:  "route",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIUpdateRouteRequest](),
+		Short:      `Update a route`,
+		Long:       `Update the configuration of an existing route, specified by its route ID.`,
+		Namespace:  "lb",
+		Resource:   "route",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIUpdateRouteRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "route-id",
@@ -2525,13 +2525,13 @@ func lbRouteUpdate() *core.Command {
 
 func lbRouteDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a route`,
-		Long:      `Delete an existing route, specified by its route ID. Deleting a route is permanent, and cannot be undone.`,
-		Namespace: "lb",
-		Resource:  "route",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIDeleteRouteRequest](),
+		Short:      `Delete a route`,
+		Long:       `Delete an existing route, specified by its route ID. Deleting a route is permanent, and cannot be undone.`,
+		Namespace:  "lb",
+		Resource:   "route",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIDeleteRouteRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "route-id",
@@ -2571,13 +2571,13 @@ func lbRouteDelete() *core.Command {
 
 func lbLBGetStats() *core.Command {
 	return &core.Command{
-		Short:     `Get usage statistics of a given Load Balancer`,
-		Long:      `Get usage statistics of a given Load Balancer.`,
-		Namespace: "lb",
-		Resource:  "lb",
-		Verb:      "get-stats",
-		// Deprecated:    true,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIGetLBStatsRequest](),
+		Short:      `Get usage statistics of a given Load Balancer`,
+		Long:       `Get usage statistics of a given Load Balancer.`,
+		Namespace:  "lb",
+		Resource:   "lb",
+		Verb:       "get-stats",
+		Deprecated: true,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIGetLBStatsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "lb-id",
@@ -2617,13 +2617,13 @@ func lbLBGetStats() *core.Command {
 
 func lbBackendListStatistics() *core.Command {
 	return &core.Command{
-		Short:     `List backend server statistics`,
-		Long:      `List information about your backend servers, including their state and the result of their last health check.`,
-		Namespace: "lb",
-		Resource:  "backend",
-		Verb:      "list-statistics",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIListBackendStatsRequest](),
+		Short:      `List backend server statistics`,
+		Long:       `List information about your backend servers, including their state and the result of their last health check.`,
+		Namespace:  "lb",
+		Resource:   "backend",
+		Verb:       "list-statistics",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIListBackendStatsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "lb-id",
@@ -2673,13 +2673,13 @@ func lbBackendListStatistics() *core.Command {
 
 func lbACLList() *core.Command {
 	return &core.Command{
-		Short:     `List ACLs for a given frontend`,
-		Long:      `List the ACLs for a given frontend, specified by its frontend ID. The response is an array of ACL objects, each one representing an ACL that denies or allows traffic based on certain conditions.`,
-		Namespace: "lb",
-		Resource:  "acl",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIListACLsRequest](),
+		Short:      `List ACLs for a given frontend`,
+		Long:       `List the ACLs for a given frontend, specified by its frontend ID. The response is an array of ACL objects, each one representing an ACL that denies or allows traffic based on certain conditions.`,
+		Namespace:  "lb",
+		Resource:   "acl",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIListACLsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "frontend-id",
@@ -2742,13 +2742,13 @@ func lbACLList() *core.Command {
 
 func lbACLCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create an ACL for a given frontend`,
-		Long:      `Create a new ACL for a given frontend. Each ACL must have a name, an action to perform (allow or deny), and a match rule (the action is carried out when the incoming traffic matches the rule).`,
-		Namespace: "lb",
-		Resource:  "acl",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPICreateACLRequest](),
+		Short:      `Create an ACL for a given frontend`,
+		Long:       `Create a new ACL for a given frontend. Each ACL must have a name, an action to perform (allow or deny), and a match rule (the action is carried out when the incoming traffic matches the rule).`,
+		Namespace:  "lb",
+		Resource:   "acl",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPICreateACLRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "frontend-id",
@@ -2889,13 +2889,13 @@ func lbACLCreate() *core.Command {
 
 func lbACLGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an ACL`,
-		Long:      `Get information for a particular ACL, specified by its ACL ID. The response returns full details of the ACL, including its name, action, match rule and frontend.`,
-		Namespace: "lb",
-		Resource:  "acl",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIGetACLRequest](),
+		Short:      `Get an ACL`,
+		Long:       `Get information for a particular ACL, specified by its ACL ID. The response returns full details of the ACL, including its name, action, match rule and frontend.`,
+		Namespace:  "lb",
+		Resource:   "acl",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIGetACLRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "acl-id",
@@ -2928,13 +2928,13 @@ func lbACLGet() *core.Command {
 
 func lbACLUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an ACL`,
-		Long:      `Update a particular ACL, specified by its ACL ID. You can update details including its name, action and match rule.`,
-		Namespace: "lb",
-		Resource:  "acl",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIUpdateACLRequest](),
+		Short:      `Update an ACL`,
+		Long:       `Update a particular ACL, specified by its ACL ID. You can update details including its name, action and match rule.`,
+		Namespace:  "lb",
+		Resource:   "acl",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIUpdateACLRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "acl-id",
@@ -3074,13 +3074,13 @@ func lbACLUpdate() *core.Command {
 
 func lbACLDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an ACL`,
-		Long:      `Delete an ACL, specified by its ACL ID. Deleting an ACL is irreversible and cannot be undone.`,
-		Namespace: "lb",
-		Resource:  "acl",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIDeleteACLRequest](),
+		Short:      `Delete an ACL`,
+		Long:       `Delete an ACL, specified by its ACL ID. Deleting an ACL is irreversible and cannot be undone.`,
+		Namespace:  "lb",
+		Resource:   "acl",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIDeleteACLRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "acl-id",
@@ -3120,13 +3120,13 @@ func lbACLDelete() *core.Command {
 
 func lbACLSet() *core.Command {
 	return &core.Command{
-		Short:     `Define all ACLs for a given frontend`,
-		Long:      `For a given frontend specified by its frontend ID, define and add the complete set of ACLS for that frontend. Any existing ACLs on this frontend will be removed.`,
-		Namespace: "lb",
-		Resource:  "acl",
-		Verb:      "set",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPISetACLsRequest](),
+		Short:      `Define all ACLs for a given frontend`,
+		Long:       `For a given frontend specified by its frontend ID, define and add the complete set of ACLS for that frontend. Any existing ACLs on this frontend will be removed.`,
+		Namespace:  "lb",
+		Resource:   "acl",
+		Verb:       "set",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPISetACLsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "acls.{index}.name",
@@ -3266,13 +3266,13 @@ func lbACLSet() *core.Command {
 
 func lbCertificateCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create an SSL/TLS certificate`,
-		Long:      `Generate a new SSL/TLS certificate for a given Load Balancer. You can choose to create a Let's Encrypt certificate, or import a custom certificate.`,
-		Namespace: "lb",
-		Resource:  "certificate",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPICreateCertificateRequest](),
+		Short:      `Create an SSL/TLS certificate`,
+		Long:       `Generate a new SSL/TLS certificate for a given Load Balancer. You can choose to create a Let's Encrypt certificate, or import a custom certificate.`,
+		Namespace:  "lb",
+		Resource:   "certificate",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPICreateCertificateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "lb-id",
@@ -3334,13 +3334,13 @@ func lbCertificateCreate() *core.Command {
 
 func lbCertificateList() *core.Command {
 	return &core.Command{
-		Short:     `List all SSL/TLS certificates on a given Load Balancer`,
-		Long:      `List all the SSL/TLS certificates on a given Load Balancer. The response is an array of certificate objects, which are by default listed in ascending order of creation date.`,
-		Namespace: "lb",
-		Resource:  "certificate",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIListCertificatesRequest](),
+		Short:      `List all SSL/TLS certificates on a given Load Balancer`,
+		Long:       `List all the SSL/TLS certificates on a given Load Balancer. The response is an array of certificate objects, which are by default listed in ascending order of creation date.`,
+		Namespace:  "lb",
+		Resource:   "certificate",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIListCertificatesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "lb-id",
@@ -3441,13 +3441,13 @@ func lbCertificateList() *core.Command {
 
 func lbCertificateGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an SSL/TLS certificate`,
-		Long:      `Get information for a particular SSL/TLS certificate, specified by its certificate ID. The response returns full details of the certificate, including its type, main domain name, and alternative domain names.`,
-		Namespace: "lb",
-		Resource:  "certificate",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIGetCertificateRequest](),
+		Short:      `Get an SSL/TLS certificate`,
+		Long:       `Get information for a particular SSL/TLS certificate, specified by its certificate ID. The response returns full details of the certificate, including its type, main domain name, and alternative domain names.`,
+		Namespace:  "lb",
+		Resource:   "certificate",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIGetCertificateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "certificate-id",
@@ -3480,13 +3480,13 @@ func lbCertificateGet() *core.Command {
 
 func lbCertificateUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an SSL/TLS certificate`,
-		Long:      `Update the name of a particular SSL/TLS certificate, specified by its certificate ID.`,
-		Namespace: "lb",
-		Resource:  "certificate",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIUpdateCertificateRequest](),
+		Short:      `Update an SSL/TLS certificate`,
+		Long:       `Update the name of a particular SSL/TLS certificate, specified by its certificate ID.`,
+		Namespace:  "lb",
+		Resource:   "certificate",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIUpdateCertificateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "certificate-id",
@@ -3526,13 +3526,13 @@ func lbCertificateUpdate() *core.Command {
 
 func lbCertificateDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an SSL/TLS certificate`,
-		Long:      `Delete an SSL/TLS certificate, specified by its certificate ID. Deleting a certificate is irreversible and cannot be undone.`,
-		Namespace: "lb",
-		Resource:  "certificate",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIDeleteCertificateRequest](),
+		Short:      `Delete an SSL/TLS certificate`,
+		Long:       `Delete an SSL/TLS certificate, specified by its certificate ID. Deleting a certificate is irreversible and cannot be undone.`,
+		Namespace:  "lb",
+		Resource:   "certificate",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIDeleteCertificateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "certificate-id",
@@ -3572,13 +3572,13 @@ func lbCertificateDelete() *core.Command {
 
 func lbLBTypesList() *core.Command {
 	return &core.Command{
-		Short:     `List all Load Balancer offer types`,
-		Long:      `List all the different commercial Load Balancer types. The response includes an array of offer types, each with a name, description, and information about its stock availability.`,
-		Namespace: "lb",
-		Resource:  "lb-types",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIListLBTypesRequest](),
+		Short:      `List all Load Balancer offer types`,
+		Long:       `List all the different commercial Load Balancer types. The response includes an array of offer types, each with a name, description, and information about its stock availability.`,
+		Namespace:  "lb",
+		Resource:   "lb-types",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIListLBTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ZoneArgSpec(
 				scw.ZoneFrPar1,
@@ -3614,13 +3614,13 @@ func lbLBTypesList() *core.Command {
 
 func lbSubscriberCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a subscriber`,
-		Long:      `Create a new subscriber, either with an email configuration or a webhook configuration, for a specified Scaleway Project.`,
-		Namespace: "lb",
-		Resource:  "subscriber",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPICreateSubscriberRequest](),
+		Short:      `Create a subscriber`,
+		Long:       `Create a new subscriber, either with an email configuration or a webhook configuration, for a specified Scaleway Project.`,
+		Namespace:  "lb",
+		Resource:   "subscriber",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPICreateSubscriberRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -3669,13 +3669,13 @@ func lbSubscriberCreate() *core.Command {
 
 func lbSubscriberGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a subscriber`,
-		Long:      `Retrieve information about an existing subscriber, specified by its subscriber ID. Its full details, including name and email/webhook configuration, are returned in the response object.`,
-		Namespace: "lb",
-		Resource:  "subscriber",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIGetSubscriberRequest](),
+		Short:      `Get a subscriber`,
+		Long:       `Retrieve information about an existing subscriber, specified by its subscriber ID. Its full details, including name and email/webhook configuration, are returned in the response object.`,
+		Namespace:  "lb",
+		Resource:   "subscriber",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIGetSubscriberRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "subscriber-id",
@@ -3708,13 +3708,13 @@ func lbSubscriberGet() *core.Command {
 
 func lbSubscriberList() *core.Command {
 	return &core.Command{
-		Short:     `List all subscribers`,
-		Long:      `List all subscribers to Load Balancer alerts. By default, returns all subscribers to Load Balancer alerts for the Organization associated with the authentication token used for the request.`,
-		Namespace: "lb",
-		Resource:  "subscriber",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIListSubscriberRequest](),
+		Short:      `List all subscribers`,
+		Long:       `List all subscribers to Load Balancer alerts. By default, returns all subscribers to Load Balancer alerts for the Organization associated with the authentication token used for the request.`,
+		Namespace:  "lb",
+		Resource:   "subscriber",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIListSubscriberRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -3784,13 +3784,13 @@ func lbSubscriberList() *core.Command {
 
 func lbSubscriberUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a subscriber`,
-		Long:      `Update the parameters of a given subscriber (e.g. name, webhook configuration, email configuration), specified by its subscriber ID.`,
-		Namespace: "lb",
-		Resource:  "subscriber",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIUpdateSubscriberRequest](),
+		Short:      `Update a subscriber`,
+		Long:       `Update the parameters of a given subscriber (e.g. name, webhook configuration, email configuration), specified by its subscriber ID.`,
+		Namespace:  "lb",
+		Resource:   "subscriber",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIUpdateSubscriberRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "subscriber-id",
@@ -3844,13 +3844,13 @@ func lbSubscriberUpdate() *core.Command {
 
 func lbSubscriberDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a subscriber`,
-		Long:      `Delete an existing subscriber, specified by its subscriber ID. Deleting a subscriber is permanent, and cannot be undone.`,
-		Namespace: "lb",
-		Resource:  "subscriber",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIDeleteSubscriberRequest](),
+		Short:      `Delete a subscriber`,
+		Long:       `Delete an existing subscriber, specified by its subscriber ID. Deleting a subscriber is permanent, and cannot be undone.`,
+		Namespace:  "lb",
+		Resource:   "subscriber",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIDeleteSubscriberRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "subscriber-id",
@@ -3890,13 +3890,13 @@ func lbSubscriberDelete() *core.Command {
 
 func lbSubscriberSubscribe() *core.Command {
 	return &core.Command{
-		Short:     `Subscribe a subscriber to alerts for a given Load Balancer`,
-		Long:      `Subscribe an existing subscriber to alerts for a given Load Balancer.`,
-		Namespace: "lb",
-		Resource:  "subscriber",
-		Verb:      "subscribe",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPISubscribeToLBRequest](),
+		Short:      `Subscribe a subscriber to alerts for a given Load Balancer`,
+		Long:       `Subscribe an existing subscriber to alerts for a given Load Balancer.`,
+		Namespace:  "lb",
+		Resource:   "subscriber",
+		Verb:       "subscribe",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPISubscribeToLBRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "lb-id",
@@ -3936,13 +3936,13 @@ func lbSubscriberSubscribe() *core.Command {
 
 func lbSubscriberUnsubscribe() *core.Command {
 	return &core.Command{
-		Short:     `Unsubscribe a subscriber from alerts for a given Load Balancer`,
-		Long:      `Unsubscribe a subscriber from alerts for a given Load Balancer. The subscriber is not deleted, and can be resubscribed in the future if necessary.`,
-		Namespace: "lb",
-		Resource:  "subscriber",
-		Verb:      "unsubscribe",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIUnsubscribeFromLBRequest](),
+		Short:      `Unsubscribe a subscriber from alerts for a given Load Balancer`,
+		Long:       `Unsubscribe a subscriber from alerts for a given Load Balancer. The subscriber is not deleted, and can be resubscribed in the future if necessary.`,
+		Namespace:  "lb",
+		Resource:   "subscriber",
+		Verb:       "unsubscribe",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIUnsubscribeFromLBRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "lb-id",
@@ -3975,13 +3975,13 @@ func lbSubscriberUnsubscribe() *core.Command {
 
 func lbPrivateNetworkList() *core.Command {
 	return &core.Command{
-		Short:     `List Private Networks attached to a Load Balancer`,
-		Long:      `List the Private Networks attached to a given Load Balancer, specified by its Load Balancer ID. The response is an array of Private Network objects, giving information including the status, configuration, name and creation date of each Private Network.`,
-		Namespace: "lb",
-		Resource:  "private-network",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIListLBPrivateNetworksRequest](),
+		Short:      `List Private Networks attached to a Load Balancer`,
+		Long:       `List the Private Networks attached to a given Load Balancer, specified by its Load Balancer ID. The response is an array of Private Network objects, giving information including the status, configuration, name and creation date of each Private Network.`,
+		Namespace:  "lb",
+		Resource:   "private-network",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIListLBPrivateNetworksRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -4035,13 +4035,13 @@ func lbPrivateNetworkList() *core.Command {
 
 func lbPrivateNetworkAttach() *core.Command {
 	return &core.Command{
-		Short:     `Attach a Load Balancer to a Private Network`,
-		Long:      `Attach a specified Load Balancer to a specified Private Network, defining a static or DHCP configuration for the Load Balancer on the network.`,
-		Namespace: "lb",
-		Resource:  "private-network",
-		Verb:      "attach",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIAttachPrivateNetworkRequest](),
+		Short:      `Attach a Load Balancer to a Private Network`,
+		Long:       `Attach a specified Load Balancer to a specified Private Network, defining a static or DHCP configuration for the Load Balancer on the network.`,
+		Namespace:  "lb",
+		Resource:   "private-network",
+		Verb:       "attach",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIAttachPrivateNetworkRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "lb-id",
@@ -4088,13 +4088,13 @@ func lbPrivateNetworkAttach() *core.Command {
 
 func lbPrivateNetworkDetach() *core.Command {
 	return &core.Command{
-		Short:     `Detach Load Balancer from Private Network`,
-		Long:      `Detach a specified Load Balancer from a specified Private Network.`,
-		Namespace: "lb",
-		Resource:  "private-network",
-		Verb:      "detach",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[lb.ZonedAPIDetachPrivateNetworkRequest](),
+		Short:      `Detach Load Balancer from Private Network`,
+		Long:       `Detach a specified Load Balancer from a specified Private Network.`,
+		Namespace:  "lb",
+		Resource:   "private-network",
+		Verb:       "detach",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIDetachPrivateNetworkRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "lb-id",

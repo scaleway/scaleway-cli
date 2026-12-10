@@ -21,7 +21,7 @@ import (
 	"time"
 
 	"github.com/hashicorp/go-version"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
+	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	args "github.com/scaleway/scaleway-cli/v2/internal/args"
 	"github.com/scaleway/scaleway-cli/v2/internal/interactive"
 	"github.com/scaleway/scaleway-cli/v2/internal/pkg/shlex"
@@ -134,6 +134,9 @@ type ExecFuncCtx struct {
 	Meta   TestMetadata
 	Client *scw.Client
 }
+
+// OverrideExecFunc receives the prepared os/exec command before it starts.
+type OverrideExecFunc func(cmd *exec.Cmd) (exitCode int, err error)
 
 type OverrideExecTestFunc func(ctx *ExecFuncCtx, cmd *exec.Cmd) (exitCode int, err error)
 
@@ -317,7 +320,7 @@ var foldersUsingVCRv4 = []string{
 	"internal/namespaces/applesilicon/v1alpha1",
 	"internal/namespaces/autoscaling/v1alpha2",
 	"internal/namespaces/baremetal/v1",
-	"internal/namespaces/block/v1alpha1",
+	"internal/namespaces/block/v1",
 	"internal/namespaces/config",
 	"internal/namespaces/container/v1",
 	"internal/namespaces/domain/v2beta1",
@@ -383,9 +386,13 @@ func Test(config *TestConfig) func(t *testing.T) {
 
 		// Because human marshal of date is relative (e.g 3 minutes ago) we must make sure it stay consistent for golden to works.
 		// Here we return a constant string. We may need to find a better place to put this.
-		human.RegisterMarshalerFunc(
-			time.Time{},
-			func(_ any, _ *human.MarshalOpt) (string, error) {
+		human.RegisterFormatFunc(
+			func(_ *time.Time) (string, error) {
+				return "few seconds ago", nil
+			},
+		)
+		human.RegisterFormatFunc(
+			func(_ time.Time) (string, error) {
 				return "few seconds ago", nil
 			},
 		)

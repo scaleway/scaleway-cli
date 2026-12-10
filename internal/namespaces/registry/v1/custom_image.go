@@ -4,25 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-sdk-go/api/registry/v1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
-)
-
-//
-// Marshalers
-//
-
-// imageStatusMarshalerFunc marshals a registry.ImageStatus.
-var (
-	imageStatusMarshalSpecs = human.EnumMarshalSpecs{
-		registry.ImageStatusReady:    &human.EnumMarshalSpec{Attribute: color.FgGreen},
-		registry.ImageStatusLocked:   &human.EnumMarshalSpec{Attribute: color.FgRed},
-		registry.ImageStatusError:    &human.EnumMarshalSpec{Attribute: color.FgRed},
-		registry.ImageStatusDeleting: &human.EnumMarshalSpec{Attribute: color.FgBlue},
-	}
 )
 
 type CustomImage struct {
@@ -66,15 +50,12 @@ func imageListBuilder(c *core.Command) *core.Command {
 	c.View = &core.View{
 		Fields: []*core.ViewField{
 			{
-				Label:     "ID",
 				FieldName: "ID",
 			},
 			{
-				Label:     "Full Name",
 				FieldName: "FullName",
 			},
 			{
-				Label:     "Size",
 				FieldName: "Size",
 			},
 			{
@@ -82,15 +63,12 @@ func imageListBuilder(c *core.Command) *core.Command {
 				FieldName: "ExplicitVisibility",
 			},
 			{
-				Label:     "Status",
 				FieldName: "Status",
 			},
 			{
-				Label:     "Created At",
 				FieldName: "CreatedAt",
 			},
 			{
-				Label:     "Updated At",
 				FieldName: "UpdatedAt",
 			},
 		},

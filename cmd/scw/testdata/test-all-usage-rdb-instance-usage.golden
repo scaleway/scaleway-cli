@@ -17,12 +17,12 @@ AVAILABLE COMMANDS:
   delete            Delete a Database Instance
   get               Get a Database Instance
   get-certificate   Get the TLS certificate of a Database Instance
-  get-metrics       [deprecated] Get Database Instance metrics
   list              List Database Instances
   renew-certificate Renew the TLS certificate of a Database Instance
   restart           Restart Database Instance
   update            Update an instance
   upgrade           Upgrade a Database Instance
+  get-metrics       [deprecated] Get Database Instance metrics
 
 WORKFLOW COMMANDS:
   wait              Wait for an instance to reach a stable state

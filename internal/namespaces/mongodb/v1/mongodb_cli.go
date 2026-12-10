@@ -142,13 +142,13 @@ func mongodbMaintenance() *core.Command {
 
 func mongodbNodeTypeList() *core.Command {
 	return &core.Command{
-		Short:     `List available node types`,
-		Long:      `List available node types.`,
-		Namespace: "mongodb",
-		Resource:  "node-type",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.ListNodeTypesRequest](),
+		Short:      `List available node types`,
+		Long:       `List available node types.`,
+		Namespace:  "mongodb",
+		Resource:   "node-type",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.ListNodeTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "include-disabled",
@@ -191,13 +191,13 @@ func mongodbNodeTypeList() *core.Command {
 
 func mongodbVersionList() *core.Command {
 	return &core.Command{
-		Short:     `List available MongoDB® major versions`,
-		Long:      `List available MongoDB® major versions.`,
-		Namespace: "mongodb",
-		Resource:  "version",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.ListVersionsRequest](),
+		Short:      `List available MongoDB® major versions`,
+		Long:       `List available MongoDB® major versions.`,
+		Namespace:  "mongodb",
+		Resource:   "version",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.ListVersionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "version",
@@ -232,13 +232,13 @@ func mongodbVersionList() *core.Command {
 
 func mongodbInstanceList() *core.Command {
 	return &core.Command{
-		Short:     `List MongoDB® Database Instances`,
-		Long:      `List all MongoDB® Database Instances in the specified region. By default, the MongoDB® Database Instances returned in the list are ordered by creation date in ascending order, though this can be modified via the order_by field. You can define additional parameters for your query, such as ` + "`" + `tags` + "`" + ` and ` + "`" + `name` + "`" + `. For the ` + "`" + `name` + "`" + ` parameter, the value you include will be checked against the whole name string to see if it includes the string you put in the parameter.`,
-		Namespace: "mongodb",
-		Resource:  "instance",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.ListInstancesRequest](),
+		Short:      `List MongoDB® Database Instances`,
+		Long:       `List all MongoDB® Database Instances in the specified region. By default, the MongoDB® Database Instances returned in the list are ordered by creation date in ascending order, though this can be modified via the order_by field. You can define additional parameters for your query, such as ` + "`" + `tags` + "`" + ` and ` + "`" + `name` + "`" + `. For the ` + "`" + `name` + "`" + ` parameter, the value you include will be checked against the whole name string to see if it includes the string you put in the parameter.`,
+		Namespace:  "mongodb",
+		Resource:   "instance",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.ListInstancesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "tags.{index}",
@@ -317,13 +317,13 @@ func mongodbInstanceList() *core.Command {
 
 func mongodbInstanceGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a MongoDB® Database Instance`,
-		Long:      `Retrieve information about a given MongoDB® Database Instance, specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `instance_id` + "`" + ` parameters. Its full details, including name, status, IP address and port, are returned in the response object.`,
-		Namespace: "mongodb",
-		Resource:  "instance",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.GetInstanceRequest](),
+		Short:      `Get a MongoDB® Database Instance`,
+		Long:       `Retrieve information about a given MongoDB® Database Instance, specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `instance_id` + "`" + ` parameters. Its full details, including name, status, IP address and port, are returned in the response object.`,
+		Namespace:  "mongodb",
+		Resource:   "instance",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.GetInstanceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "instance-id",
@@ -347,13 +347,13 @@ func mongodbInstanceGet() *core.Command {
 
 func mongodbInstanceCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a MongoDB® Database Instance`,
-		Long:      `Create a new MongoDB® Database Instance.`,
-		Namespace: "mongodb",
-		Resource:  "instance",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.CreateInstanceRequest](),
+		Short:      `Create a MongoDB® Database Instance`,
+		Long:       `Create a new MongoDB® Database Instance.`,
+		Namespace:  "mongodb",
+		Resource:   "instance",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.CreateInstanceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -454,13 +454,13 @@ func mongodbInstanceCreate() *core.Command {
 
 func mongodbInstanceUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a MongoDB® Database Instance`,
-		Long:      `Update the parameters of a MongoDB® Database Instance.`,
-		Namespace: "mongodb",
-		Resource:  "instance",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.UpdateInstanceRequest](),
+		Short:      `Update a MongoDB® Database Instance`,
+		Long:       `Update the parameters of a MongoDB® Database Instance.`,
+		Namespace:  "mongodb",
+		Resource:   "instance",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.UpdateInstanceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "instance-id",
@@ -519,13 +519,13 @@ func mongodbInstanceUpdate() *core.Command {
 
 func mongodbInstanceDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a MongoDB® Database Instance`,
-		Long:      `Delete a given MongoDB® Database Instance, specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `instance_id` + "`" + ` parameters. Deleting a MongoDB® Database Instance is permanent, and cannot be undone. Note that upon deletion all your data will be lost.`,
-		Namespace: "mongodb",
-		Resource:  "instance",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.DeleteInstanceRequest](),
+		Short:      `Delete a MongoDB® Database Instance`,
+		Long:       `Delete a given MongoDB® Database Instance, specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `instance_id` + "`" + ` parameters. Deleting a MongoDB® Database Instance is permanent, and cannot be undone. Note that upon deletion all your data will be lost.`,
+		Namespace:  "mongodb",
+		Resource:   "instance",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.DeleteInstanceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "instance-id",
@@ -549,13 +549,13 @@ func mongodbInstanceDelete() *core.Command {
 
 func mongodbInstanceUpgrade() *core.Command {
 	return &core.Command{
-		Short:     `Upgrade a Database Instance`,
-		Long:      `Upgrade your current Database Instance specifications like volume size.`,
-		Namespace: "mongodb",
-		Resource:  "instance",
-		Verb:      "upgrade",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.UpgradeInstanceRequest](),
+		Short:      `Upgrade a Database Instance`,
+		Long:       `Upgrade your current Database Instance specifications like volume size.`,
+		Namespace:  "mongodb",
+		Resource:   "instance",
+		Verb:       "upgrade",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.UpgradeInstanceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "instance-id",
@@ -593,13 +593,13 @@ func mongodbInstanceUpgrade() *core.Command {
 
 func mongodbInstanceGetCertificate() *core.Command {
 	return &core.Command{
-		Short:     `Get the certificate of a Database Instance`,
-		Long:      `Retrieve the certificate of a given Database Instance, specified by the ` + "`" + `instance_id` + "`" + ` parameter.`,
-		Namespace: "mongodb",
-		Resource:  "instance",
-		Verb:      "get-certificate",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.GetInstanceCertificateRequest](),
+		Short:      `Get the certificate of a Database Instance`,
+		Long:       `Retrieve the certificate of a given Database Instance, specified by the ` + "`" + `instance_id` + "`" + ` parameter.`,
+		Namespace:  "mongodb",
+		Resource:   "instance",
+		Verb:       "get-certificate",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.GetInstanceCertificateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "instance-id",
@@ -623,13 +623,13 @@ func mongodbInstanceGetCertificate() *core.Command {
 
 func mongodbSnapshotCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a Database Instance snapshot`,
-		Long:      `Create a new snapshot of a Database Instance. You must define the ` + "`" + `name` + "`" + ` and ` + "`" + `instance_id` + "`" + ` parameters in the request.`,
-		Namespace: "mongodb",
-		Resource:  "snapshot",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.CreateSnapshotRequest](),
+		Short:      `Create a Database Instance snapshot`,
+		Long:       `Create a new snapshot of a Database Instance. You must define the ` + "`" + `name` + "`" + ` and ` + "`" + `instance_id` + "`" + ` parameters in the request.`,
+		Namespace:  "mongodb",
+		Resource:   "snapshot",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.CreateSnapshotRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "instance-id",
@@ -667,13 +667,13 @@ func mongodbSnapshotCreate() *core.Command {
 
 func mongodbSnapshotGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a Database Instance snapshot`,
-		Long:      `Retrieve information about a given snapshot of a Database Instance. You must specify, in the endpoint, the ` + "`" + `snapshot_id` + "`" + ` parameter of the snapshot you want to retrieve.`,
-		Namespace: "mongodb",
-		Resource:  "snapshot",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.GetSnapshotRequest](),
+		Short:      `Get a Database Instance snapshot`,
+		Long:       `Retrieve information about a given snapshot of a Database Instance. You must specify, in the endpoint, the ` + "`" + `snapshot_id` + "`" + ` parameter of the snapshot you want to retrieve.`,
+		Namespace:  "mongodb",
+		Resource:   "snapshot",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.GetSnapshotRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "snapshot-id",
@@ -697,13 +697,13 @@ func mongodbSnapshotGet() *core.Command {
 
 func mongodbSnapshotUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a Database Instance snapshot`,
-		Long:      `Update the parameters of a snapshot of a Database Instance. You can update the ` + "`" + `name` + "`" + ` and ` + "`" + `expires_at` + "`" + ` parameters.`,
-		Namespace: "mongodb",
-		Resource:  "snapshot",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.UpdateSnapshotRequest](),
+		Short:      `Update a Database Instance snapshot`,
+		Long:       `Update the parameters of a snapshot of a Database Instance. You can update the ` + "`" + `name` + "`" + ` and ` + "`" + `expires_at` + "`" + ` parameters.`,
+		Namespace:  "mongodb",
+		Resource:   "snapshot",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.UpdateSnapshotRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "snapshot-id",
@@ -741,13 +741,13 @@ func mongodbSnapshotUpdate() *core.Command {
 
 func mongodbSnapshotRestore() *core.Command {
 	return &core.Command{
-		Short:     `Restore a Database Instance snapshot`,
-		Long:      `Restore a given snapshot of a Database Instance. You must specify, in the endpoint, the ` + "`" + `snapshot_id` + "`" + ` parameter of the snapshot you want to restore, the ` + "`" + `instance_name` + "`" + ` of the new Database Instance, ` + "`" + `node_type` + "`" + ` of the new Database Instance and ` + "`" + `node_amount` + "`" + ` of the new Database Instance.`,
-		Namespace: "mongodb",
-		Resource:  "snapshot",
-		Verb:      "restore",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.RestoreSnapshotRequest](),
+		Short:      `Restore a Database Instance snapshot`,
+		Long:       `Restore a given snapshot of a Database Instance. You must specify, in the endpoint, the ` + "`" + `snapshot_id` + "`" + ` parameter of the snapshot you want to restore, the ` + "`" + `instance_name` + "`" + ` of the new Database Instance, ` + "`" + `node_type` + "`" + ` of the new Database Instance and ` + "`" + `node_amount` + "`" + ` of the new Database Instance.`,
+		Namespace:  "mongodb",
+		Resource:   "snapshot",
+		Verb:       "restore",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.RestoreSnapshotRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "snapshot-id",
@@ -804,13 +804,13 @@ func mongodbSnapshotRestore() *core.Command {
 
 func mongodbSnapshotList() *core.Command {
 	return &core.Command{
-		Short:     `List snapshots`,
-		Long:      `List snapshots. You can include the ` + "`" + `instance_id` + "`" + ` or ` + "`" + `project_id` + "`" + ` in your query to get the list of snapshots for specific Database Instances and/or Projects. By default, the details returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "mongodb",
-		Resource:  "snapshot",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.ListSnapshotsRequest](),
+		Short:      `List snapshots`,
+		Long:       `List snapshots. You can include the ` + "`" + `instance_id` + "`" + ` or ` + "`" + `project_id` + "`" + ` in your query to get the list of snapshots for specific Database Instances and/or Projects. By default, the details returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "mongodb",
+		Resource:   "snapshot",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.ListSnapshotsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "instance-id",
@@ -882,13 +882,13 @@ func mongodbSnapshotList() *core.Command {
 
 func mongodbSnapshotDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a Database Instance snapshot`,
-		Long:      `Delete a given snapshot of a Database Instance. You must specify, in the endpoint, the ` + "`" + `snapshot_id` + "`" + ` parameter of the snapshot you want to delete.`,
-		Namespace: "mongodb",
-		Resource:  "snapshot",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.DeleteSnapshotRequest](),
+		Short:      `Delete a Database Instance snapshot`,
+		Long:       `Delete a given snapshot of a Database Instance. You must specify, in the endpoint, the ` + "`" + `snapshot_id` + "`" + ` parameter of the snapshot you want to delete.`,
+		Namespace:  "mongodb",
+		Resource:   "snapshot",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.DeleteSnapshotRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "snapshot-id",
@@ -912,13 +912,13 @@ func mongodbSnapshotDelete() *core.Command {
 
 func mongodbUserList() *core.Command {
 	return &core.Command{
-		Short:     `List users of a Database Instance`,
-		Long:      `List all users of a given Database Instance.`,
-		Namespace: "mongodb",
-		Resource:  "user",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.ListUsersRequest](),
+		Short:      `List users of a Database Instance`,
+		Long:       `List all users of a given Database Instance.`,
+		Namespace:  "mongodb",
+		Resource:   "user",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.ListUsersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -972,13 +972,13 @@ func mongodbUserList() *core.Command {
 
 func mongodbUserCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create an user on a Database Instance`,
-		Long:      `Create an user on a Database Instance. You must define the ` + "`" + `name` + "`" + `, ` + "`" + `password` + "`" + ` of the user and ` + "`" + `instance_id` + "`" + ` parameters in the request.`,
-		Namespace: "mongodb",
-		Resource:  "user",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.CreateUserRequest](),
+		Short:      `Create an user on a Database Instance`,
+		Long:       `Create an user on a Database Instance. You must define the ` + "`" + `name` + "`" + `, ` + "`" + `password` + "`" + ` of the user and ` + "`" + `instance_id` + "`" + ` parameters in the request.`,
+		Namespace:  "mongodb",
+		Resource:   "user",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.CreateUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "instance-id",
@@ -1016,13 +1016,13 @@ func mongodbUserCreate() *core.Command {
 
 func mongodbUserUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a user on a Database Instance`,
-		Long:      `Update the parameters of a user on a Database Instance. You can update the ` + "`" + `password` + "`" + ` parameter, but you cannot change the name of the user.`,
-		Namespace: "mongodb",
-		Resource:  "user",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.UpdateUserRequest](),
+		Short:      `Update a user on a Database Instance`,
+		Long:       `Update the parameters of a user on a Database Instance. You can update the ` + "`" + `password` + "`" + ` parameter, but you cannot change the name of the user.`,
+		Namespace:  "mongodb",
+		Resource:   "user",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.UpdateUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "instance-id",
@@ -1060,13 +1060,13 @@ func mongodbUserUpdate() *core.Command {
 
 func mongodbUserDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a user on a Database Instance`,
-		Long:      `Delete an existing user on a Database Instance.`,
-		Namespace: "mongodb",
-		Resource:  "user",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.DeleteUserRequest](),
+		Short:      `Delete a user on a Database Instance`,
+		Long:       `Delete an existing user on a Database Instance.`,
+		Namespace:  "mongodb",
+		Resource:   "user",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.DeleteUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "instance-id",
@@ -1104,13 +1104,13 @@ func mongodbUserDelete() *core.Command {
 
 func mongodbUserSetRole() *core.Command {
 	return &core.Command{
-		Short:     `Apply user roles`,
-		Long:      `Apply preset roles for a user in a Database Instance.`,
-		Namespace: "mongodb",
-		Resource:  "user",
-		Verb:      "set-role",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.SetUserRoleRequest](),
+		Short:      `Apply user roles`,
+		Long:       `Apply preset roles for a user in a Database Instance.`,
+		Namespace:  "mongodb",
+		Resource:   "user",
+		Verb:       "set-role",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.SetUserRoleRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "instance-id",
@@ -1169,13 +1169,13 @@ func mongodbUserSetRole() *core.Command {
 
 func mongodbDatabaseList() *core.Command {
 	return &core.Command{
-		Short:     `List databases in a Database Instance`,
-		Long:      `List all databases of a given Database Instance.`,
-		Namespace: "mongodb",
-		Resource:  "database",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.ListDatabasesRequest](),
+		Short:      `List databases in a Database Instance`,
+		Long:       `List all databases of a given Database Instance.`,
+		Namespace:  "mongodb",
+		Resource:   "database",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.ListDatabasesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "instance-id",
@@ -1222,13 +1222,13 @@ func mongodbDatabaseList() *core.Command {
 
 func mongodbEndpointDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a Database Instance endpoint`,
-		Long:      `Delete the endpoint of a Database Instance. You must specify the ` + "`" + `endpoint_id` + "`" + ` parameter of the endpoint you want to delete. Note that you might need to update any environment configurations that point to the deleted endpoint.`,
-		Namespace: "mongodb",
-		Resource:  "endpoint",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.DeleteEndpointRequest](),
+		Short:      `Delete a Database Instance endpoint`,
+		Long:       `Delete the endpoint of a Database Instance. You must specify the ` + "`" + `endpoint_id` + "`" + ` parameter of the endpoint you want to delete. Note that you might need to update any environment configurations that point to the deleted endpoint.`,
+		Namespace:  "mongodb",
+		Resource:   "endpoint",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.DeleteEndpointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "endpoint-id",
@@ -1259,13 +1259,13 @@ func mongodbEndpointDelete() *core.Command {
 
 func mongodbEndpointCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new Instance endpoint`,
-		Long:      `Create a new endpoint for a MongoDB® Database Instance. You can add ` + "`" + `public_network` + "`" + ` or ` + "`" + `private_network` + "`" + ` specifications to the body of the request.`,
-		Namespace: "mongodb",
-		Resource:  "endpoint",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.CreateEndpointRequest](),
+		Short:      `Create a new Instance endpoint`,
+		Long:       `Create a new endpoint for a MongoDB® Database Instance. You can add ` + "`" + `public_network` + "`" + ` or ` + "`" + `private_network` + "`" + ` specifications to the body of the request.`,
+		Namespace:  "mongodb",
+		Resource:   "endpoint",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.CreateEndpointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "instance-id",
@@ -1303,13 +1303,13 @@ func mongodbEndpointCreate() *core.Command {
 
 func mongodbMaintenanceList() *core.Command {
 	return &core.Command{
-		Short:     `List all the maintenances of a MongoDB® Database Instance.`,
-		Long:      `List all the maintenances of a MongoDB® Database Instance.`,
-		Namespace: "mongodb",
-		Resource:  "maintenance",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.ListMaintenancesRequest](),
+		Short:      `List all the maintenances of a MongoDB® Database Instance.`,
+		Long:       `List all the maintenances of a MongoDB® Database Instance.`,
+		Namespace:  "mongodb",
+		Resource:   "maintenance",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.ListMaintenancesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "instance-id",
@@ -1360,13 +1360,13 @@ func mongodbMaintenanceList() *core.Command {
 
 func mongodbMaintenanceGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a maintenance of a MongoDB® Database Instance.`,
-		Long:      `Get a maintenance of a MongoDB® Database Instance.`,
-		Namespace: "mongodb",
-		Resource:  "maintenance",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.GetMaintenanceRequest](),
+		Short:      `Get a maintenance of a MongoDB® Database Instance.`,
+		Long:       `Get a maintenance of a MongoDB® Database Instance.`,
+		Namespace:  "mongodb",
+		Resource:   "maintenance",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.GetMaintenanceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "maintenance-id",
@@ -1390,13 +1390,13 @@ func mongodbMaintenanceGet() *core.Command {
 
 func mongodbMaintenanceApply() *core.Command {
 	return &core.Command{
-		Short:     `Apply a maintenance of a MongoDB® Database Instance.`,
-		Long:      `Apply a maintenance of a MongoDB® Database Instance.`,
-		Namespace: "mongodb",
-		Resource:  "maintenance",
-		Verb:      "apply",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mongodb.ApplyMaintenanceRequest](),
+		Short:      `Apply a maintenance of a MongoDB® Database Instance.`,
+		Long:       `Apply a maintenance of a MongoDB® Database Instance.`,
+		Namespace:  "mongodb",
+		Resource:   "maintenance",
+		Verb:       "apply",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mongodb.ApplyMaintenanceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "maintenance-id",

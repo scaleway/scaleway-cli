@@ -56,13 +56,13 @@ func environmentalFootprintData() *core.Command {
 
 func environmentalFootprintReportList() *core.Command {
 	return &core.Command{
-		Short:     `Get available impact reports`,
-		Long:      `Returns a list of dates of available impact reports.`,
-		Namespace: "environmental-footprint",
-		Resource:  "report",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[environmental_footprint.UserAPIGetImpactReportAvailabilityRequest](),
+		Short:      `Get available impact reports`,
+		Long:       `Returns a list of dates of available impact reports.`,
+		Namespace:  "environmental-footprint",
+		Resource:   "report",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[environmental_footprint.UserAPIGetImpactReportAvailabilityRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "start-date",
@@ -93,13 +93,13 @@ func environmentalFootprintReportList() *core.Command {
 
 func environmentalFootprintReportGet() *core.Command {
 	return &core.Command{
-		Short:     `Download PDF impact report`,
-		Long:      `Download a Scaleway impact PDF report with detailed impact data for your Scaleway projects.`,
-		Namespace: "environmental-footprint",
-		Resource:  "report",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[environmental_footprint.UserAPIDownloadImpactReportRequest](),
+		Short:      `Download PDF impact report`,
+		Long:       `Download a Scaleway impact PDF report with detailed impact data for your Scaleway projects.`,
+		Namespace:  "environmental-footprint",
+		Resource:   "report",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[environmental_footprint.UserAPIDownloadImpactReportRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "date",
@@ -135,13 +135,13 @@ func environmentalFootprintReportGet() *core.Command {
 
 func environmentalFootprintDataGet() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve detailed impact data`,
-		Long:      `Retrieve detailed impact data for your Scaleway projects within a specified date range. Filter by project ID, region, zone, service category, and/or product category.`,
-		Namespace: "environmental-footprint",
-		Resource:  "data",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[environmental_footprint.UserAPIGetImpactDataRequest](),
+		Short:      `Retrieve detailed impact data`,
+		Long:       `Retrieve detailed impact data for your Scaleway projects within a specified date range. Filter by project ID, region, zone, service category, and/or product category.`,
+		Namespace:  "environmental-footprint",
+		Resource:   "data",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[environmental_footprint.UserAPIGetImpactDataRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "start-date",
