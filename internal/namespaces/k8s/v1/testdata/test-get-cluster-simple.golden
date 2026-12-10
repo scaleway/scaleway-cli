@@ -1,7 +1,7 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                            25525503-2bf9-4e67-acfa-c0224a243e41
-Srn                           srn://k8s.scw.eu/regions/fr-par/clusters/25525503-2bf9-4e67-acfa-c0224a243e41
+ID                            9c1900f6-fc08-4dd0-9517-213f4ba5ecf7
+Srn                           srn://k8s.scw.eu/regions/fr-par/clusters/9c1900f6-fc08-4dd0-9517-213f4ba5ecf7
 Type                          kapsule
 Name                          cli-test-get-cluster
 Status                        creating
@@ -11,16 +11,16 @@ OrganizationID                de2b260d-2c2e-4be9-baa0-99d8ed17f1da
 ProjectID                     de2b260d-2c2e-4be9-baa0-99d8ed17f1da
 Cni                           cilium
 Description                   -
-ClusterURL                    https://25525503-2bf9-4e67-acfa-c0224a243e41.api.k8s.fr-par.scw.cloud:6443
-DNSWildcard                   *.25525503-2bf9-4e67-acfa-c0224a243e41.nodes.k8s.fr-par.scw.cloud
+ClusterURL                    https://9c1900f6-fc08-4dd0-9517-213f4ba5ecf7.api.k8s.fr-par.scw.cloud:6443
+DNSWildcard                   *.9c1900f6-fc08-4dd0-9517-213f4ba5ecf7.nodes.k8s.fr-par.scw.cloud
 CreatedAt                     few seconds ago
 UpdatedAt                     few seconds ago
 UpgradeAvailable              false
-PrivateNetworkID              67ac83e4-0898-48ce-bf9a-653e34609f54
+PrivateNetworkID              90da972a-a6fe-4440-8b3b-994e72a9bbce
 CommitmentEndsAt              few seconds ago
 ACLAvailable                  true
 IamNodesGroupID               -
-IamControlPlaneApplicationID  732a1cee-23da-46ee-94a4-5f204f32b994
+IamControlPlaneApplicationID  -
 PodCidr                       100.64.0.0/15
 ServiceCidr                   10.32.0.0/20
 ServiceDNSIP                  10.32.0.10
@@ -53,11 +53,11 @@ GroupsPrefix    -
 
 Pools:
 ID                                    NAME     STATUS   VERSION  NODE TYPE  MIN SIZE  SIZE  MAX SIZE  AUTOSCALING  AUTOHEALING  ZONE
-d14aea65-d44c-4660-960a-0b998548fec1  default  scaling  1.37.4   dev1_m     1         1     1         false        false        fr-par-1
+d8a082c6-4b3e-49b6-a6ad-1cc730b4793b  default  scaling  1.37.4   dev1_m     1         1     1         false        false        fr-par-1
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "25525503-2bf9-4e67-acfa-c0224a243e41",
-  "srn": "srn://k8s.scw.eu/regions/fr-par/clusters/25525503-2bf9-4e67-acfa-c0224a243e41",
+  "id": "9c1900f6-fc08-4dd0-9517-213f4ba5ecf7",
+  "srn": "srn://k8s.scw.eu/regions/fr-par/clusters/9c1900f6-fc08-4dd0-9517-213f4ba5ecf7",
   "type": "kapsule",
   "name": "cli-test-get-cluster",
   "status": "creating",
@@ -68,8 +68,8 @@ d14aea65-d44c-4660-960a-0b998548fec1  default  scaling  1.37.4   dev1_m     1   
   "tags": [],
   "cni": "cilium",
   "description": "",
-  "cluster_url": "https://25525503-2bf9-4e67-acfa-c0224a243e41.api.k8s.fr-par.scw.cloud:6443",
-  "dns_wildcard": "*.25525503-2bf9-4e67-acfa-c0224a243e41.nodes.k8s.fr-par.scw.cloud",
+  "cluster_url": "https://9c1900f6-fc08-4dd0-9517-213f4ba5ecf7.api.k8s.fr-par.scw.cloud:6443",
+  "dns_wildcard": "*.9c1900f6-fc08-4dd0-9517-213f4ba5ecf7.nodes.k8s.fr-par.scw.cloud",
   "created_at": "1970-01-01T00:00:00.0Z",
   "updated_at": "1970-01-01T00:00:00.0Z",
   "autoscaler_config": {
@@ -106,17 +106,17 @@ d14aea65-d44c-4660-960a-0b998548fec1  default  scaling  1.37.4   dev1_m     1   
     "required_claim": []
   },
   "apiserver_cert_sans": [],
-  "private_network_id": "67ac83e4-0898-48ce-bf9a-653e34609f54",
+  "private_network_id": "90da972a-a6fe-4440-8b3b-994e72a9bbce",
   "commitment_ends_at": "1970-01-01T00:00:00.0Z",
   "acl_available": true,
   "iam_nodes_group_id": "",
-  "iam_control_plane_application_id": "732a1cee-23da-46ee-94a4-5f204f32b994",
+  "iam_control_plane_application_id": "",
   "pod_cidr": "100.64.0.0/15",
   "service_cidr": "10.32.0.0/20",
   "service_dns_ip": "10.32.0.10",
   "pools": [
     {
-      "id": "d14aea65-d44c-4660-960a-0b998548fec1",
+      "id": "d8a082c6-4b3e-49b6-a6ad-1cc730b4793b",
       "name": "default",
       "status": "scaling",
       "version": "1.37.4",

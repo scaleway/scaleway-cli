@@ -25,28 +25,28 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Thu, 10 Dec 2026 14:40:13 GMT
+                - Thu, 10 Dec 2026 15:51:22 GMT
             Server:
                 - Scaleway API Gateway (fr-par-2;edge01)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "45"
+                - "49"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 12c0e950-1f66-4cd7-9974-84fe04e47ece
+                - fbeca90f-e2af-434a-b365-fb8431c45e82
         status: 200 OK
         code: 200
-        duration: 27.44832ms
+        duration: 31.422594ms
     - id: 1
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 197
+        content_length: 195
         host: api.scaleway.com
-        body: '{"name":"pn-magical-hawking","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","tags":["created-along-with-k8s-cluster","created-by-cli"],"subnets":null,"default_route_propagation_enabled":false}'
+        body: '{"name":"pn-relaxed-hugle","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","tags":["created-along-with-k8s-cluster","created-by-cli"],"subnets":null,"default_route_propagation_enabled":false}'
         headers:
             Content-Type:
                 - application/json
@@ -58,28 +58,28 @@ interactions:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 1455
-        body: '{"srn":"srn://vpc.scw.eu/regions/fr-par/private-networks/b0a2e906-5043-4cb3-8446-b9675cc01ff8","id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","name":"pn-magical-hawking","tags":["created-along-with-k8s-cluster","created-by-cli"],"organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T14:40:13.644022Z","updated_at":"2026-12-10T14:40:13.644022Z","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","subnets":[{"srn":"srn://vpc.scw.eu/regions/fr-par/subnets/15a2ab55-cd9f-4edd-be5d-fcb87ff5f609","id":"15a2ab55-cd9f-4edd-be5d-fcb87ff5f609","created_at":"2026-12-10T14:40:13.644022Z","updated_at":"2026-12-10T14:40:13.644022Z","subnet":"172.16.12.0/22","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","vpc_id":"ae572853-cea9-4233-ab01-5597c7116efa","region":"fr-par"},{"srn":"srn://vpc.scw.eu/regions/fr-par/subnets/c32b4870-59a2-4ce5-bff1-d45e0726a722","id":"c32b4870-59a2-4ce5-bff1-d45e0726a722","created_at":"2026-12-10T14:40:13.644022Z","updated_at":"2026-12-10T14:40:13.644022Z","subnet":"fdb9:eb31:3ccc:22a2::/64","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","vpc_id":"ae572853-cea9-4233-ab01-5597c7116efa","region":"fr-par"}],"vpc_id":"ae572853-cea9-4233-ab01-5597c7116efa","dhcp_enabled":true,"default_route_propagation_enabled":false,"has_object_storage_private_access":false,"region":"fr-par"}'
+        content_length: 1452
+        body: '{"srn":"srn://vpc.scw.eu/regions/fr-par/private-networks/eb926572-2604-4db4-8978-2acbe64beeec","id":"eb926572-2604-4db4-8978-2acbe64beeec","name":"pn-relaxed-hugle","tags":["created-along-with-k8s-cluster","created-by-cli"],"organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T15:51:22.763772Z","updated_at":"2026-12-10T15:51:22.763772Z","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","subnets":[{"srn":"srn://vpc.scw.eu/regions/fr-par/subnets/da8817e7-1a78-43f6-9ff5-53c9984ce7cd","id":"da8817e7-1a78-43f6-9ff5-53c9984ce7cd","created_at":"2026-12-10T15:51:22.763772Z","updated_at":"2026-12-10T15:51:22.763772Z","subnet":"172.16.0.0/22","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","private_network_id":"eb926572-2604-4db4-8978-2acbe64beeec","vpc_id":"ae572853-cea9-4233-ab01-5597c7116efa","region":"fr-par"},{"srn":"srn://vpc.scw.eu/regions/fr-par/subnets/0f5c78aa-7a55-4ad7-90f0-9f20a2ce890d","id":"0f5c78aa-7a55-4ad7-90f0-9f20a2ce890d","created_at":"2026-12-10T15:51:22.763772Z","updated_at":"2026-12-10T15:51:22.763772Z","subnet":"fdb9:eb31:3ccc:ef62::/64","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","private_network_id":"eb926572-2604-4db4-8978-2acbe64beeec","vpc_id":"ae572853-cea9-4233-ab01-5597c7116efa","region":"fr-par"}],"vpc_id":"ae572853-cea9-4233-ab01-5597c7116efa","dhcp_enabled":true,"default_route_propagation_enabled":false,"has_object_storage_private_access":false,"region":"fr-par"}'
         headers:
             Content-Length:
-                - "1455"
+                - "1452"
             Content-Type:
                 - application/json
             Date:
-                - Thu, 10 Dec 2026 14:40:14 GMT
+                - Thu, 10 Dec 2026 15:51:23 GMT
             Server:
                 - Scaleway API Gateway (fr-par-2;edge01)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "45"
+                - "48"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 7c1882ca-6bb9-4244-9fbe-cb009826d3bc
+                - 79d5d588-5394-4799-b85c-1db58b5e03ff
         status: 200 OK
         code: 200
-        duration: 1.034540795s
+        duration: 1.145535903s
     - id: 2
       request:
         proto: HTTP/1.1
@@ -87,7 +87,7 @@ interactions:
         proto_minor: 1
         content_length: 850
         host: api.scaleway.com
-        body: '{"project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","type":"","name":"cli-test-Test_PoolRemoveTaint","description":"","tags":null,"version":"1.37.4","cni":"cilium","pools":[{"name":"default","node_type":"DEV1-M","placement_group_id":null,"autoscaling":false,"size":1,"min_size":null,"max_size":null,"container_runtime":"unknown_runtime","autohealing":false,"tags":null,"kubelet_args":null,"upgrade_policy":null,"zone":"","root_volume_type":"default_volume_type","root_volume_size":null,"public_ip_disabled":false,"security_group_id":null,"labels":null,"taints":[{"key":"foo","value":"bar","effect":"NoSchedule"}],"startup_taints":null,"private_network_id":null,"max_termination_grace_period":null,"user_data":null}],"feature_gates":null,"admission_plugins":null,"apiserver_cert_sans":null,"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8"}'
+        body: '{"project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","type":"","name":"cli-test-Test_PoolRemoveTaint","description":"","tags":null,"version":"1.37.4","cni":"cilium","pools":[{"name":"default","node_type":"DEV1-M","placement_group_id":null,"autoscaling":false,"size":1,"min_size":null,"max_size":null,"container_runtime":"unknown_runtime","autohealing":false,"tags":null,"kubelet_args":null,"upgrade_policy":null,"zone":"","root_volume_type":"default_volume_type","root_volume_size":null,"public_ip_disabled":false,"security_group_id":null,"labels":null,"taints":[{"key":"foo","value":"bar","effect":"NoSchedule"}],"startup_taints":null,"private_network_id":null,"max_termination_grace_period":null,"user_data":null}],"feature_gates":null,"admission_plugins":null,"apiserver_cert_sans":null,"private_network_id":"eb926572-2604-4db4-8978-2acbe64beeec"}'
         headers:
             Content-Type:
                 - application/json
@@ -100,27 +100,27 @@ interactions:
         proto_major: 2
         proto_minor: 0
         content_length: 1668
-        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b","region":"fr-par","id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T14:40:14.884870Z","updated_at":"2026-12-10T14:40:14.884870Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"creating","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://11e88c7e-a324-47d1-9d16-8ff1ae1b000b.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.11e88c7e-a324-47d1-9d16-8ff1ae1b000b.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","commitment_ends_at":"2026-12-10T14:40:14.884878Z","acl_available":true,"iam_nodes_group_id":"","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":""}'
+        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985","region":"fr-par","id":"828c6822-3529-4633-b161-b3660c54d985","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T15:51:24.299378Z","updated_at":"2026-12-10T15:51:24.299378Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"creating","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://828c6822-3529-4633-b161-b3660c54d985.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.828c6822-3529-4633-b161-b3660c54d985.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"eb926572-2604-4db4-8978-2acbe64beeec","commitment_ends_at":"2026-12-10T15:51:24.299389Z","acl_available":true,"iam_nodes_group_id":"","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":""}'
         headers:
             Content-Length:
                 - "1668"
             Content-Type:
                 - application/json
             Date:
-                - Thu, 10 Dec 2026 14:40:14 GMT
+                - Thu, 10 Dec 2026 15:51:24 GMT
             Server:
                 - Scaleway API Gateway (fr-par-2;edge01)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "44"
+                - "49"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 6ed982aa-751a-4b39-9418-da3f4f468b9e
+                - fcb55bc9-2aa0-4705-bab8-ad383f8304e7
         status: 200 OK
         code: 200
-        duration: 505.345193ms
+        duration: 720.140553ms
     - id: 3
       request:
         proto: HTTP/1.1
@@ -131,34 +131,34 @@ interactions:
         headers:
             User-Agent:
                 - scaleway-sdk-go/v1.41.1-0.20261202121508-38d30ffa3f03 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b
+        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
         content_length: 1704
-        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b","region":"fr-par","id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T14:40:14.884870Z","updated_at":"2026-12-10T14:40:15.094383Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"creating","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://11e88c7e-a324-47d1-9d16-8ff1ae1b000b.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.11e88c7e-a324-47d1-9d16-8ff1ae1b000b.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","commitment_ends_at":"2026-12-10T14:40:14.884878Z","acl_available":true,"iam_nodes_group_id":"","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"5bd9e498-cd83-4771-915a-994c5789684c"}'
+        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985","region":"fr-par","id":"828c6822-3529-4633-b161-b3660c54d985","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T15:51:24.299378Z","updated_at":"2026-12-10T15:51:24.506578Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"creating","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://828c6822-3529-4633-b161-b3660c54d985.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.828c6822-3529-4633-b161-b3660c54d985.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"eb926572-2604-4db4-8978-2acbe64beeec","commitment_ends_at":"2026-12-10T15:51:24.299389Z","acl_available":true,"iam_nodes_group_id":"","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"394a02ad-9102-47b5-bd87-a8b2ab1d50ae"}'
         headers:
             Content-Length:
                 - "1704"
             Content-Type:
                 - application/json
             Date:
-                - Thu, 10 Dec 2026 14:40:15 GMT
+                - Thu, 10 Dec 2026 15:51:24 GMT
             Server:
                 - Scaleway API Gateway (fr-par-2;edge01)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "46"
+                - "48"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - fcaad971-0c74-45a4-ab9d-1e2dd9471721
+                - 0a5362cb-c33f-4f6b-998a-b11c8a98ea39
         status: 200 OK
         code: 200
-        duration: 45.85045ms
+        duration: 47.391315ms
     - id: 4
       request:
         proto: HTTP/1.1
@@ -169,21 +169,21 @@ interactions:
         headers:
             User-Agent:
                 - scaleway-sdk-go/v1.41.1-0.20261202121508-38d30ffa3f03 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b
+        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
         content_length: 1740
-        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b","region":"fr-par","id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T14:40:14.884870Z","updated_at":"2026-12-10T14:40:15.394849Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"creating","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://11e88c7e-a324-47d1-9d16-8ff1ae1b000b.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.11e88c7e-a324-47d1-9d16-8ff1ae1b000b.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","commitment_ends_at":"2026-12-10T14:40:14.884878Z","acl_available":true,"iam_nodes_group_id":"2bda4b88-414f-4a3e-b204-46695bc79c34","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"5bd9e498-cd83-4771-915a-994c5789684c"}'
+        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985","region":"fr-par","id":"828c6822-3529-4633-b161-b3660c54d985","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T15:51:24.299378Z","updated_at":"2026-12-10T15:51:24.808990Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"creating","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://828c6822-3529-4633-b161-b3660c54d985.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.828c6822-3529-4633-b161-b3660c54d985.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"eb926572-2604-4db4-8978-2acbe64beeec","commitment_ends_at":"2026-12-10T15:51:24.299389Z","acl_available":true,"iam_nodes_group_id":"84bec989-0e1d-4283-9f56-6d25a7752dbb","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"394a02ad-9102-47b5-bd87-a8b2ab1d50ae"}'
         headers:
             Content-Length:
                 - "1740"
             Content-Type:
                 - application/json
             Date:
-                - Thu, 10 Dec 2026 14:40:30 GMT
+                - Thu, 10 Dec 2026 15:51:39 GMT
             Server:
                 - Scaleway API Gateway (fr-par-2;edge01)
             X-Ratelimit-Limit:
@@ -193,10 +193,10 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 9528221d-5396-42ee-989e-0043ccd1ba4f
+                - c6a8b2ef-842e-4ea8-b69c-06ee259f8f75
         status: 200 OK
         code: 200
-        duration: 64.067503ms
+        duration: 45.990198ms
     - id: 5
       request:
         proto: HTTP/1.1
@@ -207,21 +207,21 @@ interactions:
         headers:
             User-Agent:
                 - scaleway-sdk-go/v1.41.1-0.20261202121508-38d30ffa3f03 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b
+        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
         content_length: 1740
-        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b","region":"fr-par","id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T14:40:14.884870Z","updated_at":"2026-12-10T14:40:15.394849Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"creating","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://11e88c7e-a324-47d1-9d16-8ff1ae1b000b.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.11e88c7e-a324-47d1-9d16-8ff1ae1b000b.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","commitment_ends_at":"2026-12-10T14:40:14.884878Z","acl_available":true,"iam_nodes_group_id":"2bda4b88-414f-4a3e-b204-46695bc79c34","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"5bd9e498-cd83-4771-915a-994c5789684c"}'
+        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985","region":"fr-par","id":"828c6822-3529-4633-b161-b3660c54d985","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T15:51:24.299378Z","updated_at":"2026-12-10T15:51:24.808990Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"creating","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://828c6822-3529-4633-b161-b3660c54d985.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.828c6822-3529-4633-b161-b3660c54d985.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"eb926572-2604-4db4-8978-2acbe64beeec","commitment_ends_at":"2026-12-10T15:51:24.299389Z","acl_available":true,"iam_nodes_group_id":"84bec989-0e1d-4283-9f56-6d25a7752dbb","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"394a02ad-9102-47b5-bd87-a8b2ab1d50ae"}'
         headers:
             Content-Length:
                 - "1740"
             Content-Type:
                 - application/json
             Date:
-                - Thu, 10 Dec 2026 14:40:45 GMT
+                - Thu, 10 Dec 2026 15:51:54 GMT
             Server:
                 - Scaleway API Gateway (fr-par-2;edge01)
             X-Ratelimit-Limit:
@@ -231,10 +231,10 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - fabe922f-7f2c-433d-88a4-90cbb1bb9ac7
+                - 933d38a3-7d4e-4734-9307-108da43a1d25
         status: 200 OK
         code: 200
-        duration: 82.528974ms
+        duration: 70.874707ms
     - id: 6
       request:
         proto: HTTP/1.1
@@ -245,34 +245,34 @@ interactions:
         headers:
             User-Agent:
                 - scaleway-sdk-go/v1.41.1-0.20261202121508-38d30ffa3f03 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b
+        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
         content_length: 1740
-        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b","region":"fr-par","id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T14:40:14.884870Z","updated_at":"2026-12-10T14:40:15.394849Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"creating","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://11e88c7e-a324-47d1-9d16-8ff1ae1b000b.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.11e88c7e-a324-47d1-9d16-8ff1ae1b000b.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","commitment_ends_at":"2026-12-10T14:40:14.884878Z","acl_available":true,"iam_nodes_group_id":"2bda4b88-414f-4a3e-b204-46695bc79c34","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"5bd9e498-cd83-4771-915a-994c5789684c"}'
+        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985","region":"fr-par","id":"828c6822-3529-4633-b161-b3660c54d985","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T15:51:24.299378Z","updated_at":"2026-12-10T15:51:24.808990Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"creating","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://828c6822-3529-4633-b161-b3660c54d985.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.828c6822-3529-4633-b161-b3660c54d985.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"eb926572-2604-4db4-8978-2acbe64beeec","commitment_ends_at":"2026-12-10T15:51:24.299389Z","acl_available":true,"iam_nodes_group_id":"84bec989-0e1d-4283-9f56-6d25a7752dbb","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"394a02ad-9102-47b5-bd87-a8b2ab1d50ae"}'
         headers:
             Content-Length:
                 - "1740"
             Content-Type:
                 - application/json
             Date:
-                - Thu, 10 Dec 2026 14:41:00 GMT
+                - Thu, 10 Dec 2026 15:52:09 GMT
             Server:
                 - Scaleway API Gateway (fr-par-2;edge01)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "49"
+                - "43"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 147aea2b-9f1b-47da-b602-e1bbd5710ad9
+                - cd853ef5-b434-4f94-8b43-7ed38f2ce8a9
         status: 200 OK
         code: 200
-        duration: 70.309403ms
+        duration: 67.159526ms
     - id: 7
       request:
         proto: HTTP/1.1
@@ -283,34 +283,34 @@ interactions:
         headers:
             User-Agent:
                 - scaleway-sdk-go/v1.41.1-0.20261202121508-38d30ffa3f03 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b
+        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
         content_length: 1740
-        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b","region":"fr-par","id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T14:40:14.884870Z","updated_at":"2026-12-10T14:40:15.394849Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"creating","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://11e88c7e-a324-47d1-9d16-8ff1ae1b000b.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.11e88c7e-a324-47d1-9d16-8ff1ae1b000b.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","commitment_ends_at":"2026-12-10T14:40:14.884878Z","acl_available":true,"iam_nodes_group_id":"2bda4b88-414f-4a3e-b204-46695bc79c34","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"5bd9e498-cd83-4771-915a-994c5789684c"}'
+        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985","region":"fr-par","id":"828c6822-3529-4633-b161-b3660c54d985","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T15:51:24.299378Z","updated_at":"2026-12-10T15:51:24.808990Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"creating","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://828c6822-3529-4633-b161-b3660c54d985.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.828c6822-3529-4633-b161-b3660c54d985.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"eb926572-2604-4db4-8978-2acbe64beeec","commitment_ends_at":"2026-12-10T15:51:24.299389Z","acl_available":true,"iam_nodes_group_id":"84bec989-0e1d-4283-9f56-6d25a7752dbb","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"394a02ad-9102-47b5-bd87-a8b2ab1d50ae"}'
         headers:
             Content-Length:
                 - "1740"
             Content-Type:
                 - application/json
             Date:
-                - Thu, 10 Dec 2026 14:41:15 GMT
+                - Thu, 10 Dec 2026 15:52:24 GMT
             Server:
                 - Scaleway API Gateway (fr-par-2;edge01)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "45"
+                - "48"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 35dcf478-f10e-4514-a269-e5b89c87af21
+                - 4282e0b3-3dd1-4c7a-979a-53e9dbf47de5
         status: 200 OK
         code: 200
-        duration: 39.072906ms
+        duration: 80.541383ms
     - id: 8
       request:
         proto: HTTP/1.1
@@ -321,97 +321,21 @@ interactions:
         headers:
             User-Agent:
                 - scaleway-sdk-go/v1.41.1-0.20261202121508-38d30ffa3f03 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b
-        method: GET
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        content_length: 1740
-        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b","region":"fr-par","id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T14:40:14.884870Z","updated_at":"2026-12-10T14:40:15.394849Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"creating","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://11e88c7e-a324-47d1-9d16-8ff1ae1b000b.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.11e88c7e-a324-47d1-9d16-8ff1ae1b000b.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","commitment_ends_at":"2026-12-10T14:40:14.884878Z","acl_available":true,"iam_nodes_group_id":"2bda4b88-414f-4a3e-b204-46695bc79c34","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"5bd9e498-cd83-4771-915a-994c5789684c"}'
-        headers:
-            Content-Length:
-                - "1740"
-            Content-Type:
-                - application/json
-            Date:
-                - Thu, 10 Dec 2026 14:41:30 GMT
-            Server:
-                - Scaleway API Gateway (fr-par-2;edge01)
-            X-Ratelimit-Limit:
-                - 50, 50;w=1
-            X-Ratelimit-Remaining:
-                - "49"
-            X-Ratelimit-Reset:
-                - "1"
-            X-Request-Id:
-                - d8578916-a3da-45a4-a2d6-b3f1e9dc4f1d
-        status: 200 OK
-        code: 200
-        duration: 71.640519ms
-    - id: 9
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        host: api.scaleway.com
-        headers:
-            User-Agent:
-                - scaleway-sdk-go/v1.41.1-0.20261202121508-38d30ffa3f03 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b
-        method: GET
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        content_length: 1740
-        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b","region":"fr-par","id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T14:40:14.884870Z","updated_at":"2026-12-10T14:40:15.394849Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"creating","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://11e88c7e-a324-47d1-9d16-8ff1ae1b000b.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.11e88c7e-a324-47d1-9d16-8ff1ae1b000b.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","commitment_ends_at":"2026-12-10T14:40:14.884878Z","acl_available":true,"iam_nodes_group_id":"2bda4b88-414f-4a3e-b204-46695bc79c34","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"5bd9e498-cd83-4771-915a-994c5789684c"}'
-        headers:
-            Content-Length:
-                - "1740"
-            Content-Type:
-                - application/json
-            Date:
-                - Thu, 10 Dec 2026 14:41:45 GMT
-            Server:
-                - Scaleway API Gateway (fr-par-2;edge01)
-            X-Ratelimit-Limit:
-                - 50, 50;w=1
-            X-Ratelimit-Remaining:
-                - "49"
-            X-Ratelimit-Reset:
-                - "1"
-            X-Request-Id:
-                - 9205fcde-d124-470e-97ec-5fa48d2acc8d
-        status: 200 OK
-        code: 200
-        duration: 66.06406ms
-    - id: 10
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        host: api.scaleway.com
-        headers:
-            User-Agent:
-                - scaleway-sdk-go/v1.41.1-0.20261202121508-38d30ffa3f03 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b
+        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
         content_length: 1737
-        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b","region":"fr-par","id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T14:40:14.884870Z","updated_at":"2026-12-10T14:41:49.864674Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"ready","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://11e88c7e-a324-47d1-9d16-8ff1ae1b000b.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.11e88c7e-a324-47d1-9d16-8ff1ae1b000b.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","commitment_ends_at":"2026-12-10T14:40:14.884878Z","acl_available":true,"iam_nodes_group_id":"2bda4b88-414f-4a3e-b204-46695bc79c34","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"5bd9e498-cd83-4771-915a-994c5789684c"}'
+        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985","region":"fr-par","id":"828c6822-3529-4633-b161-b3660c54d985","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T15:51:24.299378Z","updated_at":"2026-12-10T15:52:35.354098Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"ready","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://828c6822-3529-4633-b161-b3660c54d985.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.828c6822-3529-4633-b161-b3660c54d985.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"eb926572-2604-4db4-8978-2acbe64beeec","commitment_ends_at":"2026-12-10T15:51:24.299389Z","acl_available":true,"iam_nodes_group_id":"84bec989-0e1d-4283-9f56-6d25a7752dbb","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"394a02ad-9102-47b5-bd87-a8b2ab1d50ae"}'
         headers:
             Content-Length:
                 - "1737"
             Content-Type:
                 - application/json
             Date:
-                - Thu, 10 Dec 2026 14:42:00 GMT
+                - Thu, 10 Dec 2026 15:52:39 GMT
             Server:
                 - Scaleway API Gateway (fr-par-2;edge01)
             X-Ratelimit-Limit:
@@ -421,11 +345,11 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 2eac9484-80b3-484c-b73e-f68f542849df
+                - 520f857b-3dde-430d-b57c-49a9171593a3
         status: 200 OK
         code: 200
-        duration: 65.995261ms
-    - id: 11
+        duration: 81.87975ms
+    - id: 9
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -442,21 +366,21 @@ interactions:
         headers:
             User-Agent:
                 - scaleway-sdk-go/v1.41.1-0.20261202121508-38d30ffa3f03 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b/pools?name=default&order_by=created_at_asc&status=unknown
+        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985/pools?name=default&order_by=created_at_asc&status=unknown
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
         content_length: 975
-        body: '{"total_count":1,"pools":[{"srn":"srn://k8s.scw.eu/regions/fr-par/pools/e7ce99d1-fec0-46cb-8025-1a0eb9ad0e58","region":"fr-par","id":"e7ce99d1-fec0-46cb-8025-1a0eb9ad0e58","cluster_id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","created_at":"2026-12-10T14:40:14.631873Z","updated_at":"2026-12-10T14:40:14.631873Z","name":"default","status":"scaling","version":"1.37.4","node_type":"dev1_m","autoscaling":false,"size":1,"min_size":1,"max_size":1,"container_runtime":"containerd","autohealing":false,"tags":[],"placement_group_id":null,"kubelet_args":{},"upgrade_policy":{"max_unavailable":1,"max_surge":0},"zone":"fr-par-1","root_volume_type":"l_ssd","root_volume_size":40000000000,"public_ip_disabled":false,"security_group_id":"d3497f47-f9b3-46b1-8429-e215a6deebdd","labels":{},"taints":[{"key":"foo","value":"bar","effect":"NoSchedule"}],"startup_taints":[],"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","error_message":null,"max_termination_grace_period":null}]}'
+        body: '{"total_count":1,"pools":[{"srn":"srn://k8s.scw.eu/regions/fr-par/pools/9002d7e9-bd56-4f5e-850d-e8607f934929","region":"fr-par","id":"9002d7e9-bd56-4f5e-850d-e8607f934929","cluster_id":"828c6822-3529-4633-b161-b3660c54d985","created_at":"2026-12-10T15:51:23.863929Z","updated_at":"2026-12-10T15:51:23.863929Z","name":"default","status":"scaling","version":"1.37.4","node_type":"dev1_m","autoscaling":false,"size":1,"min_size":1,"max_size":1,"container_runtime":"containerd","autohealing":false,"tags":[],"placement_group_id":null,"kubelet_args":{},"upgrade_policy":{"max_unavailable":1,"max_surge":0},"zone":"fr-par-1","root_volume_type":"l_ssd","root_volume_size":40000000000,"public_ip_disabled":false,"security_group_id":"bfe0dbef-5f1c-4fbe-8272-02e6187ba963","labels":{},"taints":[{"key":"foo","value":"bar","effect":"NoSchedule"}],"startup_taints":[],"private_network_id":"eb926572-2604-4db4-8978-2acbe64beeec","error_message":null,"max_termination_grace_period":null}]}'
         headers:
             Content-Length:
                 - "975"
             Content-Type:
                 - application/json
             Date:
-                - Thu, 10 Dec 2026 14:42:00 GMT
+                - Thu, 10 Dec 2026 15:52:40 GMT
             Server:
                 - Scaleway API Gateway (fr-par-2;edge01)
             X-Ratelimit-Limit:
@@ -466,11 +390,11 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - aa793a2c-3feb-440a-be2b-7cc0ea2c9a92
+                - a7e7c5d0-a050-4609-83ca-373fbe6f00d6
         status: 200 OK
         code: 200
-        duration: 23.364615ms
-    - id: 12
+        duration: 49.205443ms
+    - id: 10
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -480,21 +404,21 @@ interactions:
         headers:
             User-Agent:
                 - scaleway-sdk-go/v1.41.1-0.20261202121508-38d30ffa3f03 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/k8s/v1/regions/fr-par/pools/e7ce99d1-fec0-46cb-8025-1a0eb9ad0e58
+        url: https://api.scaleway.com/k8s/v1/regions/fr-par/pools/9002d7e9-bd56-4f5e-850d-e8607f934929
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
         content_length: 947
-        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/pools/e7ce99d1-fec0-46cb-8025-1a0eb9ad0e58","region":"fr-par","id":"e7ce99d1-fec0-46cb-8025-1a0eb9ad0e58","cluster_id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","created_at":"2026-12-10T14:40:14.631873Z","updated_at":"2026-12-10T14:40:14.631873Z","name":"default","status":"scaling","version":"1.37.4","node_type":"dev1_m","autoscaling":false,"size":1,"min_size":1,"max_size":1,"container_runtime":"containerd","autohealing":false,"tags":[],"placement_group_id":null,"kubelet_args":{},"upgrade_policy":{"max_unavailable":1,"max_surge":0},"zone":"fr-par-1","root_volume_type":"l_ssd","root_volume_size":40000000000,"public_ip_disabled":false,"security_group_id":"d3497f47-f9b3-46b1-8429-e215a6deebdd","labels":{},"taints":[{"key":"foo","value":"bar","effect":"NoSchedule"}],"startup_taints":[],"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","error_message":null,"max_termination_grace_period":null}'
+        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/pools/9002d7e9-bd56-4f5e-850d-e8607f934929","region":"fr-par","id":"9002d7e9-bd56-4f5e-850d-e8607f934929","cluster_id":"828c6822-3529-4633-b161-b3660c54d985","created_at":"2026-12-10T15:51:23.863929Z","updated_at":"2026-12-10T15:51:23.863929Z","name":"default","status":"scaling","version":"1.37.4","node_type":"dev1_m","autoscaling":false,"size":1,"min_size":1,"max_size":1,"container_runtime":"containerd","autohealing":false,"tags":[],"placement_group_id":null,"kubelet_args":{},"upgrade_policy":{"max_unavailable":1,"max_surge":0},"zone":"fr-par-1","root_volume_type":"l_ssd","root_volume_size":40000000000,"public_ip_disabled":false,"security_group_id":"bfe0dbef-5f1c-4fbe-8272-02e6187ba963","labels":{},"taints":[{"key":"foo","value":"bar","effect":"NoSchedule"}],"startup_taints":[],"private_network_id":"eb926572-2604-4db4-8978-2acbe64beeec","error_message":null,"max_termination_grace_period":null}'
         headers:
             Content-Length:
                 - "947"
             Content-Type:
                 - application/json
             Date:
-                - Thu, 10 Dec 2026 14:42:00 GMT
+                - Thu, 10 Dec 2026 15:52:40 GMT
             Server:
                 - Scaleway API Gateway (fr-par-2;edge01)
             X-Ratelimit-Limit:
@@ -504,11 +428,11 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 7987ba13-5b99-43b4-b9b0-6de239256904
+                - 1dead8c7-9839-4f78-be97-8452eb9958b4
         status: 200 OK
         code: 200
-        duration: 30.94161ms
-    - id: 13
+        duration: 25.3264ms
+    - id: 11
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -521,21 +445,21 @@ interactions:
                 - application/json
             User-Agent:
                 - scaleway-sdk-go/v1.41.1-0.20261202121508-38d30ffa3f03 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/k8s/v1/regions/fr-par/pools/e7ce99d1-fec0-46cb-8025-1a0eb9ad0e58/set-taints
+        url: https://api.scaleway.com/k8s/v1/regions/fr-par/pools/9002d7e9-bd56-4f5e-850d-e8607f934929/set-taints
         method: PUT
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
         content_length: 898
-        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/pools/e7ce99d1-fec0-46cb-8025-1a0eb9ad0e58","region":"fr-par","id":"e7ce99d1-fec0-46cb-8025-1a0eb9ad0e58","cluster_id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","created_at":"2026-12-10T14:40:14.631873Z","updated_at":"2026-12-10T14:42:00.779302Z","name":"default","status":"scaling","version":"1.37.4","node_type":"dev1_m","autoscaling":false,"size":1,"min_size":1,"max_size":1,"container_runtime":"containerd","autohealing":false,"tags":[],"placement_group_id":null,"kubelet_args":{},"upgrade_policy":{"max_unavailable":1,"max_surge":0},"zone":"fr-par-1","root_volume_type":"l_ssd","root_volume_size":40000000000,"public_ip_disabled":false,"security_group_id":"d3497f47-f9b3-46b1-8429-e215a6deebdd","labels":{},"taints":[],"startup_taints":[],"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","error_message":null,"max_termination_grace_period":null}'
+        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/pools/9002d7e9-bd56-4f5e-850d-e8607f934929","region":"fr-par","id":"9002d7e9-bd56-4f5e-850d-e8607f934929","cluster_id":"828c6822-3529-4633-b161-b3660c54d985","created_at":"2026-12-10T15:51:23.863929Z","updated_at":"2026-12-10T15:52:40.119229Z","name":"default","status":"scaling","version":"1.37.4","node_type":"dev1_m","autoscaling":false,"size":1,"min_size":1,"max_size":1,"container_runtime":"containerd","autohealing":false,"tags":[],"placement_group_id":null,"kubelet_args":{},"upgrade_policy":{"max_unavailable":1,"max_surge":0},"zone":"fr-par-1","root_volume_type":"l_ssd","root_volume_size":40000000000,"public_ip_disabled":false,"security_group_id":"bfe0dbef-5f1c-4fbe-8272-02e6187ba963","labels":{},"taints":[],"startup_taints":[],"private_network_id":"eb926572-2604-4db4-8978-2acbe64beeec","error_message":null,"max_termination_grace_period":null}'
         headers:
             Content-Length:
                 - "898"
             Content-Type:
                 - application/json
             Date:
-                - Thu, 10 Dec 2026 14:42:00 GMT
+                - Thu, 10 Dec 2026 15:52:40 GMT
             Server:
                 - Scaleway API Gateway (fr-par-2;edge01)
             X-Ratelimit-Limit:
@@ -545,11 +469,11 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - f06b77b3-2415-42d5-b0c0-1df284cf707e
+                - ab7445a6-7c49-4840-9c1d-3bd2dcb3f900
         status: 200 OK
         code: 200
-        duration: 92.547486ms
-    - id: 14
+        duration: 60.859413ms
+    - id: 12
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -562,97 +486,21 @@ interactions:
         headers:
             User-Agent:
                 - scaleway-sdk-go/v1.41.1-0.20261202121508-38d30ffa3f03 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b?with_additional_resources=true
+        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985?with_additional_resources=true
         method: DELETE
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
         content_length: 1740
-        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b","region":"fr-par","id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T14:40:14.884870Z","updated_at":"2026-12-10T14:42:00.855798Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"deleting","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://11e88c7e-a324-47d1-9d16-8ff1ae1b000b.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.11e88c7e-a324-47d1-9d16-8ff1ae1b000b.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","commitment_ends_at":"2026-12-10T14:40:14.884878Z","acl_available":true,"iam_nodes_group_id":"2bda4b88-414f-4a3e-b204-46695bc79c34","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"5bd9e498-cd83-4771-915a-994c5789684c"}'
+        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985","region":"fr-par","id":"828c6822-3529-4633-b161-b3660c54d985","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T15:51:24.299378Z","updated_at":"2026-12-10T15:52:40.196780Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"deleting","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://828c6822-3529-4633-b161-b3660c54d985.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.828c6822-3529-4633-b161-b3660c54d985.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"eb926572-2604-4db4-8978-2acbe64beeec","commitment_ends_at":"2026-12-10T15:51:24.299389Z","acl_available":true,"iam_nodes_group_id":"84bec989-0e1d-4283-9f56-6d25a7752dbb","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"394a02ad-9102-47b5-bd87-a8b2ab1d50ae"}'
         headers:
             Content-Length:
                 - "1740"
             Content-Type:
                 - application/json
             Date:
-                - Thu, 10 Dec 2026 14:42:00 GMT
-            Server:
-                - Scaleway API Gateway (fr-par-2;edge01)
-            X-Ratelimit-Limit:
-                - 50, 50;w=1
-            X-Ratelimit-Remaining:
-                - "48"
-            X-Ratelimit-Reset:
-                - "1"
-            X-Request-Id:
-                - 5b61d3b4-aeea-4afe-a3d2-be537cd9da69
-        status: 200 OK
-        code: 200
-        duration: 92.029079ms
-    - id: 15
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        host: api.scaleway.com
-        headers:
-            User-Agent:
-                - scaleway-sdk-go/v1.41.1-0.20261202121508-38d30ffa3f03 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b
-        method: GET
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        content_length: 1740
-        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b","region":"fr-par","id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T14:40:14.884870Z","updated_at":"2026-12-10T14:42:00.855798Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"deleting","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://11e88c7e-a324-47d1-9d16-8ff1ae1b000b.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.11e88c7e-a324-47d1-9d16-8ff1ae1b000b.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","commitment_ends_at":"2026-12-10T14:40:14.884878Z","acl_available":true,"iam_nodes_group_id":"2bda4b88-414f-4a3e-b204-46695bc79c34","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"5bd9e498-cd83-4771-915a-994c5789684c"}'
-        headers:
-            Content-Length:
-                - "1740"
-            Content-Type:
-                - application/json
-            Date:
-                - Thu, 10 Dec 2026 14:42:00 GMT
-            Server:
-                - Scaleway API Gateway (fr-par-2;edge01)
-            X-Ratelimit-Limit:
-                - 50, 50;w=1
-            X-Ratelimit-Remaining:
-                - "48"
-            X-Ratelimit-Reset:
-                - "1"
-            X-Request-Id:
-                - 2ab0c835-fc65-461a-b2ca-4749f92d866e
-        status: 200 OK
-        code: 200
-        duration: 25.763172ms
-    - id: 16
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        host: api.scaleway.com
-        headers:
-            User-Agent:
-                - scaleway-sdk-go/v1.41.1-0.20261202121508-38d30ffa3f03 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b
-        method: GET
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        content_length: 1740
-        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b","region":"fr-par","id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T14:40:14.884870Z","updated_at":"2026-12-10T14:42:00.855798Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"deleting","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://11e88c7e-a324-47d1-9d16-8ff1ae1b000b.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.11e88c7e-a324-47d1-9d16-8ff1ae1b000b.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","commitment_ends_at":"2026-12-10T14:40:14.884878Z","acl_available":true,"iam_nodes_group_id":"2bda4b88-414f-4a3e-b204-46695bc79c34","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"5bd9e498-cd83-4771-915a-994c5789684c"}'
-        headers:
-            Content-Length:
-                - "1740"
-            Content-Type:
-                - application/json
-            Date:
-                - Thu, 10 Dec 2026 14:42:16 GMT
+                - Thu, 10 Dec 2026 15:52:40 GMT
             Server:
                 - Scaleway API Gateway (fr-par-2;edge01)
             X-Ratelimit-Limit:
@@ -662,11 +510,11 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 54c77e4f-8534-4289-a6e9-e370c18fe986
+                - a7b49d6c-dd63-46cb-9a9e-fe0d95520e5e
         status: 200 OK
         code: 200
-        duration: 54.298268ms
-    - id: 17
+        duration: 93.307509ms
+    - id: 13
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -676,35 +524,35 @@ interactions:
         headers:
             User-Agent:
                 - scaleway-sdk-go/v1.41.1-0.20261202121508-38d30ffa3f03 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b
+        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
         content_length: 1740
-        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b","region":"fr-par","id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T14:40:14.884870Z","updated_at":"2026-12-10T14:42:00.855798Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"deleting","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://11e88c7e-a324-47d1-9d16-8ff1ae1b000b.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.11e88c7e-a324-47d1-9d16-8ff1ae1b000b.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","commitment_ends_at":"2026-12-10T14:40:14.884878Z","acl_available":true,"iam_nodes_group_id":"2bda4b88-414f-4a3e-b204-46695bc79c34","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"5bd9e498-cd83-4771-915a-994c5789684c"}'
+        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985","region":"fr-par","id":"828c6822-3529-4633-b161-b3660c54d985","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T15:51:24.299378Z","updated_at":"2026-12-10T15:52:40.196780Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"deleting","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://828c6822-3529-4633-b161-b3660c54d985.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.828c6822-3529-4633-b161-b3660c54d985.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"eb926572-2604-4db4-8978-2acbe64beeec","commitment_ends_at":"2026-12-10T15:51:24.299389Z","acl_available":true,"iam_nodes_group_id":"84bec989-0e1d-4283-9f56-6d25a7752dbb","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"394a02ad-9102-47b5-bd87-a8b2ab1d50ae"}'
         headers:
             Content-Length:
                 - "1740"
             Content-Type:
                 - application/json
             Date:
-                - Thu, 10 Dec 2026 14:42:31 GMT
+                - Thu, 10 Dec 2026 15:52:40 GMT
             Server:
                 - Scaleway API Gateway (fr-par-2;edge01)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "49"
+                - "47"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 286793ab-bd37-4531-b0bc-7eafc500ff23
+                - 53c885fc-93f6-4f67-84ad-0ad0015a0ed6
         status: 200 OK
         code: 200
-        duration: 62.850141ms
-    - id: 18
+        duration: 23.279977ms
+    - id: 14
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -714,97 +562,21 @@ interactions:
         headers:
             User-Agent:
                 - scaleway-sdk-go/v1.41.1-0.20261202121508-38d30ffa3f03 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b
-        method: GET
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        content_length: 1740
-        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b","region":"fr-par","id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T14:40:14.884870Z","updated_at":"2026-12-10T14:42:00.855798Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"deleting","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://11e88c7e-a324-47d1-9d16-8ff1ae1b000b.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.11e88c7e-a324-47d1-9d16-8ff1ae1b000b.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","commitment_ends_at":"2026-12-10T14:40:14.884878Z","acl_available":true,"iam_nodes_group_id":"2bda4b88-414f-4a3e-b204-46695bc79c34","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"5bd9e498-cd83-4771-915a-994c5789684c"}'
-        headers:
-            Content-Length:
-                - "1740"
-            Content-Type:
-                - application/json
-            Date:
-                - Thu, 10 Dec 2026 14:42:46 GMT
-            Server:
-                - Scaleway API Gateway (fr-par-2;edge01)
-            X-Ratelimit-Limit:
-                - 50, 50;w=1
-            X-Ratelimit-Remaining:
-                - "49"
-            X-Ratelimit-Reset:
-                - "1"
-            X-Request-Id:
-                - 19a75cb7-aa81-4d71-af35-e251ba9f9f6e
-        status: 200 OK
-        code: 200
-        duration: 70.883225ms
-    - id: 19
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        host: api.scaleway.com
-        headers:
-            User-Agent:
-                - scaleway-sdk-go/v1.41.1-0.20261202121508-38d30ffa3f03 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b
-        method: GET
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        content_length: 1740
-        body: '{"srn":"srn://k8s.scw.eu/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b","region":"fr-par","id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","created_at":"2026-12-10T14:40:14.884870Z","updated_at":"2026-12-10T14:42:00.855798Z","type":"kapsule","name":"cli-test-Test_PoolRemoveTaint","description":"","status":"deleting","version":"1.37.4","cni":"cilium","tags":[],"cluster_url":"https://11e88c7e-a324-47d1-9d16-8ff1ae1b000b.api.k8s.fr-par.scw.cloud:6443","dns_wildcard":"*.11e88c7e-a324-47d1-9d16-8ff1ae1b000b.nodes.k8s.fr-par.scw.cloud","autoscaler_config":{"scale_down_disabled":false,"scale_down_delay_after_add":"10m","estimator":"binpacking","expander":"random","ignore_daemonsets_utilization":false,"balance_similar_node_groups":false,"expendable_pods_priority_cutoff":-10,"scale_down_unneeded_time":"10m","scale_down_utilization_threshold":0.5,"max_graceful_termination_sec":600,"skip_nodes_with_local_storage":true,"log_level":2},"auto_upgrade":{"enabled":false,"maintenance_window":{"start_hour":0,"day":"any"}},"upgrade_available":false,"feature_gates":[],"admission_plugins":[],"open_id_connect_config":{"issuer_url":"","client_id":"","username_claim":"","username_prefix":"","groups_claim":[],"groups_prefix":"","required_claim":[]},"apiserver_cert_sans":[],"private_network_id":"b0a2e906-5043-4cb3-8446-b9675cc01ff8","commitment_ends_at":"2026-12-10T14:40:14.884878Z","acl_available":true,"iam_nodes_group_id":"2bda4b88-414f-4a3e-b204-46695bc79c34","pod_cidr":"100.64.0.0/15","service_cidr":"10.32.0.0/20","service_dns_ip":"10.32.0.10","iam_control_plane_application_id":"5bd9e498-cd83-4771-915a-994c5789684c"}'
-        headers:
-            Content-Length:
-                - "1740"
-            Content-Type:
-                - application/json
-            Date:
-                - Thu, 10 Dec 2026 14:43:01 GMT
-            Server:
-                - Scaleway API Gateway (fr-par-2;edge01)
-            X-Ratelimit-Limit:
-                - 50, 50;w=1
-            X-Ratelimit-Remaining:
-                - "46"
-            X-Ratelimit-Reset:
-                - "1"
-            X-Request-Id:
-                - b0b8c622-f57e-4896-9ac1-ad15283bc16f
-        status: 200 OK
-        code: 200
-        duration: 52.769443ms
-    - id: 20
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        host: api.scaleway.com
-        headers:
-            User-Agent:
-                - scaleway-sdk-go/v1.41.1-0.20261202121508-38d30ffa3f03 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/11e88c7e-a324-47d1-9d16-8ff1ae1b000b
+        url: https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/828c6822-3529-4633-b161-b3660c54d985
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
         content_length: 128
-        body: '{"message":"resource is not found","resource":"cluster","resource_id":"11e88c7e-a324-47d1-9d16-8ff1ae1b000b","type":"not_found"}'
+        body: '{"message":"resource is not found","resource":"cluster","resource_id":"828c6822-3529-4633-b161-b3660c54d985","type":"not_found"}'
         headers:
             Content-Length:
                 - "128"
             Content-Type:
                 - application/json
             Date:
-                - Thu, 10 Dec 2026 14:43:16 GMT
+                - Thu, 10 Dec 2026 15:52:55 GMT
             Server:
                 - Scaleway API Gateway (fr-par-2;edge01)
             X-Ratelimit-Limit:
@@ -814,7 +586,7 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 2086955b-e7e8-4c2d-aa89-b59f095b74c5
+                - c5c250df-5410-43b6-bdc5-724b7ef8c869
         status: 404 Not Found
         code: 404
-        duration: 34.169943ms
+        duration: 49.431416ms

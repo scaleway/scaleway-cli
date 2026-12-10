@@ -1,7 +1,7 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                d7f042bc-dbe8-484e-96f7-a63ccef5e4ed
-ClusterID         82efec4d-99ff-4c26-8b49-e0e7edfcad0b
+ID                03425b8a-943e-430b-b165-fbc1a7000b15
+ClusterID         1ba3e811-b37f-496c-97a6-f75dc4f14023
 CreatedAt         few seconds ago
 UpdatedAt         few seconds ago
 Name              default
@@ -18,9 +18,9 @@ Zone              fr-par-1
 RootVolumeType    l_ssd
 RootVolumeSize    40 GB
 PublicIPDisabled  false
-SecurityGroupID   d3497f47-f9b3-46b1-8429-e215a6deebdd
-PrivateNetworkID  a8e7f7e1-8438-4e19-99be-2091f4de98f4
-Srn               srn://k8s.scw.eu/regions/fr-par/pools/d7f042bc-dbe8-484e-96f7-a63ccef5e4ed
+SecurityGroupID   bfe0dbef-5f1c-4fbe-8272-02e6187ba963
+PrivateNetworkID  6360e097-386e-4595-abbd-8c75e6ff5d17
+Srn               srn://k8s.scw.eu/regions/fr-par/pools/03425b8a-943e-430b-b165-fbc1a7000b15
 Region            fr-par
 
 Upgrade Policy:
@@ -37,8 +37,8 @@ Node startup taints:
 KEY  VALUE  EFFECT
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "d7f042bc-dbe8-484e-96f7-a63ccef5e4ed",
-  "cluster_id": "82efec4d-99ff-4c26-8b49-e0e7edfcad0b",
+  "id": "03425b8a-943e-430b-b165-fbc1a7000b15",
+  "cluster_id": "1ba3e811-b37f-496c-97a6-f75dc4f14023",
   "created_at": "1970-01-01T00:00:00.0Z",
   "updated_at": "1970-01-01T00:00:00.0Z",
   "name": "default",
@@ -62,7 +62,7 @@ KEY  VALUE  EFFECT
   "root_volume_type": "l_ssd",
   "root_volume_size": 40000000000,
   "public_ip_disabled": false,
-  "security_group_id": "d3497f47-f9b3-46b1-8429-e215a6deebdd",
+  "security_group_id": "bfe0dbef-5f1c-4fbe-8272-02e6187ba963",
   "labels": {},
   "taints": [
     {
@@ -72,9 +72,9 @@ KEY  VALUE  EFFECT
     }
   ],
   "startup_taints": [],
-  "private_network_id": "a8e7f7e1-8438-4e19-99be-2091f4de98f4",
+  "private_network_id": "6360e097-386e-4595-abbd-8c75e6ff5d17",
   "error_message": null,
   "max_termination_grace_period": null,
-  "srn": "srn://k8s.scw.eu/regions/fr-par/pools/d7f042bc-dbe8-484e-96f7-a63ccef5e4ed",
+  "srn": "srn://k8s.scw.eu/regions/fr-par/pools/03425b8a-943e-430b-b165-fbc1a7000b15",
   "region": "fr-par"
 }

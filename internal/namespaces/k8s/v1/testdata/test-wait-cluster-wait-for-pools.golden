@@ -1,7 +1,7 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                            3a01de89-58b9-4f03-ae52-b941c07d497c
-Srn                           srn://k8s.scw.eu/regions/fr-par/clusters/3a01de89-58b9-4f03-ae52-b941c07d497c
+ID                            1f85f029-505f-474b-8497-6b29acf247c5
+Srn                           srn://k8s.scw.eu/regions/fr-par/clusters/1f85f029-505f-474b-8497-6b29acf247c5
 Type                          kapsule
 Name                          cli-test-wait-cluster
 Status                        ready
@@ -11,16 +11,16 @@ OrganizationID                de2b260d-2c2e-4be9-baa0-99d8ed17f1da
 ProjectID                     de2b260d-2c2e-4be9-baa0-99d8ed17f1da
 Cni                           cilium
 Description                   -
-ClusterURL                    https://3a01de89-58b9-4f03-ae52-b941c07d497c.api.k8s.fr-par.scw.cloud:6443
-DNSWildcard                   *.3a01de89-58b9-4f03-ae52-b941c07d497c.nodes.k8s.fr-par.scw.cloud
+ClusterURL                    https://1f85f029-505f-474b-8497-6b29acf247c5.api.k8s.fr-par.scw.cloud:6443
+DNSWildcard                   *.1f85f029-505f-474b-8497-6b29acf247c5.nodes.k8s.fr-par.scw.cloud
 CreatedAt                     few seconds ago
 UpdatedAt                     few seconds ago
 UpgradeAvailable              false
-PrivateNetworkID              cf50f028-3a24-40f0-938d-d286f572de82
+PrivateNetworkID              78f725e6-96e7-4a75-b5f9-5cfa76797270
 CommitmentEndsAt              few seconds ago
 ACLAvailable                  true
-IamNodesGroupID               e8ae20e4-5364-4606-9fd2-dd281ee29610
-IamControlPlaneApplicationID  47ab6d42-4c65-492b-a34b-fbc07f32d11c
+IamNodesGroupID               a63998c1-e025-4da9-a471-afdaa0e02519
+IamControlPlaneApplicationID  a239f6ab-853a-4814-b273-d9669fc77b93
 PodCidr                       100.64.0.0/15
 ServiceCidr                   10.32.0.0/20
 ServiceDNSIP                  10.32.0.10
@@ -52,8 +52,8 @@ UsernamePrefix  -
 GroupsPrefix    -
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "3a01de89-58b9-4f03-ae52-b941c07d497c",
-  "srn": "srn://k8s.scw.eu/regions/fr-par/clusters/3a01de89-58b9-4f03-ae52-b941c07d497c",
+  "id": "1f85f029-505f-474b-8497-6b29acf247c5",
+  "srn": "srn://k8s.scw.eu/regions/fr-par/clusters/1f85f029-505f-474b-8497-6b29acf247c5",
   "type": "kapsule",
   "name": "cli-test-wait-cluster",
   "status": "ready",
@@ -64,8 +64,8 @@ GroupsPrefix    -
   "tags": [],
   "cni": "cilium",
   "description": "",
-  "cluster_url": "https://3a01de89-58b9-4f03-ae52-b941c07d497c.api.k8s.fr-par.scw.cloud:6443",
-  "dns_wildcard": "*.3a01de89-58b9-4f03-ae52-b941c07d497c.nodes.k8s.fr-par.scw.cloud",
+  "cluster_url": "https://1f85f029-505f-474b-8497-6b29acf247c5.api.k8s.fr-par.scw.cloud:6443",
+  "dns_wildcard": "*.1f85f029-505f-474b-8497-6b29acf247c5.nodes.k8s.fr-par.scw.cloud",
   "created_at": "1970-01-01T00:00:00.0Z",
   "updated_at": "1970-01-01T00:00:00.0Z",
   "autoscaler_config": {
@@ -102,11 +102,11 @@ GroupsPrefix    -
     "required_claim": []
   },
   "apiserver_cert_sans": [],
-  "private_network_id": "cf50f028-3a24-40f0-938d-d286f572de82",
+  "private_network_id": "78f725e6-96e7-4a75-b5f9-5cfa76797270",
   "commitment_ends_at": "1970-01-01T00:00:00.0Z",
   "acl_available": true,
-  "iam_nodes_group_id": "e8ae20e4-5364-4606-9fd2-dd281ee29610",
-  "iam_control_plane_application_id": "47ab6d42-4c65-492b-a34b-fbc07f32d11c",
+  "iam_nodes_group_id": "a63998c1-e025-4da9-a471-afdaa0e02519",
+  "iam_control_plane_application_id": "a239f6ab-853a-4814-b273-d9669fc77b93",
   "pod_cidr": "100.64.0.0/15",
   "service_cidr": "10.32.0.0/20",
   "service_dns_ip": "10.32.0.10"

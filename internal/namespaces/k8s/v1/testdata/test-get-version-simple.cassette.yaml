@@ -25,20 +25,20 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Thu, 10 Dec 2026 14:59:24 GMT
+                - Thu, 10 Dec 2026 15:56:15 GMT
             Server:
-                - Scaleway API Gateway (fr-par-2;edge02)
+                - Scaleway API Gateway (fr-par-2;edge01)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "47"
+                - "49"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 5741d0a8-7bb4-4729-94a5-7e8f70edaac3
+                - 327cfac5-cdb6-47f6-ade8-49fec2a2f341
         status: 200 OK
         code: 200
-        duration: 67.930251ms
+        duration: 30.38177ms
     - id: 1
       request:
         proto: HTTP/1.1
@@ -63,17 +63,17 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Thu, 10 Dec 2026 14:59:24 GMT
+                - Thu, 10 Dec 2026 15:56:15 GMT
             Server:
-                - Scaleway API Gateway (fr-par-2;edge02)
+                - Scaleway API Gateway (fr-par-2;edge01)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "44"
+                - "48"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 27f39564-d474-41e3-b49d-15f11e1ddf1f
+                - 342e3c69-95d8-4805-9aca-6fb7b7f26eee
         status: 200 OK
         code: 200
-        duration: 26.769518ms
+        duration: 25.138839ms
