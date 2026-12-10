@@ -195,7 +195,6 @@ func auditTrailEventList() *core.Command {
 					"wofl_workflow_definition",
 					"wofl_workflow_run",
 					"wofl_workflow_version",
-					"kafk_cluster",
 					"annotations_key",
 					"annotations_value",
 					"annotations_binding",
@@ -203,6 +202,7 @@ func auditTrailEventList() *core.Command {
 					"serverless_jobs_job_run",
 					"serverless_jobs_secret",
 					"serverless_jobs_trigger",
+					"kafka_cluster",
 				},
 			},
 			{
