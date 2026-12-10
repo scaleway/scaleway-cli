@@ -154,7 +154,9 @@ func (s *customServerType) setInstanceProperties(instanceServerType *instance.Se
 	s.MaxFileSystems = new(instanceServerType.Limits.FileSystemCount)
 	s.LocalVolumeMaxSize = instanceServerType.Limits.LSSDSize
 	s.Availability = instanceServerType.Availability
-	s.SpotAvailability = instanceServerType.SpotInfo.Availability
+	if instanceServerType.SpotInfo != nil {
+		s.SpotAvailability = instanceServerType.SpotInfo.Availability
+	}
 }
 
 type customCompatibleTypesResponse struct {
