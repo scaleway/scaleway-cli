@@ -6,10 +6,12 @@ USAGE:
   scw container container logs <container-id ...> [arg=value ...]
 
 ARGS:
-  container-id      ID of the container which logs are to be displayed
-  [time-span=2h]    Time range for which to retrieve container logs in duration format, defaults to 2h
-  [entry-count]     Maximum number of log entries to be displayed
-  [region=fr-par]   Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw)
+  container-id         ID of the container which logs are to be displayed
+  [time-span=2h]       Time range for which to retrieve container logs in duration format, defaults to 2h
+  [entry-count]        Maximum number of log entries to be displayed
+  [stream=false]       Keep printing new results until interrupted (Ctrl+C)
+  [poll-interval=2s]   How often to poll Cockpit for new lines when stream=true
+  [region=fr-par]      Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw)
 
 FLAGS:
   -h, --help[=true|false]                help for logs

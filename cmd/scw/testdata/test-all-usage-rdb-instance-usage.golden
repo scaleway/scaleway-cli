@@ -18,6 +18,7 @@ AVAILABLE COMMANDS:
   get               Get a Database Instance
   get-certificate   Get the TLS certificate of a Database Instance
   list              List Database Instances
+  logs              Show Database Instance logs
   renew-certificate Renew the TLS certificate of a Database Instance
   restart           Restart Database Instance
   update            Update an instance
