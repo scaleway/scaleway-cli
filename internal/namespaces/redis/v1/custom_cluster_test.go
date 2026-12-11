@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"strings"
 	"testing"
-	"time"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/redis/v1"
@@ -27,13 +26,6 @@ const (
 func Test_PasswordGenerator(t *testing.T) {
 	t.Run("Create cluster", core.Test(&core.TestConfig{
 		Commands: redis.GetCommands(),
-		BeforeFunc: core.BeforeFuncWhenUpdatingCassette(
-			func(_ *core.BeforeFuncCtx) error {
-				time.Sleep(1 * time.Minute)
-
-				return nil
-			},
-		),
 		Cmd: "scw redis cluster create --wait name=cli-pwd-gen2 version=" + redisTestVersion +
 			" node-type=RED1-micro user-name=admin",
 		Check: core.TestCheckCombine(
@@ -55,14 +47,7 @@ func Test_Endpoints(t *testing.T) {
 
 	t.Run("Single public endpoint", core.Test(&core.TestConfig{
 		Commands: redis.GetCommands(),
-		BeforeFunc: core.BeforeFuncWhenUpdatingCassette(
-			func(_ *core.BeforeFuncCtx) error {
-				time.Sleep(1 * time.Minute)
-
-				return nil
-			},
-		),
-		Cmd: fmt.Sprintf(strings.TrimSpace(baseCommand), "1-pub-endpoint"),
+		Cmd:      fmt.Sprintf(strings.TrimSpace(baseCommand), "1-pub-endpoint"),
 		Check: core.TestCheckCombine(
 			core.TestCheckGolden(),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
@@ -78,16 +63,8 @@ func Test_Endpoints(t *testing.T) {
 	}))
 
 	t.Run("Single static private endpoint", core.Test(&core.TestConfig{
-		Commands: cmds,
-		BeforeFunc: core.BeforeFuncCombine(
-			core.ExecStoreBeforeCmd(metaNamePNA, "scw vpc private-network create"),
-			core.BeforeFuncWhenUpdatingCassette(
-				func(_ *core.BeforeFuncCtx) error {
-					time.Sleep(1 * time.Minute)
-
-					return nil
-				}),
-		),
+		Commands:   cmds,
+		BeforeFunc: core.ExecStoreBeforeCmd(metaNamePNA, "scw vpc private-network create"),
 		Cmd: fmt.Sprintf(baseCommand+
 			"endpoints.0.private-network.id={{ .%s.ID }} endpoints.0.private-network.service-ips.0=%s",
 			"1-static-priv-endpoint", metaNamePNA, serviceIPsA),
@@ -112,13 +89,6 @@ func Test_Endpoints(t *testing.T) {
 		BeforeFunc: core.BeforeFuncCombine(
 			core.ExecStoreBeforeCmd(metaNamePNA, "scw vpc private-network create"),
 			core.ExecStoreBeforeCmd(metaNamePNB, "scw vpc private-network create"),
-			core.BeforeFuncWhenUpdatingCassette(
-				func(_ *core.BeforeFuncCtx) error {
-					time.Sleep(1 * time.Minute)
-
-					return nil
-				},
-			),
 		),
 		Cmd: fmt.Sprintf(
 			"scw redis cluster create --wait name=%s version="+redisTestVersion+" node-type=RED1-micro user-name=admin password=P@sSw0Rd --wait "+
@@ -153,17 +123,8 @@ func Test_IpamConfig(t *testing.T) {
 	cmds.Merge(vpc.GetCommands())
 
 	t.Run("Single IPAM private endpoint", core.Test(&core.TestConfig{
-		Commands: cmds,
-		BeforeFunc: core.BeforeFuncCombine(
-			core.ExecStoreBeforeCmd(metaNamePNA, "scw vpc private-network create"),
-			core.BeforeFuncWhenUpdatingCassette(
-				func(_ *core.BeforeFuncCtx) error {
-					time.Sleep(1 * time.Minute)
-
-					return nil
-				},
-			),
-		),
+		Commands:   cmds,
+		BeforeFunc: core.ExecStoreBeforeCmd(metaNamePNA, "scw vpc private-network create"),
 		Cmd: fmt.Sprintf(baseCommand+
 			"endpoints.0.private-network.enable-ipam=true endpoints.0.private-network.id={{ .%s.ID }}",
 			"1-ipam-priv-endpoint", metaNamePNA),
@@ -188,13 +149,6 @@ func Test_IpamConfig(t *testing.T) {
 		BeforeFunc: core.BeforeFuncCombine(
 			core.ExecStoreBeforeCmd(metaNamePNA, "scw vpc private-network create"),
 			core.ExecStoreBeforeCmd(metaNamePNB, "scw vpc private-network create"),
-			core.BeforeFuncWhenUpdatingCassette(
-				func(_ *core.BeforeFuncCtx) error {
-					time.Sleep(1 * time.Minute)
-
-					return nil
-				},
-			),
 		),
 		Cmd: fmt.Sprintf(baseCommand+
 			"endpoints.0.private-network.enable-ipam=true endpoints.0.private-network.id={{ .%s.ID }} "+
@@ -222,13 +176,6 @@ func Test_IpamConfig(t *testing.T) {
 		BeforeFunc: core.BeforeFuncCombine(
 			core.ExecStoreBeforeCmd(metaNamePNA, "scw vpc private-network create"),
 			core.ExecStoreBeforeCmd(metaNamePNB, "scw vpc private-network create"),
-			core.BeforeFuncWhenUpdatingCassette(
-				func(_ *core.BeforeFuncCtx) error {
-					time.Sleep(1 * time.Minute)
-
-					return nil
-				},
-			),
 		),
 		Cmd: fmt.Sprintf(baseCommand+
 			"endpoints.0.private-network.id={{ .%s.ID }} endpoints.0.private-network.enable-ipam=true "+
@@ -258,17 +205,8 @@ func Test_EndpointsEdgeCases(t *testing.T) {
 	expectedError := "You must specify an ipam_config or a service_ips"
 
 	t.Run("Private endpoint with both attributes set", core.Test(&core.TestConfig{
-		Commands: cmds,
-		BeforeFunc: core.BeforeFuncCombine(
-			core.ExecStoreBeforeCmd(metaNamePNA, "scw vpc private-network create"),
-			core.BeforeFuncWhenUpdatingCassette(
-				func(_ *core.BeforeFuncCtx) error {
-					time.Sleep(1 * time.Minute)
-
-					return nil
-				},
-			),
-		),
+		Commands:   cmds,
+		BeforeFunc: core.ExecStoreBeforeCmd(metaNamePNA, "scw vpc private-network create"),
 		Cmd: fmt.Sprintf(baseCommand+
 			"endpoints.0.private-network.id={{ .%s.ID }} "+
 			"endpoints.0.private-network.enable-ipam=true "+
@@ -287,17 +225,8 @@ func Test_EndpointsEdgeCases(t *testing.T) {
 	}))
 
 	t.Run("Private endpoint with none set", core.Test(&core.TestConfig{
-		Commands: cmds,
-		BeforeFunc: core.BeforeFuncCombine(
-			core.ExecStoreBeforeCmd(metaNamePNA, "scw vpc private-network create"),
-			core.BeforeFuncWhenUpdatingCassette(
-				func(_ *core.BeforeFuncCtx) error {
-					time.Sleep(1 * time.Minute)
-
-					return nil
-				},
-			),
-		),
+		Commands:   cmds,
+		BeforeFunc: core.ExecStoreBeforeCmd(metaNamePNA, "scw vpc private-network create"),
 		Cmd: fmt.Sprintf(baseCommand+
 			"endpoints.0.private-network.id={{ .%s.ID }}",
 			"private-endpoint-both", metaNamePNA),

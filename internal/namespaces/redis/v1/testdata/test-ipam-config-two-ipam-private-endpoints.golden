@@ -1,8 +1,8 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID           126639d5-3dd6-497d-b5da-277a6c64f0c0
+ID           f813e031-1ff9-450f-89ec-aa9485e486f2
 Name         2-ipam-priv-endpoints
-ProjectID    de2b260d-2c2e-4be9-baa0-99d8ed17f1da
+ProjectID    46fd79d8-1a35-4548-bfb8-03df51a0ebae
 Status       ready
 Version      8.6.6
 NodeType     RED1-micro
@@ -12,52 +12,52 @@ TLSEnabled   false
 ClusterSize  1
 Zone         fr-par-1
 UserName     admin
-Srn          srn://redis.scw.eu/zones/fr-par-1/clusters/126639d5-3dd6-497d-b5da-277a6c64f0c0
+Srn          srn://redis.scw.eu/zones/fr-par-1/clusters/f813e031-1ff9-450f-89ec-aa9485e486f2
 
 Endpoints:
 ID                                    PORT  IPS
-171ded65-5860-402e-b04c-273644d814d3  6379  [172.16.12.2]
-af2683ad-59d6-40ee-b450-fb404f567330  6379  [172.16.20.2]
+6dc0e04a-a3ab-485e-8bc9-c998bb944d14  6379  [172.16.32.2]
+af571a77-1eaa-4571-833b-927c5023601d  6379  [172.16.0.2]
 
 ACLRules:
 ID   IP CIDR  DESCRIPTION
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "126639d5-3dd6-497d-b5da-277a6c64f0c0",
+  "id": "f813e031-1ff9-450f-89ec-aa9485e486f2",
   "name": "2-ipam-priv-endpoints",
-  "project_id": "de2b260d-2c2e-4be9-baa0-99d8ed17f1da",
+  "project_id": "46fd79d8-1a35-4548-bfb8-03df51a0ebae",
   "status": "ready",
   "version": "8.6.6",
   "endpoints": [
     {
       "port": 6379,
       "private_network": {
-        "id": "7d26925c-a69f-4948-b057-808b7d52bcf1",
+        "id": "1a98ec82-8042-4989-8806-5b2e3a6e8324",
         "service_ips": [
-          "172.16.12.2/22"
+          "172.16.32.2/22"
         ],
         "zone": "fr-par-1",
         "provisioning_mode": "ipam"
       },
       "ips": [
-        "172.16.12.2"
+        "172.16.32.2"
       ],
-      "id": "171ded65-5860-402e-b04c-273644d814d3"
+      "id": "6dc0e04a-a3ab-485e-8bc9-c998bb944d14"
     },
     {
       "port": 6379,
       "private_network": {
-        "id": "c2bd9042-687e-4ace-9dfd-1186e43d37e8",
+        "id": "cd4892ab-0e72-48e5-bdd2-a24cb315f50b",
         "service_ips": [
-          "172.16.20.2/22"
+          "172.16.0.2/22"
         ],
         "zone": "fr-par-1",
         "provisioning_mode": "ipam"
       },
       "ips": [
-        "172.16.20.2"
+        "172.16.0.2"
       ],
-      "id": "af2683ad-59d6-40ee-b450-fb404f567330"
+      "id": "af571a77-1eaa-4571-833b-927c5023601d"
     }
   ],
   "tags": [],
@@ -71,5 +71,5 @@ ID   IP CIDR  DESCRIPTION
   "zone": "fr-par-1",
   "user_name": "admin",
   "upgradable_versions": [],
-  "srn": "srn://redis.scw.eu/zones/fr-par-1/clusters/126639d5-3dd6-497d-b5da-277a6c64f0c0"
+  "srn": "srn://redis.scw.eu/zones/fr-par-1/clusters/f813e031-1ff9-450f-89ec-aa9485e486f2"
 }
