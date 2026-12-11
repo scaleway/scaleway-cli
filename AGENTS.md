@@ -121,6 +121,8 @@ Configuration is managed by `scaleway-sdk-go/scw` package:
 
 ### Testing Pattern
 
+Test CLI commands end to end with `core.Test`: pass the command line a user would type and replay API interactions from cassettes. Reserve direct calls to `Command.Run` and custom HTTP test servers for cases the end-to-end harness cannot cover.
+
 Tests use a VCR-style recording system:
 - **Cassettes**: Record API interactions (YAML files in `testdata/`)
 - **Golden files**: Expected CLI output (`.golden` files)

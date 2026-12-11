@@ -1,59 +1,43 @@
 package datawarehouse_test
 
 import (
-	"io"
-	"net/http"
-	"net/http/httptest"
+	"context"
 	"testing"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	warehouse "github.com/scaleway/scaleway-cli/v2/internal/namespaces/datawarehouse/v1beta1"
 	datawarehouse "github.com/scaleway/scaleway-sdk-go/api/datawarehouse/v1beta1"
-	"github.com/scaleway/scaleway-sdk-go/scw"
-	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 func TestUserUpdatePassword(t *testing.T) {
-	command := warehouse.GetCommands().MustFind("datawarehouse", "user", "update")
+	const cmd = "scw datawarehouse user update deployment-id=11111111-1111-1111-1111-111111111111 name=alice is-admin=true"
 
 	for _, test := range []struct {
 		name     string
-		password *string
-		want     string
+		argument string
+		want     *string
 	}{
-		{name: "omitted", want: `{}`},
-		{name: "empty", password: new(""), want: `{}`},
-		{name: "provided", password: new("example"), want: `{"password":"example"}`},
+		{name: "omitted"},
+		{name: "empty", argument: " password="},
+		{name: "provided", argument: " password=Example123!", want: new("Example123!")},
 	} {
 		t.Run(test.name, func(t *testing.T) {
-			server := httptest.NewServer(
-				http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-					if r.Method != http.MethodPatch {
-						http.NotFound(w, r)
+			commands := warehouse.GetCommands()
+			// The cassette matches the PATCH by method and URL only.
+			commands.MustFind("datawarehouse", "user", "update").AddInterceptors(
+				func(ctx context.Context, args any, next core.CommandRunner) (any, error) {
+					result, err := next(ctx, args)
+					require.Equal(t, test.want, args.(*datawarehouse.UpdateUserRequest).Password)
 
-						return
-					}
-					body, err := io.ReadAll(r.Body)
-					assert.NoError(t, err)
-					assert.JSONEq(t, test.want, string(body))
-					w.Header().Set("Content-Type", "application/json")
-					_, _ = io.WriteString(w, `{"name":"updated-user"}`)
-				}),
+					return result, err
+				},
 			)
-			t.Cleanup(server.Close)
-
-			client, err := scw.NewClient(scw.WithoutAuth(), scw.WithAPIURL(server.URL))
-			require.NoError(t, err)
-			ctx := core.InjectMeta(t.Context(), &core.Meta{Client: client})
-			result, err := command.Run(ctx, &datawarehouse.UpdateUserRequest{
-				Region:       scw.RegionFrPar,
-				DeploymentID: "deployment",
-				Name:         "user",
-				Password:     test.password,
-			})
-			require.NoError(t, err)
-			require.Equal(t, "updated-user", result.(*datawarehouse.User).Name)
+			core.Test(&core.TestConfig{
+				Commands: commands,
+				Cmd:      cmd + test.argument,
+				Check:    core.TestCheckExitCode(0),
+			})(t)
 		})
 	}
 }
