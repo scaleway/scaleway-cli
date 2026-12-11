@@ -192,69 +192,26 @@ func (c *Command) DebugString() string {
 	return c.getPath()
 }
 
-// IsReadOnly returns true if the command is a read-only operation
-// (get, list, get-*, list-*, or wait verbs)
+// readOnlyVerbPattern matches read-only verbs: get, list, get-*, list-*, and wait.
+var readOnlyVerbPattern = regexp.MustCompile(`^(get|list)$|^get-|^list-|^wait`)
+
+// IsList returns true if the command is a list operation (list or list-*).
+var listVerbPattern = regexp.MustCompile(`^list-?`)
+
 func (c *Command) IsReadOnly() bool {
-	if c.Verb == "" {
-		return false
-	}
-
-	readOnlyPattern := regexp.MustCompile(`^(get|list)$|^get-|^list-|^wait`)
-
-	if readOnlyPattern.MatchString(c.Verb) {
-		return true
-	}
-
-	return false
-}
-
-// IsList returns true if the command is a list operation
-func (c *Command) IsList() bool {
-	if c.Verb == "" {
-		return false
-	}
-
-	listPattern := regexp.MustCompile(`^(list)$|^(list-*)`)
-
-	if listPattern.MatchString(c.Verb) {
-		return true
-	}
-
-	return false
+	return readOnlyVerbPattern.MatchString(c.Verb)
 }
 
 func (c *Command) IsDestructive() bool {
-	if c.Verb == "" {
-		// For commands without a verb (namespace/resource containers), default to false
-		return false
-	}
-
-	// Non-destructive (read-only) verbs: get, list, and get-* (get-credentials, get-account, etc.)
-	nonDestructivePattern := regexp.MustCompile(`^(get|list)$|^get-|^wait`)
-
-	if nonDestructivePattern.MatchString(c.Verb) {
-		return false
-	}
-
-	// Default: assume destructive for unknown verbs that modify state
-	return true
+	return !c.IsReadOnly()
 }
 
 func (c *Command) IsIdempotent() bool {
-	if c.Verb == "" {
-		// For commands without a verb (namespace/resource containers), default to false
-		return false
-	}
+	return c.IsReadOnly()
+}
 
-	// Idempotent verbs: get, list, and get-* (get-credentials, get-account, etc.)
-	idempotentPattern := regexp.MustCompile(`^(get|list)$|^get-|^wait`)
-
-	if idempotentPattern.MatchString(c.Verb) {
-		return true
-	}
-
-	// All other verbs are not idempotent
-	return false
+func (c *Command) IsList() bool {
+	return listVerbPattern.MatchString(c.Verb)
 }
 
 // get a signature to sort commands
