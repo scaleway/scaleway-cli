@@ -21,10 +21,10 @@ import (
 	"github.com/scaleway/scaleway-sdk-go/validation"
 )
 
-// newS3Client builds an S3 client from the CLI s3-endpoint and
+// NewS3Client builds an S3 client from the CLI s3-endpoint and
 // s3-use-path-style arguments, resolving them through the same configuration
 // priority as GetS3Endpoint and GetS3UsePathStyle.
-func (a S3Args) newS3Client(ctx context.Context) (client *s3.Client, err error) {
+func (a S3Args) NewS3Client(ctx context.Context) (client *s3.Client, err error) {
 	s3UsePathStyle, err := GetS3UsePathStyle(ctx, a.S3UsePathStyle)
 	if err != nil {
 		return nil, fmt.Errorf("could not get S3 use path style flag: %w", err)
@@ -56,7 +56,7 @@ func (a S3Args) newS3Client(ctx context.Context) (client *s3.Client, err error) 
 		},
 	}
 
-	return s3.New(s3.Options{
+	s3Options := s3.Options{
 		APIOptions:    options,
 		ClientLogMode: 0,
 		Credentials: aws.CredentialsProviderFunc(func(_ context.Context) (aws.Credentials, error) {
@@ -67,9 +67,14 @@ func (a S3Args) newS3Client(ctx context.Context) (client *s3.Client, err error) 
 		}),
 		BaseEndpoint: new(s3Endpoint),
 		Region:       a.Region.String(),
-		HTTPClient:   httpClient,
 		UsePathStyle: s3UsePathStyle,
-	}), nil
+	}
+	// A nil *http.Client stored in the interface would not fall back to the SDK default
+	if httpClient != nil {
+		s3Options.HTTPClient = httpClient
+	}
+
+	return s3.New(s3Options), nil
 }
 
 // FormatAccessKey formats the access key to the <KEY>@<PROJECT_ID> format,

@@ -67,7 +67,7 @@ func bucketPolicyCreateCommand() *core.Command {
 
 			policy := string(policyBytes)
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}
@@ -135,7 +135,7 @@ func bucketPolicyDeleteCommand() *core.Command {
 				return nil, errors.New("bucket name cannot be empty")
 			}
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}
@@ -188,7 +188,7 @@ func bucketPolicyGetCommand() *core.Command {
 				return nil, errors.New("bucket name cannot be empty")
 			}
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}

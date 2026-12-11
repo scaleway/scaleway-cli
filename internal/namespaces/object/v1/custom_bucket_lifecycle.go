@@ -77,7 +77,7 @@ func lifecycleCreateCommand() *core.Command {
 				)
 			}
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}
@@ -145,7 +145,7 @@ func lifecycleDeleteCommand() *core.Command {
 				return nil, errors.New("bucket name cannot be empty")
 			}
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}
@@ -199,7 +199,7 @@ func lifecycleGetCommand() *core.Command {
 				return nil, errors.New("bucket name cannot be empty")
 			}
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}

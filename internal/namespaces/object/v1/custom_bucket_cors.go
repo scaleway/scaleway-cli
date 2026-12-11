@@ -82,7 +82,7 @@ func bucketCorsCreateCommand() *core.Command {
 				CORSConfiguration: &config,
 			}
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}
@@ -149,7 +149,7 @@ func bucketCorsDeleteCommand() *core.Command {
 				Bucket: &args.Bucket,
 			}
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}
@@ -203,7 +203,7 @@ func bucketCorsGetCommand() *core.Command {
 				Bucket: &args.Bucket,
 			}
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}
