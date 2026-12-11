@@ -10,11 +10,11 @@ import (
 	"github.com/ghodss/yaml"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	go_api "github.com/scaleway/scaleway-cli/v2/internal/namespaces/k8s/v1/types"
+	"github.com/scaleway/scaleway-cli/v2/internal/semver"
 	k8s "github.com/scaleway/scaleway-sdk-go/api/k8s/v1"
 )
 
 const (
-	kapsuleVersion    = "1.35.3"
 	clusterMetaKey    = "Cluster"
 	kubeconfigMetaKey = "Kubeconfig"
 	poolMetaKey       = "DefaultPool"
@@ -24,13 +24,34 @@ const (
 // Clusters
 //
 
-// createCluster creates a basic cluster with "poolSize" dev1-m as nodes, the given version and
+func getLastestKapsuleVersion() core.BeforeFunc {
+	return func(ctx *core.BeforeFuncCtx) error {
+		res, err := k8s.NewAPI(ctx.Client).ListVersions(&k8s.ListVersionsRequest{})
+		if err != nil {
+			return err
+		}
+
+		var versions []string
+		for _, v := range res.Versions {
+			versions = append(versions, v.Name)
+		}
+
+		ctx.Meta["LatestKapsuleVersion"], err = semver.LatestVersion(versions)
+		if err != nil {
+			return err
+		}
+
+		return nil
+	}
+}
+
+// createCluster creates a basic cluster with "poolSize" dev1-m as nodes and
 // register it in the context Meta at metaKey.
 func createCluster(
 	clusterNameSuffix string,
 	wait bool,
 ) core.BeforeFunc {
-	format := "scw k8s cluster create name=cli-test-%s version=%s cni=cilium pools.0.node-type=DEV1-M pools.0.size=1 pools.0.name=default"
+	format := "scw k8s cluster create name=cli-test-%s pools.0.node-type=DEV1-M pools.0.size=1 pools.0.name=default"
 	if wait {
 		format += " --wait"
 	}
@@ -40,7 +61,6 @@ func createCluster(
 		fmt.Sprintf(
 			format,
 			clusterNameSuffix,
-			kapsuleVersion,
 		),
 	)
 }
