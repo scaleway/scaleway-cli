@@ -103,8 +103,7 @@ func newInstanceView(i *rdbSDK.Instance) *InstanceView {
 
 type rdbCreateInstanceRequestCustom struct {
 	*rdbSDK.CreateInstanceRequest
-	InitEndpoints    []*rdbEndpointSpecCustom `json:"init-endpoints"`
-	GeneratePassword bool
+	InitEndpoints []*rdbEndpointSpecCustom `json:"init-endpoints"`
 }
 
 func instanceCloneBuilder(c *core.Command) *core.Command {
@@ -231,15 +230,7 @@ func instanceCreateBuilder(c *core.Command) *core.Command {
 		Required:   false,
 		OneOfGroup: "config",
 	})
-	c.ArgSpecs.AddBefore("password", &core.ArgSpec{
-		Name:       "generate-password",
-		Short:      `Will generate a 21 character-length password that contains a mix of upper/lower case letters, numbers and special symbols`,
-		Required:   false,
-		Deprecated: false,
-		Positional: false,
-		Default:    core.DefaultValueSetter("true"),
-	})
-	c.ArgSpecs.GetByName("password").Required = false
+	passwordgenerator.ConfigureArg(c.ArgSpecs.GetByName("password"))
 	c.ArgSpecs.GetByName("node-type").Default = core.DefaultValueSetter("DB-DEV-S")
 	c.ArgSpecs.GetByName("node-type").AutoCompleteFunc = autoCompleteNodeType
 	c.ArgSpecs.GetByName("engine").AutoCompleteFunc = autoCompleteDatabaseEngines
@@ -276,13 +267,11 @@ func instanceCreateBuilder(c *core.Command) *core.Command {
 
 		var err error
 		createInstanceRequest.NodeType = strings.ToLower(createInstanceRequest.NodeType)
-		if customRequest.GeneratePassword && customRequest.Password == "" {
-			createInstanceRequest.Password, err = passwordgenerator.GeneratePassword(21, 1, 1, 1, 1)
-			if err != nil {
-				return nil, err
-			}
-			fmt.Printf("Your generated password is %s \n", createInstanceRequest.Password)
-			fmt.Printf("\n")
+		createInstanceRequest.Password, _, err = passwordgenerator.Resolve(
+			createInstanceRequest.Password,
+		)
+		if err != nil {
+			return nil, err
 		}
 
 		createInstanceRequest.InitEndpoints, err = endpointRequestFromCustom(
@@ -292,7 +281,7 @@ func instanceCreateBuilder(c *core.Command) *core.Command {
 			return nil, err
 		}
 
-		instance, err := api.CreateInstance(createInstanceRequest)
+		instance, err := api.CreateInstance(createInstanceRequest, scw.WithContext(ctx))
 		if err != nil {
 			return nil, err
 		}

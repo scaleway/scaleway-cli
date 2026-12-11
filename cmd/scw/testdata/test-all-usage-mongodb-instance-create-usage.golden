@@ -13,7 +13,7 @@ ARGS:
   node-amount=1                                            Number of node to use for the Database Instance
   node-type                                                Type of node to use for the Database Instance
   user-name                                                Username created when the Database Instance is created
-  password                                                 Password of the initial user
+  [password]                                               Password of the initial user. Leave empty to generate a password.
   [volume.type=sbs_5k]                                     Type of volume where data is stored (unknown_type | sbs_5k | sbs_15k)
   [volume.size-bytes=5GB]                                  Volume size
   [endpoints.{index}.public-network]                       Expose the Database Instance publicly (empty object)
