@@ -13,7 +13,10 @@ func Test_GetVersion(t *testing.T) {
 	////
 	t.Run("simple", core.Test(&core.TestConfig{
 		Commands: k8s.GetCommands(),
-		Cmd:      "scw k8s version get " + kapsuleVersion,
+		BeforeFunc: core.BeforeFuncCombine(
+			getLastestKapsuleVersion(),
+		),
+		Cmd: "scw k8s version get {{ .LatestKapsuleVersion }}",
 		Check: core.TestCheckCombine(
 			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
