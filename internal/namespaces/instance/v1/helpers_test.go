@@ -151,7 +151,7 @@ func createSbsVolume(sizeInGb int) core.BeforeFunc {
 func createNonEmptyLocalVolume(metaKey string, sizeInGB int) core.BeforeFunc {
 	return func(ctx *core.BeforeFuncCtx) error {
 		cmd := fmt.Sprintf(
-			"scw instance server create type=DEV1-S root-volume=local:%dGB stopped=true",
+			"scw instance server create type=DEV1-S ip=none root-volume=local:%dGB stopped=true",
 			sizeInGB,
 		)
 		server := ctx.ExecuteCmd(strings.Split(cmd, " "))
