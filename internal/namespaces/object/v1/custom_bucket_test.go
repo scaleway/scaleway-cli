@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"math"
 	"math/big"
+	"net/url"
 	"testing"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
@@ -426,6 +427,8 @@ func createBucketWithManyObjects(name string, count int) core.BeforeFunc {
 	)
 }
 
+// uploadManyObjects uploads <count> objects to <bucketName>, by uploading one
+// initial object and duplicating it to reduice cassette size.
 func uploadManyObjects(bucketName string, count int) core.BeforeFunc {
 	return func(ctx *core.BeforeFuncCtx) error {
 		client, err := newTestS3Client(ctx.T.Context(), ctx.Client)
@@ -433,15 +436,28 @@ func uploadManyObjects(bucketName string, count int) core.BeforeFunc {
 			return err
 		}
 
-		for i := range count {
+		// Upload one new object
+		initKey := fmt.Sprintf("object-%05d", 0)
+		_, err = client.PutObject(ctx.T.Context(), &s3.PutObjectInput{
+			Bucket: aws.String(bucketName),
+			Key:    aws.String(initKey),
+			Body:   bytes.NewReader([]byte("x")),
+		})
+		if err != nil {
+			return fmt.Errorf("could not upload %s: %w", initKey, err)
+		}
+
+		// Copy it <count-1> times
+		for i := 1; i < count; i++ {
+			copySource := url.PathEscape(fmt.Sprintf("%s/%s", bucketName, initKey))
 			key := fmt.Sprintf("object-%05d", i)
-			_, err := client.PutObject(ctx.T.Context(), &s3.PutObjectInput{
-				Bucket: aws.String(bucketName),
-				Key:    aws.String(key),
-				Body:   bytes.NewReader([]byte("x")),
+			_, err := client.CopyObject(ctx.T.Context(), &s3.CopyObjectInput{
+				Bucket:     aws.String(bucketName),
+				CopySource: aws.String(copySource),
+				Key:        aws.String(key),
 			})
 			if err != nil {
-				return fmt.Errorf("could not upload %s: %w", key, err)
+				return fmt.Errorf("could not copy %s: %w", key, err)
 			}
 		}
 
