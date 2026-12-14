@@ -207,8 +207,9 @@ The only allowed attributes are access_key, secret_key, default_organization_id,
 				},
 			},
 			{
-				Name:  "secret-key",
-				Short: "A Scaleway secret key",
+				Name:      "secret-key",
+				Short:     "A Scaleway secret key",
+				Sensitive: true,
 				ValidateFunc: func(_ *core.ArgSpec, value any) error {
 					if !reflect.ValueOf(value).IsNil() &&
 						!validation.IsSecretKey(*value.(*string)) {
