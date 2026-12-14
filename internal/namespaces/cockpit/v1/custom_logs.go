@@ -44,12 +44,12 @@ type logRow struct {
 	Message          string
 }
 
-func (e Entry) row() logRow {
-	return logRow{e.Timestamp.UTC().Format(time.RFC3339), e.ResourceInstance, e.Message}
-}
-
 func (e Entry) HumanTable() any {
 	return []logRow{e.row()}
+}
+
+func (e Entry) row() logRow {
+	return logRow{e.Timestamp.UTC().Format(time.RFC3339), e.ResourceInstance, e.Message}
 }
 
 func (l Lines) HumanTable() any {

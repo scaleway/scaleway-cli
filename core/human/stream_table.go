@@ -27,7 +27,11 @@ func (t *StreamTable) Write(w io.Writer, rows any, layout Layout) error {
 			if t.widths == nil {
 				t.widths = make([]int, len(block.Header))
 				for i, header := range block.Header {
-					t.widths[i] = max(utf8.RuneCountInString(header), utf8.RuneCountInString(row[i]), 1)
+					t.widths[i] = max(
+						utf8.RuneCountInString(header),
+						utf8.RuneCountInString(row[i]),
+						1,
+					)
 				}
 				if !layout.NoHeaders {
 					headers := make([]string, len(block.Header))
@@ -55,6 +59,7 @@ func (t *StreamTable) writeRow(w io.Writer, cells []string) error {
 		for line := range strings.SplitSeq(cell, "\n") {
 			if i == len(cells)-1 || len(line) <= t.widths[i] {
 				columns[i] = append(columns[i], line)
+
 				continue
 			}
 			runes := []rune(line)

@@ -265,7 +265,8 @@ func runStream(ctx context.Context, cmd *Command, argsI any) (any, error) {
 	printer := ExtractMeta(ctx).printer
 	var table human.StreamTable
 	err := cmd.StreamFunc(ctx, argsI, func(data any) error {
-		if rows, ok := data.(HumanTable); ok && (printer.printerType == PrinterTypeHuman || printer.printerType == PrinterTypeWide) {
+		if rows, ok := data.(HumanTable); ok &&
+			(printer.printerType == PrinterTypeHuman || printer.printerType == PrinterTypeWide) {
 			layout := cmd.getHumanLayout()
 			if layout == nil {
 				layout = &human.Layout{}
