@@ -3,6 +3,7 @@ package cockpit_test
 import (
 	"bytes"
 	"context"
+	"encoding/json/v2"
 	"net/http"
 	"net/http/httptest"
 	"reflect"
@@ -45,6 +46,15 @@ type streamLogsArgs struct {
 // Test_Stream runs stream=true against a fake Cockpit API + Loki: the first query returns the newest
 // lines, the next one must start right after the last line seen and read forward.
 func Test_Stream(t *testing.T) {
+	for _, output := range []string{"human", "no-headers", "json", "wide=Message"} {
+		t.Run(output, func(t *testing.T) {
+			testStreamOutput(t, output)
+		})
+	}
+}
+
+func testStreamOutput(t *testing.T, output string) {
+	t.Helper()
 	lokiCalls := 0
 	const secretKey = "11111111-1111-1111-1111-111111111111"
 
@@ -68,7 +78,7 @@ func Test_Stream(t *testing.T) {
 
 			if lokiCalls == 1 {
 				assert.Empty(t, r.URL.Query().Get("direction"))
-				_, _ = w.Write([]byte(lokiBody(`["2000","second"],["1000","first"]`)))
+				_, _ = w.Write([]byte(lokiBody("node-1", `["2000","second"],["1000","first"]`)))
 
 				return
 			}
@@ -77,7 +87,7 @@ func Test_Stream(t *testing.T) {
 			assert.NoError(t, err)
 			assert.True(t, start.Equal(time.Unix(0, 2001)), "start %s", start)
 			assert.Equal(t, "forward", r.URL.Query().Get("direction"))
-			_, _ = w.Write([]byte(lokiBody(`["3000","third"]`)))
+			_, _ = w.Write([]byte(lokiBody("node-123456789012345", `["3000","third\ncontinued"]`)))
 		default:
 			t.Errorf("unexpected request %s %s", r.Method, r.URL)
 		}
@@ -96,6 +106,7 @@ func Test_Stream(t *testing.T) {
 	ctx, cancel := context.WithCancel(t.Context())
 	defer cancel()
 
+	stdout, stderr := &bytes.Buffer{}, &bytes.Buffer{}
 	printed := 0
 	resource := cockpit.Resource{
 		Type:   "rdb_instance_postgresql",
@@ -117,15 +128,28 @@ func Test_Stream(t *testing.T) {
 					cancel()
 				}
 
-				return emit(data)
+				if err := emit(data); err != nil {
+					return err
+				}
+				if printed == 1 && output == "human" {
+					assert.Equal(t, "TIMESTAMP             RESOURCE INSTANCE  MESSAGE\n"+
+						"1970-01-01T00:00:00Z  node-1             first\n", stdout.String())
+				}
+
+				return nil
 			})
 		},
 	})
 
-	stdout, stderr := &bytes.Buffer{}, &bytes.Buffer{}
 	buildInfo := &core.BuildInfo{Version: version.Must(version.NewSemver("v0.0.0+test"))}
+	args := []string{"scw", "test", "logs", "stream=true"}
+	if output == "no-headers" {
+		args = append(args, "--no-headers")
+	} else {
+		args = append(args, "-o", output)
+	}
 	exitCode, _, err := core.Bootstrap(ctx, &core.BootstrapConfig{
-		Args:             []string{"scw", "test", "logs", "stream=true"},
+		Args:             args,
 		Commands:         commands,
 		BuildInfo:        buildInfo,
 		Stdout:           stdout,
@@ -141,18 +165,39 @@ func Test_Stream(t *testing.T) {
 	assert.Equal(t, 0, exitCode)
 	assert.Equal(t, 2, lokiCalls)
 
-	expected := make([]string, 0, 3)
-	for i, msg := range []string{"first", "second", "third"} {
-		ts := time.Unix(0, int64(i+1)*1000).UTC().Format(time.RFC3339)
-		expected = append(expected, ts+" node-1 "+msg)
+	messages := []string{"first", "second", "third\ncontinued"}
+	instances := []string{"node-1", "node-1", "node-123456789012345"}
+	switch output {
+	case "json":
+		lines := strings.Split(strings.TrimSuffix(stdout.String(), "\n"), "\n")
+		require.Len(t, lines, len(messages))
+		for i, line := range lines {
+			var entry cockpit.Entry
+			require.NoError(t, json.Unmarshal([]byte(line), &entry))
+			assert.Equal(t, messages[i], entry.Message)
+			assert.Equal(t, instances[i], entry.ResourceInstance)
+			assert.True(t, entry.Timestamp.Equal(time.Unix(0, int64(i+1)*1000)))
+		}
+	case "wide=Message":
+		assert.Equal(t, "MESSAGE\nfirst\nsecond\nthird\ncontinued\n", stdout.String())
+	default:
+		var expected strings.Builder
+		if output == "human" {
+			expected.WriteString("TIMESTAMP             RESOURCE INSTANCE  MESSAGE\n")
+		}
+		for _, msg := range messages[:2] {
+			expected.WriteString("1970-01-01T00:00:00Z  node-1             " + msg + "\n")
+		}
+		expected.WriteString("1970-01-01T00:00:00Z  node-123456789012  third\n")
+		expected.WriteString("                      345                continued\n")
+		assert.Equal(t, expected.String(), stdout.String())
 	}
-	assert.Equal(t, strings.Join(expected, "\n")+"\n", stdout.String())
 
 	// The IAM secret key is sent to Loki as a header but must never surface in the CLI output.
 	assert.NotContains(t, stdout.String(), secretKey)
 	assert.NotContains(t, stderr.String(), secretKey)
 }
 
-func lokiBody(values string) string {
-	return `{"data":{"result":[{"stream":{"instance":"node-1"},"values":[` + values + `]}]}}`
+func lokiBody(instance, values string) string {
+	return `{"data":{"result":[{"stream":{"instance":"` + instance + `"},"values":[` + values + `]}]}}`
 }

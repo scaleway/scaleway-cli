@@ -9,7 +9,6 @@ import (
 	"net/url"
 	"slices"
 	"strconv"
-	"strings"
 	"time"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
@@ -36,24 +35,30 @@ type Entry struct {
 	Message          string    `json:"message"`
 }
 
-func (e Entry) FormatHuman() (string, error) {
-	return e.Timestamp.UTC().Format(time.RFC3339) + " " + e.ResourceInstance + " " + e.Message, nil
-}
-
-// Lines is a batch of log entries. Human and JSON match stream=true (one line / object per entry).
+// Lines is the result of a single log query.
 type Lines []Entry
 
-func (l Lines) FormatHuman() (string, error) {
-	lines := make([]string, 0, len(l))
-	for _, e := range l {
-		line, err := e.FormatHuman()
-		if err != nil {
-			return "", err
-		}
-		lines = append(lines, line)
+type logRow struct {
+	Timestamp        string
+	ResourceInstance string
+	Message          string
+}
+
+func (e Entry) row() logRow {
+	return logRow{e.Timestamp.UTC().Format(time.RFC3339), e.ResourceInstance, e.Message}
+}
+
+func (e Entry) HumanTable() any {
+	return []logRow{e.row()}
+}
+
+func (l Lines) HumanTable() any {
+	rows := make([]logRow, len(l))
+	for i, entry := range l {
+		rows[i] = entry.row()
 	}
 
-	return strings.Join(lines, "\n"), nil
+	return rows
 }
 
 // Recent returns the newest logs of r over the last span, at most entryCount if set.
@@ -87,7 +92,7 @@ func Recent(ctx context.Context, r Resource, span time.Duration, entryCount *int
 
 // Stream emits the newest logs of r over the last span, then every new line until ctx is done,
 // polling Cockpit every pollInterval.
-// Each entry is emitted alone so -o json is JSONL and human matches Recent.
+// Each entry is emitted alone so -o json produces one object per line.
 // ponytail: polls query_range from the last seen timestamp, lines ingested late with an older
 // timestamp are skipped; switch to Loki's /tail websocket if that matters.
 func Stream(
