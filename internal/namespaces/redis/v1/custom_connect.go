@@ -107,8 +107,6 @@ func (d *clusterConnectTemplateData) Endpoint() (*endpoint, error) {
 			Host: selected.IPs[0].String(),
 			Port: selected.Port,
 		}, nil
-
-		return
 	})
 
 	return d.endpoint, d.endpointErr
