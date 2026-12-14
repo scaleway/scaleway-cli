@@ -136,8 +136,15 @@ scw config import <file ...> [arg=value ...]
 **Usage:**
 
 ```shell
-scw config info
+scw config info [arg=value ...]
 ```
+
+
+**Arguments:**
+
+| Name        | Description           | Argument Specifications |
+|-------------|-----------------------|-------------------------|
+| show-secret | Reveal the secret key | Default: `false`        |
 
 
 **Examples:**

@@ -631,7 +631,9 @@ func configDestroyCommand() *core.Command {
 
 // configInfoCommand values from the scaleway config for the current profile
 func configInfoCommand() *core.Command {
-	type configInfoArgs struct{}
+	type configInfoArgs struct {
+		ShowSecret bool
+	}
 
 	return &core.Command{
 		Groups:               []string{"config"},
@@ -640,7 +642,14 @@ func configInfoCommand() *core.Command {
 		Resource:             "info",
 		AllowAnonymousClient: true,
 		ArgsType:             reflect.TypeFor[configInfoArgs](),
-		ArgSpecs:             core.ArgSpecs{},
+		ArgSpecs: core.ArgSpecs{
+			{
+				Name:     "show-secret",
+				Short:    `Reveal the secret key`,
+				Required: false,
+				Default:  core.DefaultValueSetter("false"),
+			},
+		},
 		Examples: []*core.Example{
 			{
 				Short: "Get the default config values",
@@ -657,7 +666,9 @@ func configInfoCommand() *core.Command {
 				Command: "scw config",
 			},
 		},
-		Run: func(ctx context.Context, _ any) (i any, e error) {
+		Run: func(ctx context.Context, argsI any) (i any, e error) {
+			args := argsI.(*configInfoArgs)
+
 			config, err := scw.LoadConfigFromPath(core.ExtractConfigPath(ctx))
 			if err != nil {
 				return nil, err
@@ -700,6 +711,12 @@ func configInfoCommand() *core.Command {
 				fmt.Println(terminal.Style(msg, color.FgRed))
 			}
 
+			if !args.ShowSecret {
+				if secretKey, ok := values["secret-key"].(*string); ok && secretKey != nil {
+					values["secret-key"] = new(redactSecretKey(*secretKey))
+				}
+			}
+
 			return struct {
 				ConfigPath  string
 				ProfileName string
@@ -710,6 +727,18 @@ func configInfoCommand() *core.Command {
 				Profile:     values,
 			}, nil
 		},
+	}
+}
+
+// redactSecretKey by replacing the end of the string with the 'x' character.
+func redactSecretKey(k string) string {
+	switch {
+	case len(k) == 0:
+		return ""
+	case len(k) > 8:
+		return k[0:8] + "-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+	default:
+		return "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 	}
 }
 

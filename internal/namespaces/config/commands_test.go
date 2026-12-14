@@ -291,6 +291,17 @@ func Test_ConfigInfoCommand(t *testing.T) {
 		TmpHomeDir: true,
 	}))
 
+	t.Run("show secret key", core.Test(&core.TestConfig{
+		Commands:   config.GetCommands(),
+		BeforeFunc: beforeFuncCreateFullConfig(),
+		Cmd:        "scw config info show-secret=true",
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(0),
+			core.TestCheckGoldenAndReplacePatterns(configPathReplacements...),
+		),
+		TmpHomeDir: true,
+	}))
+
 	t.Run("Profile", core.Test(&core.TestConfig{
 		Commands:   config.GetCommands(),
 		BeforeFunc: beforeFuncCreateFullConfig(),
