@@ -142,7 +142,6 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 	}
 	log.level = logLevel
 	logger.SetLogger(log)
-	log.Debugf("running: %s\n", config.Args)
 
 	// The printer must be the first thing set in order to print errors
 	printer, err := NewPrinter(&PrinterConfig{
