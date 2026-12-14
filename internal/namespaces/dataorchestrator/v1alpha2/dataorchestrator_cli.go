@@ -495,8 +495,8 @@ func workflowsDefinitionStart() *core.Command {
 				Positional: false,
 			},
 			{
-				Name:       "debug",
-				Short:      `Defines whether to start the workflow run in debug mode, exposing the input of every task run`,
+				Name:       "verbose",
+				Short:      `Defines whether to start the workflow run in verbose mode, exposing the input of every task run`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
