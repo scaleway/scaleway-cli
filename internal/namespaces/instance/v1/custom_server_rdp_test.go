@@ -131,7 +131,9 @@ func Test_ServerGetRdpPassword(t *testing.T) {
 			generateRSASSHKey("SSHKey"),
 			core.ExecStoreBeforeCmd(
 				"Server",
-				"scw instance server create type=POP2-2C-8G-WIN image=windows_server_2022 admin-password-encryption-ssh-key-id={{.SSHKey.ID}}",
+				testServerCommand(
+					"type=POP2-2C-8G-WIN image=windows_server_2022 admin-password-encryption-ssh-key-id={{.SSHKey.ID}}",
+				),
 			),
 		),
 		Cmd: "scw instance server get-rdp-password {{.Server.ID}} --wait",

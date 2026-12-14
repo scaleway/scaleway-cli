@@ -8,6 +8,7 @@ USAGE:
 ARGS:
   workflow-definition-id          UUID of the workflow definition to start
   [environment-variables.{key}]   Contextual environment variables for this specific workflow run
+  [debug]                         Defines whether to start the workflow run in debug mode, exposing the input of every task run
   [region=fr-par]                 Region to target. If none is passed will use default region from the config (fr-par)
 
 FLAGS:

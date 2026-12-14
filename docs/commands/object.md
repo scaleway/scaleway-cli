@@ -43,7 +43,7 @@ scw object bucket create <name ...> [arg=value ...]
 | Name              | Description                                                                                                                   | Argument Specifications |
 |-------------------|-------------------------------------------------------------------------------------------------------------------------------|-------------------------|
 | name              | The unique name of the bucket                                                                                                 | Required                |
-| tags.{index}      | List of tags to set on the bucket                                                                                             |                         |
+| tags.{index}      | List of tags to set on the bucket, can use a key=value format                                                                 |                         |
 | enable-versioning | Whether or not objects in the bucket should have multiple versions                                                            | Default: `false`        |
 | acl               | The permissions given to users (grantees) to read or write objects                                                            | Default: `private`      |
 | s3-endpoint       | Custom S3 endpoint to use instead of the default. Note that it will override any passed region for the Object Bucket endpoint |                         |
