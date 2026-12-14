@@ -61,7 +61,7 @@ func bucketCreateCommand() *core.Command {
 				Name:       "tags.{index}",
 				Positional: false,
 				Required:   false,
-				Short:      "List of tags to set on the bucket",
+				Short:      "List of tags to set on the bucket, can use a key=value format",
 			},
 			{
 				Name:       "enable-versioning",
