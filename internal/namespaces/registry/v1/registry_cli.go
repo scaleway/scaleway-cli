@@ -122,7 +122,7 @@ func registryNamespaceList() *core.Command {
 				Name:       "organization-id",
 				Short:      `Filter by Organization ID`,
 				Required:   false,
-				Deprecated: false,
+				Deprecated: true,
 				Positional: false,
 			},
 			core.RegionArgSpec(
@@ -416,7 +416,7 @@ func registryImageList() *core.Command {
 				Name:       "organization-id",
 				Short:      `Filter by Organization ID`,
 				Required:   false,
-				Deprecated: false,
+				Deprecated: true,
 				Positional: false,
 			},
 			core.RegionArgSpec(
