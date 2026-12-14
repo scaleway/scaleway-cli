@@ -46,7 +46,8 @@ func Test_BucketCreate(t *testing.T) {
 	t.Run("With tags", core.Test(&core.TestConfig{
 		Commands: object.GetCommands(),
 		Cmd: fmt.Sprintf(
-			"scw object bucket create %s tags.0=\"key1=value1\" tags.1=\"key2=value2\"",
+			"scw object bucket create %s "+
+				"tags.0=\"key1=value1\" tags.1=\"key2=value2\" tags.2=\"alonekey=\" tags.3=\"multi=equal=signs=\"",
 			bucketName2,
 		),
 		Check: core.TestCheckCombine(
@@ -65,6 +66,14 @@ func Test_BucketCreate(t *testing.T) {
 					{
 						Key:   new("key2"),
 						Value: new("value2"),
+					},
+					{
+						Key:   new("alonekey="),
+						Value: new("alonekey="),
+					},
+					{
+						Key:   new("multi"),
+						Value: new("equal=signs="),
 					},
 				}, bucket.Tags)
 				checkACL(t, "private", bucket.ACL, bucket.Owner)
