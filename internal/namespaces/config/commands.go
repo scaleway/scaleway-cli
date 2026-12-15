@@ -1,7 +1,6 @@
 package config
 
 import (
-	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -10,11 +9,12 @@ import (
 	"sort"
 	"strings"
 
+	"charm.land/lipgloss/v2"
+	"charm.land/lipgloss/v2/table"
 	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/editor"
 	"github.com/scaleway/scaleway-cli/v2/internal/interactive"
-	"github.com/scaleway/scaleway-cli/v2/internal/tabwriter"
 	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 	"github.com/scaleway/scaleway-sdk-go/strcase"
@@ -43,34 +43,37 @@ func GetCommands() *core.Commands {
 
 func configRoot() *core.Command {
 	configPath := scw.GetConfigPath()
-	envVarTable := bytes.Buffer{}
-	w := tabwriter.NewWriter(&envVarTable, 5, 1, 2, ' ', tabwriter.ANSIGraphicsRendition)
-	for _, envVar := range [][5]string{
-		{"|", "Environment Variable", "|", "Description", "|"},
-		{"|", "--", "|", "--", "|"},
-		{"|", scw.ScwAccessKeyEnv, "|", "The access key of a token (create a token at https://console.scaleway.com/iam/api-keys)", "|"},
-		{"|", scw.ScwSecretKeyEnv, "|", "The secret key of a token (create a token at https://console.scaleway.com/iam/api-keys)", "|"},
-		{"|", scw.ScwDefaultOrganizationIDEnv, "|", "The default organization ID (get your organization ID at https://console.scaleway.com/iam/api-keys)", "|"},
-		{"|", scw.ScwDefaultProjectIDEnv, "|", "The default project ID (get your project ID at https://console.scaleway.com/iam/api-keys)", "|"},
-		{"|", scw.ScwDefaultRegionEnv, "|", "The default region", "|"},
-		{"|", scw.ScwDefaultZoneEnv, "|", "The default availability zone", "|"},
-		{"|", scw.ScwAPIURLEnv, "|", "URL of the API", "|"},
-		{"|", scw.ScwS3EndpointEnv, "|", "URL of the S3 API", "|"},
-		{"|", scw.ScwS3UsePathStyleEnv, "|", "Whether to use path-style addressing for S3 API", "|"},
-		{"|", scw.ScwInsecureEnv, "|", "Set this to true to enable the insecure mode", "|"},
-		{"|", scw.ScwActiveProfileEnv, "|", "Set the config profile to use", "|"},
-	} {
-		fmt.Fprintf(
-			w,
-			"  %s%s%s%s%s\n",
-			envVar[0],
-			terminal.Style(envVar[1], color.Bold, color.FgBlue),
-			envVar[2],
-			envVar[3],
-			envVar[4],
-		)
-	}
-	w.Flush()
+
+	envVarTable := table.New()
+	envVarTable.Border(lipgloss.MarkdownBorder())
+	envVarTable.BorderBottom(false)
+	envVarTable.BorderTop(false)
+	envVarTable.Headers("Environment Variable", "Description")
+	envVarTable.Rows([][]string{
+		{
+			scw.ScwAccessKeyEnv,
+			"The access key of a token (create a token at https://console.scaleway.com/iam/api-keys)",
+		},
+		{
+			scw.ScwSecretKeyEnv,
+			"The secret key of a token (create a token at https://console.scaleway.com/iam/api-keys)",
+		},
+		{
+			scw.ScwDefaultOrganizationIDEnv,
+			"The default organization ID (get your organization ID at https://console.scaleway.com/iam/api-keys)",
+		},
+		{
+			scw.ScwDefaultProjectIDEnv,
+			"The default project ID (get your project ID at https://console.scaleway.com/iam/api-keys)",
+		},
+		{scw.ScwDefaultRegionEnv, "The default region"},
+		{scw.ScwDefaultZoneEnv, "The default availability zone"},
+		{scw.ScwAPIURLEnv, "URL of the API"},
+		{scw.ScwS3EndpointEnv, "URL of the S3 API"},
+		{scw.ScwS3UsePathStyleEnv, "Whether to use path-style addressing for S3 API"},
+		{scw.ScwInsecureEnv, "Set this to true to enable the insecure mode"},
+		{scw.ScwActiveProfileEnv, "Set the config profile to use"},
+	}...)
 
 	return &core.Command{
 		Groups: []string{"config"},
@@ -88,7 +91,8 @@ func configRoot() *core.Command {
 
 			The following environment variables are supported:
 
-			` + envVarTable.String() + `
+			` + envVarTable.Render() + `
+
 			Read more about the config management engine at https://github.com/scaleway/scaleway-sdk-go/tree/main/scw#scaleway-config
 		`),
 		Namespace: "config",

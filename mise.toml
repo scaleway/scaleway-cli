@@ -356,7 +356,7 @@ flag "--binary <binary>" {
 }
 flag "--limit <limit>" {
   help "maximum allowed size in bytes"
-  default "60000000"
+  default "61000000"
 }
 '''
 run = '''
@@ -468,7 +468,7 @@ depends = ["build:cli"]
 run = '''
 out=$(./scw version) || { echo "cli smoke test failed: ./scw version exited $?"; exit 1; }
 echo "$out"
-echo "$out" | grep -qE '^Version +2\.[0-9]+\.[0-9]+' || { echo "cli smoke test failed: unexpected version output"; exit 1; }
+echo "$out" | grep -qE '^\s*Version\s*2\.[0-9]+\.[0-9]+' || { echo "cli smoke test failed: unexpected version output"; exit 1; }
 '''
 
 [tasks.'check:lockfile']

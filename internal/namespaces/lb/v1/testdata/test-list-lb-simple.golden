@@ -1,7 +1,7 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                                    NAME      DESCRIPTION  STATUS  INSTANCES  ORGANIZATION ID                       PROJECT ID                            IP   IPAM IPS  TAGS  FRONTEND COUNT  BACKEND COUNT  TYPE  SSL COMPATIBILITY LEVEL               CREATED AT       UPDATED AT       PRIVATE NETWORK COUNT  ROUTE COUNT  REGION  ZONE      SRN
-39495ddb-88ee-4323-9053-ef54ce3c833d  cli-test  cli-test     ready   1          5ebc0159-7cb7-406c-9521-9347d1987fb2  5ebc0159-7cb7-406c-9521-9347d1987fb2  1    0         []    0               0              lb-s  ssl_compatibility_level_intermediate  few seconds ago  few seconds ago  0                      0            fr-par  fr-par-1  srn://lb.scw.eu/zones/fr-par-1/lbs/39495ddb-88ee-4323-9053-ef54ce3c833d
+ID                                    NAME      DESCRIPTION  STATUS  INSTANCES  ORGANIZATION ID                       PROJECT ID                            IP  IPAM IPS  TAGS  FRONTEND COUNT  BACKEND COUNT  TYPE  SSL COMPATIBILITY LEVEL               CREATED AT       UPDATED AT       PRIVATE NETWORK COUNT  ROUTE COUNT  REGION  ZONE      SRN
+39495ddb-88ee-4323-9053-ef54ce3c833d  cli-test  cli-test     ready   1          5ebc0159-7cb7-406c-9521-9347d1987fb2  5ebc0159-7cb7-406c-9521-9347d1987fb2  1   0         []    0               0              lb-s  ssl_compatibility_level_intermediate  few seconds ago  few seconds ago  0                      0            fr-par  fr-par-1  srn://lb.scw.eu/zones/fr-par-1/lbs/39495ddb-88ee-4323-9053-ef54ce3c833d
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 [
   {

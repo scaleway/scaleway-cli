@@ -5,7 +5,8 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/scaleway/scaleway-cli/v2/internal/tabwriter"
+	"charm.land/lipgloss/v2"
+	"charm.land/lipgloss/v2/table"
 	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
 )
 
@@ -48,13 +49,15 @@ func Render(data any, layouts ...Layout) (string, error) {
 		return "", err
 	}
 
-	// Width-driven shrinking only applies to tables and only when the output
-	// is a terminal; disabling it (wide output) or a missing width keeps
-	// every column.
+	// Terminal-width shrinking keeps only the columns that fit; NoShrinking
+	// or a missing width keeps every column.
+	// NOTE: GetWidth probes stderr, not stdout where the output lands;
+	// historical quirk.
 	width := terminal.GetWidth()
 	if layout.NoShrinking {
 		width = 0
 	}
+	chrome := CurrentTableChrome()
 
 	var b strings.Builder
 	if layout.Title != "" {
@@ -69,11 +72,92 @@ func Render(data any, layouts ...Layout) (string, error) {
 		if written != 0 {
 			b.WriteString("\n\n")
 		}
-		b.WriteString(block.Draw(width))
+
+		// Headers are ALL-CAPS as a draw concern, so labels are written in
+		// any case (see deriveLabel: spacing derives from the path). Uppercase
+		// before projecting so the measurement matches what is drawn.
+		if len(block.Header) > 0 {
+			headers := make([]string, len(block.Header))
+			for i, h := range block.Header {
+				headers[i] = strings.ToUpper(h)
+			}
+			block.Header = headers
+		}
+
+		// Project the table onto the columns that fit the width. The header
+		// counts toward the measurement even when it is not drawn.
+		if len(block.Header) > 0 {
+			cols := FitColumns(block.Header, block.Rows, width, chrome)
+			if cols < len(block.Header) {
+				block.Header = block.Header[:cols]
+				for i, row := range block.Rows {
+					if len(row) > cols {
+						block.Rows[i] = row[:cols]
+					}
+				}
+			}
+		}
+
+		if len(block.Title) != 0 {
+			b.WriteString(block.Title)
+			b.WriteString(":\n")
+		}
+		t := newTable()
+		if !block.NoHeaders {
+			t.Headers(block.Header...)
+		}
+		t.Rows(block.Rows...)
+		b.WriteString(trimTrailingSpaces(t.Render()))
+		if len(block.Footer) != 0 {
+			b.WriteString("\n")
+			b.WriteString(block.Footer)
+		}
 		written += 1
 	}
 
 	return b.String(), nil
+}
+
+func newTable() *table.Table {
+	return table.New().
+		Width(0).
+		Border(lipgloss.Border{
+			Top:          "  ",
+			Bottom:       "  ",
+			Left:         "  ",
+			Right:        "  ",
+			TopLeft:      "  ",
+			TopRight:     "  ",
+			BottomLeft:   "  ",
+			BottomRight:  "  ",
+			MiddleLeft:   "  ",
+			MiddleRight:  "  ",
+			Middle:       "  ",
+			MiddleTop:    "  ",
+			MiddleBottom: "  ",
+		}).
+		BorderHeader(false).
+		BorderLeft(false).
+		BorderRight(false).
+		BorderTop(false).
+		BorderBottom(false)
+}
+
+// trimTrailingSpaces removes unstyled trailing spaces at the end of each
+// line of a rendered table. lipgloss pads every cell to the width of the
+// widest cell of its column, so rows with shorter content end with spurious
+// trailing spaces. This mirrors lipgloss's canvas renderer and
+// ultraviolet's uv.TrimSpace, which already trim trailing spaces upstream.
+// Only plain spaces are trimmed: padding painted with a background color
+// carries ANSI sequences, and is left untouched (the trim is then a
+// harmless no-op).
+func trimTrailingSpaces(s string) string {
+	lines := strings.Split(s, "\n")
+	for i, line := range lines {
+		lines[i] = strings.TrimRight(line, " ")
+	}
+
+	return strings.Join(lines, "\n")
 }
 
 func singleCell(str string) []Block {
@@ -97,106 +181,81 @@ type Block struct {
 	Footer string
 }
 
-// Draw renders the block to text: an optional title line followed by its
-// lines or table, aligned to columns. Only table blocks shrink to fit the
-// given width (0 or negative keeps every column). It
-// is the layout hook of the package: lipgloss styling later would only touch
-// this method and terminal-width shrinking.
-func (b Block) Draw(width int) string {
-	const colPadding = 2 // default spaces between columns
-
-	// A single-cell block is a pre-formatted string (a Formatter, format func
-	// or leaf escaping to one cell, possibly containing newlines); echo it
-	// verbatim, tabulating it would pad every line to the widest one.
-	if len(b.Header) == 0 && len(b.Rows) == 1 && len(b.Rows[0]) == 1 {
-		var s strings.Builder
-		if b.Title != "" {
-			s.WriteString(b.Title)
-			s.WriteString(":\n")
-		}
-		s.WriteString(strings.TrimSpace(b.Rows[0][0]))
-		if b.Footer != "" {
-			s.WriteString("\n\n")
-			s.WriteString(b.Footer)
-		}
-
-		return s.String()
-	}
-
-	var s strings.Builder
-	if b.Title != "" {
-		s.WriteString(b.Title)
-		s.WriteRune(':')
-		s.WriteRune('\n')
-	}
-
-	lines := make([][]string, 0, len(b.Rows)+1)
-	if len(b.Header) > 0 && !b.NoHeaders {
-		// Headers are ALL-CAPS as a draw concern, so labels are written in any
-		// case (see deriveLabel: spacing derives from the path, case from here).
-		headers := make([]string, len(b.Header))
-		for i, h := range b.Header {
-			headers[i] = strings.ToUpper(h)
-		}
-		lines = append(lines, headers)
-	}
-	lines = append(lines, b.Rows...)
-
-	cols := len(b.Header)
-	if cols == 0 && len(b.Rows) > 0 {
-		cols = len(b.Rows[0])
-	}
-	if cols > 0 && width > 0 && len(b.Header) > 0 {
-		if fit := MaxCols(lines, width, colPadding); fit < cols {
-			cols = fit
-		}
-	}
-
-	w := tabwriter.NewWriter(&s, 5, 1, colPadding, ' ', tabwriter.ANSIGraphicsRendition)
-	for _, line := range lines {
-		if cols > 0 && len(line) > cols {
-			line = line[:cols]
-		}
-		fmt.Fprintln(w, strings.Join(line, "\t"))
-	}
-	w.Flush()
-
-	out := strings.TrimSpace(s.String())
-	if b.Footer != "" {
-		if out != "" {
-			out += "\n\n"
-		}
-		out += b.Footer
-	}
-
-	return out
-}
-
 // Empty reports whether block draws nothing at all.
 func (b Block) Empty() bool {
 	return b.Title == "" && len(b.Header) == 0 && len(b.Rows) == 0 && b.Footer == ""
 }
 
-// MaxCols returns the number of columns that fit within width: each column
-// takes its widest cell plus colPadding, and the first column whose running
-// width exceeds width is dropped.
-func MaxCols(lines [][]string, width, colPadding int) int {
-	cols := len(lines[0])
-	colMaxSize := make([]int, len(lines[0]))
+// TableChrome describes the horizontal cost of a table's chrome (cell
+// padding, column separators, outer borders), in display cells, as rendered
+// by newTable. It keeps the column projection in step with the table
+// styling.
+type TableChrome struct {
+	// First is the chrome cost of the first column (outer border plus cell
+	// padding).
+	First int
 
-	for _, line := range lines {
-		lineSize := 0
-		for j := 0; j < cols; j++ {
-			size := len(line[j]) + colPadding
-			if size >= colMaxSize[j] {
-				colMaxSize[j] = size
-			}
-			lineSize += colMaxSize[j]
-			if lineSize > width {
-				cols = j
+	// Next is the chrome cost of every column after the first (cell padding
+	// plus the separator before it).
+	Next int
+}
+
+// CurrentTableChrome returns the details of space overhead for the table
+// decorations: padding, borders, etc. It's expressed as the number of the first
+// column, then each subsequent column.
+func CurrentTableChrome() TableChrome {
+	probe := func(cols int) int {
+		headers := make([]string, cols)
+		row := make([]string, cols)
+		t := newTable().Headers(headers...).Rows(row)
+
+		return lipgloss.Width(strings.SplitN(t.String(), "\n", 2)[0])
+	}
+	first := probe(1)
+	next := probe(2) - first
+
+	return TableChrome{First: first, Next: next}
+}
+
+// FitColumns identifies the number of columns that can fit in the given
+// terminal width. It uses lipgloss's width function (handles ANSI chars and
+// other edge-cases).
+func FitColumns(header []string, rows [][]string, width int, chrome TableChrome) int {
+	if width <= 0 {
+		return len(header)
+	}
+
+	// Widest cell display width per column, header row included.
+	colWidths := make([]int, len(header))
+	for j, h := range header {
+		colWidths[j] = lipgloss.Width(h)
+	}
+	for _, row := range rows {
+		for j, cell := range row {
+			if w := lipgloss.Width(cell); w > colWidths[j] {
+				colWidths[j] = w
 			}
 		}
 	}
 
-	return cols
+	// Longest prefix whose natural rendered width fits.
+	fit := 0
+	total := 0
+	for j, w := range colWidths {
+		if j == 0 {
+			total += chrome.First
+		} else {
+			total += chrome.Next
+		}
+		total += w
+		if total > width {
+			break
+		}
+		fit = j + 1
+	}
+	if fit == 0 {
+		return len(header)
+	}
+
+	return fit
 }

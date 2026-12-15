@@ -99,18 +99,7 @@ func Test_FileContentArgs(t *testing.T) {
 			"pools.1.user-data.other=plain",
 		Check: core.TestCheckCombine(
 			core.TestCheckExitCode(0),
-			core.TestCheckStdout(
-				fmt.Sprintf(
-					"cloud-init=%q\ncontent=%q\nreader=%q\nuser-data-cloud-init=%q\nuser-data-other=%q\npool-0-cloud-init=%q\npool-1-other=%q\n",
-					testFileContent,
-					testFileContent,
-					testFileContent,
-					testFileContent,
-					"plain",
-					testFileContent,
-					"plain",
-				),
-			),
+			core.TestCheckGolden(),
 		),
 	}))
 
