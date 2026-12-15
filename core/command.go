@@ -203,7 +203,7 @@ func (c *Command) IsReadOnly() bool {
 }
 
 func (c *Command) IsDestructive() bool {
-	return !c.IsReadOnly()
+	return c.Verb != "" && !c.IsReadOnly()
 }
 
 func (c *Command) IsIdempotent() bool {
