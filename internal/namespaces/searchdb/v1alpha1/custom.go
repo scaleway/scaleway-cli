@@ -31,5 +31,8 @@ func GetCommands() *core.Commands {
 		searchdb.NodeTypeStockStatusAvailable:    {Color: color.FgGreen, Value: "available"},
 	})
 
+	cmds.MustFind("searchdb", "deployment", "create").Override(deploymentCreateBuilder)
+	cmds.MustFind("searchdb", "user", "create").Override(userCreateBuilder)
+
 	return cmds
 }
