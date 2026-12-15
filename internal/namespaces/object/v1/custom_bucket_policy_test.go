@@ -54,7 +54,7 @@ func Test_BucketPolicyCreate(t *testing.T) {
 			testPolicyPath,
 		),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -81,7 +81,7 @@ func Test_BucketPolicyDelete(t *testing.T) {
 		),
 		Cmd: "scw object bucket-policy delete " + bucketName,
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 		),
 		AfterFunc: core.AfterFuncCombine(
@@ -103,7 +103,7 @@ func Test_BucketPolicyGet(t *testing.T) {
 		),
 		Cmd: "scw object bucket-policy get " + bucketName,
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 		),
 		AfterFunc: core.AfterFuncCombine(
