@@ -146,13 +146,13 @@ func baremetalCommitment() *core.Command {
 
 func baremetalServerList() *core.Command {
 	return &core.Command{
-		Short:     `List Elastic Metal servers for an Organization`,
-		Long:      `List Elastic Metal servers for a specific Organization.`,
-		Namespace: "baremetal",
-		Resource:  "server",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.ListServersRequest](),
+		Short:      `List Elastic Metal servers for an Organization`,
+		Long:       `List Elastic Metal servers for a specific Organization.`,
+		Namespace:  "baremetal",
+		Resource:   "server",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.ListServersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -245,13 +245,13 @@ func baremetalServerList() *core.Command {
 
 func baremetalServerGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a specific Elastic Metal server`,
-		Long:      `Get full details of an existing Elastic Metal server associated with the ID.`,
-		Namespace: "baremetal",
-		Resource:  "server",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.GetServerRequest](),
+		Short:      `Get a specific Elastic Metal server`,
+		Long:       `Get full details of an existing Elastic Metal server associated with the ID.`,
+		Namespace:  "baremetal",
+		Resource:   "server",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.GetServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -288,13 +288,13 @@ func baremetalServerGet() *core.Command {
 
 func baremetalServerCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create an Elastic Metal server`,
-		Long:      `Create a new Elastic Metal server. Once the server is created, proceed with the [installation of an OS](#post-3e949e).`,
-		Namespace: "baremetal",
-		Resource:  "server",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.CreateServerRequest](),
+		Short:      `Create an Elastic Metal server`,
+		Long:       `Create a new Elastic Metal server. Once the server is created, proceed with the [installation of an OS](#post-3e949e).`,
+		Namespace:  "baremetal",
+		Resource:   "server",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.CreateServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "offer-id",
@@ -584,13 +584,13 @@ func baremetalServerCreate() *core.Command {
 
 func baremetalServerBatchCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create multiple Elastic Metal servers`,
-		Long:      `Create multiple new Elastic Metal servers. Once the servers are created, proceed with the [installation of an OS](#post-3e949e).`,
-		Namespace: "baremetal",
-		Resource:  "server",
-		Verb:      "batch-create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.BatchCreateServersRequest](),
+		Short:      `Create multiple Elastic Metal servers`,
+		Long:       `Create multiple new Elastic Metal servers. Once the servers are created, proceed with the [installation of an OS](#post-3e949e).`,
+		Namespace:  "baremetal",
+		Resource:   "server",
+		Verb:       "batch-create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.BatchCreateServersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "common-configuration.offer-id",
@@ -910,13 +910,13 @@ func baremetalServerBatchCreate() *core.Command {
 
 func baremetalServerUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an Elastic Metal server`,
-		Long:      `Update the server associated with the ID. You can update parameters such as the server's name, tags, description and protection flag. Any parameters left null in the request body are not updated.`,
-		Namespace: "baremetal",
-		Resource:  "server",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.UpdateServerRequest](),
+		Short:      `Update an Elastic Metal server`,
+		Long:       `Update the server associated with the ID. You can update parameters such as the server's name, tags, description and protection flag. Any parameters left null in the request body are not updated.`,
+		Namespace:  "baremetal",
+		Resource:   "server",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.UpdateServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -989,13 +989,13 @@ func baremetalServerUpdate() *core.Command {
 
 func baremetalServerInstall() *core.Command {
 	return &core.Command{
-		Short:     `Install an Elastic Metal server`,
-		Long:      `Install an Operating System (OS) on the Elastic Metal server with a specific ID.`,
-		Namespace: "baremetal",
-		Resource:  "server",
-		Verb:      "install",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.InstallServerRequest](),
+		Short:      `Install an Elastic Metal server`,
+		Long:       `Install an Operating System (OS) on the Elastic Metal server with a specific ID.`,
+		Namespace:  "baremetal",
+		Resource:   "server",
+		Verb:       "install",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.InstallServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1258,13 +1258,13 @@ func baremetalServerInstall() *core.Command {
 
 func baremetalServerGetMetrics() *core.Command {
 	return &core.Command{
-		Short:     `Return server metrics`,
-		Long:      `Get the ping status of the server associated with the ID.`,
-		Namespace: "baremetal",
-		Resource:  "server",
-		Verb:      "get-metrics",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.GetServerMetricsRequest](),
+		Short:      `Return server metrics`,
+		Long:       `Get the ping status of the server associated with the ID.`,
+		Namespace:  "baremetal",
+		Resource:   "server",
+		Verb:       "get-metrics",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.GetServerMetricsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1295,13 +1295,13 @@ func baremetalServerGetMetrics() *core.Command {
 
 func baremetalServerDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an Elastic Metal server`,
-		Long:      `Delete the server associated with the ID.`,
-		Namespace: "baremetal",
-		Resource:  "server",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.DeleteServerRequest](),
+		Short:      `Delete an Elastic Metal server`,
+		Long:       `Delete the server associated with the ID.`,
+		Namespace:  "baremetal",
+		Resource:   "server",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.DeleteServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1338,13 +1338,13 @@ func baremetalServerDelete() *core.Command {
 
 func baremetalServerReboot() *core.Command {
 	return &core.Command{
-		Short:     `Reboot an Elastic Metal server`,
-		Long:      `Reboot the Elastic Metal server associated with the ID, use the ` + "`" + `boot_type` + "`" + ` ` + "`" + `rescue` + "`" + ` to reboot the server in rescue mode.`,
-		Namespace: "baremetal",
-		Resource:  "server",
-		Verb:      "reboot",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.RebootServerRequest](),
+		Short:      `Reboot an Elastic Metal server`,
+		Long:       `Reboot the Elastic Metal server associated with the ID, use the ` + "`" + `boot_type` + "`" + ` ` + "`" + `rescue` + "`" + ` to reboot the server in rescue mode.`,
+		Namespace:  "baremetal",
+		Resource:   "server",
+		Verb:       "reboot",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.RebootServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1404,13 +1404,13 @@ func baremetalServerReboot() *core.Command {
 
 func baremetalServerStart() *core.Command {
 	return &core.Command{
-		Short:     `Start an Elastic Metal server`,
-		Long:      `Start the server associated with the ID.`,
-		Namespace: "baremetal",
-		Resource:  "server",
-		Verb:      "start",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.StartServerRequest](),
+		Short:      `Start an Elastic Metal server`,
+		Long:       `Start the server associated with the ID.`,
+		Namespace:  "baremetal",
+		Resource:   "server",
+		Verb:       "start",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.StartServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1470,13 +1470,13 @@ func baremetalServerStart() *core.Command {
 
 func baremetalServerStop() *core.Command {
 	return &core.Command{
-		Short:     `Stop an Elastic Metal server`,
-		Long:      `Stop the server associated with the ID. The server remains allocated to your account and all data remains on the local storage of the server.`,
-		Namespace: "baremetal",
-		Resource:  "server",
-		Verb:      "stop",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.StopServerRequest](),
+		Short:      `Stop an Elastic Metal server`,
+		Long:       `Stop the server associated with the ID. The server remains allocated to your account and all data remains on the local storage of the server.`,
+		Namespace:  "baremetal",
+		Resource:   "server",
+		Verb:       "stop",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.StopServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1513,13 +1513,13 @@ func baremetalServerStop() *core.Command {
 
 func baremetalServerListEvents() *core.Command {
 	return &core.Command{
-		Short:     `List server events`,
-		Long:      `List event (i.e. start/stop/reboot) associated to the server ID.`,
-		Namespace: "baremetal",
-		Resource:  "server",
-		Verb:      "list-events",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.ListServerEventsRequest](),
+		Short:      `List server events`,
+		Long:       `List event (i.e. start/stop/reboot) associated to the server ID.`,
+		Namespace:  "baremetal",
+		Resource:   "server",
+		Verb:       "list-events",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.ListServerEventsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1571,13 +1571,13 @@ func baremetalServerListEvents() *core.Command {
 
 func baremetalPartitioningSchemasGetDefault() *core.Command {
 	return &core.Command{
-		Short:     `Get default partitioning schema`,
-		Long:      `Get the default partitioning schema for the given offer ID and OS ID.`,
-		Namespace: "baremetal",
-		Resource:  "partitioning-schemas",
-		Verb:      "get-default",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.GetDefaultPartitioningSchemaRequest](),
+		Short:      `Get default partitioning schema`,
+		Long:       `Get the default partitioning schema for the given offer ID and OS ID.`,
+		Namespace:  "baremetal",
+		Resource:   "partitioning-schemas",
+		Verb:       "get-default",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.GetDefaultPartitioningSchemaRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "offer-id",
@@ -1615,13 +1615,13 @@ func baremetalPartitioningSchemasGetDefault() *core.Command {
 
 func baremetalPartitioningSchemasValidate() *core.Command {
 	return &core.Command{
-		Short:     `Validate client partitioning schema`,
-		Long:      `Validate the incoming partitioning schema from a user before installing the server. Return default ErrorCode if invalid.`,
-		Namespace: "baremetal",
-		Resource:  "partitioning-schemas",
-		Verb:      "validate",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.ValidatePartitioningSchemaRequest](),
+		Short:      `Validate client partitioning schema`,
+		Long:       `Validate the incoming partitioning schema from a user before installing the server. Return default ErrorCode if invalid.`,
+		Namespace:  "baremetal",
+		Resource:   "partitioning-schemas",
+		Verb:       "validate",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.ValidatePartitioningSchemaRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "partitioning-schema.disks.{index}.device",
@@ -1802,11 +1802,11 @@ func baremetalBmcStart() *core.Command {
 The BMC (Baseboard Management Controller) access is available one hour after the installation of the server.
 You need first to create an option Remote Access. You will find the ID and the price with a call to listOffers (https://developers.scaleway.com/en/products/baremetal/api/#get-78db92). Then add the option https://developers.scaleway.com/en/products/baremetal/api/#post-b14abd.
 After adding the BMC option, you need to Get Remote Access to get the login/password https://developers.scaleway.com/en/products/baremetal/api/#get-cefc0f. Do not forget to delete the Option after use.`,
-		Namespace: "baremetal",
-		Resource:  "bmc",
-		Verb:      "start",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.StartBMCAccessRequest](),
+		Namespace:  "baremetal",
+		Resource:   "bmc",
+		Verb:       "start",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.StartBMCAccessRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1844,13 +1844,13 @@ After adding the BMC option, you need to Get Remote Access to get the login/pass
 
 func baremetalBmcGet() *core.Command {
 	return &core.Command{
-		Short:     `Get BMC access`,
-		Long:      `Get the BMC (Baseboard Management Controller) access associated with the ID, including the URL and login information needed to connect.`,
-		Namespace: "baremetal",
-		Resource:  "bmc",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.GetBMCAccessRequest](),
+		Short:      `Get BMC access`,
+		Long:       `Get the BMC (Baseboard Management Controller) access associated with the ID, including the URL and login information needed to connect.`,
+		Namespace:  "baremetal",
+		Resource:   "bmc",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.GetBMCAccessRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1881,13 +1881,13 @@ func baremetalBmcGet() *core.Command {
 
 func baremetalBmcStop() *core.Command {
 	return &core.Command{
-		Short:     `Stop BMC access`,
-		Long:      `Stop BMC (Baseboard Management Controller) access associated with the ID.`,
-		Namespace: "baremetal",
-		Resource:  "bmc",
-		Verb:      "stop",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.StopBMCAccessRequest](),
+		Short:      `Stop BMC access`,
+		Long:       `Stop BMC (Baseboard Management Controller) access associated with the ID.`,
+		Namespace:  "baremetal",
+		Resource:   "bmc",
+		Verb:       "stop",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.StopBMCAccessRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1925,13 +1925,13 @@ func baremetalBmcStop() *core.Command {
 
 func baremetalServerUpdateIP() *core.Command {
 	return &core.Command{
-		Short:     `Update IP`,
-		Long:      `Configure the IP address associated with the server ID and IP ID. You can use this method to set a reverse DNS for an IP address.`,
-		Namespace: "baremetal",
-		Resource:  "server",
-		Verb:      "update-ip",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.UpdateIPRequest](),
+		Short:      `Update IP`,
+		Long:       `Configure the IP address associated with the server ID and IP ID. You can use this method to set a reverse DNS for an IP address.`,
+		Namespace:  "baremetal",
+		Resource:   "server",
+		Verb:       "update-ip",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.UpdateIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1976,13 +1976,13 @@ func baremetalServerUpdateIP() *core.Command {
 
 func baremetalOptionsAdd() *core.Command {
 	return &core.Command{
-		Short:     `Add server option`,
-		Long:      `Add an option, such as Private Networks, to a specific server.`,
-		Namespace: "baremetal",
-		Resource:  "options",
-		Verb:      "add",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.AddOptionServerRequest](),
+		Short:      `Add server option`,
+		Long:       `Add an option, such as Private Networks, to a specific server.`,
+		Namespace:  "baremetal",
+		Resource:   "options",
+		Verb:       "add",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.AddOptionServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -2033,13 +2033,13 @@ func baremetalOptionsAdd() *core.Command {
 
 func baremetalOptionsDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete server option`,
-		Long:      `Delete an option from a specific server.`,
-		Namespace: "baremetal",
-		Resource:  "options",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.DeleteOptionServerRequest](),
+		Short:      `Delete server option`,
+		Long:       `Delete an option from a specific server.`,
+		Namespace:  "baremetal",
+		Resource:   "options",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.DeleteOptionServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -2083,13 +2083,13 @@ func baremetalOptionsDelete() *core.Command {
 
 func baremetalOfferList() *core.Command {
 	return &core.Command{
-		Short:     `List offers`,
-		Long:      `List all available Elastic Metal server configurations.`,
-		Namespace: "baremetal",
-		Resource:  "offer",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.ListOffersRequest](),
+		Short:      `List offers`,
+		Long:       `List all available Elastic Metal server configurations.`,
+		Namespace:  "baremetal",
+		Resource:   "offer",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.ListOffersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "subscription-period",
@@ -2152,13 +2152,13 @@ func baremetalOfferList() *core.Command {
 
 func baremetalOfferGet() *core.Command {
 	return &core.Command{
-		Short:     `Get offer`,
-		Long:      `Get details of an offer identified by its offer ID.`,
-		Namespace: "baremetal",
-		Resource:  "offer",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.GetOfferRequest](),
+		Short:      `Get offer`,
+		Long:       `Get details of an offer identified by its offer ID.`,
+		Namespace:  "baremetal",
+		Resource:   "offer",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.GetOfferRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "offer-id",
@@ -2195,13 +2195,13 @@ func baremetalOfferGet() *core.Command {
 
 func baremetalOptionsGet() *core.Command {
 	return &core.Command{
-		Short:     `Get option`,
-		Long:      `Return specific option for the ID.`,
-		Namespace: "baremetal",
-		Resource:  "options",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.GetOptionRequest](),
+		Short:      `Get option`,
+		Long:       `Return specific option for the ID.`,
+		Namespace:  "baremetal",
+		Resource:   "options",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.GetOptionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "option-id",
@@ -2238,13 +2238,13 @@ func baremetalOptionsGet() *core.Command {
 
 func baremetalOptionsList() *core.Command {
 	return &core.Command{
-		Short:     `List options`,
-		Long:      `List all options matching with filters.`,
-		Namespace: "baremetal",
-		Resource:  "options",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.ListOptionsRequest](),
+		Short:      `List options`,
+		Long:       `List all options matching with filters.`,
+		Namespace:  "baremetal",
+		Resource:   "options",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.ListOptionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "offer-id",
@@ -2302,13 +2302,13 @@ func baremetalOptionsList() *core.Command {
 
 func baremetalSettingsList() *core.Command {
 	return &core.Command{
-		Short:     `List all settings`,
-		Long:      `Return all settings for a Project ID.`,
-		Namespace: "baremetal",
-		Resource:  "settings",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.ListSettingsRequest](),
+		Short:      `List all settings`,
+		Long:       `Return all settings for a Project ID.`,
+		Namespace:  "baremetal",
+		Resource:   "settings",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.ListSettingsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -2360,13 +2360,13 @@ func baremetalSettingsList() *core.Command {
 
 func baremetalSettingsUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update setting`,
-		Long:      `Update a setting for a Project ID (enable or disable).`,
-		Namespace: "baremetal",
-		Resource:  "settings",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.UpdateSettingRequest](),
+		Short:      `Update setting`,
+		Long:       `Update a setting for a Project ID (enable or disable).`,
+		Namespace:  "baremetal",
+		Resource:   "settings",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.UpdateSettingRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "setting-id",
@@ -2404,13 +2404,13 @@ func baremetalSettingsUpdate() *core.Command {
 
 func baremetalOsList() *core.Command {
 	return &core.Command{
-		Short:     `List available OSes`,
-		Long:      `List all OSes that are available for installation on Elastic Metal servers.`,
-		Namespace: "baremetal",
-		Resource:  "os",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.ListOSRequest](),
+		Short:      `List available OSes`,
+		Long:       `List all OSes that are available for installation on Elastic Metal servers.`,
+		Namespace:  "baremetal",
+		Resource:   "os",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.ListOSRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "offer-id",
@@ -2451,13 +2451,13 @@ func baremetalOsList() *core.Command {
 
 func baremetalOsGet() *core.Command {
 	return &core.Command{
-		Short:     `Get OS with an ID`,
-		Long:      `Return the specific OS for the ID.`,
-		Namespace: "baremetal",
-		Resource:  "os",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[baremetal.GetOSRequest](),
+		Short:      `Get OS with an ID`,
+		Long:       `Return the specific OS for the ID.`,
+		Namespace:  "baremetal",
+		Resource:   "os",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[baremetal.GetOSRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "os-id",

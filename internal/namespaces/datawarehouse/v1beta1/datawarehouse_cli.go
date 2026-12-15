@@ -110,13 +110,13 @@ func datawarehouseEndpoint() *core.Command {
 
 func datawarehousePresetList() *core.Command {
 	return &core.Command{
-		Short:     `List available presets`,
-		Long:      `List available presets.`,
-		Namespace: "datawarehouse",
-		Resource:  "preset",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datawarehouse.ListPresetsRequest](),
+		Short:      `List available presets`,
+		Long:       `List available presets.`,
+		Namespace:  "datawarehouse",
+		Resource:   "preset",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datawarehouse.ListPresetsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.RegionArgSpec(
 				scw.RegionFrPar,
@@ -145,13 +145,13 @@ func datawarehousePresetList() *core.Command {
 
 func datawarehouseVersionList() *core.Command {
 	return &core.Command{
-		Short:     `List available ClickHouse® versions`,
-		Long:      `List available ClickHouse® versions.`,
-		Namespace: "datawarehouse",
-		Resource:  "version",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datawarehouse.ListVersionsRequest](),
+		Short:      `List available ClickHouse® versions`,
+		Long:       `List available ClickHouse® versions.`,
+		Namespace:  "datawarehouse",
+		Resource:   "version",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datawarehouse.ListVersionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "version",
@@ -186,13 +186,13 @@ func datawarehouseVersionList() *core.Command {
 
 func datawarehouseDeploymentList() *core.Command {
 	return &core.Command{
-		Short:     `List deployments`,
-		Long:      `List all deployments in the specified region, for a given Scaleway Project. By default, the deployments returned in the list are ordered by creation date in ascending order, though this can be modified via the order_by field. You can define additional parameters for your query, such as ` + "`" + `tags` + "`" + ` and ` + "`" + `name` + "`" + `. For the ` + "`" + `name` + "`" + ` parameter, the value you provide will be checked against the whole name string to see if it includes the string you put in the parameter.`,
-		Namespace: "datawarehouse",
-		Resource:  "deployment",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datawarehouse.ListDeploymentsRequest](),
+		Short:      `List deployments`,
+		Long:       `List all deployments in the specified region, for a given Scaleway Project. By default, the deployments returned in the list are ordered by creation date in ascending order, though this can be modified via the order_by field. You can define additional parameters for your query, such as ` + "`" + `tags` + "`" + ` and ` + "`" + `name` + "`" + `. For the ` + "`" + `name` + "`" + ` parameter, the value you provide will be checked against the whole name string to see if it includes the string you put in the parameter.`,
+		Namespace:  "datawarehouse",
+		Resource:   "deployment",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datawarehouse.ListDeploymentsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "tags.{index}",
@@ -262,13 +262,13 @@ func datawarehouseDeploymentList() *core.Command {
 
 func datawarehouseDeploymentGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a deployment`,
-		Long:      `Retrieve information about a given deployment, specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `deployment_id` + "`" + ` parameters. Its full details, including name, status are returned in the response object.`,
-		Namespace: "datawarehouse",
-		Resource:  "deployment",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datawarehouse.GetDeploymentRequest](),
+		Short:      `Get a deployment`,
+		Long:       `Retrieve information about a given deployment, specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `deployment_id` + "`" + ` parameters. Its full details, including name, status are returned in the response object.`,
+		Namespace:  "datawarehouse",
+		Resource:   "deployment",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datawarehouse.GetDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -292,13 +292,13 @@ func datawarehouseDeploymentGet() *core.Command {
 
 func datawarehouseDeploymentCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a deployment`,
-		Long:      `Create a new deployment.`,
-		Namespace: "datawarehouse",
-		Resource:  "deployment",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datawarehouse.CreateDeploymentRequest](),
+		Short:      `Create a deployment`,
+		Long:       `Create a new deployment.`,
+		Namespace:  "datawarehouse",
+		Resource:   "deployment",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datawarehouse.CreateDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -406,13 +406,13 @@ func datawarehouseDeploymentCreate() *core.Command {
 
 func datawarehouseDeploymentUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a deployment`,
-		Long:      `Update the parameters of a deployment.`,
-		Namespace: "datawarehouse",
-		Resource:  "deployment",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datawarehouse.UpdateDeploymentRequest](),
+		Short:      `Update a deployment`,
+		Long:       `Update the parameters of a deployment.`,
+		Namespace:  "datawarehouse",
+		Resource:   "deployment",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datawarehouse.UpdateDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -478,13 +478,13 @@ func datawarehouseDeploymentUpdate() *core.Command {
 
 func datawarehouseDeploymentDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a deployment`,
-		Long:      `Delete a given deployment, specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `deployment_id` + "`" + ` parameters. Deleting a deployment is permanent, and cannot be undone. Upon deletion, all your data will be lost.`,
-		Namespace: "datawarehouse",
-		Resource:  "deployment",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datawarehouse.DeleteDeploymentRequest](),
+		Short:      `Delete a deployment`,
+		Long:       `Delete a given deployment, specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `deployment_id` + "`" + ` parameters. Deleting a deployment is permanent, and cannot be undone. Upon deletion, all your data will be lost.`,
+		Namespace:  "datawarehouse",
+		Resource:   "deployment",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datawarehouse.DeleteDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -508,13 +508,13 @@ func datawarehouseDeploymentDelete() *core.Command {
 
 func datawarehouseDeploymentGetCertificate() *core.Command {
 	return &core.Command{
-		Short:     `Get deployment TLS certificate`,
-		Long:      `Retrieve the TLS certificate associated with a deployment.`,
-		Namespace: "datawarehouse",
-		Resource:  "deployment",
-		Verb:      "get-certificate",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datawarehouse.GetDeploymentCertificateRequest](),
+		Short:      `Get deployment TLS certificate`,
+		Long:       `Retrieve the TLS certificate associated with a deployment.`,
+		Namespace:  "datawarehouse",
+		Resource:   "deployment",
+		Verb:       "get-certificate",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datawarehouse.GetDeploymentCertificateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -538,13 +538,13 @@ func datawarehouseDeploymentGetCertificate() *core.Command {
 
 func datawarehouseUserList() *core.Command {
 	return &core.Command{
-		Short:     `List users associated with a deployment`,
-		Long:      `List users associated with a deployment.`,
-		Namespace: "datawarehouse",
-		Resource:  "user",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datawarehouse.ListUsersRequest](),
+		Short:      `List users associated with a deployment`,
+		Long:       `List users associated with a deployment.`,
+		Namespace:  "datawarehouse",
+		Resource:   "user",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datawarehouse.ListUsersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -598,13 +598,13 @@ func datawarehouseUserList() *core.Command {
 
 func datawarehouseUserCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new user for a deployment`,
-		Long:      `Create a new user for a deployment.`,
-		Namespace: "datawarehouse",
-		Resource:  "user",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datawarehouse.CreateUserRequest](),
+		Short:      `Create a new user for a deployment`,
+		Long:       `Create a new user for a deployment.`,
+		Namespace:  "datawarehouse",
+		Resource:   "user",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datawarehouse.CreateUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -649,13 +649,13 @@ func datawarehouseUserCreate() *core.Command {
 
 func datawarehouseUserUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an existing user for a deployment`,
-		Long:      `Update an existing user for a deployment.`,
-		Namespace: "datawarehouse",
-		Resource:  "user",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datawarehouse.UpdateUserRequest](),
+		Short:      `Update an existing user for a deployment`,
+		Long:       `Update an existing user for a deployment.`,
+		Namespace:  "datawarehouse",
+		Resource:   "user",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datawarehouse.UpdateUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -700,13 +700,13 @@ func datawarehouseUserUpdate() *core.Command {
 
 func datawarehouseUserDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a user from a deployment`,
-		Long:      `Delete a user from a deployment.`,
-		Namespace: "datawarehouse",
-		Resource:  "user",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datawarehouse.DeleteUserRequest](),
+		Short:      `Delete a user from a deployment`,
+		Long:       `Delete a user from a deployment.`,
+		Namespace:  "datawarehouse",
+		Resource:   "user",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datawarehouse.DeleteUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -744,13 +744,13 @@ func datawarehouseUserDelete() *core.Command {
 
 func datawarehouseEndpointDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an endpoint from a deployment`,
-		Long:      `Delete an endpoint from a deployment.`,
-		Namespace: "datawarehouse",
-		Resource:  "endpoint",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datawarehouse.DeleteEndpointRequest](),
+		Short:      `Delete an endpoint from a deployment`,
+		Long:       `Delete an endpoint from a deployment.`,
+		Namespace:  "datawarehouse",
+		Resource:   "endpoint",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datawarehouse.DeleteEndpointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "endpoint-id",
@@ -781,13 +781,13 @@ func datawarehouseEndpointDelete() *core.Command {
 
 func datawarehouseEndpointCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new endpoint for a deployment`,
-		Long:      `Create a new endpoint for a deployment.`,
-		Namespace: "datawarehouse",
-		Resource:  "endpoint",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datawarehouse.CreateEndpointRequest](),
+		Short:      `Create a new endpoint for a deployment`,
+		Long:       `Create a new endpoint for a deployment.`,
+		Namespace:  "datawarehouse",
+		Resource:   "endpoint",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datawarehouse.CreateEndpointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -824,13 +824,13 @@ func datawarehouseEndpointCreate() *core.Command {
 
 func datawarehouseDatabaseList() *core.Command {
 	return &core.Command{
-		Short:     `List databases within a deployment`,
-		Long:      `List databases within a deployment.`,
-		Namespace: "datawarehouse",
-		Resource:  "database",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datawarehouse.ListDatabasesRequest](),
+		Short:      `List databases within a deployment`,
+		Long:       `List databases within a deployment.`,
+		Namespace:  "datawarehouse",
+		Resource:   "database",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datawarehouse.ListDatabasesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -886,13 +886,13 @@ func datawarehouseDatabaseList() *core.Command {
 
 func datawarehouseDatabaseCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new database within a deployment`,
-		Long:      `Create a new database within a deployment.`,
-		Namespace: "datawarehouse",
-		Resource:  "database",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datawarehouse.CreateDatabaseRequest](),
+		Short:      `Create a new database within a deployment`,
+		Long:       `Create a new database within a deployment.`,
+		Namespace:  "datawarehouse",
+		Resource:   "database",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datawarehouse.CreateDatabaseRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -923,13 +923,13 @@ func datawarehouseDatabaseCreate() *core.Command {
 
 func datawarehouseDatabaseDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a database from a deployment`,
-		Long:      `Delete a database from a deployment.`,
-		Namespace: "datawarehouse",
-		Resource:  "database",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datawarehouse.DeleteDatabaseRequest](),
+		Short:      `Delete a database from a deployment`,
+		Long:       `Delete a database from a deployment.`,
+		Namespace:  "datawarehouse",
+		Resource:   "database",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datawarehouse.DeleteDatabaseRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",

@@ -9,7 +9,7 @@ ARGS:
   hosting-id        UUID of the hosting plan
   [username]        Username for the new FTP account
   [path]            Path for the new FTP account
-  [password]        Password for the new FTP account
+  [password]        Password for the new FTP account. Leave empty to generate a password.
   [region=fr-par]   Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw)
 
 FLAGS:

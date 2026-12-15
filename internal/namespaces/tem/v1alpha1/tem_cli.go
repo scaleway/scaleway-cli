@@ -149,13 +149,13 @@ func temProjectConsumption() *core.Command {
 
 func temEmailCreate() *core.Command {
 	return &core.Command{
-		Short:     `Send an email`,
-		Long:      `You must specify the ` + "`" + `region` + "`" + `, the sender and the recipient's information and the ` + "`" + `project_id` + "`" + ` to send an email from a checked domain.`,
-		Namespace: "tem",
-		Resource:  "email",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.CreateEmailRequest](),
+		Short:      `Send an email`,
+		Long:       `You must specify the ` + "`" + `region` + "`" + `, the sender and the recipient's information and the ` + "`" + `project_id` + "`" + ` to send an email from a checked domain.`,
+		Namespace:  "tem",
+		Resource:   "email",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.CreateEmailRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "from.email",
@@ -292,13 +292,13 @@ func temEmailCreate() *core.Command {
 
 func temEmailGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an email`,
-		Long:      `Retrieve information about a specific email using the ` + "`" + `email_id` + "`" + ` and ` + "`" + `region` + "`" + ` parameters.`,
-		Namespace: "tem",
-		Resource:  "email",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.GetEmailRequest](),
+		Short:      `Get an email`,
+		Long:       `Retrieve information about a specific email using the ` + "`" + `email_id` + "`" + ` and ` + "`" + `region` + "`" + ` parameters.`,
+		Namespace:  "tem",
+		Resource:   "email",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.GetEmailRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "email-id",
@@ -322,13 +322,13 @@ func temEmailGet() *core.Command {
 
 func temEmailList() *core.Command {
 	return &core.Command{
-		Short:     `List emails`,
-		Long:      `Retrieve the list of emails sent from a specific domain or for a specific Project or Organization. You must specify the ` + "`" + `region` + "`" + `.`,
-		Namespace: "tem",
-		Resource:  "email",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.ListEmailsRequest](),
+		Short:      `List emails`,
+		Long:       `Retrieve the list of emails sent from a specific domain or for a specific Project or Organization. You must specify the ` + "`" + `region` + "`" + `.`,
+		Namespace:  "tem",
+		Resource:   "email",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.ListEmailsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -481,13 +481,13 @@ func temEmailList() *core.Command {
 
 func temEmailGetStatistics() *core.Command {
 	return &core.Command{
-		Short:     `Email statuses`,
-		Long:      `Get information on your emails' statuses.`,
-		Namespace: "tem",
-		Resource:  "email",
-		Verb:      "get-statistics",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.GetStatisticsRequest](),
+		Short:      `Email statuses`,
+		Long:       `Get information on your emails' statuses.`,
+		Namespace:  "tem",
+		Resource:   "email",
+		Verb:       "get-statistics",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.GetStatisticsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -539,13 +539,13 @@ func temEmailGetStatistics() *core.Command {
 
 func temEmailCancel() *core.Command {
 	return &core.Command{
-		Short:     `Cancel an email`,
-		Long:      `You can cancel the sending of an email if it has not been sent yet. You must specify the ` + "`" + `region` + "`" + ` and the ` + "`" + `email_id` + "`" + ` of the email you want to cancel.`,
-		Namespace: "tem",
-		Resource:  "email",
-		Verb:      "cancel",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.CancelEmailRequest](),
+		Short:      `Cancel an email`,
+		Long:       `You can cancel the sending of an email if it has not been sent yet. You must specify the ` + "`" + `region` + "`" + ` and the ` + "`" + `email_id` + "`" + ` of the email you want to cancel.`,
+		Namespace:  "tem",
+		Resource:   "email",
+		Verb:       "cancel",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.CancelEmailRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "email-id",
@@ -569,13 +569,13 @@ func temEmailCancel() *core.Command {
 
 func temDomainCreate() *core.Command {
 	return &core.Command{
-		Short:     `Register a domain in a project`,
-		Long:      `You must specify the ` + "`" + `region` + "`" + `, ` + "`" + `project_id` + "`" + ` and ` + "`" + `domain_name` + "`" + ` to register a domain in a specific Project.`,
-		Namespace: "tem",
-		Resource:  "domain",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.CreateDomainRequest](),
+		Short:      `Register a domain in a project`,
+		Long:       `You must specify the ` + "`" + `region` + "`" + `, ` + "`" + `project_id` + "`" + ` and ` + "`" + `domain_name` + "`" + ` to register a domain in a specific Project.`,
+		Namespace:  "tem",
+		Resource:   "domain",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.CreateDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -614,13 +614,13 @@ func temDomainCreate() *core.Command {
 
 func temDomainGet() *core.Command {
 	return &core.Command{
-		Short:     `Get information about a domain`,
-		Long:      `Retrieve information about a specific domain using the ` + "`" + `region` + "`" + ` and ` + "`" + `domain_id` + "`" + ` parameters. Monitor your domain's reputation and improve **average** and **bad** reputation statuses, using your domain's **Email activity** tab on the [Scaleway console](https://console.scaleway.com/transactional-email/domains) to get a more detailed report. Check out our [dedicated documentation](https://www.scaleway.com/en/docs/managed-services/transactional-email/reference-content/understanding-tem-reputation-score/) to improve your domain's reputation.`,
-		Namespace: "tem",
-		Resource:  "domain",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.GetDomainRequest](),
+		Short:      `Get information about a domain`,
+		Long:       `Retrieve information about a specific domain using the ` + "`" + `region` + "`" + ` and ` + "`" + `domain_id` + "`" + ` parameters. Monitor your domain's reputation and improve **average** and **bad** reputation statuses, using your domain's **Email activity** tab on the [Scaleway console](https://console.scaleway.com/transactional-email/domains) to get a more detailed report. Check out our [dedicated documentation](https://www.scaleway.com/en/docs/managed-services/transactional-email/reference-content/understanding-tem-reputation-score/) to improve your domain's reputation.`,
+		Namespace:  "tem",
+		Resource:   "domain",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.GetDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain-id",
@@ -644,13 +644,13 @@ func temDomainGet() *core.Command {
 
 func temDomainList() *core.Command {
 	return &core.Command{
-		Short:     `List domains`,
-		Long:      `Retrieve domains in a specific Project or in a specific Organization using the ` + "`" + `region` + "`" + ` parameter.`,
-		Namespace: "tem",
-		Resource:  "domain",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.ListDomainsRequest](),
+		Short:      `List domains`,
+		Long:       `Retrieve domains in a specific Project or in a specific Organization using the ` + "`" + `region` + "`" + ` parameter.`,
+		Namespace:  "tem",
+		Resource:   "domain",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.ListDomainsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -717,13 +717,13 @@ func temDomainList() *core.Command {
 
 func temDomainRevoke() *core.Command {
 	return &core.Command{
-		Short:     `Delete a domain`,
-		Long:      `You must specify the domain you want to delete by the ` + "`" + `region` + "`" + ` and ` + "`" + `domain_id` + "`" + `. Deleting a domain is permanent and cannot be undone.`,
-		Namespace: "tem",
-		Resource:  "domain",
-		Verb:      "revoke",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.RevokeDomainRequest](),
+		Short:      `Delete a domain`,
+		Long:       `You must specify the domain you want to delete by the ` + "`" + `region` + "`" + ` and ` + "`" + `domain_id` + "`" + `. Deleting a domain is permanent and cannot be undone.`,
+		Namespace:  "tem",
+		Resource:   "domain",
+		Verb:       "revoke",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.RevokeDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain-id",
@@ -747,13 +747,13 @@ func temDomainRevoke() *core.Command {
 
 func temDomainCheck() *core.Command {
 	return &core.Command{
-		Short:     `Domain DNS check`,
-		Long:      `Perform an immediate DNS check of a domain using the ` + "`" + `region` + "`" + ` and ` + "`" + `domain_id` + "`" + ` parameters.`,
-		Namespace: "tem",
-		Resource:  "domain",
-		Verb:      "check",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.CheckDomainRequest](),
+		Short:      `Domain DNS check`,
+		Long:       `Perform an immediate DNS check of a domain using the ` + "`" + `region` + "`" + ` and ` + "`" + `domain_id` + "`" + ` parameters.`,
+		Namespace:  "tem",
+		Resource:   "domain",
+		Verb:       "check",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.CheckDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain-id",
@@ -777,13 +777,13 @@ func temDomainCheck() *core.Command {
 
 func temDomainGetLastStatus() *core.Command {
 	return &core.Command{
-		Short:     `Display SPF, DKIM, DMARC and MX records status and potential errors`,
-		Long:      `Display SPF, DKIM, DMARC and MX records status and potential errors, including the found records to make debugging easier.`,
-		Namespace: "tem",
-		Resource:  "domain",
-		Verb:      "get-last-status",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.GetDomainLastStatusRequest](),
+		Short:      `Display SPF, DKIM, DMARC and MX records status and potential errors`,
+		Long:       `Display SPF, DKIM, DMARC and MX records status and potential errors, including the found records to make debugging easier.`,
+		Namespace:  "tem",
+		Resource:   "domain",
+		Verb:       "get-last-status",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.GetDomainLastStatusRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain-id",
@@ -807,13 +807,13 @@ func temDomainGetLastStatus() *core.Command {
 
 func temDomainUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a domain`,
-		Long:      `Update a domain auto-configuration.`,
-		Namespace: "tem",
-		Resource:  "domain",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.UpdateDomainRequest](),
+		Short:      `Update a domain`,
+		Long:       `Update a domain auto-configuration.`,
+		Namespace:  "tem",
+		Resource:   "domain",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.UpdateDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain-id",
@@ -844,13 +844,13 @@ func temDomainUpdate() *core.Command {
 
 func temWebhookCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a Webhook`,
-		Long:      `Create a new Webhook triggered by a list of event types and pushed to a Scaleway SNS ARN.`,
-		Namespace: "tem",
-		Resource:  "webhook",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.CreateWebhookRequest](),
+		Short:      `Create a Webhook`,
+		Long:       `Create a new Webhook triggered by a list of event types and pushed to a Scaleway SNS ARN.`,
+		Namespace:  "tem",
+		Resource:   "webhook",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.CreateWebhookRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain-id",
@@ -907,13 +907,13 @@ func temWebhookCreate() *core.Command {
 
 func temWebhookList() *core.Command {
 	return &core.Command{
-		Short:     `List Webhooks`,
-		Long:      `Retrieve Webhooks in a specific Project or in a specific Organization using the ` + "`" + `region` + "`" + ` parameter.`,
-		Namespace: "tem",
-		Resource:  "webhook",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.ListWebhooksRequest](),
+		Short:      `List Webhooks`,
+		Long:       `Retrieve Webhooks in a specific Project or in a specific Organization using the ` + "`" + `region` + "`" + ` parameter.`,
+		Namespace:  "tem",
+		Resource:   "webhook",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.ListWebhooksRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -974,13 +974,13 @@ func temWebhookList() *core.Command {
 
 func temWebhookGet() *core.Command {
 	return &core.Command{
-		Short:     `Get information about a Webhook`,
-		Long:      `Retrieve information about a specific Webhook using the ` + "`" + `webhook_id` + "`" + ` and ` + "`" + `region` + "`" + ` parameters.`,
-		Namespace: "tem",
-		Resource:  "webhook",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.GetWebhookRequest](),
+		Short:      `Get information about a Webhook`,
+		Long:       `Retrieve information about a specific Webhook using the ` + "`" + `webhook_id` + "`" + ` and ` + "`" + `region` + "`" + ` parameters.`,
+		Namespace:  "tem",
+		Resource:   "webhook",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.GetWebhookRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "webhook-id",
@@ -1004,13 +1004,13 @@ func temWebhookGet() *core.Command {
 
 func temWebhookUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a Webhook`,
-		Long:      `Update a Webhook events type, SNS ARN or name.`,
-		Namespace: "tem",
-		Resource:  "webhook",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.UpdateWebhookRequest](),
+		Short:      `Update a Webhook`,
+		Long:       `Update a Webhook events type, SNS ARN or name.`,
+		Namespace:  "tem",
+		Resource:   "webhook",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.UpdateWebhookRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "webhook-id",
@@ -1066,13 +1066,13 @@ func temWebhookUpdate() *core.Command {
 
 func temWebhookDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a Webhook`,
-		Long:      `You must specify the Webhook you want to delete by the ` + "`" + `region` + "`" + ` and ` + "`" + `webhook_id` + "`" + `. Deleting a Webhook is permanent and cannot be undone.`,
-		Namespace: "tem",
-		Resource:  "webhook",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.DeleteWebhookRequest](),
+		Short:      `Delete a Webhook`,
+		Long:       `You must specify the Webhook you want to delete by the ` + "`" + `region` + "`" + ` and ` + "`" + `webhook_id` + "`" + `. Deleting a Webhook is permanent and cannot be undone.`,
+		Namespace:  "tem",
+		Resource:   "webhook",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.DeleteWebhookRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "webhook-id",
@@ -1103,13 +1103,13 @@ func temWebhookDelete() *core.Command {
 
 func temWebhookListEvents() *core.Command {
 	return &core.Command{
-		Short:     `List Webhook triggered events`,
-		Long:      `Retrieve the list of Webhook events triggered from a specific Webhook or for a specific Project or Organization. You must specify the ` + "`" + `region` + "`" + `.`,
-		Namespace: "tem",
-		Resource:  "webhook",
-		Verb:      "list-events",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.ListWebhookEventsRequest](),
+		Short:      `List Webhook triggered events`,
+		Long:       `Retrieve the list of Webhook events triggered from a specific Webhook or for a specific Project or Organization. You must specify the ` + "`" + `region` + "`" + `.`,
+		Namespace:  "tem",
+		Resource:   "webhook",
+		Verb:       "list-events",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.ListWebhookEventsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1215,13 +1215,13 @@ func temWebhookListEvents() *core.Command {
 
 func temBlocklistsList() *core.Command {
 	return &core.Command{
-		Short:     `List blocklists`,
-		Long:      `Retrieve the list of blocklists.`,
-		Namespace: "tem",
-		Resource:  "blocklists",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.ListBlocklistsRequest](),
+		Short:      `List blocklists`,
+		Long:       `Retrieve the list of blocklists.`,
+		Namespace:  "tem",
+		Resource:   "blocklists",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.ListBlocklistsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1296,13 +1296,13 @@ func temBlocklistsList() *core.Command {
 
 func temBlocklistsCreate() *core.Command {
 	return &core.Command{
-		Short:     `Bulk create blocklists`,
-		Long:      `Create multiple blocklists in a specific Project or Organization using the ` + "`" + `region` + "`" + ` parameter.`,
-		Namespace: "tem",
-		Resource:  "blocklists",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.BulkCreateBlocklistsRequest](),
+		Short:      `Bulk create blocklists`,
+		Long:       `Create multiple blocklists in a specific Project or Organization using the ` + "`" + `region` + "`" + ` parameter.`,
+		Namespace:  "tem",
+		Resource:   "blocklists",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.BulkCreateBlocklistsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain-id",
@@ -1352,13 +1352,13 @@ func temBlocklistsCreate() *core.Command {
 
 func temBlocklistsDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a blocklist`,
-		Long:      `You must specify the blocklist you want to delete by the ` + "`" + `region` + "`" + ` and ` + "`" + `blocklist_id` + "`" + `.`,
-		Namespace: "tem",
-		Resource:  "blocklists",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.DeleteBlocklistRequest](),
+		Short:      `Delete a blocklist`,
+		Long:       `You must specify the blocklist you want to delete by the ` + "`" + `region` + "`" + ` and ` + "`" + `blocklist_id` + "`" + `.`,
+		Namespace:  "tem",
+		Resource:   "blocklists",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.DeleteBlocklistRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "blocklist-id",
@@ -1389,13 +1389,13 @@ func temBlocklistsDelete() *core.Command {
 
 func temOfferSubscriptionsList() *core.Command {
 	return &core.Command{
-		Short:     `Get information about subscribed offers`,
-		Long:      `Retrieve information about the offers you are subscribed to using the ` + "`" + `project_id` + "`" + ` and ` + "`" + `region` + "`" + ` parameters.`,
-		Namespace: "tem",
-		Resource:  "offer-subscriptions",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.ListOfferSubscriptionsRequest](),
+		Short:      `Get information about subscribed offers`,
+		Long:       `Retrieve information about the offers you are subscribed to using the ` + "`" + `project_id` + "`" + ` and ` + "`" + `region` + "`" + ` parameters.`,
+		Namespace:  "tem",
+		Resource:   "offer-subscriptions",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.ListOfferSubscriptionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -1438,13 +1438,13 @@ func temOfferSubscriptionsList() *core.Command {
 
 func temOfferSubscriptionsUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a subscribed offer`,
-		Long:      `Update a subscribed offer.`,
-		Namespace: "tem",
-		Resource:  "offer-subscriptions",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.UpdateOfferSubscriptionRequest](),
+		Short:      `Update a subscribed offer`,
+		Long:       `Update a subscribed offer.`,
+		Namespace:  "tem",
+		Resource:   "offer-subscriptions",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.UpdateOfferSubscriptionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -1474,13 +1474,13 @@ func temOfferSubscriptionsUpdate() *core.Command {
 
 func temOffersList() *core.Command {
 	return &core.Command{
-		Short:     `List the available offers.`,
-		Long:      `Retrieve the list of the available and free-of-charge offers you can subscribe to.`,
-		Namespace: "tem",
-		Resource:  "offers",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.ListOffersRequest](),
+		Short:      `List the available offers.`,
+		Long:       `Retrieve the list of the available and free-of-charge offers you can subscribe to.`,
+		Namespace:  "tem",
+		Resource:   "offers",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.ListOffersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.RegionArgSpec(scw.RegionFrPar),
 		},
@@ -1497,13 +1497,13 @@ func temOffersList() *core.Command {
 
 func temPoolsList() *core.Command {
 	return &core.Command{
-		Short:     `Get information about a sending pool.`,
-		Long:      `Retrieve information about a sending pool, including its creation status and configuration parameters.`,
-		Namespace: "tem",
-		Resource:  "pools",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.ListPoolsRequest](),
+		Short:      `Get information about a sending pool.`,
+		Long:       `Retrieve information about a sending pool, including its creation status and configuration parameters.`,
+		Namespace:  "tem",
+		Resource:   "pools",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.ListPoolsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			core.RegionArgSpec(
@@ -1533,13 +1533,13 @@ func temPoolsList() *core.Command {
 
 func temProjectConsumptionGet() *core.Command {
 	return &core.Command{
-		Short:     `Get project resource consumption.`,
-		Long:      `Get project resource consumption.`,
-		Namespace: "tem",
-		Resource:  "project-consumption",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[tem.GetProjectConsumptionRequest](),
+		Short:      `Get project resource consumption.`,
+		Long:       `Get project resource consumption.`,
+		Namespace:  "tem",
+		Resource:   "project-consumption",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[tem.GetProjectConsumptionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			core.RegionArgSpec(scw.RegionFrPar),

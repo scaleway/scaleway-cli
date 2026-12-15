@@ -47,13 +47,13 @@ func containerToken() *core.Command {
 
 func containerTokenCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new revocable token`,
-		Long:      `Deprecated in favor of IAM authentication.`,
-		Namespace: "container",
-		Resource:  "token",
-		Verb:      "create",
-		// Deprecated:    true,
-		ArgsType: reflect.TypeFor[container.CreateTokenRequest](),
+		Short:      `Create a new revocable token`,
+		Long:       `Deprecated in favor of IAM authentication.`,
+		Namespace:  "container",
+		Resource:   "token",
+		Verb:       "create",
+		Deprecated: true,
+		ArgsType:   reflect.TypeFor[container.CreateTokenRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "container-id",
@@ -102,13 +102,13 @@ func containerTokenCreate() *core.Command {
 
 func containerTokenGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a token`,
-		Long:      `Get a token with a specified ID.`,
-		Namespace: "container",
-		Resource:  "token",
-		Verb:      "get",
-		// Deprecated:    true,
-		ArgsType: reflect.TypeFor[container.GetTokenRequest](),
+		Short:      `Get a token`,
+		Long:       `Get a token with a specified ID.`,
+		Namespace:  "container",
+		Resource:   "token",
+		Verb:       "get",
+		Deprecated: true,
+		ArgsType:   reflect.TypeFor[container.GetTokenRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "token-id",
@@ -136,13 +136,13 @@ func containerTokenGet() *core.Command {
 
 func containerTokenList() *core.Command {
 	return &core.Command{
-		Short:     `List all tokens`,
-		Long:      `List all tokens belonging to a specified Organization or Project.`,
-		Namespace: "container",
-		Resource:  "token",
-		Verb:      "list",
-		// Deprecated:    true,
-		ArgsType: reflect.TypeFor[container.ListTokensRequest](),
+		Short:      `List all tokens`,
+		Long:       `List all tokens belonging to a specified Organization or Project.`,
+		Namespace:  "container",
+		Resource:   "token",
+		Verb:       "list",
+		Deprecated: true,
+		ArgsType:   reflect.TypeFor[container.ListTokensRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -198,13 +198,13 @@ func containerTokenList() *core.Command {
 
 func containerTokenDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a token`,
-		Long:      `Delete a token with a specified ID.`,
-		Namespace: "container",
-		Resource:  "token",
-		Verb:      "delete",
-		// Deprecated:    true,
-		ArgsType: reflect.TypeFor[container.DeleteTokenRequest](),
+		Short:      `Delete a token`,
+		Long:       `Delete a token with a specified ID.`,
+		Namespace:  "container",
+		Resource:   "token",
+		Verb:       "delete",
+		Deprecated: true,
+		ArgsType:   reflect.TypeFor[container.DeleteTokenRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "token-id",

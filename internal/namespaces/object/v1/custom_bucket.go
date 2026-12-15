@@ -61,7 +61,7 @@ func bucketCreateCommand() *core.Command {
 				Name:       "tags.{index}",
 				Positional: false,
 				Required:   false,
-				Short:      "List of tags to set on the bucket",
+				Short:      "List of tags to set on the bucket, can use a key=value format",
 			},
 			{
 				Name:       "enable-versioning",
@@ -454,10 +454,19 @@ func putBucketTagging(ctx context.Context, client *s3.Client, name string, tags 
 	for _, tag := range tags {
 		trim := strings.Trim(tag, "\"")
 		split := strings.Split(trim, "=")
-		newTags = append(newTags, types.Tag{
-			Key:   &split[0],
-			Value: &split[1],
-		})
+		if len(split) > 1 && split[1] != "" {
+			part1 := split[0]
+			part2 := strings.Join(split[1:], "=")
+			newTags = append(newTags, types.Tag{
+				Key:   &part1,
+				Value: &part2,
+			})
+		} else {
+			newTags = append(newTags, types.Tag{
+				Key:   &trim,
+				Value: &trim,
+			})
+		}
 	}
 	_, err := client.PutBucketTagging(ctx, &s3.PutBucketTaggingInput{
 		Bucket:  &name,

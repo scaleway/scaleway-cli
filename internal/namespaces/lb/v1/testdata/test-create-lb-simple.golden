@@ -1,11 +1,11 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                     fea214de-4acd-4a84-bac7-e526c9c2a346
+ID                     f7a2a350-f11b-4ed1-8f0a-6e79fe3c323a
 Name                   foobar
 Description            foobar
 Status                 ready
-OrganizationID         564aa517-68b0-4fd7-8c8c-d21c4bcdcbd5
-ProjectID              564aa517-68b0-4fd7-8c8c-d21c4bcdcbd5
+OrganizationID         5ebc0159-7cb7-406c-9521-9347d1987fb2
+ProjectID              5ebc0159-7cb7-406c-9521-9347d1987fb2
 FrontendCount          0
 BackendCount           0
 Type                   lb-s
@@ -16,24 +16,24 @@ PrivateNetworkCount    0
 RouteCount             0
 Region                 fr-par
 Zone                   fr-par-1
-Srn                    srn://lb.scw.eu/zones/fr-par-1/lbs/fea214de-4acd-4a84-bac7-e526c9c2a346
+Srn                    srn://lb.0x55.fr/zones/fr-par-1/lbs/f7a2a350-f11b-4ed1-8f0a-6e79fe3c323a
 
 IPs:
 ID                                    IP ADDRESS      ORGANIZATION ID                       PROJECT ID                            LB ID                                 REVERSE                             TAGS  IPAM IPID  REGION  ZONE      SRN
-232c28c3-0b77-4237-abbd-4cf4d88cf7d7  163.172.149.25  564aa517-68b0-4fd7-8c8c-d21c4bcdcbd5  564aa517-68b0-4fd7-8c8c-d21c4bcdcbd5  fea214de-4acd-4a84-bac7-e526c9c2a346  163-172-149-25.lb.fr-par.scw.cloud  []    -          fr-par  fr-par-1  -
+56c3fe0a-5c8b-48ac-a267-64af0aca7d2f  212.47.239.252  5ebc0159-7cb7-406c-9521-9347d1987fb2  5ebc0159-7cb7-406c-9521-9347d1987fb2  f7a2a350-f11b-4ed1-8f0a-6e79fe3c323a  212-47-239-252.lb.fr-par.scw.cloud  []    -          fr-par  fr-par-1  srn://lb.0x55.fr/zones/fr-par-1/ips/56c3fe0a-5c8b-48ac-a267-64af0aca7d2f
 
 LB Instances:
 ID                                    STATUS  IP ADDRESS  CREATED AT       UPDATED AT       REGION  ZONE
-254000c8-e910-4556-a0e8-7df63a131a70  ready   -           few seconds ago  few seconds ago  fr-par  fr-par-1
+141aa42e-6ad2-4d2b-9915-cdd188d286f0  ready   -           few seconds ago  few seconds ago  fr-par  fr-par-1
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "fea214de-4acd-4a84-bac7-e526c9c2a346",
+  "id": "f7a2a350-f11b-4ed1-8f0a-6e79fe3c323a",
   "name": "foobar",
   "description": "foobar",
   "status": "ready",
   "instances": [
     {
-      "id": "254000c8-e910-4556-a0e8-7df63a131a70",
+      "id": "141aa42e-6ad2-4d2b-9915-cdd188d286f0",
       "status": "ready",
       "ip_address": "",
       "created_at": "1970-01-01T00:00:00.0Z",
@@ -42,24 +42,24 @@ ID                                    STATUS  IP ADDRESS  CREATED AT       UPDAT
       "zone": "fr-par-1"
     }
   ],
-  "organization_id": "564aa517-68b0-4fd7-8c8c-d21c4bcdcbd5",
-  "project_id": "564aa517-68b0-4fd7-8c8c-d21c4bcdcbd5",
+  "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+  "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
   "ip": [
     {
-      "id": "232c28c3-0b77-4237-abbd-4cf4d88cf7d7",
-      "ip_address": "163.172.149.25",
-      "organization_id": "564aa517-68b0-4fd7-8c8c-d21c4bcdcbd5",
-      "project_id": "564aa517-68b0-4fd7-8c8c-d21c4bcdcbd5",
-      "lb_id": "fea214de-4acd-4a84-bac7-e526c9c2a346",
-      "reverse": "163-172-149-25.lb.fr-par.scw.cloud",
+      "id": "56c3fe0a-5c8b-48ac-a267-64af0aca7d2f",
+      "ip_address": "212.47.239.252",
+      "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+      "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+      "lb_id": "f7a2a350-f11b-4ed1-8f0a-6e79fe3c323a",
+      "reverse": "212-47-239-252.lb.fr-par.scw.cloud",
       "tags": [],
       "ipam_ip_id": null,
       "region": "fr-par",
       "zone": "fr-par-1",
-      "srn": ""
+      "srn": "srn://lb.0x55.fr/zones/fr-par-1/ips/56c3fe0a-5c8b-48ac-a267-64af0aca7d2f"
     }
   ],
-  "ipam_ips": null,
+  "ipam_ips": [],
   "tags": [],
   "frontend_count": 0,
   "backend_count": 0,
@@ -72,5 +72,5 @@ ID                                    STATUS  IP ADDRESS  CREATED AT       UPDAT
   "route_count": 0,
   "region": "fr-par",
   "zone": "fr-par-1",
-  "srn": "srn://lb.scw.eu/zones/fr-par-1/lbs/fea214de-4acd-4a84-bac7-e526c9c2a346"
+  "srn": "srn://lb.0x55.fr/zones/fr-par-1/lbs/f7a2a350-f11b-4ed1-8f0a-6e79fe3c323a"
 }

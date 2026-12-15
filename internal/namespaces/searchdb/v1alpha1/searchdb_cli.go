@@ -97,13 +97,13 @@ func searchdbEndpoint() *core.Command {
 
 func searchdbDeploymentCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new Cloud Essentials for OpenSearch deployment`,
-		Long:      `Create a new Cloud Essentials for OpenSearch deployment.`,
-		Namespace: "searchdb",
-		Resource:  "deployment",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[searchdb.CreateDeploymentRequest](),
+		Short:      `Create a new Cloud Essentials for OpenSearch deployment`,
+		Long:       `Create a new Cloud Essentials for OpenSearch deployment.`,
+		Namespace:  "searchdb",
+		Resource:   "deployment",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[searchdb.CreateDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -208,13 +208,13 @@ func searchdbDeploymentCreate() *core.Command {
 
 func searchdbDeploymentUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a Cloud Essentials for OpenSearch deployment`,
-		Long:      `Update a Cloud Essentials for OpenSearch deployment.`,
-		Namespace: "searchdb",
-		Resource:  "deployment",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[searchdb.UpdateDeploymentRequest](),
+		Short:      `Update a Cloud Essentials for OpenSearch deployment`,
+		Long:       `Update a Cloud Essentials for OpenSearch deployment.`,
+		Namespace:  "searchdb",
+		Resource:   "deployment",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[searchdb.UpdateDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -252,13 +252,13 @@ func searchdbDeploymentUpdate() *core.Command {
 
 func searchdbDeploymentUpgrade() *core.Command {
 	return &core.Command{
-		Short:     `Upgrade a Cloud Essentials for OpenSearch deployment`,
-		Long:      `Upgrade a Cloud Essentials for OpenSearch deployment.`,
-		Namespace: "searchdb",
-		Resource:  "deployment",
-		Verb:      "upgrade",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[searchdb.UpgradeDeploymentRequest](),
+		Short:      `Upgrade a Cloud Essentials for OpenSearch deployment`,
+		Long:       `Upgrade a Cloud Essentials for OpenSearch deployment.`,
+		Namespace:  "searchdb",
+		Resource:   "deployment",
+		Verb:       "upgrade",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[searchdb.UpgradeDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -303,13 +303,13 @@ func searchdbDeploymentUpgrade() *core.Command {
 
 func searchdbDeploymentGet() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve a specific Cloud Essentials for OpenSearch deployment`,
-		Long:      `Retrieve a specific Cloud Essentials for OpenSearch deployment.`,
-		Namespace: "searchdb",
-		Resource:  "deployment",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[searchdb.GetDeploymentRequest](),
+		Short:      `Retrieve a specific Cloud Essentials for OpenSearch deployment`,
+		Long:       `Retrieve a specific Cloud Essentials for OpenSearch deployment.`,
+		Namespace:  "searchdb",
+		Resource:   "deployment",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[searchdb.GetDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -333,13 +333,13 @@ func searchdbDeploymentGet() *core.Command {
 
 func searchdbDeploymentDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a Cloud Essentials for OpenSearch deployment`,
-		Long:      `Delete a Cloud Essentials for OpenSearch deployment.`,
-		Namespace: "searchdb",
-		Resource:  "deployment",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[searchdb.DeleteDeploymentRequest](),
+		Short:      `Delete a Cloud Essentials for OpenSearch deployment`,
+		Long:       `Delete a Cloud Essentials for OpenSearch deployment.`,
+		Namespace:  "searchdb",
+		Resource:   "deployment",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[searchdb.DeleteDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -363,13 +363,13 @@ func searchdbDeploymentDelete() *core.Command {
 
 func searchdbDeploymentList() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve a list of Cloud Essentials for OpenSearch deployments`,
-		Long:      `Retrieve a list of Cloud Essentials for OpenSearch deployments.`,
-		Namespace: "searchdb",
-		Resource:  "deployment",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[searchdb.ListDeploymentsRequest](),
+		Short:      `Retrieve a list of Cloud Essentials for OpenSearch deployments`,
+		Long:       `Retrieve a list of Cloud Essentials for OpenSearch deployments.`,
+		Namespace:  "searchdb",
+		Resource:   "deployment",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[searchdb.ListDeploymentsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -441,13 +441,13 @@ func searchdbDeploymentList() *core.Command {
 
 func searchdbVersionsList() *core.Command {
 	return &core.Command{
-		Short:     `List available Cloud Essentials for OpenSearch versions`,
-		Long:      `List available Cloud Essentials for OpenSearch versions.`,
-		Namespace: "searchdb",
-		Resource:  "versions",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[searchdb.ListVersionsRequest](),
+		Short:      `List available Cloud Essentials for OpenSearch versions`,
+		Long:       `List available Cloud Essentials for OpenSearch versions.`,
+		Namespace:  "searchdb",
+		Resource:   "versions",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[searchdb.ListVersionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -494,13 +494,13 @@ func searchdbVersionsList() *core.Command {
 
 func searchdbNodeTypesList() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve a list of available node types`,
-		Long:      `Retrieve a list of available node types.`,
-		Namespace: "searchdb",
-		Resource:  "node-types",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[searchdb.ListNodeTypesRequest](),
+		Short:      `Retrieve a list of available node types`,
+		Long:       `Retrieve a list of available node types.`,
+		Namespace:  "searchdb",
+		Resource:   "node-types",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[searchdb.ListNodeTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -544,13 +544,13 @@ func searchdbNodeTypesList() *core.Command {
 
 func searchdbEndpointCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new endpoint on a deployment`,
-		Long:      `Create a new endpoint on a deployment.`,
-		Namespace: "searchdb",
-		Resource:  "endpoint",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[searchdb.CreateEndpointRequest](),
+		Short:      `Create a new endpoint on a deployment`,
+		Long:       `Create a new endpoint on a deployment.`,
+		Namespace:  "searchdb",
+		Resource:   "endpoint",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[searchdb.CreateEndpointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -586,13 +586,13 @@ func searchdbEndpointCreate() *core.Command {
 
 func searchdbEndpointDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an existing endpoint`,
-		Long:      `Delete an existing endpoint.`,
-		Namespace: "searchdb",
-		Resource:  "endpoint",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[searchdb.DeleteEndpointRequest](),
+		Short:      `Delete an existing endpoint`,
+		Long:       `Delete an existing endpoint.`,
+		Namespace:  "searchdb",
+		Resource:   "endpoint",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[searchdb.DeleteEndpointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "endpoint-id",
@@ -623,13 +623,13 @@ func searchdbEndpointDelete() *core.Command {
 
 func searchdbUserList() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve a list of deployment users`,
-		Long:      `Retrieve a list of deployment users.`,
-		Namespace: "searchdb",
-		Resource:  "user",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[searchdb.ListUsersRequest](),
+		Short:      `Retrieve a list of deployment users`,
+		Long:       `Retrieve a list of deployment users.`,
+		Namespace:  "searchdb",
+		Resource:   "user",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[searchdb.ListUsersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -680,13 +680,13 @@ func searchdbUserList() *core.Command {
 
 func searchdbUserCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new user`,
-		Long:      `Create a new user.`,
-		Namespace: "searchdb",
-		Resource:  "user",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[searchdb.CreateUserRequest](),
+		Short:      `Create a new user`,
+		Long:       `Create a new user.`,
+		Namespace:  "searchdb",
+		Resource:   "user",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[searchdb.CreateUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -724,13 +724,13 @@ func searchdbUserCreate() *core.Command {
 
 func searchdbUserUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an existing user`,
-		Long:      `Update an existing user.`,
-		Namespace: "searchdb",
-		Resource:  "user",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[searchdb.UpdateUserRequest](),
+		Short:      `Update an existing user`,
+		Long:       `Update an existing user.`,
+		Namespace:  "searchdb",
+		Resource:   "user",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[searchdb.UpdateUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -768,13 +768,13 @@ func searchdbUserUpdate() *core.Command {
 
 func searchdbUserDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an existing user`,
-		Long:      `Delete an existing user.`,
-		Namespace: "searchdb",
-		Resource:  "user",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[searchdb.DeleteUserRequest](),
+		Short:      `Delete an existing user`,
+		Long:       `Delete an existing user.`,
+		Namespace:  "searchdb",
+		Resource:   "user",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[searchdb.DeleteUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",

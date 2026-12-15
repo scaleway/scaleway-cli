@@ -683,11 +683,12 @@ scw k8s kubeconfig get <cluster-id ...> [arg=value ...]
 
 **Arguments:**
 
-| Name        | Description                                                                 | Argument Specifications                                       |
-|-------------|-----------------------------------------------------------------------------|---------------------------------------------------------------|
-| cluster-id  | Cluster ID from which to retrieve the kubeconfig                            | Required                                                      |
-| auth-method | Which method to use to authenticate using kubelet                           | Default: `cli`<br />One of: `cli`, `copy-cli-token`, `legacy` |
-| region      | Region to target. If none is passed will use default region from the config | Default: `fr-par`                                             |
+| Name        | Description                                                                 | Argument Specifications                             |
+|-------------|-----------------------------------------------------------------------------|-----------------------------------------------------|
+| cluster-id  | Cluster ID from which to retrieve the kubeconfig                            | Required                                            |
+| auth-method | Which method to use to authenticate using kubelet                           | Default: `cli`<br />One of: `cli`, `copy-cli-token` |
+| endpoint    | Which endpoint to use to reach the apiserver                                | Default: `public`<br />One of: `public`, `vpc`      |
+| region      | Region to target. If none is passed will use default region from the config | Default: `fr-par`                                   |
 
 
 **Examples:**
@@ -703,9 +704,9 @@ Get the kubeconfig for a given cluster by copying current secret_key to it
 scw k8s kubeconfig get 11111111-1111-1111-1111-111111111111 auth-method=copy-cli-token
 ```
 
-Get the kubeconfig for a given cluster and use legacy authentication
+Get the kubeconfig using vpc for a given cluster
 ```shell
-scw k8s kubeconfig get 11111111-1111-1111-1111-111111111111 auth-method=legacy
+scw k8s kubeconfig get 11111111-1111-1111-1111-111111111111 endpoint=vpc
 ```
 
 
@@ -725,12 +726,13 @@ scw k8s kubeconfig install <cluster-id ...> [arg=value ...]
 
 **Arguments:**
 
-| Name                 | Description                                                                 | Argument Specifications                                       |
-|----------------------|-----------------------------------------------------------------------------|---------------------------------------------------------------|
-| cluster-id           | Cluster ID from which to retrieve the kubeconfig                            | Required                                                      |
-| auth-method          | Which method to use to authenticate using kubelet                           | Default: `cli`<br />One of: `cli`, `copy-cli-token`, `legacy` |
-| keep-current-context | Whether or not to keep the current kubeconfig context unmodified            |                                                               |
-| region               | Region to target. If none is passed will use default region from the config | Default: `fr-par`                                             |
+| Name                 | Description                                                                 | Argument Specifications                             |
+|----------------------|-----------------------------------------------------------------------------|-----------------------------------------------------|
+| cluster-id           | Cluster ID from which to retrieve the kubeconfig                            | Required                                            |
+| auth-method          | Which method to use to authenticate using kubelet                           | Default: `cli`<br />One of: `cli`, `copy-cli-token` |
+| endpoint             | Which endpoint to use to reach the apiserver                                | Default: `public`<br />One of: `public`, `vpc`      |
+| keep-current-context | Whether or not to keep the current kubeconfig context unmodified            |                                                     |
+| region               | Region to target. If none is passed will use default region from the config | Default: `fr-par`                                   |
 
 
 **Examples:**
@@ -746,9 +748,9 @@ Get the kubeconfig for a given cluster by copying current secret_key to it
 scw k8s kubeconfig install 11111111-1111-1111-1111-111111111111 auth-method=copy-cli-token
 ```
 
-Get the kubeconfig for a given cluster and use legacy authentication
+Get the kubeconfig using vpc for a given cluster
 ```shell
-scw k8s kubeconfig install 11111111-1111-1111-1111-111111111111 auth-method=legacy
+scw k8s kubeconfig install 11111111-1111-1111-1111-111111111111 endpoint=vpc
 ```
 
 

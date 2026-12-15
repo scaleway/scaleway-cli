@@ -92,13 +92,13 @@ func jobsTrigger() *core.Command {
 
 func jobsDefinitionCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new job definition in a specified Project`,
-		Long:      `Create a new job definition in a specified Project.`,
-		Namespace: "jobs",
-		Resource:  "definition",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.CreateJobDefinitionRequest](),
+		Short:      `Create a new job definition in a specified Project`,
+		Long:       `Create a new job definition in a specified Project.`,
+		Namespace:  "jobs",
+		Resource:   "definition",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.CreateJobDefinitionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -217,13 +217,13 @@ func jobsDefinitionCreate() *core.Command {
 
 func jobsDefinitionGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a job definition by its unique identifier`,
-		Long:      `Get a job definition by its unique identifier.`,
-		Namespace: "jobs",
-		Resource:  "definition",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.GetJobDefinitionRequest](),
+		Short:      `Get a job definition by its unique identifier`,
+		Long:       `Get a job definition by its unique identifier.`,
+		Namespace:  "jobs",
+		Resource:   "definition",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.GetJobDefinitionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "job-definition-id",
@@ -251,13 +251,13 @@ func jobsDefinitionGet() *core.Command {
 
 func jobsDefinitionList() *core.Command {
 	return &core.Command{
-		Short:     `List all your job definitions with filters`,
-		Long:      `List all your job definitions with filters.`,
-		Namespace: "jobs",
-		Resource:  "definition",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.ListJobDefinitionsRequest](),
+		Short:      `List all your job definitions with filters`,
+		Long:       `List all your job definitions with filters.`,
+		Namespace:  "jobs",
+		Resource:   "definition",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.ListJobDefinitionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -310,13 +310,13 @@ func jobsDefinitionList() *core.Command {
 
 func jobsDefinitionUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an existing job definition associated with the specified unique identifier`,
-		Long:      `Update an existing job definition associated with the specified unique identifier.`,
-		Namespace: "jobs",
-		Resource:  "definition",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.UpdateJobDefinitionRequest](),
+		Short:      `Update an existing job definition associated with the specified unique identifier`,
+		Long:       `Update an existing job definition associated with the specified unique identifier.`,
+		Namespace:  "jobs",
+		Resource:   "definition",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.UpdateJobDefinitionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "job-definition-id",
@@ -439,13 +439,13 @@ func jobsDefinitionUpdate() *core.Command {
 
 func jobsDefinitionDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an existing job definition by its unique identifier`,
-		Long:      `Delete an existing job definition by its unique identifier.`,
-		Namespace: "jobs",
-		Resource:  "definition",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.DeleteJobDefinitionRequest](),
+		Short:      `Delete an existing job definition by its unique identifier`,
+		Long:       `Delete an existing job definition by its unique identifier.`,
+		Namespace:  "jobs",
+		Resource:   "definition",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.DeleteJobDefinitionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "job-definition-id",
@@ -480,13 +480,13 @@ func jobsDefinitionDelete() *core.Command {
 
 func jobsDefinitionStart() *core.Command {
 	return &core.Command{
-		Short:     `Run an existing job definition using its unique identifier and create a new job run`,
-		Long:      `Run an existing job definition using its unique identifier and create a new job run.`,
-		Namespace: "jobs",
-		Resource:  "definition",
-		Verb:      "start",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.StartJobDefinitionRequest](),
+		Short:      `Run an existing job definition using its unique identifier and create a new job run`,
+		Long:       `Run an existing job definition using its unique identifier and create a new job run.`,
+		Namespace:  "jobs",
+		Resource:   "definition",
+		Verb:       "start",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.StartJobDefinitionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "job-definition-id",
@@ -549,13 +549,13 @@ func jobsDefinitionStart() *core.Command {
 
 func jobsRunGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a job run by its unique identifier`,
-		Long:      `Get a job run by its unique identifier.`,
-		Namespace: "jobs",
-		Resource:  "run",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.GetJobRunRequest](),
+		Short:      `Get a job run by its unique identifier`,
+		Long:       `Get a job run by its unique identifier.`,
+		Namespace:  "jobs",
+		Resource:   "run",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.GetJobRunRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "job-run-id",
@@ -583,13 +583,13 @@ func jobsRunGet() *core.Command {
 
 func jobsRunList() *core.Command {
 	return &core.Command{
-		Short:     `List all job runs with filters`,
-		Long:      `List all job runs with filters.`,
-		Namespace: "jobs",
-		Resource:  "run",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.ListJobRunsRequest](),
+		Short:      `List all job runs with filters`,
+		Long:       `List all job runs with filters.`,
+		Namespace:  "jobs",
+		Resource:   "run",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.ListJobRunsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -706,13 +706,13 @@ func jobsRunList() *core.Command {
 
 func jobsRunStop() *core.Command {
 	return &core.Command{
-		Short:     `Stop a job run using its unique identifier`,
-		Long:      `Stop a job run using its unique identifier.`,
-		Namespace: "jobs",
-		Resource:  "run",
-		Verb:      "stop",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.StopJobRunRequest](),
+		Short:      `Stop a job run using its unique identifier`,
+		Long:       `Stop a job run using its unique identifier.`,
+		Namespace:  "jobs",
+		Resource:   "run",
+		Verb:       "stop",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.StopJobRunRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "job-run-id",
@@ -740,13 +740,13 @@ func jobsRunStop() *core.Command {
 
 func jobsSecretCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a secret reference within a job definition`,
-		Long:      `Create a secret reference within a job definition.`,
-		Namespace: "jobs",
-		Resource:  "secret",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.CreateSecretsRequest](),
+		Short:      `Create a secret reference within a job definition`,
+		Long:       `Create a secret reference within a job definition.`,
+		Namespace:  "jobs",
+		Resource:   "secret",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.CreateSecretsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "job-definition-id",
@@ -798,13 +798,13 @@ func jobsSecretCreate() *core.Command {
 
 func jobsSecretGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a secret references within a job definition`,
-		Long:      `Get a secret references within a job definition.`,
-		Namespace: "jobs",
-		Resource:  "secret",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.GetSecretRequest](),
+		Short:      `Get a secret references within a job definition`,
+		Long:       `Get a secret references within a job definition.`,
+		Namespace:  "jobs",
+		Resource:   "secret",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.GetSecretRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secret-id",
@@ -832,13 +832,13 @@ func jobsSecretGet() *core.Command {
 
 func jobsSecretList() *core.Command {
 	return &core.Command{
-		Short:     `List secrets references within a job definition`,
-		Long:      `List secrets references within a job definition.`,
-		Namespace: "jobs",
-		Resource:  "secret",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.ListSecretsRequest](),
+		Short:      `List secrets references within a job definition`,
+		Long:       `List secrets references within a job definition.`,
+		Namespace:  "jobs",
+		Resource:   "secret",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.ListSecretsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "job-definition-id",
@@ -866,13 +866,13 @@ func jobsSecretList() *core.Command {
 
 func jobsSecretUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a secret reference within a job definition`,
-		Long:      `Update a secret reference within a job definition.`,
-		Namespace: "jobs",
-		Resource:  "secret",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.UpdateSecretRequest](),
+		Short:      `Update a secret reference within a job definition`,
+		Long:       `Update a secret reference within a job definition.`,
+		Namespace:  "jobs",
+		Resource:   "secret",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.UpdateSecretRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secret-id",
@@ -921,13 +921,13 @@ func jobsSecretUpdate() *core.Command {
 
 func jobsSecretDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a secret reference within a job definition`,
-		Long:      `Delete a secret reference within a job definition.`,
-		Namespace: "jobs",
-		Resource:  "secret",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.DeleteSecretRequest](),
+		Short:      `Delete a secret reference within a job definition`,
+		Long:       `Delete a secret reference within a job definition.`,
+		Namespace:  "jobs",
+		Resource:   "secret",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.DeleteSecretRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "secret-id",
@@ -962,13 +962,13 @@ func jobsSecretDelete() *core.Command {
 
 func jobsTriggerCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a trigger`,
-		Long:      `Create a trigger.`,
-		Namespace: "jobs",
-		Resource:  "trigger",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.CreateTriggerRequest](),
+		Short:      `Create a trigger`,
+		Long:       `Create a trigger.`,
+		Namespace:  "jobs",
+		Resource:   "trigger",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.CreateTriggerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "job-definition-id",
@@ -1031,13 +1031,13 @@ func jobsTriggerCreate() *core.Command {
 
 func jobsTriggerGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a trigger`,
-		Long:      `Get a trigger.`,
-		Namespace: "jobs",
-		Resource:  "trigger",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.GetTriggerRequest](),
+		Short:      `Get a trigger`,
+		Long:       `Get a trigger.`,
+		Namespace:  "jobs",
+		Resource:   "trigger",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.GetTriggerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "trigger-id",
@@ -1065,13 +1065,13 @@ func jobsTriggerGet() *core.Command {
 
 func jobsTriggerList() *core.Command {
 	return &core.Command{
-		Short:     `List triggers of a job definition`,
-		Long:      `List triggers of a job definition.`,
-		Namespace: "jobs",
-		Resource:  "trigger",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.ListTriggersRequest](),
+		Short:      `List triggers of a job definition`,
+		Long:       `List triggers of a job definition.`,
+		Namespace:  "jobs",
+		Resource:   "trigger",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.ListTriggersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "job-definition-id",
@@ -1120,13 +1120,13 @@ func jobsTriggerList() *core.Command {
 
 func jobsTriggerUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a trigger`,
-		Long:      `Update a trigger.`,
-		Namespace: "jobs",
-		Resource:  "trigger",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.UpdateTriggerRequest](),
+		Short:      `Update a trigger`,
+		Long:       `Update a trigger.`,
+		Namespace:  "jobs",
+		Resource:   "trigger",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.UpdateTriggerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "trigger-id",
@@ -1189,13 +1189,13 @@ func jobsTriggerUpdate() *core.Command {
 
 func jobsTriggerDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a trigger`,
-		Long:      `Delete a trigger.`,
-		Namespace: "jobs",
-		Resource:  "trigger",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[jobs.DeleteTriggerRequest](),
+		Short:      `Delete a trigger`,
+		Long:       `Delete a trigger.`,
+		Namespace:  "jobs",
+		Resource:   "trigger",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[jobs.DeleteTriggerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "trigger-id",

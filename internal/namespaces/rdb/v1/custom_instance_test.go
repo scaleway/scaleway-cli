@@ -1,6 +1,7 @@
 package rdb_test
 
 import (
+	"encoding/json"
 	"fmt"
 	"strings"
 	"testing"
@@ -68,7 +69,7 @@ func Test_CreateInstance(t *testing.T) {
 	t.Run("With password generator", core.Test(&core.TestConfig{
 		Commands: rdb.GetCommands(),
 		Cmd: fmt.Sprintf(
-			strings.Replace(baseCommand, "password=%s", "generate-password=true", 1),
+			strings.Replace(baseCommand, " password=%s", "", 1)+" -o json",
 			name,
 			engine,
 			user,
@@ -78,8 +79,16 @@ func Test_CreateInstance(t *testing.T) {
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
-				instance := ctx.Result.(rdb.CreateInstanceResult).Instance
-				checkEndpoints(t, ctx.Client, instance, []string{publicEndpoint})
+				result := ctx.Result.(rdb.CreateInstanceResult)
+				var output struct {
+					Password string `json:"password"`
+				}
+				require.NoError(t, json.Unmarshal(ctx.Stdout, &output))
+				require.Len(t, output.Password, 21)
+				if output.Password != result.Password {
+					t.Fatal("stdout must contain the generated password")
+				}
+				checkEndpoints(t, ctx.Client, result.Instance, []string{publicEndpoint})
 			},
 		),
 		AfterFunc: core.ExecAfterCmd("scw rdb instance delete {{ .CmdResult.ID }}"),
@@ -332,11 +341,18 @@ func Test_UpdateInstance(t *testing.T) {
 func requireInstanceResult(t *testing.T, ctx *core.CheckFuncCtx) *rdbSDK.Instance {
 	t.Helper()
 	require.NotNil(t, ctx.Result, "command returned nil result\nstderr: %s", string(ctx.Stderr))
-	instance, ok := ctx.Result.(*rdbSDK.Instance)
-	require.True(t, ok, "unexpected result type %T", ctx.Result)
-	require.NotNil(t, instance)
+	switch result := ctx.Result.(type) {
+	case *rdbSDK.Instance:
+		return result
+	case *rdb.InstanceView:
+		require.NotNil(t, result.Instance)
 
-	return instance
+		return result.Instance
+	default:
+		require.FailNow(t, "unhandled instance type", "unexpected result type %T", ctx.Result)
+
+		return nil
+	}
 }
 
 func requireSetting(t *testing.T, instance *rdbSDK.Instance, name string) *rdbSDK.InstanceSetting {

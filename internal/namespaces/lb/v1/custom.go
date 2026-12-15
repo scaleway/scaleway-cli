@@ -1,9 +1,11 @@
 package lb
 
 import (
+	"reflect"
+
 	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
+	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
 	"github.com/scaleway/scaleway-sdk-go/api/lb/v1"
 )
@@ -18,27 +20,155 @@ func warningKapsuleTaggedMessageView() string {
 }
 
 func GetCommands() *core.Commands {
-	human.RegisterMarshalerFunc(lb.LBTypeStock(""), human.EnumMarshalFunc(lbTypeStockMarshalSpecs))
-	human.RegisterMarshalerFunc(lb.LBStatus(""), human.EnumMarshalFunc(lbStatusMarshalSpecs))
-	human.RegisterMarshalerFunc(
-		lb.CertificateStatus(""),
-		human.EnumMarshalFunc(certificateStatusMarshalSpecs),
-	)
-	human.RegisterMarshalerFunc(lb.ACLActionType(""), human.EnumMarshalFunc(aclMarshalSpecs))
-	human.RegisterMarshalerFunc(
-		lb.BackendServerStatsHealthCheckStatus(""),
-		human.EnumMarshalFunc(backendServerStatsHealthCheckStatusMarshalSpecs),
-	)
-	human.RegisterMarshalerFunc(
-		lb.BackendServerStatsServerState(""),
-		human.EnumMarshalFunc(backendServerStatsServerStateMarshalSpecs),
-	)
-	human.RegisterMarshalerFunc(lb.LB{}, lbMarshalerFunc)
-	human.RegisterMarshalerFunc(lb.Backend{}, lbBackendMarshalerFunc)
-	human.RegisterMarshalerFunc(lb.Frontend{}, lbFrontendMarshalerFunc)
-	human.RegisterMarshalerFunc(lb.Certificate{}, lbCertificateMarshalerFunc)
-	human.RegisterMarshalerFunc(lb.ACL{}, lbACLMarshalerFunc)
-	human.RegisterMarshalerFunc([]*lb.PrivateNetwork{}, lbPrivateNetworksMarshalerFunc)
+	human.RegisterEnumFormat(human.EnumFormats[lb.LBTypeStock]{
+		lb.LBTypeStockLowStock:   {Color: color.FgYellow, Value: "low stock"},
+		lb.LBTypeStockAvailable:  {Color: color.FgGreen, Value: "available"},
+		lb.LBTypeStockOutOfStock: {Color: color.FgRed, Value: "out of stock"},
+	})
+
+	human.RegisterEnumFormat(human.EnumFormats[lb.LBStatus]{
+		lb.LBStatusError:     {Color: color.FgRed, Value: "error"},
+		lb.LBStatusLocked:    {Color: color.FgRed, Value: "locked"},
+		lb.LBStatusMigrating: {Color: color.FgBlue, Value: "migrating"},
+		lb.LBStatusPending:   {Color: color.FgBlue, Value: "pending"},
+		lb.LBStatusReady:     {Color: color.FgGreen, Value: "ready"},
+		lb.LBStatusStopped:   {Color: color.Faint, Value: "stopped"},
+		lb.LBStatusUnknown:   {Color: color.Faint, Value: "unknown"},
+	})
+
+	human.RegisterEnumFormat(human.EnumFormats[lb.CertificateStatus]{
+		lb.CertificateStatusError:   {Color: color.FgRed, Value: "error"},
+		lb.CertificateStatusPending: {Color: color.FgBlue, Value: "pending"},
+		lb.CertificateStatusReady:   {Color: color.FgGreen, Value: "ready"},
+	})
+
+	human.RegisterEnumFormat(human.EnumFormats[lb.ACLActionType]{
+		lb.ACLActionTypeAllow:    {Color: color.FgGreen, Value: "allow"},
+		lb.ACLActionTypeDeny:     {Color: color.FgRed, Value: "deny"},
+		lb.ACLActionTypeRedirect: {Value: "redirect"},
+	})
+
+	human.RegisterEnumFormat(human.EnumFormats[lb.BackendServerStatsHealthCheckStatus]{
+		lb.BackendServerStatsHealthCheckStatusPassed: {
+			Color: color.FgGreen,
+			Value: "passed",
+		},
+		lb.BackendServerStatsHealthCheckStatusFailed: {
+			Color: color.FgRed,
+			Value: "failed",
+		},
+		lb.BackendServerStatsHealthCheckStatusUnknown: {
+			Color: color.Faint,
+			Value: "unknown",
+		},
+		lb.BackendServerStatsHealthCheckStatusNeutral: {
+			Color: color.Faint,
+			Value: "neutral",
+		},
+		lb.BackendServerStatsHealthCheckStatusCondpass: {
+			Color: color.FgBlue,
+			Value: "condition passed",
+		},
+	})
+	human.RegisterEnumFormat(human.EnumFormats[lb.BackendServerStatsServerState]{
+		lb.BackendServerStatsServerStateStopped: {
+			Color: color.FgRed,
+			Value: "stopped",
+		},
+		lb.BackendServerStatsServerStateStarting: {
+			Color: color.FgBlue,
+			Value: "starting",
+		},
+		lb.BackendServerStatsServerStateRunning: {
+			Color: color.FgGreen,
+			Value: "running",
+		},
+		lb.BackendServerStatsServerStateStopping: {
+			Color: color.FgBlue,
+			Value: "stopping",
+		},
+	})
+
+	human.RegisterLayout(reflect.TypeFor[lb.LB](), human.Layout{
+		Sections: []human.Section{
+			{Path: "IP", Title: "IPs"},
+			{Path: "Instances", Title: "LB Instances"},
+		},
+	})
+	human.RegisterLayout(reflect.TypeFor[lb.Backend](), human.Layout{
+		Sections: []human.Section{
+			{Path: "HealthCheck"},
+			{Path: "Pool"},
+			{Path: "LB"},
+			{Path: "LB.IP", Title: "IPs"},
+			{Path: "LB.Instances", Title: "LB Instances"},
+		},
+	})
+	human.RegisterLayout(reflect.TypeFor[lb.Frontend](), human.Layout{
+		Sections: []human.Section{
+			{Path: "LB"},
+			{Path: "LB.IP", Title: "IPs"},
+			{Path: "LB.Instances", Title: "LB Instances"},
+			{Path: "Backend"},
+			{Path: "Backend.HealthCheck", Title: "Health Check"},
+			{Path: "Backend.Pool", Title: "Pool"},
+			{Path: "Backend.LB", Title: "Lb"},
+			{Path: "Backend.LB.IP", Title: "IPs"},
+			{Path: "Backend.LB.Instances", Title: "LB Instances"},
+		},
+	})
+	human.RegisterLayout(reflect.TypeFor[lb.Certificate](), human.Layout{
+		Sections: []human.Section{
+			{Path: "LB"},
+		},
+	})
+	human.RegisterLayout(reflect.TypeFor[lb.ACL](), human.Layout{
+		Sections: []human.Section{
+			{Path: "Frontend"},
+		},
+	})
+	human.RegisterLayout(reflect.TypeFor[[]*lb.LB](), human.Layout{
+		Sections: []human.Section{{
+			Path: "", Main: true,
+			Fields: []human.Field{
+				{Path: "ID"},
+				{Path: "Name"},
+				{Path: "Description"},
+				{Path: "Status"},
+				{Path: "Instances"},
+				{Path: "OrganizationID"},
+				{Path: "ProjectID"},
+				{Path: "IP"},
+				{Path: "IpamIPs"},
+				{Path: "Tags"},
+				{Path: "FrontendCount"},
+				{Path: "BackendCount"},
+				{Path: "Type"},
+				{Path: "SslCompatibilityLevel"},
+				{Path: "CreatedAt"},
+				{Path: "UpdatedAt"},
+				{Path: "PrivateNetworkCount"},
+				{Path: "RouteCount"},
+				{Path: "Region"},
+				{Path: "Zone"},
+				{Path: "Srn"},
+			},
+		}},
+	})
+	human.RegisterLayout(reflect.TypeFor[[]*lb.PrivateNetwork](), human.Layout{
+		Sections: []human.Section{{
+			Path: "", Main: true,
+			Fields: []human.Field{
+				{Path: "IpamIDs"},
+				{Path: "DHCPConfig.IPID"},
+				{Path: "StaticConfig.IPAddress"},
+				{Path: "PrivateNetworkID"},
+				{Path: "Status"},
+				{Path: "CreatedAt"},
+				{Path: "UpdatedAt"},
+			},
+		}},
+	})
 
 	cmds := GetGeneratedCommands()
 

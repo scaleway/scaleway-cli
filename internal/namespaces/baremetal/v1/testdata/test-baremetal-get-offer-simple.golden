@@ -31,6 +31,8 @@ MonthlyOfferID        3b36516b-34e5-4ab1-8b05-0cda2adbc84c
 Zone                  fr-par-1
 DualAttach            false
 Srn                   -
+CloudInitSupported    false
+MaxBandwidth          1.0 GB/s
 
 Disks:
 CAPACITY  TYPE
@@ -57,18 +59,16 @@ f42a040b-6c91-4b11-beb0-b0b21e641fda  Windows 2019 standard    false    monthly 
 f74a6322-070e-41dd-a13f-8165ea63aca8  Windows 2019 datacenter  false    monthly              € 168.00  false       e04414b9-16d4-4ffb-8ba1-6b80704c7d2a  option_type_unknown
 83a8fb91-47b4-4c20-82f9-84c31d79bfd8  Windows 2022 standard    false    monthly              € 25.20   false       bf705b90-1548-4368-98ca-d17dbd8dd860  option_type_unknown
 
-Bandwidth(Mbit/s):
-1000
+Bandwidth:
+1.0 GB/s
 
-PrivateBandwidth(Mbit/s):
-1000
+Private Bandwidth:
+1.0 GB/s
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
   "id": "c5853302-63e4-40c7-a711-4a91629565c8",
   "name": "EM-L105X-SATA",
   "stock": "available",
-  "bandwidth": 1000000000,
-  "max_bandwidth": 1000000000,
   "commercial_range": "lithium",
   "price_per_hour": {
     "currency_code": "EUR",
@@ -253,7 +253,6 @@ PrivateBandwidth(Mbit/s):
       "type": "option_type_unknown"
     }
   ],
-  "private_bandwidth": 1000000000,
   "shared_bandwidth": true,
   "tags": [
     "install-system-v2",
@@ -264,5 +263,11 @@ PrivateBandwidth(Mbit/s):
   "commitments_available": [],
   "zone": "fr-par-1",
   "dual_attach": false,
-  "srn": ""
+  "srn": "",
+  "kg_co2_equivalent": null,
+  "m3_water_usage": null,
+  "cloud_init_supported": false,
+  "max_bandwidth": 1000000000,
+  "private_bandwidth": 1000000000,
+  "bandwidth": 1000000000
 }

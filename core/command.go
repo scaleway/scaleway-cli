@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/scaleway/scaleway-cli/v2/core/human"
+	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-cli/v2/internal/alias"
 )
 
@@ -201,11 +201,7 @@ func (c *Command) IsReadOnly() bool {
 
 	readOnlyPattern := regexp.MustCompile(`^(get|list)$|^get-|^list-|^wait`)
 
-	if readOnlyPattern.MatchString(c.Verb) {
-		return true
-	}
-
-	return false
+	return readOnlyPattern.MatchString(c.Verb)
 }
 
 // IsList returns true if the command is a list operation
@@ -216,11 +212,7 @@ func (c *Command) IsList() bool {
 
 	listPattern := regexp.MustCompile(`^(list)$|^(list-*)`)
 
-	if listPattern.MatchString(c.Verb) {
-		return true
-	}
-
-	return false
+	return listPattern.MatchString(c.Verb)
 }
 
 func (c *Command) IsDestructive() bool {
@@ -262,9 +254,9 @@ func (c *Command) signature() string {
 	return c.Namespace + " " + c.Resource + " " + c.Verb + " " + c.Short
 }
 
-func (c *Command) getHumanMarshalerOpt() *human.MarshalOpt {
+func (c *Command) getHumanLayout() *human.Layout {
 	if c.View != nil {
-		return c.View.getHumanMarshalerOpt()
+		return c.View.getHumanLayout()
 	}
 
 	return nil

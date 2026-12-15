@@ -174,11 +174,11 @@ func cockpitGrafanaGet() *core.Command {
 		Short: `Get your Cockpit's Grafana`,
 		Long: `Retrieve information on your Cockpit's Grafana, specified by the ID of the Project the Cockpit belongs to.
 The output returned displays the URL to access your Cockpit's Grafana.`,
-		Namespace: "cockpit",
-		Resource:  "grafana",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.GlobalAPIGetGrafanaRequest](),
+		Namespace:  "cockpit",
+		Resource:   "grafana",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.GlobalAPIGetGrafanaRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 		},
@@ -195,13 +195,13 @@ The output returned displays the URL to access your Cockpit's Grafana.`,
 
 func cockpitGrafanaSyncDataSources() *core.Command {
 	return &core.Command{
-		Short:     `Synchronize Grafana data sources`,
-		Long:      `Trigger the synchronization of all your data sources and the alert manager in the relevant regions. The alert manager will only be synchronized if you have enabled it.`,
-		Namespace: "cockpit",
-		Resource:  "grafana",
-		Verb:      "sync-data-sources",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.GlobalAPISyncGrafanaDataSourcesRequest](),
+		Short:      `Synchronize Grafana data sources`,
+		Long:       `Trigger the synchronization of all your data sources and the alert manager in the relevant regions. The alert manager will only be synchronized if you have enabled it.`,
+		Namespace:  "cockpit",
+		Resource:   "grafana",
+		Verb:       "sync-data-sources",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.GlobalAPISyncGrafanaDataSourcesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 		},
@@ -229,11 +229,11 @@ func cockpitGrafanaUserCreate() *core.Command {
 		Long: `Create a Grafana user
 Create a Grafana user to connect to your Cockpit's Grafana. Upon creation, your user password displays only once, so make sure that you save it.
 Each Grafana user is associated with a role: viewer or editor. A viewer can only view dashboards, whereas an editor can create and edit dashboards. Note that the ` + "`" + `admin` + "`" + ` username is not available for creation.`,
-		Namespace: "cockpit",
-		Resource:  "grafana-user",
-		Verb:      "create",
-		// Deprecated:    true,
-		ArgsType: reflect.TypeFor[cockpit.GlobalAPICreateGrafanaUserRequest](),
+		Namespace:  "cockpit",
+		Resource:   "grafana-user",
+		Verb:       "create",
+		Deprecated: true,
+		ArgsType:   reflect.TypeFor[cockpit.GlobalAPICreateGrafanaUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -272,11 +272,11 @@ func cockpitGrafanaUserList() *core.Command {
 		Short: `(Deprecated) EOL 2026-01-20`,
 		Long: `List Grafana users
 List all Grafana users created in your Cockpit's Grafana. By default, the Grafana users returned in the list are ordered in ascending order.`,
-		Namespace: "cockpit",
-		Resource:  "grafana-user",
-		Verb:      "list",
-		// Deprecated:    true,
-		ArgsType: reflect.TypeFor[cockpit.GlobalAPIListGrafanaUsersRequest](),
+		Namespace:  "cockpit",
+		Resource:   "grafana-user",
+		Verb:       "list",
+		Deprecated: true,
+		ArgsType:   reflect.TypeFor[cockpit.GlobalAPIListGrafanaUsersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -312,11 +312,11 @@ func cockpitGrafanaUserDelete() *core.Command {
 		Short: `(Deprecated) EOL 2026-01-20`,
 		Long: `Delete a Grafana user
 Delete a Grafana user from your Cockpit's Grafana, specified by the ID of the Project the Cockpit belongs to, and the ID of the Grafana user.`,
-		Namespace: "cockpit",
-		Resource:  "grafana-user",
-		Verb:      "delete",
-		// Deprecated:    true,
-		ArgsType: reflect.TypeFor[cockpit.GlobalAPIDeleteGrafanaUserRequest](),
+		Namespace:  "cockpit",
+		Resource:   "grafana-user",
+		Verb:       "delete",
+		Deprecated: true,
+		ArgsType:   reflect.TypeFor[cockpit.GlobalAPIDeleteGrafanaUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -351,11 +351,11 @@ func cockpitGrafanaUserResetPassword() *core.Command {
 		Long: `Reset a Grafana user password
 Reset the password of a Grafana user, specified by the ID of the Project the Cockpit belongs to, and the ID of the Grafana user.
 A new password regenerates and only displays once. Make sure that you save it.`,
-		Namespace: "cockpit",
-		Resource:  "grafana-user",
-		Verb:      "reset-password",
-		// Deprecated:    true,
-		ArgsType: reflect.TypeFor[cockpit.GlobalAPIResetGrafanaUserPasswordRequest](),
+		Namespace:  "cockpit",
+		Resource:   "grafana-user",
+		Verb:       "reset-password",
+		Deprecated: true,
+		ArgsType:   reflect.TypeFor[cockpit.GlobalAPIResetGrafanaUserPasswordRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -379,13 +379,13 @@ A new password regenerates and only displays once. Make sure that you save it.`,
 
 func cockpitProductDashboardsList() *core.Command {
 	return &core.Command{
-		Short:     `List Scaleway resources dashboards`,
-		Long:      `Retrieve a list of available dashboards in Grafana, for all Scaleway resources which are integrated with Cockpit.`,
-		Namespace: "cockpit",
-		Resource:  "product-dashboards",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.GlobalAPIListGrafanaProductDashboardsRequest](),
+		Short:      `List Scaleway resources dashboards`,
+		Long:       `Retrieve a list of available dashboards in Grafana, for all Scaleway resources which are integrated with Cockpit.`,
+		Namespace:  "cockpit",
+		Resource:   "product-dashboards",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.GlobalAPIListGrafanaProductDashboardsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -414,13 +414,13 @@ func cockpitProductDashboardsList() *core.Command {
 
 func cockpitProductDashboardsGet() *core.Command {
 	return &core.Command{
-		Short:     `Get Scaleway resource dashboard`,
-		Long:      `Retrieve information about the dashboard of a Scaleway resource in Grafana, specified by the ID of the Project the Cockpit belongs to, and the name of the dashboard.`,
-		Namespace: "cockpit",
-		Resource:  "product-dashboards",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.GlobalAPIGetGrafanaProductDashboardRequest](),
+		Short:      `Get Scaleway resource dashboard`,
+		Long:       `Retrieve information about the dashboard of a Scaleway resource in Grafana, specified by the ID of the Project the Cockpit belongs to, and the name of the dashboard.`,
+		Namespace:  "cockpit",
+		Resource:   "product-dashboards",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.GlobalAPIGetGrafanaProductDashboardRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -447,11 +447,11 @@ func cockpitPlanList() *core.Command {
 		Short: `List plan types`,
 		Long: `Retrieve a list of available pricing plan types.
 Deprecated due to retention now being managed at the data source level.`,
-		Namespace: "cockpit",
-		Resource:  "plan",
-		Verb:      "list",
-		// Deprecated:    true,
-		ArgsType: reflect.TypeFor[cockpit.GlobalAPIListPlansRequest](),
+		Namespace:  "cockpit",
+		Resource:   "plan",
+		Verb:       "list",
+		Deprecated: true,
+		ArgsType:   reflect.TypeFor[cockpit.GlobalAPIListPlansRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -485,11 +485,11 @@ func cockpitPlanSelect() *core.Command {
 		Short: `Apply a pricing plan`,
 		Long: `Apply a pricing plan on a given Project. You must specify the ID of the pricing plan type. Note that you will be billed for the plan you apply.
 Deprecated due to retention now being managed at the data source level.`,
-		Namespace: "cockpit",
-		Resource:  "plan",
-		Verb:      "select",
-		// Deprecated:    true,
-		ArgsType: reflect.TypeFor[cockpit.GlobalAPISelectPlanRequest](),
+		Namespace:  "cockpit",
+		Resource:   "plan",
+		Verb:       "select",
+		Deprecated: true,
+		ArgsType:   reflect.TypeFor[cockpit.GlobalAPISelectPlanRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -522,11 +522,11 @@ func cockpitPlanGet() *core.Command {
 		Short: `Get current plan`,
 		Long: `Retrieve a pricing plan for the given Project, specified by the ID of the Project.
 Deprecated due to retention now being managed at the data source level.`,
-		Namespace: "cockpit",
-		Resource:  "plan",
-		Verb:      "get",
-		// Deprecated:    true,
-		ArgsType: reflect.TypeFor[cockpit.GlobalAPIGetCurrentPlanRequest](),
+		Namespace:  "cockpit",
+		Resource:   "plan",
+		Verb:       "get",
+		Deprecated: true,
+		ArgsType:   reflect.TypeFor[cockpit.GlobalAPIGetCurrentPlanRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 		},
@@ -546,11 +546,11 @@ func cockpitDataSourceCreate() *core.Command {
 		Short: `Create a data source`,
 		Long: `You must specify the data source name and type (metrics, logs, traces) upon creation.
 The name of the data source will then be used as reference to name the associated Grafana data source.`,
-		Namespace: "cockpit",
-		Resource:  "data-source",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.RegionalAPICreateDataSourceRequest](),
+		Namespace:  "cockpit",
+		Resource:   "data-source",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.RegionalAPICreateDataSourceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -628,13 +628,13 @@ The name of the data source will then be used as reference to name the associate
 
 func cockpitDataSourceGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a data source`,
-		Long:      `Retrieve information about a given data source, specified by the data source ID. The data source's information such as its name, type, URL, origin, and retention period, is returned.`,
-		Namespace: "cockpit",
-		Resource:  "data-source",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.RegionalAPIGetDataSourceRequest](),
+		Short:      `Get a data source`,
+		Long:       `Retrieve information about a given data source, specified by the data source ID. The data source's information such as its name, type, URL, origin, and retention period, is returned.`,
+		Namespace:  "cockpit",
+		Resource:   "data-source",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.RegionalAPIGetDataSourceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "data-source-id",
@@ -663,13 +663,13 @@ func cockpitDataSourceGet() *core.Command {
 
 func cockpitDataSourceDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a data source`,
-		Long:      `Delete a given data source. Note that this action will permanently delete this data source and any data associated with it.`,
-		Namespace: "cockpit",
-		Resource:  "data-source",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.RegionalAPIDeleteDataSourceRequest](),
+		Short:      `Delete a data source`,
+		Long:       `Delete a given data source. Note that this action will permanently delete this data source and any data associated with it.`,
+		Namespace:  "cockpit",
+		Resource:   "data-source",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.RegionalAPIDeleteDataSourceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "data-source-id",
@@ -705,13 +705,13 @@ func cockpitDataSourceDelete() *core.Command {
 
 func cockpitDataSourceList() *core.Command {
 	return &core.Command{
-		Short:     `List data sources`,
-		Long:      `Retrieve the list of data sources available in the specified region. By default, the data sources returned in the list are ordered by creation date, in ascending order.`,
-		Namespace: "cockpit",
-		Resource:  "data-source",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.RegionalAPIListDataSourcesRequest](),
+		Short:      `List data sources`,
+		Long:       `Retrieve the list of data sources available in the specified region. By default, the data sources returned in the list are ordered by creation date, in ascending order.`,
+		Namespace:  "cockpit",
+		Resource:   "data-source",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.RegionalAPIListDataSourcesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -785,13 +785,13 @@ func cockpitDataSourceList() *core.Command {
 
 func cockpitDataSourceUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a data source`,
-		Long:      `Update a given data source attributes (name, retention_days and/or limits).`,
-		Namespace: "cockpit",
-		Resource:  "data-source",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.RegionalAPIUpdateDataSourceRequest](),
+		Short:      `Update a data source`,
+		Long:       `Update a given data source attributes (name, retention_days and/or limits).`,
+		Namespace:  "cockpit",
+		Resource:   "data-source",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.RegionalAPIUpdateDataSourceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "data-source-id",
@@ -862,13 +862,13 @@ func cockpitDataSourceUpdate() *core.Command {
 
 func cockpitUsageOverviewGet() *core.Command {
 	return &core.Command{
-		Short:     `Get data source usage overview`,
-		Long:      `Retrieve the volume of data ingested for each of your data sources in the specified project and region.`,
-		Namespace: "cockpit",
-		Resource:  "usage-overview",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.RegionalAPIGetUsageOverviewRequest](),
+		Short:      `Get data source usage overview`,
+		Long:       `Retrieve the volume of data ingested for each of your data sources in the specified project and region.`,
+		Namespace:  "cockpit",
+		Resource:   "usage-overview",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.RegionalAPIGetUsageOverviewRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -900,11 +900,11 @@ func cockpitTokenCreate() *core.Command {
 		Short: `Create a token`,
 		Long: `Give your token the relevant scopes to ensure it has the right permissions to interact with your data sources and the Alert manager. Make sure that you create your token in the same regions as the data sources you want to use it for.
 Upon creation, your token's secret key display only once. Make sure that you save it.`,
-		Namespace: "cockpit",
-		Resource:  "token",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.RegionalAPICreateTokenRequest](),
+		Namespace:  "cockpit",
+		Resource:   "token",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.RegionalAPICreateTokenRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -956,11 +956,11 @@ func cockpitTokenList() *core.Command {
 		Short: `List tokens`,
 		Long: `Retrieve a list of all tokens in the specified region. By default, tokens returned in the list are ordered by creation date, in ascending order.
 You can filter tokens by Project ID and token scopes.`,
-		Namespace: "cockpit",
-		Resource:  "token",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.RegionalAPIListTokensRequest](),
+		Namespace:  "cockpit",
+		Resource:   "token",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.RegionalAPIListTokensRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -1025,13 +1025,13 @@ You can filter tokens by Project ID and token scopes.`,
 
 func cockpitTokenGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a token`,
-		Long:      `Retrieve information about a given token, specified by the token ID. The token's information such as its scopes, is returned.`,
-		Namespace: "cockpit",
-		Resource:  "token",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.RegionalAPIGetTokenRequest](),
+		Short:      `Get a token`,
+		Long:       `Retrieve information about a given token, specified by the token ID. The token's information such as its scopes, is returned.`,
+		Namespace:  "cockpit",
+		Resource:   "token",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.RegionalAPIGetTokenRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "token-id",
@@ -1060,13 +1060,13 @@ func cockpitTokenGet() *core.Command {
 
 func cockpitTokenDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a token`,
-		Long:      `Delete a given token, specified by the token ID. Deleting a token is irreversible and cannot be undone.`,
-		Namespace: "cockpit",
-		Resource:  "token",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.RegionalAPIDeleteTokenRequest](),
+		Short:      `Delete a token`,
+		Long:       `Delete a given token, specified by the token ID. Deleting a token is irreversible and cannot be undone.`,
+		Namespace:  "cockpit",
+		Resource:   "token",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.RegionalAPIDeleteTokenRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "token-id",
@@ -1105,11 +1105,11 @@ func cockpitAlertManagerGet() *core.Command {
 		Short: `Get the Alert manager`,
 		Long: `Retrieve information about the Alert manager which is unique per Project and region. By default the Alert manager is disabled.
 The output returned displays a URL to access the Alert manager, and whether the Alert manager and managed alerts are enabled.`,
-		Namespace: "cockpit",
-		Resource:  "alert-manager",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.RegionalAPIGetAlertManagerRequest](),
+		Namespace:  "cockpit",
+		Resource:   "alert-manager",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.RegionalAPIGetAlertManagerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			core.RegionArgSpec(
@@ -1132,13 +1132,13 @@ The output returned displays a URL to access the Alert manager, and whether the 
 
 func cockpitAlertManagerEnable() *core.Command {
 	return &core.Command{
-		Short:     `Enable the Alert manager`,
-		Long:      `Enabling the Alert manager allows you to enable managed alerts and create contact points in the specified Project and region, to be notified when your Scaleway resources may require your attention.`,
-		Namespace: "cockpit",
-		Resource:  "alert-manager",
-		Verb:      "enable",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.RegionalAPIEnableAlertManagerRequest](),
+		Short:      `Enable the Alert manager`,
+		Long:       `Enabling the Alert manager allows you to enable managed alerts and create contact points in the specified Project and region, to be notified when your Scaleway resources may require your attention.`,
+		Namespace:  "cockpit",
+		Resource:   "alert-manager",
+		Verb:       "enable",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.RegionalAPIEnableAlertManagerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			core.RegionArgSpec(
@@ -1161,13 +1161,13 @@ func cockpitAlertManagerEnable() *core.Command {
 
 func cockpitAlertManagerDisable() *core.Command {
 	return &core.Command{
-		Short:     `Disable the Alert manager`,
-		Long:      `Disabling the Alert manager deletes the contact points you have created and disables managed alerts in the specified Project and region.`,
-		Namespace: "cockpit",
-		Resource:  "alert-manager",
-		Verb:      "disable",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.RegionalAPIDisableAlertManagerRequest](),
+		Short:      `Disable the Alert manager`,
+		Long:       `Disabling the Alert manager deletes the contact points you have created and disables managed alerts in the specified Project and region.`,
+		Namespace:  "cockpit",
+		Resource:   "alert-manager",
+		Verb:       "disable",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.RegionalAPIDisableAlertManagerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			core.RegionArgSpec(
@@ -1194,11 +1194,11 @@ func cockpitContactPointCreate() *core.Command {
 		Long: `Contact points are email addresses associated with the default receiver, that the Alert manager sends alerts to.
 The source of the alerts are data sources within the same Project and region as the Alert manager.
 If you need to receive alerts for other receivers, you can create additional contact points and receivers in Grafana. Make sure that you select the Scaleway Alert manager.`,
-		Namespace: "cockpit",
-		Resource:  "contact-point",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.RegionalAPICreateContactPointRequest](),
+		Namespace:  "cockpit",
+		Resource:   "contact-point",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.RegionalAPICreateContactPointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -1234,13 +1234,13 @@ If you need to receive alerts for other receivers, you can create additional con
 
 func cockpitContactPointList() *core.Command {
 	return &core.Command{
-		Short:     `List contact points`,
-		Long:      `Retrieve a list of contact points for the specified Project. The response lists all contact points and receivers created in Grafana or via the API.`,
-		Namespace: "cockpit",
-		Resource:  "contact-point",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.RegionalAPIListContactPointsRequest](),
+		Short:      `List contact points`,
+		Long:       `Retrieve a list of contact points for the specified Project. The response lists all contact points and receivers created in Grafana or via the API.`,
+		Namespace:  "cockpit",
+		Resource:   "contact-point",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.RegionalAPIListContactPointsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			core.RegionArgSpec(
@@ -1273,13 +1273,13 @@ func cockpitContactPointList() *core.Command {
 
 func cockpitContactPointDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a contact point`,
-		Long:      `Delete a contact point associated with the default receiver.`,
-		Namespace: "cockpit",
-		Resource:  "contact-point",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.RegionalAPIDeleteContactPointRequest](),
+		Short:      `Delete a contact point`,
+		Long:       `Delete a contact point associated with the default receiver.`,
+		Namespace:  "cockpit",
+		Resource:   "contact-point",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.RegionalAPIDeleteContactPointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -1315,13 +1315,13 @@ func cockpitContactPointDelete() *core.Command {
 
 func cockpitTestAlertTrigger() *core.Command {
 	return &core.Command{
-		Short:     `Trigger a test alert`,
-		Long:      `Send a test alert to the Alert manager to make sure your contact points get notified.`,
-		Namespace: "cockpit",
-		Resource:  "test-alert",
-		Verb:      "trigger",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[cockpit.RegionalAPITriggerTestAlertRequest](),
+		Short:      `Trigger a test alert`,
+		Long:       `Send a test alert to the Alert manager to make sure your contact points get notified.`,
+		Namespace:  "cockpit",
+		Resource:   "test-alert",
+		Verb:       "trigger",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[cockpit.RegionalAPITriggerTestAlertRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			core.RegionArgSpec(

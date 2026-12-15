@@ -81,13 +81,13 @@ func datalabClusterVersion() *core.Command {
 
 func datalabDatalabCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create datalab resources`,
-		Long:      `Create datalab resources.`,
-		Namespace: "datalab",
-		Resource:  "datalab",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datalab.CreateDatalabRequest](),
+		Short:      `Create datalab resources`,
+		Long:       `Create datalab resources.`,
+		Namespace:  "datalab",
+		Resource:   "datalab",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datalab.CreateDatalabRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -184,13 +184,13 @@ func datalabDatalabCreate() *core.Command {
 
 func datalabDatalabGet() *core.Command {
 	return &core.Command{
-		Short:     `Get datalab resources`,
-		Long:      `Get datalab resources.`,
-		Namespace: "datalab",
-		Resource:  "datalab",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datalab.GetDatalabRequest](),
+		Short:      `Get datalab resources`,
+		Long:       `Get datalab resources.`,
+		Namespace:  "datalab",
+		Resource:   "datalab",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datalab.GetDatalabRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "datalab-id",
@@ -217,13 +217,13 @@ func datalabDatalabGet() *core.Command {
 
 func datalabDatalabList() *core.Command {
 	return &core.Command{
-		Short:     `List datalab resources`,
-		Long:      `List datalab resources.`,
-		Namespace: "datalab",
-		Resource:  "datalab",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datalab.ListDatalabsRequest](),
+		Short:      `List datalab resources`,
+		Long:       `List datalab resources.`,
+		Namespace:  "datalab",
+		Resource:   "datalab",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datalab.ListDatalabsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -296,13 +296,13 @@ func datalabDatalabList() *core.Command {
 
 func datalabDatalabUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update datalab resources`,
-		Long:      `Update datalab resources.`,
-		Namespace: "datalab",
-		Resource:  "datalab",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datalab.UpdateDatalabRequest](),
+		Short:      `Update datalab resources`,
+		Long:       `Update datalab resources.`,
+		Namespace:  "datalab",
+		Resource:   "datalab",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datalab.UpdateDatalabRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "datalab-id",
@@ -357,13 +357,13 @@ func datalabDatalabUpdate() *core.Command {
 
 func datalabDatalabDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete datalab resources`,
-		Long:      `Delete datalab resources.`,
-		Namespace: "datalab",
-		Resource:  "datalab",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datalab.DeleteDatalabRequest](),
+		Short:      `Delete datalab resources`,
+		Long:       `Delete datalab resources.`,
+		Namespace:  "datalab",
+		Resource:   "datalab",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datalab.DeleteDatalabRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "datalab-id",
@@ -390,13 +390,13 @@ func datalabDatalabDelete() *core.Command {
 
 func datalabNodeTypeList() *core.Command {
 	return &core.Command{
-		Short:     `List datalab resources`,
-		Long:      `List datalab resources.`,
-		Namespace: "datalab",
-		Resource:  "node-type",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datalab.ListNodeTypesRequest](),
+		Short:      `List datalab resources`,
+		Long:       `List datalab resources.`,
+		Namespace:  "datalab",
+		Resource:   "node-type",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datalab.ListNodeTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -469,13 +469,13 @@ func datalabNodeTypeList() *core.Command {
 
 func datalabNotebookVersionList() *core.Command {
 	return &core.Command{
-		Short:     `List datalab resources`,
-		Long:      `List datalab resources.`,
-		Namespace: "datalab",
-		Resource:  "notebook-version",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datalab.ListNotebookVersionsRequest](),
+		Short:      `List datalab resources`,
+		Long:       `List datalab resources.`,
+		Namespace:  "datalab",
+		Resource:   "notebook-version",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datalab.ListNotebookVersionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -516,13 +516,13 @@ func datalabNotebookVersionList() *core.Command {
 
 func datalabClusterVersionList() *core.Command {
 	return &core.Command{
-		Short:     `List datalab resources`,
-		Long:      `List datalab resources.`,
-		Namespace: "datalab",
-		Resource:  "cluster-version",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[datalab.ListClusterVersionsRequest](),
+		Short:      `List datalab resources`,
+		Long:       `List datalab resources.`,
+		Namespace:  "datalab",
+		Resource:   "cluster-version",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[datalab.ListClusterVersionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",

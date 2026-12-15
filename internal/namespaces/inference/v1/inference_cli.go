@@ -87,13 +87,13 @@ func inferenceEndpoint() *core.Command {
 
 func inferenceDeploymentList() *core.Command {
 	return &core.Command{
-		Short:     `List inference deployments`,
-		Long:      `List all your inference deployments.`,
-		Namespace: "inference",
-		Resource:  "deployment",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[inference.ListDeploymentsRequest](),
+		Short:      `List inference deployments`,
+		Long:       `List all your inference deployments.`,
+		Namespace:  "inference",
+		Resource:   "deployment",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[inference.ListDeploymentsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -163,13 +163,13 @@ func inferenceDeploymentList() *core.Command {
 
 func inferenceDeploymentGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a deployment`,
-		Long:      `Get the deployment for the given ID.`,
-		Namespace: "inference",
-		Resource:  "deployment",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[inference.GetDeploymentRequest](),
+		Short:      `Get a deployment`,
+		Long:       `Get the deployment for the given ID.`,
+		Namespace:  "inference",
+		Resource:   "deployment",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[inference.GetDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -193,13 +193,13 @@ func inferenceDeploymentGet() *core.Command {
 
 func inferenceDeploymentCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a deployment`,
-		Long:      `Create a new inference deployment related to a specific model.`,
-		Namespace: "inference",
-		Resource:  "deployment",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[inference.CreateDeploymentRequest](),
+		Short:      `Create a deployment`,
+		Long:       `Create a new inference deployment related to a specific model.`,
+		Namespace:  "inference",
+		Resource:   "deployment",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[inference.CreateDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -295,13 +295,13 @@ func inferenceDeploymentCreate() *core.Command {
 
 func inferenceDeploymentUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a deployment`,
-		Long:      `Update an existing inference deployment.`,
-		Namespace: "inference",
-		Resource:  "deployment",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[inference.UpdateDeploymentRequest](),
+		Short:      `Update a deployment`,
+		Long:       `Update an existing inference deployment.`,
+		Namespace:  "inference",
+		Resource:   "deployment",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[inference.UpdateDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -367,13 +367,13 @@ func inferenceDeploymentUpdate() *core.Command {
 
 func inferenceDeploymentDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a deployment`,
-		Long:      `Delete an existing inference deployment.`,
-		Namespace: "inference",
-		Resource:  "deployment",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[inference.DeleteDeploymentRequest](),
+		Short:      `Delete a deployment`,
+		Long:       `Delete an existing inference deployment.`,
+		Namespace:  "inference",
+		Resource:   "deployment",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[inference.DeleteDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -400,11 +400,11 @@ func inferenceDeploymentGetCertificate() *core.Command {
 		Short: `Get the CA certificate`,
 		Long: `Get the CA certificate used for the deployment of private endpoints.
 The CA certificate will be returned as a PEM file.`,
-		Namespace: "inference",
-		Resource:  "deployment",
-		Verb:      "get-certificate",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[inference.GetDeploymentCertificateRequest](),
+		Namespace:  "inference",
+		Resource:   "deployment",
+		Verb:       "get-certificate",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[inference.GetDeploymentCertificateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -427,13 +427,13 @@ The CA certificate will be returned as a PEM file.`,
 
 func inferenceEndpointCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create an endpoint`,
-		Long:      `Create a new Endpoint related to a specific deployment.`,
-		Namespace: "inference",
-		Resource:  "endpoint",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[inference.CreateEndpointRequest](),
+		Short:      `Create an endpoint`,
+		Long:       `Create a new Endpoint related to a specific deployment.`,
+		Namespace:  "inference",
+		Resource:   "endpoint",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[inference.CreateEndpointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -478,13 +478,13 @@ func inferenceEndpointCreate() *core.Command {
 
 func inferenceEndpointUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an endpoint`,
-		Long:      `Update an existing Endpoint.`,
-		Namespace: "inference",
-		Resource:  "endpoint",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[inference.UpdateEndpointRequest](),
+		Short:      `Update an endpoint`,
+		Long:       `Update an existing Endpoint.`,
+		Namespace:  "inference",
+		Resource:   "endpoint",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[inference.UpdateEndpointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "endpoint-id",
@@ -515,13 +515,13 @@ func inferenceEndpointUpdate() *core.Command {
 
 func inferenceEndpointDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an endpoint`,
-		Long:      `Delete an existing Endpoint.`,
-		Namespace: "inference",
-		Resource:  "endpoint",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[inference.DeleteEndpointRequest](),
+		Short:      `Delete an endpoint`,
+		Long:       `Delete an existing Endpoint.`,
+		Namespace:  "inference",
+		Resource:   "endpoint",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[inference.DeleteEndpointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "endpoint-id",
@@ -552,13 +552,13 @@ func inferenceEndpointDelete() *core.Command {
 
 func inferenceModelList() *core.Command {
 	return &core.Command{
-		Short:     `List models`,
-		Long:      `List all available models.`,
-		Namespace: "inference",
-		Resource:  "model",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[inference.ListModelsRequest](),
+		Short:      `List models`,
+		Long:       `List all available models.`,
+		Namespace:  "inference",
+		Resource:   "model",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[inference.ListModelsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -629,13 +629,13 @@ func inferenceModelList() *core.Command {
 
 func inferenceModelGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a model`,
-		Long:      `Get the model for the given ID.`,
-		Namespace: "inference",
-		Resource:  "model",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[inference.GetModelRequest](),
+		Short:      `Get a model`,
+		Long:       `Get the model for the given ID.`,
+		Namespace:  "inference",
+		Resource:   "model",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[inference.GetModelRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "model-id",
@@ -659,13 +659,13 @@ func inferenceModelGet() *core.Command {
 
 func inferenceModelImport() *core.Command {
 	return &core.Command{
-		Short:     `Import a model`,
-		Long:      `Import a new model to your model library.`,
-		Namespace: "inference",
-		Resource:  "model",
-		Verb:      "import",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[inference.CreateModelRequest](),
+		Short:      `Import a model`,
+		Long:       `Import a new model to your model library.`,
+		Namespace:  "inference",
+		Resource:   "model",
+		Verb:       "import",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[inference.CreateModelRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -703,13 +703,13 @@ func inferenceModelImport() *core.Command {
 
 func inferenceModelDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a model`,
-		Long:      `Delete an existing model from your model library.`,
-		Namespace: "inference",
-		Resource:  "model",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[inference.DeleteModelRequest](),
+		Short:      `Delete a model`,
+		Long:       `Delete an existing model from your model library.`,
+		Namespace:  "inference",
+		Resource:   "model",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[inference.DeleteModelRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "model-id",
@@ -740,13 +740,13 @@ func inferenceModelDelete() *core.Command {
 
 func inferenceNodeTypeList() *core.Command {
 	return &core.Command{
-		Short:     `List available node types`,
-		Long:      `List all available node types. By default, the node types returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "inference",
-		Resource:  "node-type",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[inference.ListNodeTypesRequest](),
+		Short:      `List available node types`,
+		Long:       `List all available node types. By default, the node types returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "inference",
+		Resource:   "node-type",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[inference.ListNodeTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "include-disabled-types",

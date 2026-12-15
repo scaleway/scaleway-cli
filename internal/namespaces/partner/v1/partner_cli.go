@@ -49,13 +49,13 @@ func partnerOrganization() *core.Command {
 
 func partnerOrganizationCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new organization`,
-		Long:      `Create a new organization.`,
-		Namespace: "partner",
-		Resource:  "organization",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[partner.CreateOrganizationRequest](),
+		Short:      `Create a new organization`,
+		Long:       `Create a new organization.`,
+		Namespace:  "partner",
+		Resource:   "organization",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[partner.CreateOrganizationRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "partner-id",
@@ -127,13 +127,13 @@ func partnerOrganizationCreate() *core.Command {
 
 func partnerOrganizationGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an organization`,
-		Long:      `Get an organization.`,
-		Namespace: "partner",
-		Resource:  "organization",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[partner.GetOrganizationRequest](),
+		Short:      `Get an organization`,
+		Long:       `Get an organization.`,
+		Namespace:  "partner",
+		Resource:   "organization",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[partner.GetOrganizationRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.OrganizationIDArgSpec(),
 		},
@@ -150,13 +150,13 @@ func partnerOrganizationGet() *core.Command {
 
 func partnerOrganizationList() *core.Command {
 	return &core.Command{
-		Short:     `List Organizations`,
-		Long:      `List Organizations.`,
-		Namespace: "partner",
-		Resource:  "organization",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[partner.ListOrganizationsRequest](),
+		Short:      `List Organizations`,
+		Long:       `List Organizations.`,
+		Namespace:  "partner",
+		Resource:   "organization",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[partner.ListOrganizationsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -226,13 +226,13 @@ func partnerOrganizationList() *core.Command {
 
 func partnerOrganizationLock() *core.Command {
 	return &core.Command{
-		Short:     `Lock an organization`,
-		Long:      `Lock an organization.`,
-		Namespace: "partner",
-		Resource:  "organization",
-		Verb:      "lock",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[partner.LockOrganizationRequest](),
+		Short:      `Lock an organization`,
+		Long:       `Lock an organization.`,
+		Namespace:  "partner",
+		Resource:   "organization",
+		Verb:       "lock",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[partner.LockOrganizationRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.OrganizationIDArgSpec(),
 		},
@@ -249,13 +249,13 @@ func partnerOrganizationLock() *core.Command {
 
 func partnerOrganizationUnlock() *core.Command {
 	return &core.Command{
-		Short:     `Unlock an organization`,
-		Long:      `Unlock an organization.`,
-		Namespace: "partner",
-		Resource:  "organization",
-		Verb:      "unlock",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[partner.UnlockOrganizationRequest](),
+		Short:      `Unlock an organization`,
+		Long:       `Unlock an organization.`,
+		Namespace:  "partner",
+		Resource:   "organization",
+		Verb:       "unlock",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[partner.UnlockOrganizationRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.OrganizationIDArgSpec(),
 		},
@@ -272,13 +272,13 @@ func partnerOrganizationUnlock() *core.Command {
 
 func partnerOrganizationUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an organization`,
-		Long:      `Update an organization.`,
-		Namespace: "partner",
-		Resource:  "organization",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[partner.UpdateOrganizationRequest](),
+		Short:      `Update an organization`,
+		Long:       `Update an organization.`,
+		Namespace:  "partner",
+		Resource:   "organization",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[partner.UpdateOrganizationRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "email",

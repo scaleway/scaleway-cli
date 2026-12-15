@@ -277,13 +277,13 @@ func dediboxRpnV2() *core.Command {
 
 func dediboxServerList() *core.Command {
 	return &core.Command{
-		Short:     `List baremetal servers for project`,
-		Long:      `List baremetal servers for project.`,
-		Namespace: "dedibox",
-		Resource:  "server",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.ListServersRequest](),
+		Short:      `List baremetal servers for project`,
+		Long:       `List baremetal servers for project.`,
+		Namespace:  "dedibox",
+		Resource:   "server",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.ListServersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -339,13 +339,13 @@ func dediboxServerList() *core.Command {
 
 func dediboxServerGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a specific baremetal server`,
-		Long:      `Get the server associated with the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "server",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.GetServerRequest](),
+		Short:      `Get a specific baremetal server`,
+		Long:       `Get the server associated with the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "server",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.GetServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -373,13 +373,13 @@ func dediboxServerGet() *core.Command {
 
 func dediboxServerListOptions() *core.Command {
 	return &core.Command{
-		Short:     `List subscribable server options`,
-		Long:      `List subscribable options associated to the given server ID.`,
-		Namespace: "dedibox",
-		Resource:  "server",
-		Verb:      "list-options",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.ListSubscribableServerOptionsRequest](),
+		Short:      `List subscribable server options`,
+		Long:       `List subscribable options associated to the given server ID.`,
+		Namespace:  "dedibox",
+		Resource:   "server",
+		Verb:       "list-options",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.ListSubscribableServerOptionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -417,13 +417,13 @@ func dediboxServerListOptions() *core.Command {
 
 func dediboxServerSubscribeOption() *core.Command {
 	return &core.Command{
-		Short:     `Subscribe server option`,
-		Long:      `Subscribe option for the given server ID.`,
-		Namespace: "dedibox",
-		Resource:  "server",
-		Verb:      "subscribe-option",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.SubscribeServerOptionRequest](),
+		Short:      `Subscribe server option`,
+		Long:       `Subscribe option for the given server ID.`,
+		Namespace:  "dedibox",
+		Resource:   "server",
+		Verb:       "subscribe-option",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.SubscribeServerOptionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -458,13 +458,13 @@ func dediboxServerSubscribeOption() *core.Command {
 
 func dediboxServerCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a baremetal server`,
-		Long:      `Create a new baremetal server. The order return you a service ID to follow the provisioning status you could call GetService.`,
-		Namespace: "dedibox",
-		Resource:  "server",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.CreateServerRequest](),
+		Short:      `Create a baremetal server`,
+		Long:       `Create a new baremetal server. The order return you a service ID to follow the provisioning status you could call GetService.`,
+		Namespace:  "dedibox",
+		Resource:   "server",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.CreateServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "offer-id",
@@ -507,13 +507,13 @@ func dediboxServerCreate() *core.Command {
 
 func dediboxServerSubscribeStorage() *core.Command {
 	return &core.Command{
-		Short:     `Subscribe storage server option`,
-		Long:      `Subscribe storage option for the given server ID.`,
-		Namespace: "dedibox",
-		Resource:  "server",
-		Verb:      "subscribe-storage",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.SubscribeStorageOptionsRequest](),
+		Short:      `Subscribe storage server option`,
+		Long:       `Subscribe storage option for the given server ID.`,
+		Namespace:  "dedibox",
+		Resource:   "server",
+		Verb:       "subscribe-storage",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.SubscribeStorageOptionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -548,13 +548,13 @@ func dediboxServerSubscribeStorage() *core.Command {
 
 func dediboxServerUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a baremetal server`,
-		Long:      `Update the server associated with the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "server",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.UpdateServerRequest](),
+		Short:      `Update a baremetal server`,
+		Long:       `Update the server associated with the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "server",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.UpdateServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -596,13 +596,13 @@ func dediboxServerUpdate() *core.Command {
 
 func dediboxServerReboot() *core.Command {
 	return &core.Command{
-		Short:     `Reboot a baremetal server`,
-		Long:      `Reboot the server associated with the given ID, use boot param to reboot in rescue.`,
-		Namespace: "dedibox",
-		Resource:  "server",
-		Verb:      "reboot",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RebootServerRequest](),
+		Short:      `Reboot a baremetal server`,
+		Long:       `Reboot the server associated with the given ID, use boot param to reboot in rescue.`,
+		Namespace:  "dedibox",
+		Resource:   "server",
+		Verb:       "reboot",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RebootServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -637,13 +637,13 @@ func dediboxServerReboot() *core.Command {
 
 func dediboxServerStart() *core.Command {
 	return &core.Command{
-		Short:     `Start a baremetal server`,
-		Long:      `Start the server associated with the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "server",
-		Verb:      "start",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.StartServerRequest](),
+		Short:      `Start a baremetal server`,
+		Long:       `Start the server associated with the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "server",
+		Verb:       "start",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.StartServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -678,13 +678,13 @@ func dediboxServerStart() *core.Command {
 
 func dediboxServerStop() *core.Command {
 	return &core.Command{
-		Short:     `Stop a baremetal server`,
-		Long:      `Stop the server associated with the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "server",
-		Verb:      "stop",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.StopServerRequest](),
+		Short:      `Stop a baremetal server`,
+		Long:       `Stop the server associated with the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "server",
+		Verb:       "stop",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.StopServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -719,13 +719,13 @@ func dediboxServerStop() *core.Command {
 
 func dediboxServerDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a baremetal server`,
-		Long:      `Delete the server associated with the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "server",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.DeleteServerRequest](),
+		Short:      `Delete a baremetal server`,
+		Long:       `Delete the server associated with the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "server",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.DeleteServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -760,13 +760,13 @@ func dediboxServerDelete() *core.Command {
 
 func dediboxServerListEvents() *core.Command {
 	return &core.Command{
-		Short:     `List server events`,
-		Long:      `List events associated to the given server ID.`,
-		Namespace: "dedibox",
-		Resource:  "server",
-		Verb:      "list-events",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.ListServerEventsRequest](),
+		Short:      `List server events`,
+		Long:       `List events associated to the given server ID.`,
+		Namespace:  "dedibox",
+		Resource:   "server",
+		Verb:       "list-events",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.ListServerEventsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -815,13 +815,13 @@ func dediboxServerListEvents() *core.Command {
 
 func dediboxServerListDisks() *core.Command {
 	return &core.Command{
-		Short:     `List server disks`,
-		Long:      `List disks associated to the given server ID.`,
-		Namespace: "dedibox",
-		Resource:  "server",
-		Verb:      "list-disks",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.ListServerDisksRequest](),
+		Short:      `List server disks`,
+		Long:       `List disks associated to the given server ID.`,
+		Namespace:  "dedibox",
+		Resource:   "server",
+		Verb:       "list-disks",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.ListServerDisksRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -870,13 +870,13 @@ func dediboxServerListDisks() *core.Command {
 
 func dediboxServiceGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a specific service`,
-		Long:      `Get the service associated with the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "service",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.GetServiceRequest](),
+		Short:      `Get a specific service`,
+		Long:       `Get the service associated with the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "service",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.GetServiceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "service-id",
@@ -904,13 +904,13 @@ func dediboxServiceGet() *core.Command {
 
 func dediboxServiceDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a specific service`,
-		Long:      `Delete the service associated with the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "service",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.DeleteServiceRequest](),
+		Short:      `Delete a specific service`,
+		Long:       `Delete the service associated with the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "service",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.DeleteServiceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "service-id",
@@ -938,13 +938,13 @@ func dediboxServiceDelete() *core.Command {
 
 func dediboxServiceList() *core.Command {
 	return &core.Command{
-		Short:     `List services`,
-		Long:      `List services.`,
-		Namespace: "dedibox",
-		Resource:  "service",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.ListServicesRequest](),
+		Short:      `List services`,
+		Long:       `List services.`,
+		Namespace:  "dedibox",
+		Resource:   "service",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.ListServicesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -993,13 +993,13 @@ func dediboxServiceList() *core.Command {
 
 func dediboxServerInstall() *core.Command {
 	return &core.Command{
-		Short:     `Install a baremetal server`,
-		Long:      `Install an OS on the server associated with the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "server",
-		Verb:      "install",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.InstallServerRequest](),
+		Short:      `Install a baremetal server`,
+		Long:       `Install an OS on the server associated with the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "server",
+		Verb:       "install",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.InstallServerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1145,13 +1145,13 @@ func dediboxServerInstall() *core.Command {
 
 func dediboxServerGetInstall() *core.Command {
 	return &core.Command{
-		Short:     `Get a specific server installation status`,
-		Long:      `Get the server installation status associated with the given server ID.`,
-		Namespace: "dedibox",
-		Resource:  "server",
-		Verb:      "get-install",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.GetServerInstallRequest](),
+		Short:      `Get a specific server installation status`,
+		Long:       `Get the server installation status associated with the given server ID.`,
+		Namespace:  "dedibox",
+		Resource:   "server",
+		Verb:       "get-install",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.GetServerInstallRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1179,13 +1179,13 @@ func dediboxServerGetInstall() *core.Command {
 
 func dediboxServerCancelInstall() *core.Command {
 	return &core.Command{
-		Short:     `Cancels the current (running) server installation`,
-		Long:      `Cancels the current server installation associated with the given server ID.`,
-		Namespace: "dedibox",
-		Resource:  "server",
-		Verb:      "cancel-install",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.CancelServerInstallRequest](),
+		Short:      `Cancels the current (running) server installation`,
+		Long:       `Cancels the current server installation associated with the given server ID.`,
+		Namespace:  "dedibox",
+		Resource:   "server",
+		Verb:       "cancel-install",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.CancelServerInstallRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1220,13 +1220,13 @@ func dediboxServerCancelInstall() *core.Command {
 
 func dediboxServerGetPartitioning() *core.Command {
 	return &core.Command{
-		Short:     `Get server default partitioning`,
-		Long:      `Get the server default partitioning schema associated with the given server ID and OS ID.`,
-		Namespace: "dedibox",
-		Resource:  "server",
-		Verb:      "get-partitioning",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.GetServerDefaultPartitioningRequest](),
+		Short:      `Get server default partitioning`,
+		Long:       `Get the server default partitioning schema associated with the given server ID and OS ID.`,
+		Namespace:  "dedibox",
+		Resource:   "server",
+		Verb:       "get-partitioning",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.GetServerDefaultPartitioningRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1264,11 +1264,11 @@ func dediboxBmcStart() *core.Command {
 		Short: `Start BMC (Baseboard Management Controller) access for a given baremetal server`,
 		Long: `Start BMC (Baseboard Management Controller) access associated with the given ID.
 The BMC (Baseboard Management Controller) access is available one hour after the installation of the server.`,
-		Namespace: "dedibox",
-		Resource:  "bmc",
-		Verb:      "start",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.StartBMCAccessRequest](),
+		Namespace:  "dedibox",
+		Resource:   "bmc",
+		Verb:       "start",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.StartBMCAccessRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1310,13 +1310,13 @@ The BMC (Baseboard Management Controller) access is available one hour after the
 
 func dediboxBmcGet() *core.Command {
 	return &core.Command{
-		Short:     `Get BMC (Baseboard Management Controller) access for a given baremetal server`,
-		Long:      `Get the BMC (Baseboard Management Controller) access associated with the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "bmc",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.GetBMCAccessRequest](),
+		Short:      `Get BMC (Baseboard Management Controller) access for a given baremetal server`,
+		Long:       `Get the BMC (Baseboard Management Controller) access associated with the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "bmc",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.GetBMCAccessRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1344,13 +1344,13 @@ func dediboxBmcGet() *core.Command {
 
 func dediboxBmcStop() *core.Command {
 	return &core.Command{
-		Short:     `Stop BMC (Baseboard Management Controller) access for a given baremetal server`,
-		Long:      `Stop BMC (Baseboard Management Controller) access associated with the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "bmc",
-		Verb:      "stop",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.StopBMCAccessRequest](),
+		Short:      `Stop BMC (Baseboard Management Controller) access for a given baremetal server`,
+		Long:       `Stop BMC (Baseboard Management Controller) access associated with the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "bmc",
+		Verb:       "stop",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.StopBMCAccessRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1385,13 +1385,13 @@ func dediboxBmcStop() *core.Command {
 
 func dediboxOfferList() *core.Command {
 	return &core.Command{
-		Short:     `List offers`,
-		Long:      `List all available server offers.`,
-		Namespace: "dedibox",
-		Resource:  "offer",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.ListOffersRequest](),
+		Short:      `List offers`,
+		Long:       `List all available server offers.`,
+		Namespace:  "dedibox",
+		Resource:   "offer",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.ListOffersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1503,13 +1503,13 @@ func dediboxOfferList() *core.Command {
 
 func dediboxOfferGet() *core.Command {
 	return &core.Command{
-		Short:     `Get offer`,
-		Long:      `Return specific offer for the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "offer",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.GetOfferRequest](),
+		Short:      `Get offer`,
+		Long:       `Return specific offer for the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "offer",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.GetOfferRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "offer-id",
@@ -1544,13 +1544,13 @@ func dediboxOfferGet() *core.Command {
 
 func dediboxOsList() *core.Command {
 	return &core.Command{
-		Short:     `List all available OS that can be install on a baremetal server`,
-		Long:      `List all available OS that can be install on a baremetal server.`,
-		Namespace: "dedibox",
-		Resource:  "os",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.ListOSRequest](),
+		Short:      `List all available OS that can be install on a baremetal server`,
+		Long:       `List all available OS that can be install on a baremetal server.`,
+		Namespace:  "dedibox",
+		Resource:   "os",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.ListOSRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1631,13 +1631,13 @@ func dediboxOsList() *core.Command {
 
 func dediboxOsGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an OS with a given ID`,
-		Long:      `Return specific OS for the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "os",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.GetOSRequest](),
+		Short:      `Get an OS with a given ID`,
+		Long:       `Return specific OS for the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "os",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.GetOSRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "os-id",
@@ -1679,13 +1679,13 @@ func dediboxOsGet() *core.Command {
 
 func dediboxReverseIPUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update reverse of ip`,
-		Long:      `Update reverse of ip associated with the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "reverse-ip",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.UpdateReverseRequest](),
+		Short:      `Update reverse of ip`,
+		Long:       `Update reverse of ip associated with the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "reverse-ip",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.UpdateReverseRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-id",
@@ -1720,13 +1720,13 @@ func dediboxReverseIPUpdate() *core.Command {
 
 func dediboxFipCreate() *core.Command {
 	return &core.Command{
-		Short:     `Order failover IPs`,
-		Long:      `Order X failover IPs.`,
-		Namespace: "dedibox",
-		Resource:  "fip",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.CreateFailoverIPsRequest](),
+		Short:      `Order failover IPs`,
+		Long:       `Order X failover IPs.`,
+		Namespace:  "dedibox",
+		Resource:   "fip",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.CreateFailoverIPsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "offer-id",
@@ -1762,13 +1762,13 @@ func dediboxFipCreate() *core.Command {
 
 func dediboxFipAttach() *core.Command {
 	return &core.Command{
-		Short:     `Attach failovers on baremetal server`,
-		Long:      `Attach failovers on the server associated with the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "fip",
-		Verb:      "attach",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.AttachFailoverIPsRequest](),
+		Short:      `Attach failovers on baremetal server`,
+		Long:       `Attach failovers on the server associated with the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "fip",
+		Verb:       "attach",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.AttachFailoverIPsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -1810,13 +1810,13 @@ func dediboxFipAttach() *core.Command {
 
 func dediboxFipDetach() *core.Command {
 	return &core.Command{
-		Short:     `Detach failovers on baremetal server`,
-		Long:      `Detach failovers on the server associated with the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "fip",
-		Verb:      "detach",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.DetachFailoverIPsRequest](),
+		Short:      `Detach failovers on baremetal server`,
+		Long:       `Detach failovers on the server associated with the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "fip",
+		Verb:       "detach",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.DetachFailoverIPsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "fips-ids.{index}",
@@ -1851,13 +1851,13 @@ func dediboxFipDetach() *core.Command {
 
 func dediboxFipAttachMac() *core.Command {
 	return &core.Command{
-		Short:     `Attach a failover IP to a MAC address`,
-		Long:      `Attach a failover IP to a MAC address.`,
-		Namespace: "dedibox",
-		Resource:  "fip",
-		Verb:      "attach-mac",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.AttachFailoverIPToMacAddressRequest](),
+		Short:      `Attach a failover IP to a MAC address`,
+		Long:       `Attach a failover IP to a MAC address.`,
+		Namespace:  "dedibox",
+		Resource:   "fip",
+		Verb:       "attach-mac",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.AttachFailoverIPToMacAddressRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-id",
@@ -1905,13 +1905,13 @@ func dediboxFipAttachMac() *core.Command {
 
 func dediboxFipDetachMac() *core.Command {
 	return &core.Command{
-		Short:     `Detach a failover IP from a MAC address`,
-		Long:      `Detach a failover IP from a MAC address.`,
-		Namespace: "dedibox",
-		Resource:  "fip",
-		Verb:      "detach-mac",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.DetachFailoverIPFromMacAddressRequest](),
+		Short:      `Detach a failover IP from a MAC address`,
+		Long:       `Detach a failover IP from a MAC address.`,
+		Namespace:  "dedibox",
+		Resource:   "fip",
+		Verb:       "detach-mac",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.DetachFailoverIPFromMacAddressRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-id",
@@ -1939,13 +1939,13 @@ func dediboxFipDetachMac() *core.Command {
 
 func dediboxFipDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a failover server`,
-		Long:      `Delete the failover associated with the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "fip",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.DeleteFailoverIPRequest](),
+		Short:      `Delete a failover server`,
+		Long:       `Delete the failover associated with the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "fip",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.DeleteFailoverIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-id",
@@ -1980,13 +1980,13 @@ func dediboxFipDelete() *core.Command {
 
 func dediboxFipList() *core.Command {
 	return &core.Command{
-		Short:     `List failovers for project`,
-		Long:      `List failovers servers for project.`,
-		Namespace: "dedibox",
-		Resource:  "fip",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.ListFailoverIPsRequest](),
+		Short:      `List failovers for project`,
+		Long:       `List failovers servers for project.`,
+		Namespace:  "dedibox",
+		Resource:   "fip",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.ListFailoverIPsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -2049,13 +2049,13 @@ func dediboxFipList() *core.Command {
 
 func dediboxFipGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a specific baremetal server`,
-		Long:      `Get the server associated with the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "fip",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.GetFailoverIPRequest](),
+		Short:      `Get a specific baremetal server`,
+		Long:       `Get the server associated with the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "fip",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.GetFailoverIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "ip-id",
@@ -2083,13 +2083,13 @@ func dediboxFipGet() *core.Command {
 
 func dediboxFipGetQuota() *core.Command {
 	return &core.Command{
-		Short:     `Get remaining quota`,
-		Long:      `Get remaining quota.`,
-		Namespace: "dedibox",
-		Resource:  "fip",
-		Verb:      "get-quota",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.GetRemainingQuotaRequest](),
+		Short:      `Get remaining quota`,
+		Long:       `Get remaining quota.`,
+		Namespace:  "dedibox",
+		Resource:   "fip",
+		Verb:       "get-quota",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.GetRemainingQuotaRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -2117,13 +2117,13 @@ func dediboxFipGetQuota() *core.Command {
 
 func dediboxRaidGet() *core.Command {
 	return &core.Command{
-		Short:     `Get raid`,
-		Long:      `Return raid for the given server ID.`,
-		Namespace: "dedibox",
-		Resource:  "raid",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.GetRaidRequest](),
+		Short:      `Get raid`,
+		Long:       `Return raid for the given server ID.`,
+		Namespace:  "dedibox",
+		Resource:   "raid",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.GetRaidRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -2151,13 +2151,13 @@ func dediboxRaidGet() *core.Command {
 
 func dediboxRaidUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update RAID`,
-		Long:      `Update RAID associated with the given server ID.`,
-		Namespace: "dedibox",
-		Resource:  "raid",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.UpdateRaidRequest](),
+		Short:      `Update RAID`,
+		Long:       `Update RAID associated with the given server ID.`,
+		Namespace:  "dedibox",
+		Resource:   "raid",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.UpdateRaidRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -2214,13 +2214,13 @@ func dediboxRaidUpdate() *core.Command {
 
 func dediboxRescueStart() *core.Command {
 	return &core.Command{
-		Short:     `Start in rescue baremetal server`,
-		Long:      `Start in rescue the server associated with the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "rescue",
-		Verb:      "start",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.StartRescueRequest](),
+		Short:      `Start in rescue baremetal server`,
+		Long:       `Start in rescue the server associated with the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "rescue",
+		Verb:       "start",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.StartRescueRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -2255,13 +2255,13 @@ func dediboxRescueStart() *core.Command {
 
 func dediboxRescueGet() *core.Command {
 	return &core.Command{
-		Short:     `Get rescue information`,
-		Long:      `Return rescue information for the given server ID.`,
-		Namespace: "dedibox",
-		Resource:  "rescue",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.GetRescueRequest](),
+		Short:      `Get rescue information`,
+		Long:       `Return rescue information for the given server ID.`,
+		Namespace:  "dedibox",
+		Resource:   "rescue",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.GetRescueRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -2289,13 +2289,13 @@ func dediboxRescueGet() *core.Command {
 
 func dediboxRescueStop() *core.Command {
 	return &core.Command{
-		Short:     `Stop rescue on baremetal server`,
-		Long:      `Stop rescue on the server associated with the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "rescue",
-		Verb:      "stop",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.StopRescueRequest](),
+		Short:      `Stop rescue on baremetal server`,
+		Long:       `Stop rescue on the server associated with the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "rescue",
+		Verb:       "stop",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.StopRescueRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "server-id",
@@ -2330,13 +2330,13 @@ func dediboxRescueStop() *core.Command {
 
 func dediboxBillingListInvoice() *core.Command {
 	return &core.Command{
-		Short:     `List-invoice dedibox resources`,
-		Long:      `List-invoice dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "billing",
-		Verb:      "list-invoice",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.BillingAPIListInvoicesRequest](),
+		Short:      `List-invoice dedibox resources`,
+		Long:       `List-invoice dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "billing",
+		Verb:       "list-invoice",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.BillingAPIListInvoicesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -2373,13 +2373,13 @@ func dediboxBillingListInvoice() *core.Command {
 
 func dediboxBillingGetInvoice() *core.Command {
 	return &core.Command{
-		Short:     `Get-invoice dedibox resources`,
-		Long:      `Get-invoice dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "billing",
-		Verb:      "get-invoice",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.BillingAPIGetInvoiceRequest](),
+		Short:      `Get-invoice dedibox resources`,
+		Long:       `Get-invoice dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "billing",
+		Verb:       "get-invoice",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.BillingAPIGetInvoiceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "invoice-id",
@@ -2401,13 +2401,13 @@ func dediboxBillingGetInvoice() *core.Command {
 
 func dediboxBillingDownloadInvoice() *core.Command {
 	return &core.Command{
-		Short:     `Download-invoice dedibox resources`,
-		Long:      `Download-invoice dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "billing",
-		Verb:      "download-invoice",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.BillingAPIDownloadInvoiceRequest](),
+		Short:      `Download-invoice dedibox resources`,
+		Long:       `Download-invoice dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "billing",
+		Verb:       "download-invoice",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.BillingAPIDownloadInvoiceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "invoice-id",
@@ -2429,13 +2429,13 @@ func dediboxBillingDownloadInvoice() *core.Command {
 
 func dediboxBillingListRefund() *core.Command {
 	return &core.Command{
-		Short:     `List-refund dedibox resources`,
-		Long:      `List-refund dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "billing",
-		Verb:      "list-refund",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.BillingAPIListRefundsRequest](),
+		Short:      `List-refund dedibox resources`,
+		Long:       `List-refund dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "billing",
+		Verb:       "list-refund",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.BillingAPIListRefundsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -2472,13 +2472,13 @@ func dediboxBillingListRefund() *core.Command {
 
 func dediboxBillingGetRefund() *core.Command {
 	return &core.Command{
-		Short:     `Get-refund dedibox resources`,
-		Long:      `Get-refund dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "billing",
-		Verb:      "get-refund",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.BillingAPIGetRefundRequest](),
+		Short:      `Get-refund dedibox resources`,
+		Long:       `Get-refund dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "billing",
+		Verb:       "get-refund",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.BillingAPIGetRefundRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "refund-id",
@@ -2500,13 +2500,13 @@ func dediboxBillingGetRefund() *core.Command {
 
 func dediboxBillingDownloadRefund() *core.Command {
 	return &core.Command{
-		Short:     `Download-refund dedibox resources`,
-		Long:      `Download-refund dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "billing",
-		Verb:      "download-refund",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.BillingAPIDownloadRefundRequest](),
+		Short:      `Download-refund dedibox resources`,
+		Long:       `Download-refund dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "billing",
+		Verb:       "download-refund",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.BillingAPIDownloadRefundRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "refund-id",
@@ -2528,13 +2528,13 @@ func dediboxBillingDownloadRefund() *core.Command {
 
 func dediboxBillingGetOrderCapacity() *core.Command {
 	return &core.Command{
-		Short:     `Get-order-capacity dedibox resources`,
-		Long:      `Get-order-capacity dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "billing",
-		Verb:      "get-order-capacity",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.BillingAPICanOrderRequest](),
+		Short:      `Get-order-capacity dedibox resources`,
+		Long:       `Get-order-capacity dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "billing",
+		Verb:       "get-order-capacity",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.BillingAPICanOrderRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 		},
@@ -2556,11 +2556,11 @@ func dediboxIPv6BlockGetQuota() *core.Command {
 /48 one per organization.
 /56 link to your number of server.
 /64 link to your number of failover IP.`,
-		Namespace: "dedibox",
-		Resource:  "ipv6-block",
-		Verb:      "get-quota",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.IPv6BlockAPIGetIPv6BlockQuotasRequest](),
+		Namespace:  "dedibox",
+		Resource:   "ipv6-block",
+		Verb:       "get-quota",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.IPv6BlockAPIGetIPv6BlockQuotasRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -2583,13 +2583,13 @@ func dediboxIPv6BlockGetQuota() *core.Command {
 
 func dediboxIPv6BlockCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create IPv6 block for baremetal server`,
-		Long:      `Create IPv6 block associated with the given project ID.`,
-		Namespace: "dedibox",
-		Resource:  "ipv6-block",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.IPv6BlockAPICreateIPv6BlockRequest](),
+		Short:      `Create IPv6 block for baremetal server`,
+		Long:       `Create IPv6 block associated with the given project ID.`,
+		Namespace:  "dedibox",
+		Resource:   "ipv6-block",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.IPv6BlockAPICreateIPv6BlockRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -2612,13 +2612,13 @@ func dediboxIPv6BlockCreate() *core.Command {
 
 func dediboxIPv6BlockGet() *core.Command {
 	return &core.Command{
-		Short:     `Get first IPv6 block`,
-		Long:      `Get the first IPv6 block associated with the given project ID.`,
-		Namespace: "dedibox",
-		Resource:  "ipv6-block",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.IPv6BlockAPIGetIPv6BlockRequest](),
+		Short:      `Get first IPv6 block`,
+		Long:       `Get the first IPv6 block associated with the given project ID.`,
+		Namespace:  "dedibox",
+		Resource:   "ipv6-block",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.IPv6BlockAPIGetIPv6BlockRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -2644,11 +2644,11 @@ func dediboxIPv6BlockUpdate() *core.Command {
 		Short: `Update IPv6 block`,
 		Long: `Update DNS associated to IPv6 block.
 If DNS is used, minimum of 2 is necessary and maximum of 5 (no duplicate).`,
-		Namespace: "dedibox",
-		Resource:  "ipv6-block",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.IPv6BlockAPIUpdateIPv6BlockRequest](),
+		Namespace:  "dedibox",
+		Resource:   "ipv6-block",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.IPv6BlockAPIUpdateIPv6BlockRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "block-id",
@@ -2678,13 +2678,13 @@ If DNS is used, minimum of 2 is necessary and maximum of 5 (no duplicate).`,
 
 func dediboxIPv6BlockDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete IPv6 block`,
-		Long:      `Delete IPv6 block subnet with the given ID.`,
-		Namespace: "dedibox",
-		Resource:  "ipv6-block",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.IPv6BlockAPIDeleteIPv6BlockRequest](),
+		Short:      `Delete IPv6 block`,
+		Long:       `Delete IPv6 block subnet with the given ID.`,
+		Namespace:  "dedibox",
+		Resource:   "ipv6-block",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.IPv6BlockAPIDeleteIPv6BlockRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "block-id",
@@ -2718,11 +2718,11 @@ func dediboxIPv6BlockCreateSubnet() *core.Command {
 		Long: `Create IPv6 block subnet for the given IP ID.
 /48 could create subnet in /56 (quota link to your number of server).
 /56 could create subnet in /64 (quota link to your number of failover IP).`,
-		Namespace: "dedibox",
-		Resource:  "ipv6-block",
-		Verb:      "create-subnet",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.IPv6BlockAPICreateIPv6BlockSubnetRequest](),
+		Namespace:  "dedibox",
+		Resource:   "ipv6-block",
+		Verb:       "create-subnet",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.IPv6BlockAPICreateIPv6BlockSubnetRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "block-id",
@@ -2759,13 +2759,13 @@ func dediboxIPv6BlockCreateSubnet() *core.Command {
 
 func dediboxIPv6BlockListSubnet() *core.Command {
 	return &core.Command{
-		Short:     `List available IPv6 block subnets`,
-		Long:      `List all available IPv6 block subnets for given IP ID.`,
-		Namespace: "dedibox",
-		Resource:  "ipv6-block",
-		Verb:      "list-subnet",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.IPv6BlockAPIListIPv6BlockSubnetsAvailableRequest](),
+		Short:      `List available IPv6 block subnets`,
+		Long:       `List all available IPv6 block subnets for given IP ID.`,
+		Namespace:  "dedibox",
+		Resource:   "ipv6-block",
+		Verb:       "list-subnet",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.IPv6BlockAPIListIPv6BlockSubnetsAvailableRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "block-id",
@@ -2788,13 +2788,13 @@ func dediboxIPv6BlockListSubnet() *core.Command {
 
 func dediboxRpnInfoList() *core.Command {
 	return &core.Command{
-		Short:     `List dedibox resources`,
-		Long:      `List dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-info",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnAPIListRpnServerCapabilitiesRequest](),
+		Short:      `List dedibox resources`,
+		Long:       `List dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-info",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnAPIListRpnServerCapabilitiesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -2833,13 +2833,13 @@ func dediboxRpnInfoList() *core.Command {
 
 func dediboxRpnInfoGet() *core.Command {
 	return &core.Command{
-		Short:     `Get dedibox resources`,
-		Long:      `Get dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-info",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnAPIGetRpnStatusRequest](),
+		Short:      `Get dedibox resources`,
+		Long:       `Get dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-info",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnAPIGetRpnStatusRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -2876,13 +2876,13 @@ func dediboxRpnInfoGet() *core.Command {
 
 func dediboxSanList() *core.Command {
 	return &core.Command{
-		Short:     `List dedibox resources`,
-		Long:      `List dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "san",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnSanAPIListRpnSansRequest](),
+		Short:      `List dedibox resources`,
+		Long:       `List dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "san",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnSanAPIListRpnSansRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -2921,13 +2921,13 @@ func dediboxSanList() *core.Command {
 
 func dediboxSanGet() *core.Command {
 	return &core.Command{
-		Short:     `Get dedibox resources`,
-		Long:      `Get dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "san",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnSanAPIGetRpnSanRequest](),
+		Short:      `Get dedibox resources`,
+		Long:       `Get dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "san",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnSanAPIGetRpnSanRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "rpn-san-id",
@@ -2950,13 +2950,13 @@ func dediboxSanGet() *core.Command {
 
 func dediboxSanDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete dedibox resources`,
-		Long:      `Delete dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "san",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnSanAPIDeleteRpnSanRequest](),
+		Short:      `Delete dedibox resources`,
+		Long:       `Delete dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "san",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnSanAPIDeleteRpnSanRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "rpn-san-id",
@@ -2986,13 +2986,13 @@ func dediboxSanDelete() *core.Command {
 
 func dediboxSanCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create dedibox resources`,
-		Long:      `Create dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "san",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnSanAPICreateRpnSanRequest](),
+		Short:      `Create dedibox resources`,
+		Long:       `Create dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "san",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnSanAPICreateRpnSanRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "offer-id",
@@ -3016,13 +3016,13 @@ func dediboxSanCreate() *core.Command {
 
 func dediboxSanListIPs() *core.Command {
 	return &core.Command{
-		Short:     `List-ips dedibox resources`,
-		Long:      `List-ips dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "san",
-		Verb:      "list-ips",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnSanAPIListIPsRequest](),
+		Short:      `List-ips dedibox resources`,
+		Long:       `List-ips dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "san",
+		Verb:       "list-ips",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnSanAPIListIPsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "rpn-san-id",
@@ -3057,13 +3057,13 @@ func dediboxSanListIPs() *core.Command {
 
 func dediboxSanAddIP() *core.Command {
 	return &core.Command{
-		Short:     `Add-ip dedibox resources`,
-		Long:      `Add-ip dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "san",
-		Verb:      "add-ip",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnSanAPIAddIPRequest](),
+		Short:      `Add-ip dedibox resources`,
+		Long:       `Add-ip dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "san",
+		Verb:       "add-ip",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnSanAPIAddIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "rpn-san-id",
@@ -3100,13 +3100,13 @@ func dediboxSanAddIP() *core.Command {
 
 func dediboxSanRemoveIP() *core.Command {
 	return &core.Command{
-		Short:     `Remove-ip dedibox resources`,
-		Long:      `Remove-ip dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "san",
-		Verb:      "remove-ip",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnSanAPIRemoveIPRequest](),
+		Short:      `Remove-ip dedibox resources`,
+		Long:       `Remove-ip dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "san",
+		Verb:       "remove-ip",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnSanAPIRemoveIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "rpn-san-id",
@@ -3143,13 +3143,13 @@ func dediboxSanRemoveIP() *core.Command {
 
 func dediboxSanListAvailableIPs() *core.Command {
 	return &core.Command{
-		Short:     `List-available-ips dedibox resources`,
-		Long:      `List-available-ips dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "san",
-		Verb:      "list-available-ips",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnSanAPIListAvailableIPsRequest](),
+		Short:      `List-available-ips dedibox resources`,
+		Long:       `List-available-ips dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "san",
+		Verb:       "list-available-ips",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnSanAPIListAvailableIPsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "rpn-san-id",
@@ -3184,13 +3184,13 @@ func dediboxSanListAvailableIPs() *core.Command {
 
 func dediboxRpnV1List() *core.Command {
 	return &core.Command{
-		Short:     `List dedibox resources`,
-		Long:      `List dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v1",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV1ApiListRpnGroupsRequest](),
+		Short:      `List dedibox resources`,
+		Long:       `List dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v1",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV1ApiListRpnGroupsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -3229,13 +3229,13 @@ func dediboxRpnV1List() *core.Command {
 
 func dediboxRpnV1Get() *core.Command {
 	return &core.Command{
-		Short:     `Get dedibox resources`,
-		Long:      `Get dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v1",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV1ApiGetRpnGroupRequest](),
+		Short:      `Get dedibox resources`,
+		Long:       `Get dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v1",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV1ApiGetRpnGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -3258,13 +3258,13 @@ func dediboxRpnV1Get() *core.Command {
 
 func dediboxRpnV1Create() *core.Command {
 	return &core.Command{
-		Short:     `Create dedibox resources`,
-		Long:      `Create dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v1",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV1ApiCreateRpnGroupRequest](),
+		Short:      `Create dedibox resources`,
+		Long:       `Create dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v1",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV1ApiCreateRpnGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -3302,13 +3302,13 @@ func dediboxRpnV1Create() *core.Command {
 
 func dediboxRpnV1Delete() *core.Command {
 	return &core.Command{
-		Short:     `Delete dedibox resources`,
-		Long:      `Delete dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v1",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV1ApiDeleteRpnGroupRequest](),
+		Short:      `Delete dedibox resources`,
+		Long:       `Delete dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v1",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV1ApiDeleteRpnGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -3338,13 +3338,13 @@ func dediboxRpnV1Delete() *core.Command {
 
 func dediboxRpnV1Update() *core.Command {
 	return &core.Command{
-		Short:     `Update dedibox resources`,
-		Long:      `Update dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v1",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV1ApiUpdateRpnGroupNameRequest](),
+		Short:      `Update dedibox resources`,
+		Long:       `Update dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v1",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV1ApiUpdateRpnGroupNameRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -3374,13 +3374,13 @@ func dediboxRpnV1Update() *core.Command {
 
 func dediboxRpnV1ListMembers() *core.Command {
 	return &core.Command{
-		Short:     `List-members dedibox resources`,
-		Long:      `List-members dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v1",
-		Verb:      "list-members",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV1ApiListRpnGroupMembersRequest](),
+		Short:      `List-members dedibox resources`,
+		Long:       `List-members dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v1",
+		Verb:       "list-members",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV1ApiListRpnGroupMembersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -3426,13 +3426,13 @@ func dediboxRpnV1ListMembers() *core.Command {
 
 func dediboxRpnV1Invite() *core.Command {
 	return &core.Command{
-		Short:     `Invite dedibox resources`,
-		Long:      `Invite dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v1",
-		Verb:      "invite",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV1ApiRpnGroupInviteRequest](),
+		Short:      `Invite dedibox resources`,
+		Long:       `Invite dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v1",
+		Verb:       "invite",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV1ApiRpnGroupInviteRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -3470,13 +3470,13 @@ func dediboxRpnV1Invite() *core.Command {
 
 func dediboxRpnV1Leave() *core.Command {
 	return &core.Command{
-		Short:     `Leave dedibox resources`,
-		Long:      `Leave dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v1",
-		Verb:      "leave",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV1ApiLeaveRpnGroupRequest](),
+		Short:      `Leave dedibox resources`,
+		Long:       `Leave dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v1",
+		Verb:       "leave",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV1ApiLeaveRpnGroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -3513,13 +3513,13 @@ func dediboxRpnV1Leave() *core.Command {
 
 func dediboxRpnV1AddMembers() *core.Command {
 	return &core.Command{
-		Short:     `Add-members dedibox resources`,
-		Long:      `Add-members dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v1",
-		Verb:      "add-members",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV1ApiAddRpnGroupMembersRequest](),
+		Short:      `Add-members dedibox resources`,
+		Long:       `Add-members dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v1",
+		Verb:       "add-members",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV1ApiAddRpnGroupMembersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -3556,13 +3556,13 @@ func dediboxRpnV1AddMembers() *core.Command {
 
 func dediboxRpnV1DeleteMembers() *core.Command {
 	return &core.Command{
-		Short:     `Delete-members dedibox resources`,
-		Long:      `Delete-members dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v1",
-		Verb:      "delete-members",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV1ApiDeleteRpnGroupMembersRequest](),
+		Short:      `Delete-members dedibox resources`,
+		Long:       `Delete-members dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v1",
+		Verb:       "delete-members",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV1ApiDeleteRpnGroupMembersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -3592,13 +3592,13 @@ func dediboxRpnV1DeleteMembers() *core.Command {
 
 func dediboxRpnV1ListCapableServer() *core.Command {
 	return &core.Command{
-		Short:     `List-capable-server dedibox resources`,
-		Long:      `List-capable-server dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v1",
-		Verb:      "list-capable-server",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV1ApiListRpnCapableServersRequest](),
+		Short:      `List-capable-server dedibox resources`,
+		Long:       `List-capable-server dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v1",
+		Verb:       "list-capable-server",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV1ApiListRpnCapableServersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -3637,13 +3637,13 @@ func dediboxRpnV1ListCapableServer() *core.Command {
 
 func dediboxRpnV1ListCapableSanServer() *core.Command {
 	return &core.Command{
-		Short:     `List-capable-san-server dedibox resources`,
-		Long:      `List-capable-san-server dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v1",
-		Verb:      "list-capable-san-server",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV1ApiListRpnCapableSanServersRequest](),
+		Short:      `List-capable-san-server dedibox resources`,
+		Long:       `List-capable-san-server dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v1",
+		Verb:       "list-capable-san-server",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV1ApiListRpnCapableSanServersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -3682,13 +3682,13 @@ func dediboxRpnV1ListCapableSanServer() *core.Command {
 
 func dediboxRpnV1ListInvites() *core.Command {
 	return &core.Command{
-		Short:     `List-invites dedibox resources`,
-		Long:      `List-invites dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v1",
-		Verb:      "list-invites",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV1ApiListRpnInvitesRequest](),
+		Short:      `List-invites dedibox resources`,
+		Long:       `List-invites dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v1",
+		Verb:       "list-invites",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV1ApiListRpnInvitesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -3721,13 +3721,13 @@ func dediboxRpnV1ListInvites() *core.Command {
 
 func dediboxRpnV1AcceptInvite() *core.Command {
 	return &core.Command{
-		Short:     `Accept-invite dedibox resources`,
-		Long:      `Accept-invite dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v1",
-		Verb:      "accept-invite",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV1ApiAcceptRpnInviteRequest](),
+		Short:      `Accept-invite dedibox resources`,
+		Long:       `Accept-invite dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v1",
+		Verb:       "accept-invite",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV1ApiAcceptRpnInviteRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "member-id",
@@ -3757,13 +3757,13 @@ func dediboxRpnV1AcceptInvite() *core.Command {
 
 func dediboxRpnV1RefuseInvite() *core.Command {
 	return &core.Command{
-		Short:     `Refuse-invite dedibox resources`,
-		Long:      `Refuse-invite dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v1",
-		Verb:      "refuse-invite",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV1ApiRefuseRpnInviteRequest](),
+		Short:      `Refuse-invite dedibox resources`,
+		Long:       `Refuse-invite dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v1",
+		Verb:       "refuse-invite",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV1ApiRefuseRpnInviteRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "member-id",
@@ -3793,13 +3793,13 @@ func dediboxRpnV1RefuseInvite() *core.Command {
 
 func dediboxRpnV2List() *core.Command {
 	return &core.Command{
-		Short:     `List dedibox resources`,
-		Long:      `List dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v2",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV2ApiListRpnV2GroupsRequest](),
+		Short:      `List dedibox resources`,
+		Long:       `List dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v2",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV2ApiListRpnV2GroupsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -3838,13 +3838,13 @@ func dediboxRpnV2List() *core.Command {
 
 func dediboxRpnV2ListMembers() *core.Command {
 	return &core.Command{
-		Short:     `List-members dedibox resources`,
-		Long:      `List-members dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v2",
-		Verb:      "list-members",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV2ApiListRpnV2MembersRequest](),
+		Short:      `List-members dedibox resources`,
+		Long:       `List-members dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v2",
+		Verb:       "list-members",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV2ApiListRpnV2MembersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -3895,13 +3895,13 @@ func dediboxRpnV2ListMembers() *core.Command {
 
 func dediboxRpnV2Get() *core.Command {
 	return &core.Command{
-		Short:     `Get dedibox resources`,
-		Long:      `Get dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v2",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV2ApiGetRpnV2GroupRequest](),
+		Short:      `Get dedibox resources`,
+		Long:       `Get dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v2",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV2ApiGetRpnV2GroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -3924,13 +3924,13 @@ func dediboxRpnV2Get() *core.Command {
 
 func dediboxRpnV2Create() *core.Command {
 	return &core.Command{
-		Short:     `Create dedibox resources`,
-		Long:      `Create dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v2",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV2ApiCreateRpnV2GroupRequest](),
+		Short:      `Create dedibox resources`,
+		Long:       `Create dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v2",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV2ApiCreateRpnV2GroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -3973,13 +3973,13 @@ func dediboxRpnV2Create() *core.Command {
 
 func dediboxRpnV2Delete() *core.Command {
 	return &core.Command{
-		Short:     `Delete dedibox resources`,
-		Long:      `Delete dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v2",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV2ApiDeleteRpnV2GroupRequest](),
+		Short:      `Delete dedibox resources`,
+		Long:       `Delete dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v2",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV2ApiDeleteRpnV2GroupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -4009,13 +4009,13 @@ func dediboxRpnV2Delete() *core.Command {
 
 func dediboxRpnV2Update() *core.Command {
 	return &core.Command{
-		Short:     `Update dedibox resources`,
-		Long:      `Update dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v2",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV2ApiUpdateRpnV2GroupNameRequest](),
+		Short:      `Update dedibox resources`,
+		Long:       `Update dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v2",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV2ApiUpdateRpnV2GroupNameRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -4045,13 +4045,13 @@ func dediboxRpnV2Update() *core.Command {
 
 func dediboxRpnV2AddMembers() *core.Command {
 	return &core.Command{
-		Short:     `Add-members dedibox resources`,
-		Long:      `Add-members dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v2",
-		Verb:      "add-members",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV2ApiAddRpnV2MembersRequest](),
+		Short:      `Add-members dedibox resources`,
+		Long:       `Add-members dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v2",
+		Verb:       "add-members",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV2ApiAddRpnV2MembersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -4088,13 +4088,13 @@ func dediboxRpnV2AddMembers() *core.Command {
 
 func dediboxRpnV2DeleteMembers() *core.Command {
 	return &core.Command{
-		Short:     `Delete-members dedibox resources`,
-		Long:      `Delete-members dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v2",
-		Verb:      "delete-members",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV2ApiDeleteRpnV2MembersRequest](),
+		Short:      `Delete-members dedibox resources`,
+		Long:       `Delete-members dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v2",
+		Verb:       "delete-members",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV2ApiDeleteRpnV2MembersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -4131,13 +4131,13 @@ func dediboxRpnV2DeleteMembers() *core.Command {
 
 func dediboxRpnV2ListCapableResources() *core.Command {
 	return &core.Command{
-		Short:     `List-capable-resources dedibox resources`,
-		Long:      `List-capable-resources dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v2",
-		Verb:      "list-capable-resources",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV2ApiListRpnV2CapableResourcesRequest](),
+		Short:      `List-capable-resources dedibox resources`,
+		Long:       `List-capable-resources dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v2",
+		Verb:       "list-capable-resources",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV2ApiListRpnV2CapableResourcesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -4176,13 +4176,13 @@ func dediboxRpnV2ListCapableResources() *core.Command {
 
 func dediboxRpnV2ListLogs() *core.Command {
 	return &core.Command{
-		Short:     `List-logs dedibox resources`,
-		Long:      `List-logs dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v2",
-		Verb:      "list-logs",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV2ApiListRpnV2GroupLogsRequest](),
+		Short:      `List-logs dedibox resources`,
+		Long:       `List-logs dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v2",
+		Verb:       "list-logs",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV2ApiListRpnV2GroupLogsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -4221,13 +4221,13 @@ func dediboxRpnV2ListLogs() *core.Command {
 
 func dediboxRpnV2UpdateVlanMembers() *core.Command {
 	return &core.Command{
-		Short:     `Update-vlan-members dedibox resources`,
-		Long:      `Update-vlan-members dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v2",
-		Verb:      "update-vlan-members",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV2ApiUpdateRpnV2VlanForMembersRequest](),
+		Short:      `Update-vlan-members dedibox resources`,
+		Long:       `Update-vlan-members dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v2",
+		Verb:       "update-vlan-members",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV2ApiUpdateRpnV2VlanForMembersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -4271,13 +4271,13 @@ func dediboxRpnV2UpdateVlanMembers() *core.Command {
 
 func dediboxRpnV2EnableCompatibility() *core.Command {
 	return &core.Command{
-		Short:     `Enable-compatibility dedibox resources`,
-		Long:      `Enable-compatibility dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v2",
-		Verb:      "enable-compatibility",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV2ApiEnableRpnV2GroupCompatibilityRequest](),
+		Short:      `Enable-compatibility dedibox resources`,
+		Long:       `Enable-compatibility dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v2",
+		Verb:       "enable-compatibility",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV2ApiEnableRpnV2GroupCompatibilityRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",
@@ -4314,13 +4314,13 @@ func dediboxRpnV2EnableCompatibility() *core.Command {
 
 func dediboxRpnV2DisableCompatibility() *core.Command {
 	return &core.Command{
-		Short:     `Disable-compatibility dedibox resources`,
-		Long:      `Disable-compatibility dedibox resources.`,
-		Namespace: "dedibox",
-		Resource:  "rpn-v2",
-		Verb:      "disable-compatibility",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dedibox.RpnV2ApiDisableRpnV2GroupCompatibilityRequest](),
+		Short:      `Disable-compatibility dedibox resources`,
+		Long:       `Disable-compatibility dedibox resources.`,
+		Namespace:  "dedibox",
+		Resource:   "rpn-v2",
+		Verb:       "disable-compatibility",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dedibox.RpnV2ApiDisableRpnV2GroupCompatibilityRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "group-id",

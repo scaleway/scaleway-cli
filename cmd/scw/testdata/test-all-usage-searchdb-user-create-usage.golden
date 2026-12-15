@@ -8,7 +8,7 @@ USAGE:
 ARGS:
   deployment-id     ID of the deployment in which to create the user
   [username]        Username of the deployment user
-  [password]        Password of the deployment user
+  [password]        Password of the deployment user. Leave empty to generate a password.
   [region=fr-par]   Region to target. If none is passed will use default region from the config (fr-par)
 
 FLAGS:

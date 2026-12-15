@@ -10,7 +10,7 @@ import (
 	"runtime"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
+	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-cli/v2/internal/connect"
 )
 
@@ -113,7 +113,7 @@ func (i *issue) renderTemplate(bodyTemplate string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	buildInfoStr, err := human.Marshal(i.BuildInfo, nil)
+	buildInfoStr, err := human.Render(i.BuildInfo)
 	if err != nil {
 		return "", err
 	}

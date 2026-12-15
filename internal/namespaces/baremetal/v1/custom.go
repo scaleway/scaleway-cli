@@ -1,10 +1,13 @@
 package baremetal
 
 import (
+	"reflect"
+
+	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
+	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	baremetalV3 "github.com/scaleway/scaleway-cli/v2/internal/namespaces/baremetal/v3"
-	baremetal "github.com/scaleway/scaleway-sdk-go/api/baremetal/v1"
+	"github.com/scaleway/scaleway-sdk-go/api/baremetal/v1"
 )
 
 func GetCommands() *core.Commands {
@@ -17,17 +20,61 @@ func GetCommands() *core.Commands {
 		serverAddFlexibleIP(),
 	))
 
-	human.RegisterMarshalerFunc(
-		baremetal.ServerPingStatus(""),
-		human.EnumMarshalFunc(serverPingStatusMarshalSpecs),
-	)
-	human.RegisterMarshalerFunc(
-		baremetal.OfferStock(""),
-		human.EnumMarshalFunc(offerAvailabilityMarshalSpecs),
-	)
-	human.RegisterMarshalerFunc(baremetal.Server{}, serverMarshalerFunc)
+	human.RegisterEnumFormat(human.EnumFormats[baremetal.OfferStock]{
+		baremetal.OfferStockEmpty:     {Color: color.FgRed, Value: "empty"},
+		baremetal.OfferStockLow:       {Color: color.FgYellow, Value: "low"},
+		baremetal.OfferStockAvailable: {Color: color.FgGreen, Value: "available"},
+	})
 
-	human.RegisterMarshalerFunc(baremetal.Offer{}, listOfferMarshalerFunc)
+	human.RegisterEnumFormat(human.EnumFormats[baremetal.ServerPingStatus]{
+		baremetal.ServerPingStatusPingStatusDown: {
+			Color: color.FgRed,
+			Value: "down",
+		},
+		baremetal.ServerPingStatusPingStatusUp: {
+			Color: color.FgGreen,
+			Value: "up",
+		},
+		baremetal.ServerPingStatusPingStatusUnknown: {
+			Color: color.Faint,
+			Value: "unknown",
+		},
+	})
+
+	human.RegisterLayout(reflect.TypeFor[OfferView](), human.Layout{
+		Sections: []human.Section{
+			{Path: "Disks"},
+			{Path: "CPUs", Title: "CPUs"},
+			{Path: "Memories"},
+			{Path: "Options", Fields: []human.Field{
+				{Path: "ID"},
+				{Path: "Name"},
+				{Path: "Enabled"},
+				{Path: "SubscriptionPeriod"},
+				{Path: "Price"},
+				{Path: "Manageable"},
+				{Path: "OsID"},
+				{Path: "Type"},
+			}},
+			{Path: "Bandwidth"},
+			{Path: "PrivateBandwidth"},
+		},
+	})
+
+	human.RegisterLayout(reflect.TypeFor[baremetal.Server](), human.Layout{
+		Sections: []human.Section{
+			{Path: "IPs", Title: "IPs"},
+			{Path: "Options", Fields: []human.Field{
+				{Path: "ID"},
+				{Path: "Name"},
+				{Path: "Status"},
+				{Path: "Manageable"},
+				{Path: "ExpiresAt"},
+				{Path: "Type"},
+			}},
+			{Path: "Install", Omittable: true},
+		},
+	})
 
 	cmds.MustFind("baremetal", "server", "create").Override(serverCreateBuilder)
 	cmds.MustFind("baremetal", "server", "install").Override(serverInstallBuilder)
@@ -39,6 +86,7 @@ func GetCommands() *core.Commands {
 	cmds.MustFind("baremetal", "server", "stop").Override(serverStopBuilder)
 	cmds.MustFind("baremetal", "server", "reboot").Override(serverRebootBuilder)
 	cmds.MustFind("baremetal", "offer", "list").Override(serverOfferListBuilder)
+	cmds.MustFind("baremetal", "offer", "get").Override(serverOfferGetBuilder)
 
 	cmds.MergeAll(baremetalV3.GetCommands())
 

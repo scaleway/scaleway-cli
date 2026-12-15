@@ -127,13 +127,13 @@ func vpcIngressRule() *core.Command {
 
 func vpcVpcList() *core.Command {
 	return &core.Command{
-		Short:     `List VPCs`,
-		Long:      `List existing VPCs in the specified region.`,
-		Namespace: "vpc",
-		Resource:  "vpc",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.ListVPCsRequest](),
+		Short:      `List VPCs`,
+		Long:       `List existing VPCs in the specified region.`,
+		Namespace:  "vpc",
+		Resource:   "vpc",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.ListVPCsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -227,13 +227,13 @@ func vpcVpcList() *core.Command {
 
 func vpcVpcCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a VPC`,
-		Long:      `Create a new VPC in the specified region.`,
-		Namespace: "vpc",
-		Resource:  "vpc",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.CreateVPCRequest](),
+		Short:      `Create a VPC`,
+		Long:       `Create a new VPC in the specified region.`,
+		Namespace:  "vpc",
+		Resource:   "vpc",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.CreateVPCRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -285,13 +285,13 @@ func vpcVpcCreate() *core.Command {
 
 func vpcVpcGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a VPC`,
-		Long:      `Retrieve details of an existing VPC, specified by its VPC ID.`,
-		Namespace: "vpc",
-		Resource:  "vpc",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.GetVPCRequest](),
+		Short:      `Get a VPC`,
+		Long:       `Retrieve details of an existing VPC, specified by its VPC ID.`,
+		Namespace:  "vpc",
+		Resource:   "vpc",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.GetVPCRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "vpc-id",
@@ -320,13 +320,13 @@ func vpcVpcGet() *core.Command {
 
 func vpcVpcUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update VPC`,
-		Long:      `Update parameters including name and tags of the specified VPC.`,
-		Namespace: "vpc",
-		Resource:  "vpc",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.UpdateVPCRequest](),
+		Short:      `Update VPC`,
+		Long:       `Update parameters including name and tags of the specified VPC.`,
+		Namespace:  "vpc",
+		Resource:   "vpc",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.UpdateVPCRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "vpc-id",
@@ -369,13 +369,13 @@ func vpcVpcUpdate() *core.Command {
 
 func vpcVpcDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a VPC`,
-		Long:      `Delete a VPC specified by its VPC ID.`,
-		Namespace: "vpc",
-		Resource:  "vpc",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.DeleteVPCRequest](),
+		Short:      `Delete a VPC`,
+		Long:       `Delete a VPC specified by its VPC ID.`,
+		Namespace:  "vpc",
+		Resource:   "vpc",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.DeleteVPCRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "vpc-id",
@@ -411,13 +411,13 @@ func vpcVpcDelete() *core.Command {
 
 func vpcPrivateNetworkList() *core.Command {
 	return &core.Command{
-		Short:     `List Private Networks`,
-		Long:      `List existing Private Networks in the specified region. By default, the Private Networks returned in the list are ordered by creation date in ascending order, though this can be modified via the order_by field.`,
-		Namespace: "vpc",
-		Resource:  "private-network",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.ListPrivateNetworksRequest](),
+		Short:      `List Private Networks`,
+		Long:       `List existing Private Networks in the specified region. By default, the Private Networks returned in the list are ordered by creation date in ascending order, though this can be modified via the order_by field.`,
+		Namespace:  "vpc",
+		Resource:   "private-network",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.ListPrivateNetworksRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -518,13 +518,13 @@ func vpcPrivateNetworkList() *core.Command {
 
 func vpcPrivateNetworkCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a Private Network`,
-		Long:      `Create a new Private Network. Once created, you can attach Scaleway resources which are in the same region.`,
-		Namespace: "vpc",
-		Resource:  "private-network",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.CreatePrivateNetworkRequest](),
+		Short:      `Create a Private Network`,
+		Long:       `Create a new Private Network. Once created, you can attach Scaleway resources which are in the same region.`,
+		Namespace:  "vpc",
+		Resource:   "private-network",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.CreatePrivateNetworkRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -583,13 +583,13 @@ func vpcPrivateNetworkCreate() *core.Command {
 
 func vpcPrivateNetworkGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a Private Network`,
-		Long:      `Retrieve information about an existing Private Network, specified by its Private Network ID. Its full details are returned in the response object.`,
-		Namespace: "vpc",
-		Resource:  "private-network",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.GetPrivateNetworkRequest](),
+		Short:      `Get a Private Network`,
+		Long:       `Retrieve information about an existing Private Network, specified by its Private Network ID. Its full details are returned in the response object.`,
+		Namespace:  "vpc",
+		Resource:   "private-network",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.GetPrivateNetworkRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "private-network-id",
@@ -618,13 +618,13 @@ func vpcPrivateNetworkGet() *core.Command {
 
 func vpcPrivateNetworkUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update Private Network`,
-		Long:      `Update parameters (such as name or tags) of an existing Private Network, specified by its Private Network ID.`,
-		Namespace: "vpc",
-		Resource:  "private-network",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.UpdatePrivateNetworkRequest](),
+		Short:      `Update Private Network`,
+		Long:       `Update parameters (such as name or tags) of an existing Private Network, specified by its Private Network ID.`,
+		Namespace:  "vpc",
+		Resource:   "private-network",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.UpdatePrivateNetworkRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "private-network-id",
@@ -674,13 +674,13 @@ func vpcPrivateNetworkUpdate() *core.Command {
 
 func vpcPrivateNetworkDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a Private Network`,
-		Long:      `Delete an existing Private Network. Note that you must first detach all resources from the network, in order to delete it.`,
-		Namespace: "vpc",
-		Resource:  "private-network",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.DeletePrivateNetworkRequest](),
+		Short:      `Delete a Private Network`,
+		Long:       `Delete an existing Private Network. Note that you must first detach all resources from the network, in order to delete it.`,
+		Namespace:  "vpc",
+		Resource:   "private-network",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.DeletePrivateNetworkRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "private-network-id",
@@ -716,13 +716,13 @@ func vpcPrivateNetworkDelete() *core.Command {
 
 func vpcPrivateNetworkEnableDHCP() *core.Command {
 	return &core.Command{
-		Short:     `Enable DHCP on a Private Network`,
-		Long:      `Enable DHCP managed on an existing Private Network. Note that you will not be able to deactivate it afterwards.`,
-		Namespace: "vpc",
-		Resource:  "private-network",
-		Verb:      "enable-dhcp",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.EnableDHCPRequest](),
+		Short:      `Enable DHCP on a Private Network`,
+		Long:       `Enable DHCP managed on an existing Private Network. Note that you will not be able to deactivate it afterwards.`,
+		Namespace:  "vpc",
+		Resource:   "private-network",
+		Verb:       "enable-dhcp",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.EnableDHCPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "private-network-id",
@@ -751,13 +751,13 @@ func vpcPrivateNetworkEnableDHCP() *core.Command {
 
 func vpcRouteEnableRouting() *core.Command {
 	return &core.Command{
-		Short:     `Enable routing on a VPC`,
-		Long:      `Enable routing on an existing VPC. Note that you will not be able to deactivate it afterwards.`,
-		Namespace: "vpc",
-		Resource:  "route",
-		Verb:      "enable-routing",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.EnableRoutingRequest](),
+		Short:      `Enable routing on a VPC`,
+		Long:       `Enable routing on an existing VPC. Note that you will not be able to deactivate it afterwards.`,
+		Namespace:  "vpc",
+		Resource:   "route",
+		Verb:       "enable-routing",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.EnableRoutingRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "vpc-id",
@@ -786,13 +786,13 @@ func vpcRouteEnableRouting() *core.Command {
 
 func vpcRouteCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a Route`,
-		Long:      `Create a new custom Route.`,
-		Namespace: "vpc",
-		Resource:  "route",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.CreateRouteRequest](),
+		Short:      `Create a Route`,
+		Long:       `Create a new custom Route.`,
+		Namespace:  "vpc",
+		Resource:   "route",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.CreateRouteRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "description",
@@ -863,13 +863,13 @@ func vpcRouteCreate() *core.Command {
 
 func vpcRouteGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a Route`,
-		Long:      `Retrieve details of an existing Route, specified by its Route ID.`,
-		Namespace: "vpc",
-		Resource:  "route",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.GetRouteRequest](),
+		Short:      `Get a Route`,
+		Long:       `Retrieve details of an existing Route, specified by its Route ID.`,
+		Namespace:  "vpc",
+		Resource:   "route",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.GetRouteRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "route-id",
@@ -898,13 +898,13 @@ func vpcRouteGet() *core.Command {
 
 func vpcRouteUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update Route`,
-		Long:      `Update parameters of the specified Route.`,
-		Namespace: "vpc",
-		Resource:  "route",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.UpdateRouteRequest](),
+		Short:      `Update Route`,
+		Long:       `Update parameters of the specified Route.`,
+		Namespace:  "vpc",
+		Resource:   "route",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.UpdateRouteRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "route-id",
@@ -975,13 +975,13 @@ func vpcRouteUpdate() *core.Command {
 
 func vpcRouteDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a Route`,
-		Long:      `Delete a Route specified by its Route ID.`,
-		Namespace: "vpc",
-		Resource:  "route",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.DeleteRouteRequest](),
+		Short:      `Delete a Route`,
+		Long:       `Delete a Route specified by its Route ID.`,
+		Namespace:  "vpc",
+		Resource:   "route",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.DeleteRouteRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "route-id",
@@ -1017,13 +1017,13 @@ func vpcRouteDelete() *core.Command {
 
 func vpcRuleGet() *core.Command {
 	return &core.Command{
-		Short:     `Get ACL Rules for VPC`,
-		Long:      `Retrieve a list of ACL rules for a VPC, specified by its VPC ID.`,
-		Namespace: "vpc",
-		Resource:  "rule",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.GetACLRequest](),
+		Short:      `Get ACL Rules for VPC`,
+		Long:       `Retrieve a list of ACL rules for a VPC, specified by its VPC ID.`,
+		Namespace:  "vpc",
+		Resource:   "rule",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.GetACLRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "vpc-id",
@@ -1059,13 +1059,13 @@ func vpcRuleGet() *core.Command {
 
 func vpcRuleSet() *core.Command {
 	return &core.Command{
-		Short:     `Set VPC ACL rules`,
-		Long:      `Set the list of ACL rules and the default routing policy for a VPC.`,
-		Namespace: "vpc",
-		Resource:  "rule",
-		Verb:      "set",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.SetACLRequest](),
+		Short:      `Set VPC ACL rules`,
+		Long:       `Set the list of ACL rules and the default routing policy for a VPC.`,
+		Namespace:  "vpc",
+		Resource:   "rule",
+		Verb:       "set",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.SetACLRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "vpc-id",
@@ -1187,13 +1187,13 @@ func vpcRuleSet() *core.Command {
 
 func vpcVpcConnectorList() *core.Command {
 	return &core.Command{
-		Short:     `List VPC connectors`,
-		Long:      `List existing VPC connectors in the specified region.`,
-		Namespace: "vpc",
-		Resource:  "vpc-connector",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.ListVPCConnectorsRequest](),
+		Short:      `List VPC connectors`,
+		Long:       `List existing VPC connectors in the specified region.`,
+		Namespace:  "vpc",
+		Resource:   "vpc-connector",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.ListVPCConnectorsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1293,13 +1293,13 @@ func vpcVpcConnectorList() *core.Command {
 
 func vpcVpcConnectorCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a VPC connector`,
-		Long:      `Create a new VPC connector in the specified region.`,
-		Namespace: "vpc",
-		Resource:  "vpc-connector",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.CreateVPCConnectorRequest](),
+		Short:      `Create a VPC connector`,
+		Long:       `Create a new VPC connector in the specified region.`,
+		Namespace:  "vpc",
+		Resource:   "vpc-connector",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.CreateVPCConnectorRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -1350,13 +1350,13 @@ func vpcVpcConnectorCreate() *core.Command {
 
 func vpcVpcConnectorGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a VPC connector`,
-		Long:      `Retrieve details of an existing VPC connector, specified by its VPC connector ID.`,
-		Namespace: "vpc",
-		Resource:  "vpc-connector",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.GetVPCConnectorRequest](),
+		Short:      `Get a VPC connector`,
+		Long:       `Retrieve details of an existing VPC connector, specified by its VPC connector ID.`,
+		Namespace:  "vpc",
+		Resource:   "vpc-connector",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.GetVPCConnectorRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "vpc-connector-id",
@@ -1385,13 +1385,13 @@ func vpcVpcConnectorGet() *core.Command {
 
 func vpcVpcConnectorUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update VPC connector`,
-		Long:      `Update parameters including name and tags of the specified VPC connector.`,
-		Namespace: "vpc",
-		Resource:  "vpc-connector",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.UpdateVPCConnectorRequest](),
+		Short:      `Update VPC connector`,
+		Long:       `Update parameters including name and tags of the specified VPC connector.`,
+		Namespace:  "vpc",
+		Resource:   "vpc-connector",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.UpdateVPCConnectorRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "vpc-connector-id",
@@ -1434,13 +1434,13 @@ func vpcVpcConnectorUpdate() *core.Command {
 
 func vpcVpcConnectorDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a VPC connector`,
-		Long:      `Delete a VPC connector specified by its VPC connector ID.`,
-		Namespace: "vpc",
-		Resource:  "vpc-connector",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.DeleteVPCConnectorRequest](),
+		Short:      `Delete a VPC connector`,
+		Long:       `Delete a VPC connector specified by its VPC connector ID.`,
+		Namespace:  "vpc",
+		Resource:   "vpc-connector",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.DeleteVPCConnectorRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "vpc-connector-id",
@@ -1476,13 +1476,13 @@ func vpcVpcConnectorDelete() *core.Command {
 
 func vpcIngressRuleList() *core.Command {
 	return &core.Command{
-		Short:     `List ingress rules`,
-		Long:      `List existing ingress rules in the specified region.`,
-		Namespace: "vpc",
-		Resource:  "ingress-rule",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.ListIngressRulesRequest](),
+		Short:      `List ingress rules`,
+		Long:       `List existing ingress rules in the specified region.`,
+		Namespace:  "vpc",
+		Resource:   "ingress-rule",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.ListIngressRulesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1578,13 +1578,13 @@ func vpcIngressRuleList() *core.Command {
 
 func vpcIngressRuleCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create an ingress rule`,
-		Long:      `Create an ingress rule in the specified region.`,
-		Namespace: "vpc",
-		Resource:  "ingress-rule",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.CreateIngressRuleRequest](),
+		Short:      `Create an ingress rule`,
+		Long:       `Create an ingress rule in the specified region.`,
+		Namespace:  "vpc",
+		Resource:   "ingress-rule",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.CreateIngressRuleRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "vpc-id",
@@ -1648,13 +1648,13 @@ func vpcIngressRuleCreate() *core.Command {
 
 func vpcIngressRuleGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an ingress rule`,
-		Long:      `Retrieve details of an existing ingress rule, specified by its ingress rule ID.`,
-		Namespace: "vpc",
-		Resource:  "ingress-rule",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.GetIngressRuleRequest](),
+		Short:      `Get an ingress rule`,
+		Long:       `Retrieve details of an existing ingress rule, specified by its ingress rule ID.`,
+		Namespace:  "vpc",
+		Resource:   "ingress-rule",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.GetIngressRuleRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "rule-id",
@@ -1683,13 +1683,13 @@ func vpcIngressRuleGet() *core.Command {
 
 func vpcIngressRuleUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an ingress rule`,
-		Long:      `Update an ingress rule specified by its ingress rule ID.`,
-		Namespace: "vpc",
-		Resource:  "ingress-rule",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.UpdateIngressRuleRequest](),
+		Short:      `Update an ingress rule`,
+		Long:       `Update an ingress rule specified by its ingress rule ID.`,
+		Namespace:  "vpc",
+		Resource:   "ingress-rule",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.UpdateIngressRuleRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "rule-id",
@@ -1753,13 +1753,13 @@ func vpcIngressRuleUpdate() *core.Command {
 
 func vpcIngressRuleDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an ingress rule`,
-		Long:      `Delete an ingress rule specified by its ingress rule ID.`,
-		Namespace: "vpc",
-		Resource:  "ingress-rule",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.DeleteIngressRuleRequest](),
+		Short:      `Delete an ingress rule`,
+		Long:       `Delete an ingress rule specified by its ingress rule ID.`,
+		Namespace:  "vpc",
+		Resource:   "ingress-rule",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.DeleteIngressRuleRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "rule-id",
@@ -1795,13 +1795,13 @@ func vpcIngressRuleDelete() *core.Command {
 
 func vpcRouteList() *core.Command {
 	return &core.Command{
-		Short:     `Return routes with associated next hop data`,
-		Long:      `Return routes with associated next hop data.`,
-		Namespace: "vpc",
-		Resource:  "route",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[vpc.RoutesWithNexthopAPIListRoutesWithNexthopRequest](),
+		Short:      `Return routes with associated next hop data`,
+		Long:       `Return routes with associated next hop data.`,
+		Namespace:  "vpc",
+		Resource:   "route",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[vpc.RoutesWithNexthopAPIListRoutesWithNexthopRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
