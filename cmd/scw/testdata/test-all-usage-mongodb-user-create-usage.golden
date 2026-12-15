@@ -8,7 +8,7 @@ USAGE:
 ARGS:
   instance-id       UUID of the Database Instance the user belongs to
   [name]            Name of the database user
-  [password]        Password of the database user
+  [password]        Password of the database user. Leave empty to generate a password.
   [region=fr-par]   Region to target. If none is passed will use default region from the config (fr-par)
 
 FLAGS:

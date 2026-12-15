@@ -12,7 +12,6 @@ import (
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/redis/v1"
-	redisSDK "github.com/scaleway/scaleway-sdk-go/api/redis/v1"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -52,7 +51,11 @@ func deleteConnectCluster() core.AfterFunc {
 func checkNoCertLeftover(t *testing.T, clusterID string) {
 	t.Helper()
 
-	_, err := os.Stat(filepath.Join(os.TempDir(), "redis-cert-"+clusterID+".crt"))
+	// The connect command writes the certificate to os.TempDir() (custom_connect.go).
+	_, err := os.Stat(filepath.Join(
+		os.TempDir(), //nolint:usetesting
+		"redis-cert-"+clusterID+".crt",
+	))
 	assert.True(t, os.IsNotExist(err), "temporary certificate must be removed")
 }
 
@@ -68,7 +71,7 @@ func Test_ClusterConnect(t *testing.T) {
 		PromptResponseMocks: []string{"P@sSw0Rd"},
 		Check: core.TestCheckCombine(
 			core.TestCheckExitCode(1),
-			core.TestCheckStderrContains(`Exec: "not-a-real-tool-xyz": executable file not found`),
+			core.TestCheckStderrContains(`exec: "not-a-real-tool-xyz": executable file not found`),
 		),
 		AfterFunc: deleteConnectCluster(),
 	}))
@@ -112,7 +115,7 @@ func Test_ClusterConnect(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 
-				checkNoCertLeftover(t, ctx.Meta["Cluster"].(*redisSDK.Cluster).ID)
+				checkNoCertLeftover(t, ctx.Meta["Cluster"].(redis.ClusterResult).ID)
 			},
 		),
 		AfterFunc: deleteConnectCluster(),
@@ -153,7 +156,7 @@ func Test_ClusterConnect(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 
-				checkNoCertLeftover(t, ctx.Meta["Cluster"].(*redisSDK.Cluster).ID)
+				checkNoCertLeftover(t, ctx.Meta["Cluster"].(redis.ClusterResult).ID)
 			},
 		),
 		AfterFunc: deleteConnectCluster(),

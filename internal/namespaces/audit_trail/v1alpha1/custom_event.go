@@ -11,7 +11,6 @@ func eventListBuilder(c *core.Command) *core.Command {
 	c.View = &core.View{
 		Fields: []*core.ViewField{
 			{
-				Label:     "Recorded At",
 				FieldName: "RecordedAt",
 			},
 			{
@@ -19,11 +18,9 @@ func eventListBuilder(c *core.Command) *core.Command {
 				FieldName: "Resources.<index>.Name",
 			},
 			{
-				Label:     "StatusCode",
 				FieldName: "StatusCode",
 			},
 			{
-				Label:     "MethodName",
 				FieldName: "MethodName",
 			},
 			{
@@ -31,23 +28,18 @@ func eventListBuilder(c *core.Command) *core.Command {
 				FieldName: "Principal.ID",
 			},
 			{
-				Label:     "SourceIP",
 				FieldName: "SourceIP",
 			},
 			{
-				Label:     "ProjectID",
 				FieldName: "ProjectID",
 			},
 			{
-				Label:     "ProductName",
 				FieldName: "ProductName",
 			},
 			{
-				Label:     "RequestBody",
 				FieldName: "RequestBody",
 			},
 			{
-				Label:     "RequestID",
 				FieldName: "RequestID",
 			},
 			{
@@ -55,11 +47,9 @@ func eventListBuilder(c *core.Command) *core.Command {
 				FieldName: "UserAgent",
 			},
 			{
-				Label:     "ID",
 				FieldName: "ID",
 			},
 			{
-				Label:     "ServiceName",
 				FieldName: "ServiceName",
 			},
 			{

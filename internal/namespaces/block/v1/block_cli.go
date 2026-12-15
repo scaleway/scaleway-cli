@@ -76,13 +76,13 @@ func blockSnapshot() *core.Command {
 
 func blockVolumeTypeList() *core.Command {
 	return &core.Command{
-		Short:     `List volume types`,
-		Long:      `List all available volume types in a specified zone. The volume types listed are ordered by name in ascending order.`,
-		Namespace: "block",
-		Resource:  "volume-type",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[block.ListVolumeTypesRequest](),
+		Short:      `List volume types`,
+		Long:       `List all available volume types in a specified zone. The volume types listed are ordered by name in ascending order.`,
+		Namespace:  "block",
+		Resource:   "volume-type",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[block.ListVolumeTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ZoneArgSpec(
 				scw.ZoneFrPar1,
@@ -122,13 +122,13 @@ func blockVolumeTypeList() *core.Command {
 
 func blockVolumeList() *core.Command {
 	return &core.Command{
-		Short:     `List volumes`,
-		Long:      `List all existing volumes in a specified zone. By default, the volumes listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "block",
-		Resource:  "volume",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[block.ListVolumesRequest](),
+		Short:      `List volumes`,
+		Long:       `List all existing volumes in a specified zone. By default, the volumes listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "block",
+		Resource:   "volume",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[block.ListVolumesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -240,11 +240,11 @@ func blockVolumeCreate() *core.Command {
 		Short: `Create a volume`,
 		Long: `To create a new volume from scratch, you must specify ` + "`" + `from_empty` + "`" + ` and the ` + "`" + `size` + "`" + `.
 To create a volume from an existing snapshot, specify ` + "`" + `from_snapshot` + "`" + ` and the ` + "`" + `snapshot_id` + "`" + ` in the request payload instead, size is optional and can be specified if you need to extend the original size. The volume will take on the same volume class and underlying IOPS limitations as the original snapshot.`,
-		Namespace: "block",
-		Resource:  "volume",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[block.CreateVolumeRequest](),
+		Namespace:  "block",
+		Resource:   "volume",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[block.CreateVolumeRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -325,13 +325,13 @@ To create a volume from an existing snapshot, specify ` + "`" + `from_snapshot` 
 
 func blockVolumeGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a volume`,
-		Long:      `Retrieve technical information about a specific volume. Details such as size, type, and status are returned in the response.`,
-		Namespace: "block",
-		Resource:  "volume",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[block.GetVolumeRequest](),
+		Short:      `Get a volume`,
+		Long:       `Retrieve technical information about a specific volume. Details such as size, type, and status are returned in the response.`,
+		Namespace:  "block",
+		Resource:   "volume",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[block.GetVolumeRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "volume-id",
@@ -368,13 +368,13 @@ func blockVolumeGet() *core.Command {
 
 func blockVolumeDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a detached volume`,
-		Long:      `You must specify the ` + "`" + `volume_id` + "`" + ` of the volume you want to delete. The volume must not be in the ` + "`" + `in_use` + "`" + ` status.`,
-		Namespace: "block",
-		Resource:  "volume",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[block.DeleteVolumeRequest](),
+		Short:      `Delete a detached volume`,
+		Long:       `You must specify the ` + "`" + `volume_id` + "`" + ` of the volume you want to delete. The volume must not be in the ` + "`" + `in_use` + "`" + ` status.`,
+		Namespace:  "block",
+		Resource:   "volume",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[block.DeleteVolumeRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "volume-id",
@@ -421,11 +421,11 @@ func blockVolumeUpdate() *core.Command {
 		Short: `Update a volume`,
 		Long: `Update the technical details of a volume, such as its name, tags, or its new size and ` + "`" + `volume_type` + "`" + ` (within the same Block Storage class).
 You can only resize a volume to a larger size. It is currently not possible to change your Block Storage Class.`,
-		Namespace: "block",
-		Resource:  "volume",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[block.UpdateVolumeRequest](),
+		Namespace:  "block",
+		Resource:   "volume",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[block.UpdateVolumeRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "volume-id",
@@ -490,13 +490,13 @@ You can only resize a volume to a larger size. It is currently not possible to c
 
 func blockSnapshotList() *core.Command {
 	return &core.Command{
-		Short:     `List all snapshots`,
-		Long:      `List all available snapshots in a specified zone. By default, the snapshots listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "block",
-		Resource:  "snapshot",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[block.ListSnapshotsRequest](),
+		Short:      `List all snapshots`,
+		Long:       `List all available snapshots in a specified zone. By default, the snapshots listed are ordered by creation date in ascending order. This can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "block",
+		Resource:   "snapshot",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[block.ListSnapshotsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -591,13 +591,13 @@ func blockSnapshotList() *core.Command {
 
 func blockSnapshotGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a snapshot`,
-		Long:      `Retrieve technical information about a specific snapshot. Details such as size, volume type, and status are returned in the response.`,
-		Namespace: "block",
-		Resource:  "snapshot",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[block.GetSnapshotRequest](),
+		Short:      `Get a snapshot`,
+		Long:       `Retrieve technical information about a specific snapshot. Details such as size, volume type, and status are returned in the response.`,
+		Namespace:  "block",
+		Resource:   "snapshot",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[block.GetSnapshotRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "snapshot-id",
@@ -637,11 +637,11 @@ func blockSnapshotCreate() *core.Command {
 		Short: `Create a snapshot of a volume`,
 		Long: `To create a snapshot, the volume must be in the ` + "`" + `in_use` + "`" + ` or the ` + "`" + `available` + "`" + ` status.
 If your volume is in a transient state, you need to wait until the end of the current operation.`,
-		Namespace: "block",
-		Resource:  "snapshot",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[block.CreateSnapshotRequest](),
+		Namespace:  "block",
+		Resource:   "snapshot",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[block.CreateSnapshotRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "volume-id",
@@ -704,11 +704,11 @@ func blockSnapshotImportFromObjectStorage() *core.Command {
 		Short: `Import a snapshot from a Scaleway Object Storage bucket`,
 		Long: `The bucket must contain a QCOW2 image.
 The bucket can be imported into any Availability Zone as long as it is in the same region as the bucket.`,
-		Namespace: "block",
-		Resource:  "snapshot",
-		Verb:      "import-from-object-storage",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[block.ImportSnapshotFromObjectStorageRequest](),
+		Namespace:  "block",
+		Resource:   "snapshot",
+		Verb:       "import-from-object-storage",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[block.ImportSnapshotFromObjectStorageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "bucket",
@@ -777,11 +777,11 @@ func blockSnapshotExportToObjectStorage() *core.Command {
 		Short: `Export a snapshot to a Scaleway Object Storage bucket`,
 		Long: `The snapshot is exported in QCOW2 format.
 The snapshot must not be in transient state.`,
-		Namespace: "block",
-		Resource:  "snapshot",
-		Verb:      "export-to-object-storage",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[block.ExportSnapshotToObjectStorageRequest](),
+		Namespace:  "block",
+		Resource:   "snapshot",
+		Verb:       "export-to-object-storage",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[block.ExportSnapshotToObjectStorageRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "snapshot-id",
@@ -832,13 +832,13 @@ The snapshot must not be in transient state.`,
 
 func blockSnapshotDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a snapshot`,
-		Long:      `You must specify the ` + "`" + `snapshot_id` + "`" + ` of the snapshot you want to delete. The snapshot must not be in use.`,
-		Namespace: "block",
-		Resource:  "snapshot",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[block.DeleteSnapshotRequest](),
+		Short:      `Delete a snapshot`,
+		Long:       `You must specify the ` + "`" + `snapshot_id` + "`" + ` of the snapshot you want to delete. The snapshot must not be in use.`,
+		Namespace:  "block",
+		Resource:   "snapshot",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[block.DeleteSnapshotRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "snapshot-id",
@@ -882,13 +882,13 @@ func blockSnapshotDelete() *core.Command {
 
 func blockSnapshotUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a snapshot`,
-		Long:      `Update the name or tags of the snapshot.`,
-		Namespace: "block",
-		Resource:  "snapshot",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[block.UpdateSnapshotRequest](),
+		Short:      `Update a snapshot`,
+		Long:       `Update the name or tags of the snapshot.`,
+		Namespace:  "block",
+		Resource:   "snapshot",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[block.UpdateSnapshotRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "snapshot-id",

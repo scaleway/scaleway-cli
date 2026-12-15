@@ -2,10 +2,10 @@ package baremetal
 
 import (
 	"context"
+	"fmt"
 	"slices"
 	"strings"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-sdk-go/api/baremetal/v1"
@@ -13,73 +13,62 @@ import (
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
 
-var offerAvailabilityMarshalSpecs = human.EnumMarshalSpecs{
-	baremetal.OfferStockEmpty: &human.EnumMarshalSpec{Attribute: color.FgRed, Value: "empty"},
-	baremetal.OfferStockLow:   &human.EnumMarshalSpec{Attribute: color.FgYellow, Value: "low"},
-	baremetal.OfferStockAvailable: &human.EnumMarshalSpec{
-		Attribute: color.FgGreen,
-		Value:     "available",
-	},
+// Bandwidth in bits per second.
+type Bandwidth scw.Size
+
+func (b Bandwidth) String() string {
+	v, _ := human.Format(scw.Size(b))
+
+	return v + "/s"
 }
 
-func listOfferMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) {
-	type tmp baremetal.Offer
-	baremetalOffer := tmp(i.(baremetal.Offer))
-	opt.Sections = []*human.MarshalSection{
-		{
-			FieldName: "Disks",
-			Title:     "Disks",
-		},
-		{
-			FieldName: "CPUs",
-			Title:     "CPUs",
-		},
-		{
-			FieldName: "Memories",
-			Title:     "Memories",
-		},
-		{
-			FieldName: "Options",
-			Title:     "Options",
-		},
-		{
-			FieldName: "Bandwidth",
-			Title:     "Bandwidth(Mbit/s)",
-		},
-		{
-			FieldName: "PrivateBandwidth",
-			Title:     "PrivateBandwidth(Mbit/s)",
-		},
-	}
-	baremetalOffer.PrivateBandwidth /= 1000000
-	baremetalOffer.Bandwidth /= 1000000
-	str, err := human.Marshal(baremetalOffer, opt)
-	if err != nil {
-		return "", err
-	}
-
-	return str, nil
-}
-
-type customOffer struct {
+type OfferView struct {
 	*baremetal.Offer
-	KgCo2Equivalent    *float32 `json:"kg_co2_equivalent"`
-	M3WaterUsage       *float32 `json:"m3_water_usage"`
-	CloudInitSupported bool     `json:"cloud_init_supported"`
+	KgCo2Equivalent    *float32  `json:"kg_co2_equivalent"`
+	M3WaterUsage       *float32  `json:"m3_water_usage"`
+	CloudInitSupported bool      `json:"cloud_init_supported"`
+	MaxBandwidth       Bandwidth `json:"max_bandwidth"`
+	PrivateBandwidth   Bandwidth `json:"private_bandwidth"`
+	Bandwidth          Bandwidth `json:"bandwidth"`
+}
+
+func serverOfferGetBuilder(c *core.Command) *core.Command {
+	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+		raw, err := runner(ctx, argsI)
+		if err != nil {
+			return raw, err
+		}
+
+		offer, ok := raw.(*baremetal.Offer)
+		if !ok {
+			return nil, fmt.Errorf("intercepted an unexpected type %T", raw)
+		}
+
+		view := OfferView{
+			Offer: offer,
+		}
+		view.MaxBandwidth = Bandwidth(offer.Bandwidth)
+		view.Bandwidth = Bandwidth(offer.Bandwidth)
+		view.PrivateBandwidth = Bandwidth(offer.PrivateBandwidth)
+
+		return view, nil
+	}
+
+	return c
 }
 
 func serverOfferListBuilder(c *core.Command) *core.Command {
 	c.View = &core.View{
 		Fields: []*core.ViewField{
-			{Label: "ID", FieldName: "ID"},
-			{Label: "Name", FieldName: "Name"},
-			{Label: "Stock", FieldName: "Stock"},
-			{Label: "Disks", FieldName: "Disks"},
-			{Label: "CPUs", FieldName: "CPUs"},
-			{Label: "Memories", FieldName: "Memories"},
-			{Label: "Bandwidth", FieldName: "Bandwidth"},
-			{Label: "PrivateBandwidth", FieldName: "PrivateBandwidth"},
-			{Label: "CloudInit supported", FieldName: "CloudInitSupported"},
+			{FieldName: "ID"},
+			{FieldName: "Name"},
+			{FieldName: "Stock"},
+			{FieldName: "Disks"},
+			{FieldName: "CPUs"},
+			{FieldName: "Memories"},
+			{FieldName: "Bandwidth"},
+			{FieldName: "PrivateBandwidth"},
+			{FieldName: "CloudInitSupported"},
 		},
 	}
 
@@ -113,14 +102,14 @@ func serverOfferListBuilder(c *core.Command) *core.Command {
 			c.View.Fields = append(c.View.Fields, []*core.ViewField{
 				{Label: "CO2 (kg/month)", FieldName: "KgCo2Equivalent"},
 				{Label: "Water (m³/month)", FieldName: "M3WaterUsage"},
-				{Label: "Price per month", FieldName: "PricePerMonth"},
+				{FieldName: "PricePerMonth"},
 			}...)
 		} else {
 			unitOfMeasure = productcatalog.PublicCatalogProductUnitOfMeasureCountableUnitHour
 			c.View.Fields = append(c.View.Fields, []*core.ViewField{
 				{Label: "CO2 (kg/hour)", FieldName: "KgCo2Equivalent"},
 				{Label: "Water (m³/hour)", FieldName: "M3WaterUsage"},
-				{Label: "Price per hour", FieldName: "PricePerHour"},
+				{FieldName: "PricePerHour"},
 			}...)
 		}
 
@@ -132,30 +121,24 @@ func serverOfferListBuilder(c *core.Command) *core.Command {
 			}
 		}
 
-		var customOfferRes []customOffer
+		var res []OfferView
 		for _, offer := range offers.Offers {
-			cloudInitSupported := slices.Contains(offer.Tags, "cloud-init")
-			impact, ok := impactMap[offer.Name]
-			if !ok {
-				customOfferRes = append(customOfferRes, customOffer{
-					Offer:              offer,
-					KgCo2Equivalent:    nil,
-					M3WaterUsage:       nil,
-					CloudInitSupported: cloudInitSupported,
-				})
-
-				continue
+			view := OfferView{
+				Offer: offer,
 			}
+			view.CloudInitSupported = slices.Contains(offer.Tags, "cloud-init")
+			if impact, ok := impactMap[offer.Name]; ok {
+				view.KgCo2Equivalent = impact.EnvironmentalImpactEstimation.KgCo2Equivalent
+				view.M3WaterUsage = impact.EnvironmentalImpactEstimation.M3WaterUsage
+			}
+			view.MaxBandwidth = Bandwidth(offer.Bandwidth)
+			view.Bandwidth = Bandwidth(offer.Bandwidth)
+			view.PrivateBandwidth = Bandwidth(offer.PrivateBandwidth)
 
-			customOfferRes = append(customOfferRes, customOffer{
-				Offer:              offer,
-				KgCo2Equivalent:    impact.EnvironmentalImpactEstimation.KgCo2Equivalent,
-				M3WaterUsage:       impact.EnvironmentalImpactEstimation.M3WaterUsage,
-				CloudInitSupported: cloudInitSupported,
-			})
+			res = append(res, view)
 		}
 
-		return customOfferRes, nil
+		return res, nil
 	}
 
 	return c

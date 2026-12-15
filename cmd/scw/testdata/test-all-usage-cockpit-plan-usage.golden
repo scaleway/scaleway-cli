@@ -6,9 +6,9 @@ USAGE:
   scw cockpit plan <command>
 
 AVAILABLE COMMANDS:
-  get         Get current plan
-  list        List plan types
-  select      Apply a pricing plan
+  get         Get current plan (Deprecated)
+  list        List plan types (Deprecated)
+  select      Apply a pricing plan (Deprecated)
 
 FLAGS:
   -h, --help[=true|false]                help for plan

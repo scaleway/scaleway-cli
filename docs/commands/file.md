@@ -180,13 +180,116 @@ scw file filesystem-type list [arg=value ...]
 
 Snapshot management.
 
-Snapshot management.
+
+### Create a snapshot of a filesystem
+
+To create a snapshot, the filesystem must be in the `available` status.
+If your filesystem is in a transient state, you need to wait until the end of the current operation.
 
 **Usage:**
 
 ```shell
-scw file snapshot
+scw file snapshot create [arg=value ...]
 ```
+
+
+**Arguments:**
+
+| Name          | Description                                                                 | Argument Specifications                 |
+|---------------|-----------------------------------------------------------------------------|-----------------------------------------|
+| filesystem-id | UUID of the filesystem to snapshot                                          | Required                                |
+| name          | Name of the snapshot                                                        | Required                                |
+| project-id    | Project ID to use. If none is passed the default project ID will be used    |                                         |
+| tags.{index}  | List of tags assigned to the snapshot                                       |                                         |
+| region        | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par` |
+
+
+
+### Delete a snapshot
+
+You must specify the `snapshot_id` of the snapshot you want to delete.
+
+**Usage:**
+
+```shell
+scw file snapshot delete <snapshot-id ...> [arg=value ...]
+```
+
+
+**Arguments:**
+
+| Name        | Description                                                                 | Argument Specifications                 |
+|-------------|-----------------------------------------------------------------------------|-----------------------------------------|
+| snapshot-id | UUID of the snapshot                                                        | Required                                |
+| region      | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par` |
+
+
+
+### Get snapshot details
+
+Retrieve all properties and current status of a specific snapshot identified by its ID.
+
+**Usage:**
+
+```shell
+scw file snapshot get <snapshot-id ...> [arg=value ...]
+```
+
+
+**Arguments:**
+
+| Name        | Description                                                                 | Argument Specifications                 |
+|-------------|-----------------------------------------------------------------------------|-----------------------------------------|
+| snapshot-id | UUID of the snapshot                                                        | Required                                |
+| region      | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par` |
+
+
+
+### List all snapshots
+
+Retrieve all snapshots in the specified region. By default, the snapshots listed are ordered by creation date in ascending order. This can be modified using the `order_by` field.
+
+**Usage:**
+
+```shell
+scw file snapshot list [arg=value ...]
+```
+
+
+**Arguments:**
+
+| Name                 | Description                                                                           | Argument Specifications                                              |
+|----------------------|---------------------------------------------------------------------------------------|----------------------------------------------------------------------|
+| order-by             | Criteria to use when ordering the list                                                | One of: `created_at_asc`, `created_at_desc`, `name_asc`, `name_desc` |
+| project-id           | Project ID to use. If none is passed the default project ID will be used              |                                                                      |
+| name                 | Filter the returned snapshots by their names                                          |                                                                      |
+| tags.{index}         | Filter by tags. Only snapshots with one or more matching tags will be returned        |                                                                      |
+| filesystem-id        | Filter the returned snapshots by the ID of the original filesystem                    |                                                                      |
+| snapshot-ids.{index} | Filter by snapshot IDs. Only snapshots with one or more matching IDs will be returned |                                                                      |
+| organization-id      | Organization ID to use. If none is passed the default organization ID will be used    |                                                                      |
+| region               | Region to target. If none is passed will use default region from the config           | Default: `fr-par`<br />One of: `fr-par`, `all`                       |
+
+
+
+### Update snapshot properties
+
+Update the name or tags of a snapshot.
+
+**Usage:**
+
+```shell
+scw file snapshot update <snapshot-id ...> [arg=value ...]
+```
+
+
+**Arguments:**
+
+| Name         | Description                                                                 | Argument Specifications                 |
+|--------------|-----------------------------------------------------------------------------|-----------------------------------------|
+| snapshot-id  | UUID of the snapshot                                                        | Required                                |
+| name         | When defined, is the new name of the snapshot                               |                                         |
+| tags.{index} | List of tags assigned to the snapshot                                       |                                         |
+| region       | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par` |
 
 
 

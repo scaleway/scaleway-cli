@@ -204,7 +204,7 @@ func Test_UninstallKubeconfig(t *testing.T) {
 		TmpHomeDir: true,
 		BeforeFunc: core.BeforeFuncCombine(
 			createCluster("uninstall-kubeconfig-merge", true),
-			fetchClusterKubeconfigMetadata(true),
+			fetchClusterKubeconfigMetadata(),
 			cliInstallKubeconfig(),
 		),
 		Cmd: "scw k8s kubeconfig uninstall {{ ." + clusterMetaKey + ".ID }}",

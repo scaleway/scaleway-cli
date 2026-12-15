@@ -14,7 +14,7 @@ import (
 )
 
 func Test_initWithSSHKeyCommand(t *testing.T) {
-	tmpDir := os.TempDir()
+	tmpDir := t.TempDir()
 	key := `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBn9mGL7LGZ6/RTIVP7GExiD5gOwgl63MbJGlL7a6U3x foo@foobar.com`
 	t.Run("simple", core.Test(&core.TestConfig{
 		Commands: iam.GetCommands(),

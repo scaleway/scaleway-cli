@@ -72,13 +72,13 @@ func sdbSQLVersion() *core.Command {
 
 func sdbSQLDatabaseCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new Serverless SQL Database`,
-		Long:      `You must provide the following parameters: ` + "`" + `organization_id` + "`" + `, ` + "`" + `project_id` + "`" + `, ` + "`" + `name` + "`" + `, ` + "`" + `cpu_min` + "`" + `, ` + "`" + `cpu_max` + "`" + `. You can also provide ` + "`" + `from_backup_id` + "`" + ` to create a database from a backup.`,
-		Namespace: "sdb-sql",
-		Resource:  "database",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[serverless_sqldb.CreateDatabaseRequest](),
+		Short:      `Create a new Serverless SQL Database`,
+		Long:       `You must provide the following parameters: ` + "`" + `organization_id` + "`" + `, ` + "`" + `project_id` + "`" + `, ` + "`" + `name` + "`" + `, ` + "`" + `cpu_min` + "`" + `, ` + "`" + `cpu_max` + "`" + `. You can also provide ` + "`" + `from_backup_id` + "`" + ` to create a database from a backup.`,
+		Namespace:  "sdb-sql",
+		Resource:   "database",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[serverless_sqldb.CreateDatabaseRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -131,13 +131,13 @@ func sdbSQLDatabaseCreate() *core.Command {
 
 func sdbSQLDatabaseGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a database information`,
-		Long:      `Retrieve information about your Serverless SQL Database. You must provide the ` + "`" + `database_id` + "`" + ` parameter.`,
-		Namespace: "sdb-sql",
-		Resource:  "database",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[serverless_sqldb.GetDatabaseRequest](),
+		Short:      `Get a database information`,
+		Long:       `Retrieve information about your Serverless SQL Database. You must provide the ` + "`" + `database_id` + "`" + ` parameter.`,
+		Namespace:  "sdb-sql",
+		Resource:   "database",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[serverless_sqldb.GetDatabaseRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "database-id",
@@ -161,13 +161,13 @@ func sdbSQLDatabaseGet() *core.Command {
 
 func sdbSQLDatabaseDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a database`,
-		Long:      `Deletes a database. You must provide the ` + "`" + `database_id` + "`" + ` parameter. All data stored in the database will be permanently deleted.`,
-		Namespace: "sdb-sql",
-		Resource:  "database",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[serverless_sqldb.DeleteDatabaseRequest](),
+		Short:      `Delete a database`,
+		Long:       `Deletes a database. You must provide the ` + "`" + `database_id` + "`" + ` parameter. All data stored in the database will be permanently deleted.`,
+		Namespace:  "sdb-sql",
+		Resource:   "database",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[serverless_sqldb.DeleteDatabaseRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "database-id",
@@ -191,13 +191,13 @@ func sdbSQLDatabaseDelete() *core.Command {
 
 func sdbSQLDatabaseList() *core.Command {
 	return &core.Command{
-		Short:     `List your Serverless SQL Databases`,
-		Long:      `List all Serverless SQL Databases for a given Scaleway Organization or Scaleway Project. By default, the databases returned in the list are ordered by creation date in ascending order, though this can be modified via the order_by field. For the ` + "`" + `name` + "`" + ` parameter, the value you include will be checked against the whole name string to see if it includes the string you put in the parameter.`,
-		Namespace: "sdb-sql",
-		Resource:  "database",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[serverless_sqldb.ListDatabasesRequest](),
+		Short:      `List your Serverless SQL Databases`,
+		Long:       `List all Serverless SQL Databases for a given Scaleway Organization or Scaleway Project. By default, the databases returned in the list are ordered by creation date in ascending order, though this can be modified via the order_by field. For the ` + "`" + `name` + "`" + ` parameter, the value you include will be checked against the whole name string to see if it includes the string you put in the parameter.`,
+		Namespace:  "sdb-sql",
+		Resource:   "database",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[serverless_sqldb.ListDatabasesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -254,13 +254,13 @@ func sdbSQLDatabaseList() *core.Command {
 
 func sdbSQLDatabaseUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update database information`,
-		Long:      `Update CPU limits of your Serverless SQL Database. You must provide the ` + "`" + `database_id` + "`" + ` parameter.`,
-		Namespace: "sdb-sql",
-		Resource:  "database",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[serverless_sqldb.UpdateDatabaseRequest](),
+		Short:      `Update database information`,
+		Long:       `Update CPU limits of your Serverless SQL Database. You must provide the ` + "`" + `database_id` + "`" + ` parameter.`,
+		Namespace:  "sdb-sql",
+		Resource:   "database",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[serverless_sqldb.UpdateDatabaseRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "database-id",
@@ -298,13 +298,13 @@ func sdbSQLDatabaseUpdate() *core.Command {
 
 func sdbSQLDatabaseRestore() *core.Command {
 	return &core.Command{
-		Short:     `Restore a database from a backup`,
-		Long:      `Restore a database from a backup. You must provide the ` + "`" + `backup_id` + "`" + ` parameter.`,
-		Namespace: "sdb-sql",
-		Resource:  "database",
-		Verb:      "restore",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[serverless_sqldb.RestoreDatabaseFromBackupRequest](),
+		Short:      `Restore a database from a backup`,
+		Long:       `Restore a database from a backup. You must provide the ` + "`" + `backup_id` + "`" + ` parameter.`,
+		Namespace:  "sdb-sql",
+		Resource:   "database",
+		Verb:       "restore",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[serverless_sqldb.RestoreDatabaseFromBackupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "database-id",
@@ -335,13 +335,13 @@ func sdbSQLDatabaseRestore() *core.Command {
 
 func sdbSQLBackupGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a database backup information`,
-		Long:      `Retrieve information about your Serverless SQL Database backup. You must provide the ` + "`" + `backup_id` + "`" + ` parameter.`,
-		Namespace: "sdb-sql",
-		Resource:  "backup",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[serverless_sqldb.GetDatabaseBackupRequest](),
+		Short:      `Get a database backup information`,
+		Long:       `Retrieve information about your Serverless SQL Database backup. You must provide the ` + "`" + `backup_id` + "`" + ` parameter.`,
+		Namespace:  "sdb-sql",
+		Resource:   "backup",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[serverless_sqldb.GetDatabaseBackupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "backup-id",
@@ -365,13 +365,13 @@ func sdbSQLBackupGet() *core.Command {
 
 func sdbSQLBackupList() *core.Command {
 	return &core.Command{
-		Short:     `List your Serverless SQL Database backups`,
-		Long:      `List all Serverless SQL Database backups for a given Scaleway Project or Database. By default, the backups returned in the list are ordered by creation date in descending order, though this can be modified via the order_by field.`,
-		Namespace: "sdb-sql",
-		Resource:  "backup",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[serverless_sqldb.ListDatabaseBackupsRequest](),
+		Short:      `List your Serverless SQL Database backups`,
+		Long:       `List all Serverless SQL Database backups for a given Scaleway Project or Database. By default, the backups returned in the list are ordered by creation date in descending order, though this can be modified via the order_by field.`,
+		Namespace:  "sdb-sql",
+		Resource:   "backup",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[serverless_sqldb.ListDatabaseBackupsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -432,13 +432,13 @@ func sdbSQLBackupList() *core.Command {
 
 func sdbSQLBackupExport() *core.Command {
 	return &core.Command{
-		Short:     `Export a database backup`,
-		Long:      `Export a database backup providing a download link once the export process is completed. You must provide the ` + "`" + `backup_id` + "`" + ` parameter.`,
-		Namespace: "sdb-sql",
-		Resource:  "backup",
-		Verb:      "export",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[serverless_sqldb.ExportDatabaseBackupRequest](),
+		Short:      `Export a database backup`,
+		Long:       `Export a database backup providing a download link once the export process is completed. You must provide the ` + "`" + `backup_id` + "`" + ` parameter.`,
+		Namespace:  "sdb-sql",
+		Resource:   "backup",
+		Verb:       "export",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[serverless_sqldb.ExportDatabaseBackupRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "backup-id",

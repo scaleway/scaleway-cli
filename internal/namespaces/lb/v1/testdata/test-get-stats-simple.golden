@@ -2,16 +2,18 @@
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
 Backends Statistics:
 INSTANCE ID                           BACKEND ID                            IP            SERVER STATE  SERVER STATE CHANGED AT  LAST HEALTH CHECK STATUS
-6cdd223b-2f7d-4718-ab84-d6f4519475ce  89623518-0bfd-49b8-a725-b996550bbf9a  78.232.39.67  stopped       few seconds ago          unknown
+f2a3ff2a-d60a-4676-9aee-2eff4d3143b8  3d34b048-5014-48b9-8ad5-0846118ae6ce  78.232.59.37  stopped       few seconds ago          unknown
+🟥🟥🟥 STDERR️️ 🟥🟥🟥️
+Command "get-stats" is deprecated
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
   "backend_servers_stats": [
     {
-      "instance_id": "6cdd223b-2f7d-4718-ab84-d6f4519475ce",
-      "backend_id": "89623518-0bfd-49b8-a725-b996550bbf9a",
-      "ip": "78.232.39.67",
+      "instance_id": "f2a3ff2a-d60a-4676-9aee-2eff4d3143b8",
+      "backend_id": "3d34b048-5014-48b9-8ad5-0846118ae6ce",
+      "ip": "78.232.59.37",
       "server_state": "stopped",
-      "server_state_changed_at": "2026-10-07T16:51:23Z",
+      "server_state_changed_at": "2026-12-04T10:17:41Z",
       "last_health_check_status": "unknown"
     }
   ]

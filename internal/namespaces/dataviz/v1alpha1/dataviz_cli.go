@@ -97,13 +97,13 @@ func datavizEndpoint() *core.Command {
 
 func datavizDeploymentCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new DataViz deployment`,
-		Long:      `Create a new DataViz deployment.`,
-		Namespace: "dataviz",
-		Resource:  "deployment",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataviz.CreateDeploymentRequest](),
+		Short:      `Create a new DataViz deployment`,
+		Long:       `Create a new DataViz deployment.`,
+		Namespace:  "dataviz",
+		Resource:   "deployment",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataviz.CreateDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -201,13 +201,13 @@ func datavizDeploymentCreate() *core.Command {
 
 func datavizDeploymentUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a DataViz deployment`,
-		Long:      `Update a DataViz deployment.`,
-		Namespace: "dataviz",
-		Resource:  "deployment",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataviz.UpdateDeploymentRequest](),
+		Short:      `Update a DataViz deployment`,
+		Long:       `Update a DataViz deployment.`,
+		Namespace:  "dataviz",
+		Resource:   "deployment",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataviz.UpdateDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -245,13 +245,13 @@ func datavizDeploymentUpdate() *core.Command {
 
 func datavizDeploymentUpgrade() *core.Command {
 	return &core.Command{
-		Short:     `Upgrade a DataViz deployment`,
-		Long:      `Upgrade a DataViz deployment.`,
-		Namespace: "dataviz",
-		Resource:  "deployment",
-		Verb:      "upgrade",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataviz.UpgradeDeploymentRequest](),
+		Short:      `Upgrade a DataViz deployment`,
+		Long:       `Upgrade a DataViz deployment.`,
+		Namespace:  "dataviz",
+		Resource:   "deployment",
+		Verb:       "upgrade",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataviz.UpgradeDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -289,13 +289,13 @@ func datavizDeploymentUpgrade() *core.Command {
 
 func datavizDeploymentGet() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve a specific DataViz deployment`,
-		Long:      `Retrieve a specific DataViz deployment.`,
-		Namespace: "dataviz",
-		Resource:  "deployment",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataviz.GetDeploymentRequest](),
+		Short:      `Retrieve a specific DataViz deployment`,
+		Long:       `Retrieve a specific DataViz deployment.`,
+		Namespace:  "dataviz",
+		Resource:   "deployment",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataviz.GetDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -319,13 +319,13 @@ func datavizDeploymentGet() *core.Command {
 
 func datavizDeploymentDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a DataViz deployment`,
-		Long:      `Delete a DataViz deployment.`,
-		Namespace: "dataviz",
-		Resource:  "deployment",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataviz.DeleteDeploymentRequest](),
+		Short:      `Delete a DataViz deployment`,
+		Long:       `Delete a DataViz deployment.`,
+		Namespace:  "dataviz",
+		Resource:   "deployment",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataviz.DeleteDeploymentRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -349,13 +349,13 @@ func datavizDeploymentDelete() *core.Command {
 
 func datavizDeploymentList() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve a list of DataViz deployments`,
-		Long:      `Retrieve a list of DataViz deployments.`,
-		Namespace: "dataviz",
-		Resource:  "deployment",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataviz.ListDeploymentsRequest](),
+		Short:      `Retrieve a list of DataViz deployments`,
+		Long:       `Retrieve a list of DataViz deployments.`,
+		Namespace:  "dataviz",
+		Resource:   "deployment",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataviz.ListDeploymentsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -427,13 +427,13 @@ func datavizDeploymentList() *core.Command {
 
 func datavizVersionList() *core.Command {
 	return &core.Command{
-		Short:     `List available DataViz versions`,
-		Long:      `List available DataViz versions.`,
-		Namespace: "dataviz",
-		Resource:  "version",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataviz.ListVersionsRequest](),
+		Short:      `List available DataViz versions`,
+		Long:       `List available DataViz versions.`,
+		Namespace:  "dataviz",
+		Resource:   "version",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataviz.ListVersionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -480,13 +480,13 @@ func datavizVersionList() *core.Command {
 
 func datavizNodeTypeList() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve a list of available node types`,
-		Long:      `Retrieve a list of available node types.`,
-		Namespace: "dataviz",
-		Resource:  "node-type",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataviz.ListNodeTypesRequest](),
+		Short:      `Retrieve a list of available node types`,
+		Long:       `Retrieve a list of available node types.`,
+		Namespace:  "dataviz",
+		Resource:   "node-type",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataviz.ListNodeTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -530,13 +530,13 @@ func datavizNodeTypeList() *core.Command {
 
 func datavizEndpointCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new endpoint for a deployment`,
-		Long:      `Create a new endpoint for a deployment.`,
-		Namespace: "dataviz",
-		Resource:  "endpoint",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataviz.CreateEndpointRequest](),
+		Short:      `Create a new endpoint for a deployment`,
+		Long:       `Create a new endpoint for a deployment.`,
+		Namespace:  "dataviz",
+		Resource:   "endpoint",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataviz.CreateEndpointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -572,13 +572,13 @@ func datavizEndpointCreate() *core.Command {
 
 func datavizEndpointDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an existing endpoint`,
-		Long:      `Delete an existing endpoint.`,
-		Namespace: "dataviz",
-		Resource:  "endpoint",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataviz.DeleteEndpointRequest](),
+		Short:      `Delete an existing endpoint`,
+		Long:       `Delete an existing endpoint.`,
+		Namespace:  "dataviz",
+		Resource:   "endpoint",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataviz.DeleteEndpointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "endpoint-id",
@@ -609,13 +609,13 @@ func datavizEndpointDelete() *core.Command {
 
 func datavizUserList() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve a list of deployment users`,
-		Long:      `Retrieve a list of deployment users.`,
-		Namespace: "dataviz",
-		Resource:  "user",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataviz.ListUsersRequest](),
+		Short:      `Retrieve a list of deployment users`,
+		Long:       `Retrieve a list of deployment users.`,
+		Namespace:  "dataviz",
+		Resource:   "user",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataviz.ListUsersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -666,13 +666,13 @@ func datavizUserList() *core.Command {
 
 func datavizUserCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new user`,
-		Long:      `Create a new user.`,
-		Namespace: "dataviz",
-		Resource:  "user",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataviz.CreateUserRequest](),
+		Short:      `Create a new user`,
+		Long:       `Create a new user.`,
+		Namespace:  "dataviz",
+		Resource:   "user",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataviz.CreateUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -710,13 +710,13 @@ func datavizUserCreate() *core.Command {
 
 func datavizUserUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an existing user`,
-		Long:      `Update an existing user.`,
-		Namespace: "dataviz",
-		Resource:  "user",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataviz.UpdateUserRequest](),
+		Short:      `Update an existing user`,
+		Long:       `Update an existing user.`,
+		Namespace:  "dataviz",
+		Resource:   "user",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataviz.UpdateUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",
@@ -754,13 +754,13 @@ func datavizUserUpdate() *core.Command {
 
 func datavizUserDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an existing user`,
-		Long:      `Delete an existing user.`,
-		Namespace: "dataviz",
-		Resource:  "user",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[dataviz.DeleteUserRequest](),
+		Short:      `Delete an existing user`,
+		Long:       `Delete an existing user.`,
+		Namespace:  "dataviz",
+		Resource:   "user",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[dataviz.DeleteUserRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "deployment-id",

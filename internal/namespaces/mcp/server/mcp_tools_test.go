@@ -72,7 +72,7 @@ func createTestContextWithMeta(t *testing.T) context.Context {
 	)
 	require.NoError(t, err)
 
-	return core.InjectMeta(context.Background(), &core.Meta{
+	return core.InjectMeta(t.Context(), &core.Meta{
 		Client:      client,
 		OverrideEnv: map[string]string{},
 		BinaryName:  "scw-test",
@@ -311,7 +311,7 @@ func TestCommandToolExecuteWithKebabCase(t *testing.T) {
 // TestToolMetaSerialization verifies that the Meta field is properly
 // serialized to JSON as _meta when tools are listed.
 func TestToolMetaSerialization(t *testing.T) {
-	allCommands := commands.GetCommands(context.Background()).GetAll()
+	allCommands := commands.GetCommands(t.Context()).GetAll()
 
 	filteredCommands := server.FilterCommands(allCommands, server.CommandFilterConfig{})
 	mcpServer := server.NewMCPServer(filteredCommands, core.BuildInfo{})

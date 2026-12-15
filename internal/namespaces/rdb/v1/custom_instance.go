@@ -2,6 +2,7 @@ package rdb
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
@@ -13,14 +14,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-cli/v2/internal/connect"
 	"github.com/scaleway/scaleway-cli/v2/internal/editor"
 	"github.com/scaleway/scaleway-cli/v2/internal/interactive"
 	"github.com/scaleway/scaleway-cli/v2/internal/passwordgenerator"
-	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
 	rdbSDK "github.com/scaleway/scaleway-sdk-go/api/rdb/v1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
@@ -32,53 +30,6 @@ const (
 	errorMessageEndpointNotFound        = "any endpoint is associated on your instance"
 )
 
-var instanceStatusMarshalSpecs = human.EnumMarshalSpecs{
-	rdbSDK.InstanceStatusUnknown: &human.EnumMarshalSpec{
-		Attribute: color.Faint,
-		Value:     "unknown",
-	},
-	rdbSDK.InstanceStatusReady: &human.EnumMarshalSpec{
-		Attribute: color.FgGreen,
-		Value:     "ready",
-	},
-	rdbSDK.InstanceStatusProvisioning: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-		Value:     "provisioning",
-	},
-	rdbSDK.InstanceStatusConfiguring: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-		Value:     "configuring",
-	},
-	rdbSDK.InstanceStatusDeleting: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-		Value:     "deleting",
-	},
-	rdbSDK.InstanceStatusError: &human.EnumMarshalSpec{
-		Attribute: color.FgRed,
-		Value:     "error",
-	},
-	rdbSDK.InstanceStatusAutohealing: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-		Value:     "auto-healing",
-	},
-	rdbSDK.InstanceStatusLocked: &human.EnumMarshalSpec{
-		Attribute: color.FgRed,
-		Value:     "locked",
-	},
-	rdbSDK.InstanceStatusInitializing: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-		Value:     "initialized",
-	},
-	rdbSDK.InstanceStatusDiskFull: &human.EnumMarshalSpec{
-		Attribute: color.FgRed,
-		Value:     "disk_full",
-	},
-	rdbSDK.InstanceStatusBackuping: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-		Value:     "backuping",
-	},
-}
-
 type serverWaitRequest struct {
 	InstanceID string
 	Region     scw.Region
@@ -87,120 +38,102 @@ type serverWaitRequest struct {
 
 type CreateInstanceResult struct {
 	*rdbSDK.Instance
-	Password string `json:"password"`
+	Password       string              `json:"password"`
+	BackupSchedule *backupScheduleView `json:"backup_schedule"`
+}
+
+// backupScheduleView is the display shape of rdb.BackupSchedule: the SDK keeps
+// frequency in hours and retention in days, the human output wants durations
+// (e.g. "1 days"). JSON keeps the SDK shape via MarshalJSON.
+type backupScheduleView struct {
+	Frequency *scw.Duration
+	Retention *scw.Duration
+	Disabled  bool
+	NextRunAt *time.Time
+}
+
+func newBackupScheduleView(s *rdbSDK.BackupSchedule) *backupScheduleView {
+	if s == nil {
+		return nil
+	}
+
+	return &backupScheduleView{
+		Frequency: &scw.Duration{Seconds: int64(s.Frequency) * 3600},
+		Retention: &scw.Duration{Seconds: int64(s.Retention) * 24 * 3600},
+		Disabled:  s.Disabled,
+		NextRunAt: s.NextRunAt,
+	}
+}
+
+// MarshalJSON restores the SDK units so -o json output is unchanged.
+func (v backupScheduleView) MarshalJSON() ([]byte, error) {
+	type sdkBackupSchedule struct {
+		Frequency uint32     `json:"frequency"`
+		Retention uint32     `json:"retention"`
+		Disabled  bool       `json:"disabled"`
+		NextRunAt *time.Time `json:"next_run_at"`
+	}
+
+	return json.Marshal(sdkBackupSchedule{
+		Frequency: uint32(v.Frequency.Seconds / 3600),
+		Retention: uint32(v.Retention.Seconds / (24 * 3600)),
+		Disabled:  v.Disabled,
+		NextRunAt: v.NextRunAt,
+	})
+}
+
+// InstanceView wraps a raw instance with the backup schedule display view for
+// the bare-instance commands (update, clone, upgrade, wait); its layout is
+// registered next to rdb.Instance's.
+type InstanceView struct {
+	*rdbSDK.Instance
+	BackupSchedule *backupScheduleView `json:"backup_schedule"`
+}
+
+func newInstanceView(i *rdbSDK.Instance) *InstanceView {
+	if i == nil {
+		return nil
+	}
+
+	return &InstanceView{
+		Instance:       i,
+		BackupSchedule: newBackupScheduleView(i.BackupSchedule),
+	}
 }
 
 type rdbCreateInstanceRequestCustom struct {
 	*rdbSDK.CreateInstanceRequest
-	InitEndpoints    []*rdbEndpointSpecCustom `json:"init-endpoints"`
-	GeneratePassword bool
-}
-
-func createInstanceResultMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) {
-	instanceResult := i.(CreateInstanceResult)
-
-	opt.Sections = []*human.MarshalSection{
-		{
-			FieldName: "Endpoint",
-		},
-		{
-			FieldName: "Volume",
-		},
-		{
-			FieldName: "BackupSchedule",
-		},
-		{
-			FieldName: "Settings",
-		},
-	}
-
-	instanceStr, err := human.Marshal(instanceResult.Instance, opt)
-	if err != nil {
-		return "", err
-	}
-
-	return strings.Join([]string{
-		instanceStr,
-		terminal.Style("Password: ", color.Bold) + "\n" + instanceResult.Password,
-	}, "\n\n"), nil
-}
-
-func instanceMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) {
-	// To avoid recursion of human.Marshal we create a dummy type
-	type tmp rdbSDK.Instance
-	instance := tmp(i.(rdbSDK.Instance))
-
-	// Sections
-	opt.Sections = []*human.MarshalSection{
-		{
-			FieldName: "Endpoint",
-		},
-		{
-			FieldName: "Volume",
-		},
-		{
-			FieldName: "BackupSchedule",
-		},
-		{
-			FieldName: "Settings",
-		},
-	}
-
-	str, err := human.Marshal(instance, opt)
-	if err != nil {
-		return "", err
-	}
-
-	return str, nil
-}
-
-func backupScheduleMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) {
-	backupSchedule := i.(rdbSDK.BackupSchedule)
-
-	if opt.TableCell {
-		if backupSchedule.Disabled {
-			return "Disabled", nil
-		}
-
-		return "Enabled", nil
-	}
-
-	// To avoid recursion of human.Marshal we create a dummy type
-	type LocalBackupSchedule rdbSDK.BackupSchedule
-	type tmp struct {
-		LocalBackupSchedule
-		Frequency *scw.Duration `json:"frequency"`
-		Retention *scw.Duration `json:"retention"`
-	}
-
-	localBackupSchedule := tmp{
-		LocalBackupSchedule: LocalBackupSchedule(backupSchedule),
-		Frequency: &scw.Duration{
-			Seconds: int64(backupSchedule.Frequency) * 3600,
-		},
-		Retention: &scw.Duration{
-			Seconds: int64(backupSchedule.Retention) * 24 * 3600,
-		},
-	}
-
-	str, err := human.Marshal(localBackupSchedule, opt)
-	if err != nil {
-		return "", err
-	}
-
-	return str, nil
+	InitEndpoints []*rdbEndpointSpecCustom `json:"init-endpoints"`
 }
 
 func instanceCloneBuilder(c *core.Command) *core.Command {
-	c.WaitFunc = func(ctx context.Context, _, respI any) (any, error) {
-		api := rdbSDK.NewAPI(core.ExtractClient(ctx))
+	cloneRun := c.Run
+	c.Run = func(ctx context.Context, argsI any) (any, error) {
+		resp, err := cloneRun(ctx, argsI)
+		if err != nil {
+			return nil, err
+		}
 
-		return api.WaitForInstance(&rdbSDK.WaitForInstanceRequest{
-			InstanceID:    respI.(*rdbSDK.Instance).ID,
-			Region:        respI.(*rdbSDK.Instance).Region,
+		return newInstanceView(resp.(*rdbSDK.Instance)), nil
+	}
+	c.WaitFunc = func(ctx context.Context, _, respI any) (any, error) {
+		instance, ok := respI.(*InstanceView)
+		if !ok || instance == nil || instance.Instance == nil {
+			return nil, errors.New("unexpected nil instance while waiting for clone")
+		}
+
+		api := rdbSDK.NewAPI(core.ExtractClient(ctx))
+		result, err := api.WaitForInstance(&rdbSDK.WaitForInstanceRequest{
+			InstanceID:    instance.ID,
+			Region:        instance.Region,
 			Timeout:       new(instanceActionTimeout),
 			RetryInterval: core.DefaultRetryInterval,
 		})
+		if err != nil {
+			return nil, err
+		}
+
+		return newInstanceView(result), nil
 	}
 
 	return c
@@ -256,7 +189,7 @@ func autoCompleteDatabaseEngines(
 	region := scw.Region("")
 	if req, ok := request.(*rdbCreateInstanceRequestCustom); ok && req != nil &&
 		req.CreateInstanceRequest != nil {
-		region = req.CreateInstanceRequest.Region
+		region = req.Region
 	}
 
 	suggestion := core.AutocompleteSuggestions{}
@@ -297,15 +230,7 @@ func instanceCreateBuilder(c *core.Command) *core.Command {
 		Required:   false,
 		OneOfGroup: "config",
 	})
-	c.ArgSpecs.AddBefore("password", &core.ArgSpec{
-		Name:       "generate-password",
-		Short:      `Will generate a 21 character-length password that contains a mix of upper/lower case letters, numbers and special symbols`,
-		Required:   false,
-		Deprecated: false,
-		Positional: false,
-		Default:    core.DefaultValueSetter("true"),
-	})
-	c.ArgSpecs.GetByName("password").Required = false
+	passwordgenerator.ConfigureArg(c.ArgSpecs.GetByName("password"))
 	c.ArgSpecs.GetByName("node-type").Default = core.DefaultValueSetter("DB-DEV-S")
 	c.ArgSpecs.GetByName("node-type").AutoCompleteFunc = autoCompleteNodeType
 	c.ArgSpecs.GetByName("engine").AutoCompleteFunc = autoCompleteDatabaseEngines
@@ -325,8 +250,9 @@ func instanceCreateBuilder(c *core.Command) *core.Command {
 		}
 
 		result := CreateInstanceResult{
-			Instance: instance,
-			Password: respI.(CreateInstanceResult).Password,
+			Instance:       instance,
+			Password:       respI.(CreateInstanceResult).Password,
+			BackupSchedule: newBackupScheduleView(instance.BackupSchedule),
 		}
 
 		return result, nil
@@ -341,13 +267,11 @@ func instanceCreateBuilder(c *core.Command) *core.Command {
 
 		var err error
 		createInstanceRequest.NodeType = strings.ToLower(createInstanceRequest.NodeType)
-		if customRequest.GeneratePassword && customRequest.Password == "" {
-			createInstanceRequest.Password, err = passwordgenerator.GeneratePassword(21, 1, 1, 1, 1)
-			if err != nil {
-				return nil, err
-			}
-			fmt.Printf("Your generated password is %s \n", createInstanceRequest.Password)
-			fmt.Printf("\n")
+		createInstanceRequest.Password, _, err = passwordgenerator.Resolve(
+			createInstanceRequest.Password,
+		)
+		if err != nil {
+			return nil, err
 		}
 
 		createInstanceRequest.InitEndpoints, err = endpointRequestFromCustom(
@@ -357,14 +281,15 @@ func instanceCreateBuilder(c *core.Command) *core.Command {
 			return nil, err
 		}
 
-		instance, err := api.CreateInstance(createInstanceRequest)
+		instance, err := api.CreateInstance(createInstanceRequest, scw.WithContext(ctx))
 		if err != nil {
 			return nil, err
 		}
 
 		result := CreateInstanceResult{
-			Instance: instance,
-			Password: createInstanceRequest.Password,
+			Instance:       instance,
+			Password:       createInstanceRequest.Password,
+			BackupSchedule: newBackupScheduleView(instance.BackupSchedule),
 		}
 
 		return result, nil
@@ -402,10 +327,12 @@ func instanceGetBuilder(c *core.Command) *core.Command {
 
 		return struct {
 			*rdbSDK.Instance
-			ACLs []*rdbSDK.ACLRule `json:"acls"`
+			ACLs           []*rdbSDK.ACLRule   `json:"acls"`
+			BackupSchedule *backupScheduleView `json:"backup_schedule"`
 		}{
 			instance,
 			acls.Rules,
+			newBackupScheduleView(instance.BackupSchedule),
 		}, nil
 	}
 
@@ -413,11 +340,9 @@ func instanceGetBuilder(c *core.Command) *core.Command {
 		Sections: []*core.ViewSection{
 			{
 				FieldName: "Endpoint",
-				Title:     "Endpoint",
 			},
 			{
 				FieldName: "Volume",
-				Title:     "Volume",
 			},
 			{
 				FieldName: "BackupSchedule",
@@ -425,7 +350,6 @@ func instanceGetBuilder(c *core.Command) *core.Command {
 			},
 			{
 				FieldName:   "Settings",
-				Title:       "Settings",
 				HideIfEmpty: true,
 			},
 			{
@@ -459,7 +383,12 @@ func instanceUpgradeInterceptor(
 		return &core.SuccessResult{Message: "Nothing to do!"}, nil
 	}
 
-	return runner(ctx, argsI)
+	resp, err := runner(ctx, argsI)
+	if err != nil {
+		return nil, err
+	}
+
+	return newInstanceView(resp.(*rdbSDK.Instance)), nil
 }
 
 func needsUpgrade(req *rdbSDK.UpgradeInstanceRequest, instance *rdbSDK.Instance) bool {
@@ -503,15 +432,23 @@ func instanceUpgradeBuilder(c *core.Command) *core.Command {
 			return respI, nil
 		}
 
-		instance := respI.(*rdbSDK.Instance)
-		api := rdbSDK.NewAPI(core.ExtractClient(ctx))
+		instance, ok := respI.(*InstanceView)
+		if !ok || instance == nil || instance.Instance == nil {
+			return nil, errors.New("unexpected nil instance while waiting for upgrade")
+		}
 
-		return api.WaitForInstance(&rdbSDK.WaitForInstanceRequest{
+		api := rdbSDK.NewAPI(core.ExtractClient(ctx))
+		result, err := api.WaitForInstance(&rdbSDK.WaitForInstanceRequest{
 			InstanceID:    instance.ID,
 			Region:        instance.Region,
 			Timeout:       new(instanceActionTimeout),
 			RetryInterval: core.DefaultRetryInterval,
 		})
+		if err != nil {
+			return nil, err
+		}
+
+		return newInstanceView(result), nil
 	}
 
 	return c
@@ -657,29 +594,39 @@ func instanceUpdateBuilder(_ *core.Command) *core.Command {
 
 			// Skip empty UpdateInstance calls: after SetInstanceSettings the instance is often
 			// "configuring", and a no-op PATCH can fail intermittently.
+			var instance *rdbSDK.Instance
 			if !instanceUpdateRequestHasChanges(updateInstanceRequest) {
-				return api.GetInstance(&rdbSDK.GetInstanceRequest{
+				instance, err = api.GetInstance(&rdbSDK.GetInstanceRequest{
 					Region:     customRequest.Region,
 					InstanceID: customRequest.InstanceID,
 				})
+			} else {
+				instance, err = api.UpdateInstance(updateInstanceRequest)
+			}
+			if err != nil {
+				return nil, err
 			}
 
-			return api.UpdateInstance(updateInstanceRequest)
+			return newInstanceView(instance), nil
 		},
 		WaitFunc: func(ctx context.Context, _, respI any) (any, error) {
-			instance, ok := respI.(*rdbSDK.Instance)
-			if !ok || instance == nil {
+			instance, ok := respI.(*InstanceView)
+			if !ok || instance == nil || instance.Instance == nil {
 				return nil, errors.New("unexpected nil instance while waiting for update")
 			}
 
 			api := rdbSDK.NewAPI(core.ExtractClient(ctx))
-
-			return api.WaitForInstance(&rdbSDK.WaitForInstanceRequest{
+			result, err := api.WaitForInstance(&rdbSDK.WaitForInstanceRequest{
 				InstanceID:    instance.ID,
 				Region:        instance.Region,
 				Timeout:       new(instanceActionTimeout),
 				RetryInterval: core.DefaultRetryInterval,
 			})
+			if err != nil {
+				return nil, err
+			}
+
+			return newInstanceView(result), nil
 		},
 		Examples: []*core.Example{
 			{
@@ -753,12 +700,17 @@ func instanceWaitCommand() *core.Command {
 		Run: func(ctx context.Context, argsI any) (i any, err error) {
 			api := rdbSDK.NewAPI(core.ExtractClient(ctx))
 
-			return api.WaitForInstance(&rdbSDK.WaitForInstanceRequest{
+			instance, err := api.WaitForInstance(&rdbSDK.WaitForInstanceRequest{
 				Region:        argsI.(*serverWaitRequest).Region,
 				InstanceID:    argsI.(*serverWaitRequest).InstanceID,
 				Timeout:       new(argsI.(*serverWaitRequest).Timeout),
 				RetryInterval: core.DefaultRetryInterval,
 			})
+			if err != nil {
+				return nil, err
+			}
+
+			return newInstanceView(instance), nil
 		},
 		ArgSpecs: core.ArgSpecs{
 			{

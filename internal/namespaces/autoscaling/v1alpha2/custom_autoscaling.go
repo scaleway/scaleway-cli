@@ -5,32 +5,8 @@ import (
 	"fmt"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
 	autoscaling "github.com/scaleway/scaleway-sdk-go/api/autoscaling/v1alpha2"
 )
-
-func groupMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) {
-	type tmp autoscaling.Group
-	template := tmp(i.(autoscaling.Group))
-
-	opt.Sections = []*human.MarshalSection{
-		{FieldName: "Tags", HideIfEmpty: true},
-		{FieldName: "ScalingPolicy", Title: "Scaling Policy"},
-		{FieldName: "OpenAlerts", HideIfEmpty: true, Title: "Open Alerts"},
-		{
-			FieldName:   "LoadBalancerConfiguration",
-			HideIfEmpty: true,
-			Title:       "LoadBalancer Configuration",
-		},
-	}
-
-	str, err := human.Marshal(template, opt)
-	if err != nil {
-		return "", err
-	}
-
-	return str, nil
-}
 
 func GroupCreateBuilder(c *core.Command) *core.Command {
 	// Both minimum-size and maximum-size are required
@@ -90,23 +66,18 @@ func GroupListBuilder(c *core.Command) *core.Command {
 	c.View = &core.View{
 		Fields: []*core.ViewField{
 			{
-				Label:     "ID",
 				FieldName: "ID",
 			},
 			{
-				Label:     "NAME",
 				FieldName: "Name",
 			},
 			{
-				Label:     "TEMPLATE ID",
 				FieldName: "TemplateID",
 			},
 			{
-				Label:     "TAGS",
 				FieldName: "Tags",
 			},
 			{
-				Label:     "STATUS",
 				FieldName: "Status",
 			},
 			{
@@ -126,12 +97,10 @@ func GroupListBuilder(c *core.Command) *core.Command {
 				FieldName: "MaximumSize",
 			},
 			{
-				Label:     "ZONE",
 				FieldName: "Zone",
 			},
 
 			{
-				Label:     "LOAD BALANCER ID",
 				FieldName: "LoadBalancerID",
 			},
 			{
@@ -139,15 +108,12 @@ func GroupListBuilder(c *core.Command) *core.Command {
 				FieldName: "ScalingPolicyTargetType",
 			},
 			{
-				Label:     "PROJECT ID",
 				FieldName: "ProjectID",
 			},
 			{
-				Label:     "CREATED AT",
 				FieldName: "CreatedAt",
 			},
 			{
-				Label:     "UPDATED AT",
 				FieldName: "UpdatedAt",
 			},
 		},

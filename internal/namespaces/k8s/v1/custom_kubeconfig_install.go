@@ -22,6 +22,7 @@ type k8sKubeconfigInstallRequest struct {
 	Region             scw.Region
 	AuthMethod         authMethods
 	KeepCurrentContext bool
+	Endpoint           string
 }
 
 func k8sKubeconfigInstallCommand() *core.Command {
@@ -47,6 +48,12 @@ It will merge the new kubeconfig in the file pointed by the KUBECONFIG variable.
 				EnumValues: enumAuthMethods,
 			},
 			{
+				Name:       "endpoint",
+				Short:      `Which endpoint to use to reach the apiserver`,
+				Default:    core.DefaultValueSetter(defaultEndpoint),
+				EnumValues: kubeconfigEndpointEnums(),
+			},
+			{
 				Name:  "keep-current-context",
 				Short: "Whether or not to keep the current kubeconfig context unmodified",
 			},
@@ -64,8 +71,8 @@ It will merge the new kubeconfig in the file pointed by the KUBECONFIG variable.
 			},
 
 			{
-				Short:    "Get the kubeconfig for a given cluster and use legacy authentication",
-				ArgsJSON: `{"cluster_id": "11111111-1111-1111-1111-111111111111", "auth_method": "legacy"}`,
+				Short:    "Get the kubeconfig using vpc for a given cluster",
+				ArgsJSON: `{"cluster_id": "11111111-1111-1111-1111-111111111111", "endpoint": "vpc"}`,
 			},
 		},
 		SeeAlsos: []*core.SeeAlso{
@@ -87,10 +94,8 @@ func k8sKubeconfigInstallRun(ctx context.Context, argsI any) (i any, e error) {
 		GetClusterKubeConfig(&k8s.GetClusterKubeConfigRequest{
 			Region:    request.Region,
 			ClusterID: request.ClusterID,
-			Redacted: new(
-				request.AuthMethod != authMethodLegacy,
-			), // put true after legacy deprecation
-			Endpoint: k8s.GetClusterKubeConfigRequestEndpointPublic,
+			Redacted:  new(true),
+			Endpoint:  kubeconfigEndpoint(request.Endpoint),
 		})
 	if err != nil {
 		return nil, err
@@ -103,13 +108,12 @@ func k8sKubeconfigInstallRun(ctx context.Context, argsI any) (i any, e error) {
 
 	namedAuthInfo := clusterKubeconfig.AuthInfos[0]
 	namedAuthInfo.Name = fmt.Sprintf("%s-%s", clusterKubeconfig.Clusters[0].Name, request.ClusterID)
-	if request.AuthMethod != authMethodLegacy {
-		namedAuthInfoPtr, err := generateNamedAuthInfo(ctx, request.AuthMethod)
-		if err != nil {
-			return nil, err
-		}
-		namedAuthInfo = *namedAuthInfoPtr
+
+	namedAuthInfoPtr, err := generateNamedAuthInfo(ctx, request.AuthMethod)
+	if err != nil {
+		return nil, err
 	}
+	namedAuthInfo = *namedAuthInfoPtr
 
 	kubeconfigManager := NewKubeMapConfig()
 	if _, err := os.Stat(kubeconfigPath); err == nil {

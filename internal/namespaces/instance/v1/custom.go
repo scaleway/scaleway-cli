@@ -1,12 +1,14 @@
 package instance
 
 import (
-	"fmt"
 	"reflect"
+	"strconv"
 
+	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
+	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-sdk-go/api/instance/v1"
+	"github.com/scaleway/scaleway-sdk-go/scw"
 )
 
 var (
@@ -81,14 +83,65 @@ func GetCommands() *core.Commands {
 	//
 	// Server
 	//
-	human.RegisterMarshalerFunc(instance.CreateServerResponse{}, marshallNestedField("Server"))
-	human.RegisterMarshalerFunc(
-		instance.ServerState(""),
-		human.EnumMarshalFunc(serverStateMarshalSpecs),
-	)
-	human.RegisterMarshalerFunc(instance.ServerLocation{}, serverLocationMarshalerFunc)
-	human.RegisterMarshalerFunc([]*instance.Server{}, serversMarshalerFunc)
-	human.RegisterMarshalerFunc(instance.Bootscript{}, bootscriptMarshalerFunc)
+
+	human.RegisterLayout(reflect.TypeFor[instance.CreateServerResponse](), human.Layout{
+		Sections: []human.Section{
+			{Main: true, Path: "Server"},
+		},
+	})
+
+	human.RegisterEnumFormat(human.EnumFormats[instance.ServerState]{
+		instance.ServerStateRunning:        {Color: color.FgGreen},
+		instance.ServerStateStopped:        {Color: color.Faint, Value: "archived"},
+		instance.ServerStateStoppedInPlace: {Color: color.Faint},
+		instance.ServerStateStarting:       {Color: color.FgBlue},
+		instance.ServerStateStopping:       {Color: color.FgBlue},
+		instance.ServerStateLocked:         {Color: color.FgRed},
+	})
+
+	human.RegisterFormatFunc(func(t instance.ServerLocation) (string, error) {
+		z, err := scw.ParseZone(t.ZoneID)
+
+		return string(z), err
+	})
+
+	human.RegisterFormatFunc(func(t instance.Bootscript) (string, error) {
+		return t.Title, nil
+	})
+
+	human.RegisterFormatCellFunc(func(t map[string]*instance.VolumeServer) (string, error) {
+		return strconv.Itoa(len(t)), nil
+	})
+
+	human.RegisterLayout(reflect.TypeFor[[]*instance.Server](), human.Layout{
+		Sections: []human.Section{
+			{
+				Main: true, Fields: []human.Field{
+					{Path: "ID"},
+					{Path: "Name"},
+					{Path: "CommercialType", Label: "Type"},
+					{Path: "State"},
+					{Path: "Zone"},
+					{Path: "PublicIP.Address", Label: "Public IP"},
+					{Path: "PrivateIP"},
+					{Path: "Tags"},
+					{Path: "Image.Name"},
+					{Path: "RoutedIPEnabled"},
+					{Path: "PlacementGroup"},
+					{Path: "ModificationDate"},
+					{Path: "CreationDate"},
+					{Path: "Volumes"},
+					{Path: "Protected"},
+					{Path: "SecurityGroup.Name"},
+					{Path: "SecurityGroup.ID"},
+					{Path: "StateDetail"},
+					{Path: "Arch"},
+					{Path: "Image.ID"},
+					{Path: "Project", Label: "Project ID"},
+				},
+			},
+		},
+	})
 
 	cmds.MustFind("instance").Groups = []string{"compute"}
 
@@ -122,7 +175,12 @@ func GetCommands() *core.Commands {
 	//
 	// IP
 	//
-	human.RegisterMarshalerFunc(instance.CreateIPResponse{}, marshallNestedField("IP"))
+
+	human.RegisterLayout(reflect.TypeFor[instance.CreateIPResponse](), human.Layout{
+		Sections: []human.Section{
+			{Main: true, Path: "IP"},
+		},
+	})
 
 	cmds.MustFind("instance", "ip", "create").Override(ipCreateBuilder)
 	cmds.MustFind("instance", "ip", "list").Override(ipListBuilder)
@@ -134,12 +192,46 @@ func GetCommands() *core.Commands {
 	//
 	// Image
 	//
-	human.RegisterMarshalerFunc(instance.CreateImageResponse{}, marshallNestedField("Image"))
-	human.RegisterMarshalerFunc([]*imageListItem{}, imagesMarshalerFunc)
-	human.RegisterMarshalerFunc(
-		instance.ImageState(""),
-		human.EnumMarshalFunc(imageStateMarshalSpecs),
-	)
+	human.RegisterLayout(reflect.TypeFor[instance.CreateImageResponse](), human.Layout{
+		Sections: []human.Section{
+			{Main: true, Path: "Image"},
+		},
+	})
+	human.RegisterEnumFormat(human.EnumFormats[instance.ImageState]{
+		instance.ImageStateCreating:  {Color: color.FgBlue},
+		instance.ImageStateAvailable: {Color: color.FgGreen},
+		instance.ImageStateError:     {Color: color.FgRed},
+	})
+
+	human.RegisterFormatFunc(func(volumes []*instance.VolumeSummary) (string, error) {
+		sizes := make([]scw.Size, 0, len(volumes))
+		for _, volume := range volumes {
+			if volume != nil {
+				sizes = append(sizes, volume.Size)
+			}
+		}
+
+		return human.Format(sizes)
+	})
+
+	human.RegisterLayout(reflect.TypeFor[[]*imageListItem](), human.Layout{
+		Sections: []human.Section{
+			{Main: true, Fields: []human.Field{
+				{Path: "ID"},
+				{Path: "Name"},
+				{Path: "State"},
+				{Path: "Zone"},
+				{Path: "Volumes"},
+				{Path: "ServerName"},
+				{Path: "ServerID"},
+				{Path: "Arch"},
+				{Path: "Organization", Label: "ORGANIZATION ID"},
+				{Path: "Project", Label: "PROJECT ID"},
+				{Path: "CreationDate"},
+				{Path: "ModificationDate"},
+			}},
+		},
+	})
 
 	cmds.MustFind("instance", "image", "create").Override(imageCreateBuilder)
 	cmds.MustFind("instance", "image", "list").Override(imageListBuilder)
@@ -151,15 +243,21 @@ func GetCommands() *core.Commands {
 	//
 	// Security Group Rule
 	//
-	human.RegisterMarshalerFunc(
-		instance.CreateSecurityGroupRuleResponse{},
-		marshallNestedField("Rule"),
-	)
-	human.RegisterMarshalerFunc(
-		instance.SecurityGroupRuleAction(""),
-		human.EnumMarshalFunc(securityGroupRuleActionMarshalSpecs),
-	)
-	human.RegisterMarshalerFunc([]*instance.SecurityGroupRule{}, marshalSecurityGroupRules)
+	human.RegisterEnumFormat(human.EnumFormats[instance.SecurityGroupRuleAction]{
+		instance.SecurityGroupRuleActionDrop:   {Color: color.FgRed},
+		instance.SecurityGroupRuleActionAccept: {Color: color.FgGreen},
+	})
+	human.RegisterLayout(
+		reflect.TypeFor[instance.CreateSecurityGroupRuleResponse](),
+		human.Layout{
+			Sections: []human.Section{
+				{Main: true, Path: "Rule"},
+			},
+		})
+
+	//
+	// Builders
+	//
 
 	cmds.MustFind("instance", "security-group", "list-default-rules").
 		Override(securityGroupListDefaultRulesBuilder)
@@ -187,10 +285,11 @@ func GetCommands() *core.Commands {
 	//
 	// Private NICs
 	//
-	human.RegisterMarshalerFunc(
-		instance.PrivateNICState(""),
-		human.EnumMarshalFunc(privateNICStateMarshalSpecs),
-	)
+	human.RegisterEnumFormat(human.EnumFormats[instance.PrivateNICState]{
+		instance.PrivateNICStateAvailable:    {Color: color.FgGreen},
+		instance.PrivateNICStateSyncing:      {Color: color.FgBlue},
+		instance.PrivateNICStateSyncingError: {Color: color.FgRed},
+	})
 
 	deprecatePrivateNicCommand(cmds.MustFind("instance", "private-nic"))
 	deprecatePrivateNicCommand(cmds.MustFind("instance", "private-nic", "create"))
@@ -200,8 +299,6 @@ func GetCommands() *core.Commands {
 	cmds.MustFind("instance", "private-nic", "get").Override(privateNicGetBuilder)
 
 	// SSH Utilities
-
-	human.RegisterMarshalerFunc([]*SSHKeyFormat(nil), marshalSSHKeys)
 
 	cmds.Merge(core.NewCommands(
 		instanceSSH(),
@@ -220,16 +317,4 @@ func GetCommands() *core.Commands {
 	cmds.Merge(core.NewCommands(serverCockpitCommand()))
 
 	return cmds
-}
-
-// marshallNestedField will marshal only the given field of a struct.
-func marshallNestedField(nestedKey string) human.MarshalerFunc {
-	return func(i any, opt *human.MarshalOpt) (s string, err error) {
-		if reflect.TypeOf(i).Kind() != reflect.Struct {
-			return "", fmt.Errorf("%T must be a struct", i)
-		}
-		nestedValue := reflect.ValueOf(i).FieldByName(nestedKey)
-
-		return human.Marshal(nestedValue.Interface(), opt)
-	}
 }

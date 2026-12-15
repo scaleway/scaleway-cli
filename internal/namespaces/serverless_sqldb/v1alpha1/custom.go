@@ -3,49 +3,8 @@ package serverless_sqldb
 import (
 	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
+	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	serverless_sqldb "github.com/scaleway/scaleway-sdk-go/api/serverless_sqldb/v1alpha1"
-)
-
-var (
-	sdbSQLDatabaseStatusMarshalSpecs = human.EnumMarshalSpecs{
-		serverless_sqldb.DatabaseStatusUnknownStatus: &human.EnumMarshalSpec{
-			Attribute: color.Faint,
-		},
-		serverless_sqldb.DatabaseStatusError: &human.EnumMarshalSpec{
-			Attribute: color.FgRed,
-		},
-		serverless_sqldb.DatabaseStatusCreating: &human.EnumMarshalSpec{
-			Attribute: color.FgBlue,
-		},
-		serverless_sqldb.DatabaseStatusReady: &human.EnumMarshalSpec{
-			Attribute: color.FgGreen,
-		},
-		serverless_sqldb.DatabaseStatusDeleting: &human.EnumMarshalSpec{
-			Attribute: color.FgBlue,
-		},
-		serverless_sqldb.DatabaseStatusRestoring: &human.EnumMarshalSpec{
-			Attribute: color.FgBlue,
-		},
-		serverless_sqldb.DatabaseStatusLocked: &human.EnumMarshalSpec{
-			Attribute: color.FgRed,
-		},
-	}
-
-	sdbSQLDatabaseBackupStatusMarshalSpecs = human.EnumMarshalSpecs{
-		serverless_sqldb.DatabaseBackupStatusUnknownStatus: &human.EnumMarshalSpec{
-			Attribute: color.Faint,
-		},
-		serverless_sqldb.DatabaseBackupStatusError: &human.EnumMarshalSpec{
-			Attribute: color.FgRed,
-		},
-		serverless_sqldb.DatabaseBackupStatusReady: &human.EnumMarshalSpec{
-			Attribute: color.FgGreen,
-		},
-		serverless_sqldb.DatabaseBackupStatusLocked: &human.EnumMarshalSpec{
-			Attribute: color.FgRed,
-		},
-	}
 )
 
 func GetCommands() *core.Commands {
@@ -53,14 +12,22 @@ func GetCommands() *core.Commands {
 
 	cmds.MustFind("sdb-sql").Groups = []string{"database"}
 
-	human.RegisterMarshalerFunc(
-		serverless_sqldb.DatabaseStatus(""),
-		human.EnumMarshalFunc(sdbSQLDatabaseStatusMarshalSpecs),
-	)
-	human.RegisterMarshalerFunc(
-		serverless_sqldb.DatabaseBackupStatus(""),
-		human.EnumMarshalFunc(sdbSQLDatabaseBackupStatusMarshalSpecs),
-	)
+	human.RegisterEnumFormat(human.EnumFormats[serverless_sqldb.DatabaseStatus]{
+		serverless_sqldb.DatabaseStatusUnknownStatus: {Color: color.Faint},
+		serverless_sqldb.DatabaseStatusError:         {Color: color.FgRed},
+		serverless_sqldb.DatabaseStatusCreating:      {Color: color.FgBlue},
+		serverless_sqldb.DatabaseStatusReady:         {Color: color.FgGreen},
+		serverless_sqldb.DatabaseStatusDeleting:      {Color: color.FgBlue},
+		serverless_sqldb.DatabaseStatusRestoring:     {Color: color.FgBlue},
+		serverless_sqldb.DatabaseStatusLocked:        {Color: color.FgRed},
+	})
+
+	human.RegisterEnumFormat(human.EnumFormats[serverless_sqldb.DatabaseBackupStatus]{
+		serverless_sqldb.DatabaseBackupStatusUnknownStatus: {Color: color.Faint},
+		serverless_sqldb.DatabaseBackupStatusError:         {Color: color.FgRed},
+		serverless_sqldb.DatabaseBackupStatusReady:         {Color: color.FgGreen},
+		serverless_sqldb.DatabaseBackupStatusLocked:        {Color: color.FgRed},
+	})
 
 	return cmds
 }
