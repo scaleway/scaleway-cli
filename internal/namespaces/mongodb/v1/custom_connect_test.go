@@ -10,7 +10,6 @@ import (
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/mongodb/v1"
-	mongodbSDK "github.com/scaleway/scaleway-sdk-go/api/mongodb/v1"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -66,7 +65,7 @@ func Test_InstanceConnect(t *testing.T) {
 			` template="not-a-real-tool-xyz --uri {{"{{"}}.ConnURL{{"}}"}}"`,
 		Check: core.TestCheckCombine(
 			core.TestCheckExitCode(1),
-			core.TestCheckStderrContains(`Exec: "not-a-real-tool-xyz": executable file not found`),
+			core.TestCheckStderrContains(`exec: "not-a-real-tool-xyz": executable file not found`),
 		),
 		AfterFunc: deleteConnectInstance(),
 	}))
@@ -80,7 +79,7 @@ func Test_InstanceConnect(t *testing.T) {
 			BeforeFunc:      createConnectInstance("connect-test-simple"),
 			Cmd:             "scw mongodb instance connect {{ .Instance.ID }}",
 			OverrideExec: func(ctx *core.ExecFuncCtx, cmd *exec.Cmd) (int, error) {
-				instance := ctx.Meta["Instance"].(*mongodbSDK.Instance)
+				instance := ctx.Meta["Instance"].(mongodb.CreateInstanceResult).Instance
 				connURL, username, path, err := parseDefaultMongoshArgs(cmd)
 				if err != nil {
 					return 0, err
