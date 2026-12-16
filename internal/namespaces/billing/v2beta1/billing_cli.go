@@ -197,14 +197,14 @@ func billingInvoiceList() *core.Command {
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "billing-period-start-after",
-				Short:      `Return only invoice with start date greater than billing_period_start`,
+				Short:      `Return only invoice with start date greater than the first day of the month of billing_period_start`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
 			},
 			{
 				Name:       "billing-period-start-before",
-				Short:      `Return only invoice with start date less than billing_period_start`,
+				Short:      `Return only invoice with start date less than the last day of the month of billing_period_start`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
