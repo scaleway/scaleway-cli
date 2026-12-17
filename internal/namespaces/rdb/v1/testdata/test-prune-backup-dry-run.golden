@@ -1,0 +1,21 @@
+🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
+🟩🟩🟩 STDOUT️ 🟩🟩🟩️
+Would delete 1 backup(s), 1 remaining
+Would delete:
+  33333333-3333-3333-3333-333333333333  older  2026-11-13T10:00:00Z
+🟩🟩🟩 JSON STDOUT 🟩🟩🟩
+{
+  "deleted_ids": [
+    "33333333-3333-3333-3333-333333333333"
+  ],
+  "deleted": 1,
+  "remaining": 1,
+  "dry_run": true,
+  "backups": [
+    {
+      "id": "33333333-3333-3333-3333-333333333333",
+      "name": "older",
+      "created_at": "2026-11-13T10:00:00Z"
+    }
+  ]
+}

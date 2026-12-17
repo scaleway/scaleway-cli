@@ -109,13 +109,13 @@ func s2sVpnRoutingPolicy() *core.Command {
 
 func s2sVpnVpnGatewayTypeList() *core.Command {
 	return &core.Command{
-		Short:     `List VPN gateway types`,
-		Long:      `List the different VPN gateway commercial offer types available at Scaleway. The response is an array of objects describing the name and technical details of each available VPN gateway type.`,
-		Namespace: "s2s-vpn",
-		Resource:  "vpn-gateway-type",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.ListVpnGatewayTypesRequest](),
+		Short:      `List VPN gateway types`,
+		Long:       `List the different VPN gateway commercial offer types available at Scaleway. The response is an array of objects describing the name and technical details of each available VPN gateway type.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "vpn-gateway-type",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.ListVpnGatewayTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.RegionArgSpec(
 				scw.RegionFrPar,
@@ -147,13 +147,13 @@ func s2sVpnVpnGatewayTypeList() *core.Command {
 
 func s2sVpnVpnGatewayList() *core.Command {
 	return &core.Command{
-		Short:     `List VPN gateways`,
-		Long:      `List all your VPN gateways. A number of filters are available, including Project ID, name, tags and status.`,
-		Namespace: "s2s-vpn",
-		Resource:  "vpn-gateway",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.ListVpnGatewaysRequest](),
+		Short:      `List VPN gateways`,
+		Long:       `List all your VPN gateways. A number of filters are available, including Project ID, name, tags and status.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "vpn-gateway",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.ListVpnGatewaysRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -260,13 +260,13 @@ func s2sVpnVpnGatewayList() *core.Command {
 
 func s2sVpnVpnGatewayGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a VPN gateway`,
-		Long:      `Get a VPN gateway for the given VPN gateway ID.`,
-		Namespace: "s2s-vpn",
-		Resource:  "vpn-gateway",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.GetVpnGatewayRequest](),
+		Short:      `Get a VPN gateway`,
+		Long:       `Get a VPN gateway for the given VPN gateway ID.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "vpn-gateway",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.GetVpnGatewayRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "gateway-id",
@@ -295,13 +295,13 @@ func s2sVpnVpnGatewayGet() *core.Command {
 
 func s2sVpnVpnGatewayCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create VPN gateway`,
-		Long:      `Create VPN gateway.`,
-		Namespace: "s2s-vpn",
-		Resource:  "vpn-gateway",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.CreateVpnGatewayRequest](),
+		Short:      `Create VPN gateway`,
+		Long:       `Create VPN gateway.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "vpn-gateway",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.CreateVpnGatewayRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -409,13 +409,13 @@ func s2sVpnVpnGatewayCreate() *core.Command {
 
 func s2sVpnVpnGatewayUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a VPN gateway`,
-		Long:      `Update an existing VPN gateway, specified by its VPN gateway ID. Only its name and tags can be updated.`,
-		Namespace: "s2s-vpn",
-		Resource:  "vpn-gateway",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.UpdateVpnGatewayRequest](),
+		Short:      `Update a VPN gateway`,
+		Long:       `Update an existing VPN gateway, specified by its VPN gateway ID. Only its name and tags can be updated.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "vpn-gateway",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.UpdateVpnGatewayRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "gateway-id",
@@ -458,13 +458,13 @@ func s2sVpnVpnGatewayUpdate() *core.Command {
 
 func s2sVpnVpnGatewayDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a VPN gateway`,
-		Long:      `Delete an existing VPN gateway, specified by its VPN gateway ID.`,
-		Namespace: "s2s-vpn",
-		Resource:  "vpn-gateway",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.DeleteVpnGatewayRequest](),
+		Short:      `Delete a VPN gateway`,
+		Long:       `Delete an existing VPN gateway, specified by its VPN gateway ID.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "vpn-gateway",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.DeleteVpnGatewayRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "gateway-id",
@@ -493,13 +493,13 @@ func s2sVpnVpnGatewayDelete() *core.Command {
 
 func s2sVpnConnectionList() *core.Command {
 	return &core.Command{
-		Short:     `List connections`,
-		Long:      `List all your connections. A number of filters are available, including Project ID, name, tags and status.`,
-		Namespace: "s2s-vpn",
-		Resource:  "connection",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.ListConnectionsRequest](),
+		Short:      `List connections`,
+		Long:       `List all your connections. A number of filters are available, including Project ID, name, tags and status.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "connection",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.ListConnectionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -623,13 +623,13 @@ func s2sVpnConnectionList() *core.Command {
 
 func s2sVpnConnectionGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a connection`,
-		Long:      `Get a connection for the given connection ID. The response object includes information about the connection's various configuration details.`,
-		Namespace: "s2s-vpn",
-		Resource:  "connection",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.GetConnectionRequest](),
+		Short:      `Get a connection`,
+		Long:       `Get a connection for the given connection ID. The response object includes information about the connection's various configuration details.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "connection",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.GetConnectionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "connection-id",
@@ -658,13 +658,13 @@ func s2sVpnConnectionGet() *core.Command {
 
 func s2sVpnConnectionCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a connection`,
-		Long:      `Create a connection.`,
-		Namespace: "s2s-vpn",
-		Resource:  "connection",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.CreateConnectionRequest](),
+		Short:      `Create a connection`,
+		Long:       `Create a connection.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "connection",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.CreateConnectionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -881,13 +881,13 @@ func s2sVpnConnectionCreate() *core.Command {
 
 func s2sVpnConnectionUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a connection`,
-		Long:      `Update an existing connection, specified by its connection ID.`,
-		Namespace: "s2s-vpn",
-		Resource:  "connection",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.UpdateConnectionRequest](),
+		Short:      `Update a connection`,
+		Long:       `Update an existing connection, specified by its connection ID.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "connection",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.UpdateConnectionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "connection-id",
@@ -1048,13 +1048,13 @@ func s2sVpnConnectionUpdate() *core.Command {
 
 func s2sVpnConnectionDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a connection`,
-		Long:      `Delete an existing connection, specified by its connection ID.`,
-		Namespace: "s2s-vpn",
-		Resource:  "connection",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.DeleteConnectionRequest](),
+		Short:      `Delete a connection`,
+		Long:       `Delete an existing connection, specified by its connection ID.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "connection",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.DeleteConnectionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "connection-id",
@@ -1090,13 +1090,13 @@ func s2sVpnConnectionDelete() *core.Command {
 
 func s2sVpnConnectionRenewPsk() *core.Command {
 	return &core.Command{
-		Short:     `Renew pre-shared key`,
-		Long:      `Renew pre-shared key for a given connection.`,
-		Namespace: "s2s-vpn",
-		Resource:  "connection",
-		Verb:      "renew-psk",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.RenewConnectionPskRequest](),
+		Short:      `Renew pre-shared key`,
+		Long:       `Renew pre-shared key for a given connection.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "connection",
+		Verb:       "renew-psk",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.RenewConnectionPskRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "connection-id",
@@ -1133,13 +1133,13 @@ func s2sVpnConnectionRenewPsk() *core.Command {
 
 func s2sVpnConnectionSetRoutingPolicy() *core.Command {
 	return &core.Command{
-		Short:     `Set a new routing policy`,
-		Long:      `Set a new routing policy on a connection, overriding the existing one if present, specified by its connection ID.`,
-		Namespace: "s2s-vpn",
-		Resource:  "connection",
-		Verb:      "set-routing-policy",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.SetRoutingPolicyRequest](),
+		Short:      `Set a new routing policy`,
+		Long:       `Set a new routing policy on a connection, overriding the existing one if present, specified by its connection ID.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "connection",
+		Verb:       "set-routing-policy",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.SetRoutingPolicyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "connection-id",
@@ -1182,13 +1182,13 @@ func s2sVpnConnectionSetRoutingPolicy() *core.Command {
 
 func s2sVpnConnectionDetachRoutingPolicy() *core.Command {
 	return &core.Command{
-		Short:     `Detach a routing policy`,
-		Long:      `Detach an existing routing policy from a connection, specified by its connection ID.`,
-		Namespace: "s2s-vpn",
-		Resource:  "connection",
-		Verb:      "detach-routing-policy",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.DetachRoutingPolicyRequest](),
+		Short:      `Detach a routing policy`,
+		Long:       `Detach an existing routing policy from a connection, specified by its connection ID.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "connection",
+		Verb:       "detach-routing-policy",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.DetachRoutingPolicyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "connection-id",
@@ -1231,13 +1231,13 @@ func s2sVpnConnectionDetachRoutingPolicy() *core.Command {
 
 func s2sVpnConnectionEnableRoutePropagation() *core.Command {
 	return &core.Command{
-		Short:     `Enable route propagation`,
-		Long:      `Enable all allowed prefixes (defined in a routing policy) to be announced in the BGP session. This allows traffic to flow between the attached VPC and the on-premises infrastructure along the announced routes. Note that by default, even when route propagation is enabled, all routes are blocked. It is essential to attach a routing policy to define the ranges of routes to announce.`,
-		Namespace: "s2s-vpn",
-		Resource:  "connection",
-		Verb:      "enable-route-propagation",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.EnableRoutePropagationRequest](),
+		Short:      `Enable route propagation`,
+		Long:       `Enable all allowed prefixes (defined in a routing policy) to be announced in the BGP session. This allows traffic to flow between the attached VPC and the on-premises infrastructure along the announced routes. Note that by default, even when route propagation is enabled, all routes are blocked. It is essential to attach a routing policy to define the ranges of routes to announce.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "connection",
+		Verb:       "enable-route-propagation",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.EnableRoutePropagationRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "connection-id",
@@ -1266,13 +1266,13 @@ func s2sVpnConnectionEnableRoutePropagation() *core.Command {
 
 func s2sVpnConnectionDisableRoutePropagation() *core.Command {
 	return &core.Command{
-		Short:     `Disable route propagation`,
-		Long:      `Prevent any prefixes from being announced in the BGP session. Traffic will not be able to flow over the VPN Gateway until route propagation is re-enabled.`,
-		Namespace: "s2s-vpn",
-		Resource:  "connection",
-		Verb:      "disable-route-propagation",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.DisableRoutePropagationRequest](),
+		Short:      `Disable route propagation`,
+		Long:       `Prevent any prefixes from being announced in the BGP session. Traffic will not be able to flow over the VPN Gateway until route propagation is re-enabled.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "connection",
+		Verb:       "disable-route-propagation",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.DisableRoutePropagationRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "connection-id",
@@ -1301,13 +1301,13 @@ func s2sVpnConnectionDisableRoutePropagation() *core.Command {
 
 func s2sVpnCustomerGatewayList() *core.Command {
 	return &core.Command{
-		Short:     `List customer gateways`,
-		Long:      `List all your customer gateways. A number of filters are available, including Project ID, name, and tags.`,
-		Namespace: "s2s-vpn",
-		Resource:  "customer-gateway",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.ListCustomerGatewaysRequest](),
+		Short:      `List customer gateways`,
+		Long:       `List all your customer gateways. A number of filters are available, including Project ID, name, and tags.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "customer-gateway",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.ListCustomerGatewaysRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1380,13 +1380,13 @@ func s2sVpnCustomerGatewayList() *core.Command {
 
 func s2sVpnCustomerGatewayGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a customer gateway`,
-		Long:      `Get a customer gateway for the given customer gateway ID.`,
-		Namespace: "s2s-vpn",
-		Resource:  "customer-gateway",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.GetCustomerGatewayRequest](),
+		Short:      `Get a customer gateway`,
+		Long:       `Get a customer gateway for the given customer gateway ID.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "customer-gateway",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.GetCustomerGatewayRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "gateway-id",
@@ -1415,13 +1415,13 @@ func s2sVpnCustomerGatewayGet() *core.Command {
 
 func s2sVpnCustomerGatewayCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a customer gateway`,
-		Long:      `Create a customer gateway.`,
-		Namespace: "s2s-vpn",
-		Resource:  "customer-gateway",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.CreateCustomerGatewayRequest](),
+		Short:      `Create a customer gateway`,
+		Long:       `Create a customer gateway.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "customer-gateway",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.CreateCustomerGatewayRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -1479,13 +1479,13 @@ func s2sVpnCustomerGatewayCreate() *core.Command {
 
 func s2sVpnCustomerGatewayUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a customer gateway`,
-		Long:      `Update an existing customer gateway, specified by its customer gateway ID. You can update its name, tags, public IPv4 & IPv6 address and AS Number.`,
-		Namespace: "s2s-vpn",
-		Resource:  "customer-gateway",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.UpdateCustomerGatewayRequest](),
+		Short:      `Update a customer gateway`,
+		Long:       `Update an existing customer gateway, specified by its customer gateway ID. You can update its name, tags, public IPv4 & IPv6 address and AS Number.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "customer-gateway",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.UpdateCustomerGatewayRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "gateway-id",
@@ -1549,13 +1549,13 @@ func s2sVpnCustomerGatewayUpdate() *core.Command {
 
 func s2sVpnCustomerGatewayDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a customer gateway`,
-		Long:      `Delete an existing customer gateway, specified by its customer gateway ID.`,
-		Namespace: "s2s-vpn",
-		Resource:  "customer-gateway",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.DeleteCustomerGatewayRequest](),
+		Short:      `Delete a customer gateway`,
+		Long:       `Delete an existing customer gateway, specified by its customer gateway ID.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "customer-gateway",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.DeleteCustomerGatewayRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "gateway-id",
@@ -1591,13 +1591,13 @@ func s2sVpnCustomerGatewayDelete() *core.Command {
 
 func s2sVpnRoutingPolicyList() *core.Command {
 	return &core.Command{
-		Short:     `List routing policies`,
-		Long:      `List all routing policies in a given region. A routing policy can be attached to one or multiple connections (S2S VPN connections).`,
-		Namespace: "s2s-vpn",
-		Resource:  "routing-policy",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.ListRoutingPoliciesRequest](),
+		Short:      `List routing policies`,
+		Long:       `List all routing policies in a given region. A routing policy can be attached to one or multiple connections (S2S VPN connections).`,
+		Namespace:  "s2s-vpn",
+		Resource:   "routing-policy",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.ListRoutingPoliciesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1677,13 +1677,13 @@ func s2sVpnRoutingPolicyList() *core.Command {
 
 func s2sVpnRoutingPolicyGet() *core.Command {
 	return &core.Command{
-		Short:     `Get routing policy`,
-		Long:      `Get a routing policy for the given routing policy ID. The response object gives information including the policy's name, tags and prefix filters.`,
-		Namespace: "s2s-vpn",
-		Resource:  "routing-policy",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.GetRoutingPolicyRequest](),
+		Short:      `Get routing policy`,
+		Long:       `Get a routing policy for the given routing policy ID. The response object gives information including the policy's name, tags and prefix filters.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "routing-policy",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.GetRoutingPolicyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "routing-policy-id",
@@ -1712,13 +1712,13 @@ func s2sVpnRoutingPolicyGet() *core.Command {
 
 func s2sVpnRoutingPolicyCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a routing policy`,
-		Long:      `Create a routing policy. Routing policies allow you to set IP prefix filters to define the incoming route announcements to accept from the customer gateway, and the outgoing routes to announce to the customer gateway.`,
-		Namespace: "s2s-vpn",
-		Resource:  "routing-policy",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.CreateRoutingPolicyRequest](),
+		Short:      `Create a routing policy`,
+		Long:       `Create a routing policy. Routing policies allow you to set IP prefix filters to define the incoming route announcements to accept from the customer gateway, and the outgoing routes to announce to the customer gateway.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "routing-policy",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.CreateRoutingPolicyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -1776,13 +1776,13 @@ func s2sVpnRoutingPolicyCreate() *core.Command {
 
 func s2sVpnRoutingPolicyUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a routing policy`,
-		Long:      `Update an existing routing policy, specified by its routing policy ID. Its name, tags and incoming/outgoing prefix filters can be updated.`,
-		Namespace: "s2s-vpn",
-		Resource:  "routing-policy",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.UpdateRoutingPolicyRequest](),
+		Short:      `Update a routing policy`,
+		Long:       `Update an existing routing policy, specified by its routing policy ID. Its name, tags and incoming/outgoing prefix filters can be updated.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "routing-policy",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.UpdateRoutingPolicyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "routing-policy-id",
@@ -1839,13 +1839,13 @@ func s2sVpnRoutingPolicyUpdate() *core.Command {
 
 func s2sVpnRoutingPolicyDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a routing policy`,
-		Long:      `Delete an existing routing policy, specified by its routing policy ID.`,
-		Namespace: "s2s-vpn",
-		Resource:  "routing-policy",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[s2s_vpn.DeleteRoutingPolicyRequest](),
+		Short:      `Delete a routing policy`,
+		Long:       `Delete an existing routing policy, specified by its routing policy ID.`,
+		Namespace:  "s2s-vpn",
+		Resource:   "routing-policy",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[s2s_vpn.DeleteRoutingPolicyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "routing-policy-id",

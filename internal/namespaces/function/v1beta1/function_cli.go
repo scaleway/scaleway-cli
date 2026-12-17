@@ -135,13 +135,13 @@ func functionTrigger() *core.Command {
 
 func functionNamespaceList() *core.Command {
 	return &core.Command{
-		Short:     `List all your namespaces`,
-		Long:      `List all existing namespaces in the specified region.`,
-		Namespace: "function",
-		Resource:  "namespace",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.ListNamespacesRequest](),
+		Short:      `List all your namespaces`,
+		Long:       `List all existing namespaces in the specified region.`,
+		Namespace:  "function",
+		Resource:   "namespace",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.ListNamespacesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -241,13 +241,13 @@ func functionNamespaceList() *core.Command {
 
 func functionNamespaceGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a namespace`,
-		Long:      `Get the namespace associated with the specified ID.`,
-		Namespace: "function",
-		Resource:  "namespace",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.GetNamespaceRequest](),
+		Short:      `Get a namespace`,
+		Long:       `Get the namespace associated with the specified ID.`,
+		Namespace:  "function",
+		Resource:   "namespace",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.GetNamespaceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "namespace-id",
@@ -275,13 +275,13 @@ func functionNamespaceGet() *core.Command {
 
 func functionNamespaceCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new namespace`,
-		Long:      `Create a new namespace in a specified Organization or Project.`,
-		Namespace: "function",
-		Resource:  "namespace",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.CreateNamespaceRequest](),
+		Short:      `Create a new namespace`,
+		Long:       `Create a new namespace in a specified Organization or Project.`,
+		Namespace:  "function",
+		Resource:   "namespace",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.CreateNamespaceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -350,13 +350,13 @@ func functionNamespaceCreate() *core.Command {
 
 func functionNamespaceUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an existing namespace`,
-		Long:      `Update the namespace associated with the specified ID.`,
-		Namespace: "function",
-		Resource:  "namespace",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.UpdateNamespaceRequest](),
+		Short:      `Update an existing namespace`,
+		Long:       `Update the namespace associated with the specified ID.`,
+		Namespace:  "function",
+		Resource:   "namespace",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.UpdateNamespaceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "namespace-id",
@@ -417,13 +417,13 @@ func functionNamespaceUpdate() *core.Command {
 
 func functionNamespaceDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an existing namespace`,
-		Long:      `Delete the namespace associated with the specified ID.`,
-		Namespace: "function",
-		Resource:  "namespace",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.DeleteNamespaceRequest](),
+		Short:      `Delete an existing namespace`,
+		Long:       `Delete the namespace associated with the specified ID.`,
+		Namespace:  "function",
+		Resource:   "namespace",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.DeleteNamespaceRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "namespace-id",
@@ -451,13 +451,13 @@ func functionNamespaceDelete() *core.Command {
 
 func functionFunctionList() *core.Command {
 	return &core.Command{
-		Short:     `List all your functions`,
-		Long:      `List all your functions.`,
-		Namespace: "function",
-		Resource:  "function",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.ListFunctionsRequest](),
+		Short:      `List all your functions`,
+		Long:       `List all your functions.`,
+		Namespace:  "function",
+		Resource:   "function",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.ListFunctionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -529,13 +529,13 @@ func functionFunctionList() *core.Command {
 
 func functionFunctionGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a function`,
-		Long:      `Get the function associated with the specified ID.`,
-		Namespace: "function",
-		Resource:  "function",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.GetFunctionRequest](),
+		Short:      `Get a function`,
+		Long:       `Get the function associated with the specified ID.`,
+		Namespace:  "function",
+		Resource:   "function",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.GetFunctionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "function-id",
@@ -563,13 +563,13 @@ func functionFunctionGet() *core.Command {
 
 func functionFunctionCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new function`,
-		Long:      `Create a new function in the specified region for a specified Organization or Project.`,
-		Namespace: "function",
-		Resource:  "function",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.CreateFunctionRequest](),
+		Short:      `Create a new function`,
+		Long:       `Create a new function in the specified region for a specified Organization or Project.`,
+		Namespace:  "function",
+		Resource:   "function",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.CreateFunctionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -773,11 +773,11 @@ func functionFunctionUpdate() *core.Command {
 
 When updating a function, the function is automatically redeployed to apply the changes.
 This behavior can be changed by setting the ` + "`" + `redeploy` + "`" + ` field to ` + "`" + `false` + "`" + ` in the request.`,
-		Namespace: "function",
-		Resource:  "function",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.UpdateFunctionRequest](),
+		Namespace:  "function",
+		Resource:   "function",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.UpdateFunctionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "function-id",
@@ -974,13 +974,13 @@ This behavior can be changed by setting the ` + "`" + `redeploy` + "`" + ` field
 
 func functionFunctionDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a function`,
-		Long:      `Delete the function associated with the specified ID.`,
-		Namespace: "function",
-		Resource:  "function",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.DeleteFunctionRequest](),
+		Short:      `Delete a function`,
+		Long:       `Delete the function associated with the specified ID.`,
+		Namespace:  "function",
+		Resource:   "function",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.DeleteFunctionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "function-id",
@@ -1008,13 +1008,13 @@ func functionFunctionDelete() *core.Command {
 
 func functionFunctionDeploy() *core.Command {
 	return &core.Command{
-		Short:     `Deploy a function`,
-		Long:      `Deploy a function associated with the specified ID.`,
-		Namespace: "function",
-		Resource:  "function",
-		Verb:      "deploy",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.DeployFunctionRequest](),
+		Short:      `Deploy a function`,
+		Long:       `Deploy a function associated with the specified ID.`,
+		Namespace:  "function",
+		Resource:   "function",
+		Verb:       "deploy",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.DeployFunctionRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "function-id",
@@ -1042,13 +1042,13 @@ func functionFunctionDeploy() *core.Command {
 
 func functionRuntimeList() *core.Command {
 	return &core.Command{
-		Short:     `List function runtimes`,
-		Long:      `List available function runtimes.`,
-		Namespace: "function",
-		Resource:  "runtime",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.ListFunctionRuntimesRequest](),
+		Short:      `List function runtimes`,
+		Long:       `List available function runtimes.`,
+		Namespace:  "function",
+		Resource:   "runtime",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.ListFunctionRuntimesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.RegionArgSpec(
 				scw.RegionFrPar,
@@ -1069,13 +1069,13 @@ func functionRuntimeList() *core.Command {
 
 func functionFunctionGetUploadURL() *core.Command {
 	return &core.Command{
-		Short:     `Get an upload URL of a function`,
-		Long:      `Get an upload URL of a function associated with the specified ID.`,
-		Namespace: "function",
-		Resource:  "function",
-		Verb:      "get-upload-url",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.GetFunctionUploadURLRequest](),
+		Short:      `Get an upload URL of a function`,
+		Long:       `Get an upload URL of a function associated with the specified ID.`,
+		Namespace:  "function",
+		Resource:   "function",
+		Verb:       "get-upload-url",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.GetFunctionUploadURLRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "function-id",
@@ -1110,13 +1110,13 @@ func functionFunctionGetUploadURL() *core.Command {
 
 func functionFunctionGetDownloadURL() *core.Command {
 	return &core.Command{
-		Short:     `Get a download URL of a function`,
-		Long:      `Get a download URL for a function associated with the specified ID.`,
-		Namespace: "function",
-		Resource:  "function",
-		Verb:      "get-download-url",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.GetFunctionDownloadURLRequest](),
+		Short:      `Get a download URL of a function`,
+		Long:       `Get a download URL for a function associated with the specified ID.`,
+		Namespace:  "function",
+		Resource:   "function",
+		Verb:       "get-download-url",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.GetFunctionDownloadURLRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "function-id",
@@ -1144,13 +1144,13 @@ func functionFunctionGetDownloadURL() *core.Command {
 
 func functionCronList() *core.Command {
 	return &core.Command{
-		Short:     `List all crons`,
-		Long:      `List all the cronjobs in a specified region.`,
-		Namespace: "function",
-		Resource:  "cron",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.ListCronsRequest](),
+		Short:      `List all crons`,
+		Long:       `List all the cronjobs in a specified region.`,
+		Namespace:  "function",
+		Resource:   "cron",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.ListCronsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1199,13 +1199,13 @@ func functionCronList() *core.Command {
 
 func functionCronGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a cron`,
-		Long:      `Get the cron associated with the specified ID.`,
-		Namespace: "function",
-		Resource:  "cron",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.GetCronRequest](),
+		Short:      `Get a cron`,
+		Long:       `Get the cron associated with the specified ID.`,
+		Namespace:  "function",
+		Resource:   "cron",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.GetCronRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cron-id",
@@ -1233,13 +1233,13 @@ func functionCronGet() *core.Command {
 
 func functionCronCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new cron`,
-		Long:      `Create a new cronjob for a function with the specified ID.`,
-		Namespace: "function",
-		Resource:  "cron",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.CreateCronRequest](),
+		Short:      `Create a new cron`,
+		Long:       `Create a new cronjob for a function with the specified ID.`,
+		Namespace:  "function",
+		Resource:   "cron",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.CreateCronRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "function-id",
@@ -1288,13 +1288,13 @@ func functionCronCreate() *core.Command {
 
 func functionCronUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an existing cron`,
-		Long:      `Update the cron associated with the specified ID.`,
-		Namespace: "function",
-		Resource:  "cron",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.UpdateCronRequest](),
+		Short:      `Update an existing cron`,
+		Long:       `Update the cron associated with the specified ID.`,
+		Namespace:  "function",
+		Resource:   "cron",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.UpdateCronRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cron-id",
@@ -1350,13 +1350,13 @@ func functionCronUpdate() *core.Command {
 
 func functionCronDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an existing cron`,
-		Long:      `Delete the cron associated with the specified ID.`,
-		Namespace: "function",
-		Resource:  "cron",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.DeleteCronRequest](),
+		Short:      `Delete an existing cron`,
+		Long:       `Delete the cron associated with the specified ID.`,
+		Namespace:  "function",
+		Resource:   "cron",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.DeleteCronRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cron-id",
@@ -1384,13 +1384,13 @@ func functionCronDelete() *core.Command {
 
 func functionDomainList() *core.Command {
 	return &core.Command{
-		Short:     `List all domain name bindings`,
-		Long:      `List all domain name bindings in a specified region.`,
-		Namespace: "function",
-		Resource:  "domain",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.ListDomainsRequest](),
+		Short:      `List all domain name bindings`,
+		Long:       `List all domain name bindings in a specified region.`,
+		Namespace:  "function",
+		Resource:   "domain",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.ListDomainsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1441,13 +1441,13 @@ func functionDomainList() *core.Command {
 
 func functionDomainGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a domain name binding`,
-		Long:      `Get a domain name binding for the function with the specified ID.`,
-		Namespace: "function",
-		Resource:  "domain",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.GetDomainRequest](),
+		Short:      `Get a domain name binding`,
+		Long:       `Get a domain name binding for the function with the specified ID.`,
+		Namespace:  "function",
+		Resource:   "domain",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.GetDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain-id",
@@ -1475,13 +1475,13 @@ func functionDomainGet() *core.Command {
 
 func functionDomainCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a domain name binding`,
-		Long:      `Create a domain name binding for the function with the specified ID.`,
-		Namespace: "function",
-		Resource:  "domain",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.CreateDomainRequest](),
+		Short:      `Create a domain name binding`,
+		Long:       `Create a domain name binding for the function with the specified ID.`,
+		Namespace:  "function",
+		Resource:   "domain",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.CreateDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "hostname",
@@ -1516,13 +1516,13 @@ func functionDomainCreate() *core.Command {
 
 func functionDomainDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a domain name binding`,
-		Long:      `Delete a domain name binding for the function with the specified ID.`,
-		Namespace: "function",
-		Resource:  "domain",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.DeleteDomainRequest](),
+		Short:      `Delete a domain name binding`,
+		Long:       `Delete a domain name binding for the function with the specified ID.`,
+		Namespace:  "function",
+		Resource:   "domain",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.DeleteDomainRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "domain-id",
@@ -1550,13 +1550,13 @@ func functionDomainDelete() *core.Command {
 
 func functionTokenCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new revocable token`,
-		Long:      `Deprecated in favor of IAM authentication.`,
-		Namespace: "function",
-		Resource:  "token",
-		Verb:      "create",
-		// Deprecated:    true,
-		ArgsType: reflect.TypeFor[function.CreateTokenRequest](),
+		Short:      `Create a new revocable token`,
+		Long:       `Deprecated in favor of IAM authentication.`,
+		Namespace:  "function",
+		Resource:   "token",
+		Verb:       "create",
+		Deprecated: true,
+		ArgsType:   reflect.TypeFor[function.CreateTokenRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "function-id",
@@ -1605,13 +1605,13 @@ func functionTokenCreate() *core.Command {
 
 func functionTokenGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a token`,
-		Long:      `Get a token.`,
-		Namespace: "function",
-		Resource:  "token",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.GetTokenRequest](),
+		Short:      `Get a token`,
+		Long:       `Get a token.`,
+		Namespace:  "function",
+		Resource:   "token",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.GetTokenRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "token-id",
@@ -1639,13 +1639,13 @@ func functionTokenGet() *core.Command {
 
 func functionTokenList() *core.Command {
 	return &core.Command{
-		Short:     `List all tokens`,
-		Long:      `List all tokens.`,
-		Namespace: "function",
-		Resource:  "token",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.ListTokensRequest](),
+		Short:      `List all tokens`,
+		Long:       `List all tokens.`,
+		Namespace:  "function",
+		Resource:   "token",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.ListTokensRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1701,13 +1701,13 @@ func functionTokenList() *core.Command {
 
 func functionTokenDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a token`,
-		Long:      `Delete a token.`,
-		Namespace: "function",
-		Resource:  "token",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.DeleteTokenRequest](),
+		Short:      `Delete a token`,
+		Long:       `Delete a token.`,
+		Namespace:  "function",
+		Resource:   "token",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.DeleteTokenRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "token-id",
@@ -1735,13 +1735,13 @@ func functionTokenDelete() *core.Command {
 
 func functionTriggerCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a trigger`,
-		Long:      `Create a new trigger for a specified function.`,
-		Namespace: "function",
-		Resource:  "trigger",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.CreateTriggerRequest](),
+		Short:      `Create a trigger`,
+		Long:       `Create a new trigger for a specified function.`,
+		Namespace:  "function",
+		Resource:   "trigger",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.CreateTriggerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -1832,13 +1832,13 @@ func functionTriggerCreate() *core.Command {
 
 func functionTriggerGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a trigger`,
-		Long:      `Get a trigger with a specified ID.`,
-		Namespace: "function",
-		Resource:  "trigger",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.GetTriggerRequest](),
+		Short:      `Get a trigger`,
+		Long:       `Get a trigger with a specified ID.`,
+		Namespace:  "function",
+		Resource:   "trigger",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.GetTriggerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "trigger-id",
@@ -1866,13 +1866,13 @@ func functionTriggerGet() *core.Command {
 
 func functionTriggerList() *core.Command {
 	return &core.Command{
-		Short:     `List all triggers`,
-		Long:      `List all triggers belonging to a specified Organization or Project.`,
-		Namespace: "function",
-		Resource:  "trigger",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.ListTriggersRequest](),
+		Short:      `List all triggers`,
+		Long:       `List all triggers belonging to a specified Organization or Project.`,
+		Namespace:  "function",
+		Resource:   "trigger",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.ListTriggersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -1929,13 +1929,13 @@ func functionTriggerList() *core.Command {
 
 func functionTriggerUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a trigger`,
-		Long:      `Update a trigger with a specified ID.`,
-		Namespace: "function",
-		Resource:  "trigger",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.UpdateTriggerRequest](),
+		Short:      `Update a trigger`,
+		Long:       `Update a trigger with a specified ID.`,
+		Namespace:  "function",
+		Resource:   "trigger",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.UpdateTriggerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "trigger-id",
@@ -1977,13 +1977,13 @@ func functionTriggerUpdate() *core.Command {
 
 func functionTriggerDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a trigger`,
-		Long:      `Delete a trigger with a specified ID.`,
-		Namespace: "function",
-		Resource:  "trigger",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[function.DeleteTriggerRequest](),
+		Short:      `Delete a trigger`,
+		Long:       `Delete a trigger with a specified ID.`,
+		Namespace:  "function",
+		Resource:   "trigger",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[function.DeleteTriggerRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "trigger-id",

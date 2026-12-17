@@ -55,13 +55,13 @@ func auditTrailProduct() *core.Command {
 
 func auditTrailEventList() *core.Command {
 	return &core.Command{
-		Short:     `List events`,
-		Long:      `Retrieve the list of Audit Trail events for a Scaleway Organization and/or Project. You must specify the ` + "`" + `organization_id` + "`" + ` and optionally, the ` + "`" + `project_id` + "`" + `.`,
-		Namespace: "audit-trail",
-		Resource:  "event",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[audit_trail.ListEventsRequest](),
+		Short:      `List events`,
+		Long:       `Retrieve the list of Audit Trail events for a Scaleway Organization and/or Project. You must specify the ` + "`" + `organization_id` + "`" + ` and optionally, the ` + "`" + `project_id` + "`" + `.`,
+		Namespace:  "audit-trail",
+		Resource:   "event",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[audit_trail.ListEventsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -195,10 +195,14 @@ func auditTrailEventList() *core.Command {
 					"wofl_workflow_definition",
 					"wofl_workflow_run",
 					"wofl_workflow_version",
-					"kafk_cluster",
 					"annotations_key",
 					"annotations_value",
 					"annotations_binding",
+					"serverless_jobs_job_definition",
+					"serverless_jobs_job_run",
+					"serverless_jobs_secret",
+					"serverless_jobs_trigger",
+					"kafka_cluster",
 				},
 			},
 			{
@@ -305,13 +309,13 @@ func auditTrailEventList() *core.Command {
 
 func auditTrailProductList() *core.Command {
 	return &core.Command{
-		Short:     `Retrieve the list of Scaleway resources for which you have Audit Trail events`,
-		Long:      `Retrieve the list of Scaleway resources for which you have Audit Trail events.`,
-		Namespace: "audit-trail",
-		Resource:  "product",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[audit_trail.ListProductsRequest](),
+		Short:      `Retrieve the list of Scaleway resources for which you have Audit Trail events`,
+		Long:       `Retrieve the list of Scaleway resources for which you have Audit Trail events.`,
+		Namespace:  "audit-trail",
+		Resource:   "product",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[audit_trail.ListProductsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.OrganizationIDArgSpec(),
 			core.RegionArgSpec(

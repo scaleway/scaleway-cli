@@ -6,26 +6,10 @@ import (
 	"reflect"
 	"time"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-sdk-go/api/registry/v1"
 	"github.com/scaleway/scaleway-sdk-go/logger"
 	"github.com/scaleway/scaleway-sdk-go/scw"
-)
-
-//
-// Marshalers
-//
-
-// tagStatusMarshalerFunc marshals a registry.TagStatus.
-var (
-	tagStatusMarshalSpecs = human.EnumMarshalSpecs{
-		registry.TagStatusReady:    &human.EnumMarshalSpec{Attribute: color.FgGreen},
-		registry.TagStatusLocked:   &human.EnumMarshalSpec{Attribute: color.FgRed},
-		registry.TagStatusError:    &human.EnumMarshalSpec{Attribute: color.FgRed},
-		registry.TagStatusDeleting: &human.EnumMarshalSpec{Attribute: color.FgBlue},
-	}
 )
 
 type CustomTag struct {
@@ -80,15 +64,12 @@ func tagListBuilder(c *core.Command) *core.Command {
 	c.View = &core.View{
 		Fields: []*core.ViewField{
 			{
-				Label:     "ID",
 				FieldName: "ID",
 			},
 			{
-				Label:     "Full Name",
 				FieldName: "FullName",
 			},
 			{
-				Label:     "Status",
 				FieldName: "Status",
 			},
 		},

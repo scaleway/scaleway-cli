@@ -144,7 +144,12 @@ func verifyACLInput(aclInput string) (bool, []types.BucketCannedACL) {
 }
 
 func awsACLToCustomGrants(output *s3.GetBucketAclOutput) []CustomS3ACLGrant {
+	if output == nil {
+		return []CustomS3ACLGrant{}
+	}
+
 	customGrants := make([]CustomS3ACLGrant, 0, len(output.Grants))
+
 	for _, grant := range output.Grants {
 		var grantee *string
 		switch grant.Grantee.Type {
@@ -217,7 +222,9 @@ func getBucketInfo(
 	if err != nil {
 		return nil, fmt.Errorf("could not get bucket ACL: %w", err)
 	}
-	bucket.Owner = normalizeOwnerID(acl.Owner.ID)
+	if acl != nil && acl.Owner != nil {
+		bucket.Owner = normalizeOwnerID(acl.Owner.ID)
+	}
 	bucket.ACL = awsACLToCustomGrants(acl)
 
 	// Get endpoints

@@ -89,7 +89,7 @@ func serverCreateCommand() *core.Command {
 			},
 			{
 				Name:    "ip",
-				Short:   `Either an IP, an IP ID, ('new', 'ipv4', 'ipv6' or 'both') to create new IPs, 'dynamic' to use a dynamic IP or 'none' for no public IP (new | ipv4 | ipv6 | both | dynamic | none | <id> | <address>)`,
+				Short:   "Either an IP, an IP ID, ('new', 'ipv4', 'ipv6' or 'both') to create new IPs, 'dynamic' to use a dynamic IP or 'none' for no public IP (new | ipv4 | ipv6 | both | dynamic | none | `<id>` | `<address>`)",
 				Default: core.DefaultValueSetter("new"),
 			},
 			{
@@ -190,7 +190,6 @@ scw instance server create image=ubuntu_focal ip=$ip`,
 			Sections: []*core.ViewSection{
 				{
 					FieldName:   "Warnings",
-					Title:       "Warnings",
 					HideIfEmpty: true,
 				},
 			},
@@ -201,7 +200,7 @@ scw instance server create image=ubuntu_focal ip=$ip`,
 func instanceWaitServerCreateRun() core.WaitFunc {
 	return func(ctx context.Context, argsI, respI any) (any, error) {
 		resp := respI.(*ServerWithWarningsResponse)
-		serverID := resp.Server.ID
+		serverID := resp.ID
 
 		waitServer, err := instance.NewAPI(core.ExtractClient(ctx)).
 			WaitForServer(&instance.WaitForServerRequest{

@@ -50,7 +50,7 @@ func Test_CreateServer(t *testing.T) {
 
 		t.Run("GP1-XS", core.Test(&core.TestConfig{
 			Commands: instance.GetCommands(),
-			Cmd:      "scw instance server create type=GP1-XS image=ubuntu_jammy stopped=true",
+			Cmd:      testServerCommand("type=GP1-XS image=ubuntu_jammy stopped=true"),
 			Check: core.TestCheckCombine(
 				core.TestCheckExitCode(0),
 				func(t *testing.T, ctx *core.CheckFuncCtx) {

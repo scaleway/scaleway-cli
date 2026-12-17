@@ -18,7 +18,6 @@ func keyValueListBuilder(c *core.Command) *core.Command {
 	c.View = &core.View{
 		Fields: []*core.ViewField{
 			{
-				Label:     "Key ID",
 				FieldName: "KeyID",
 			},
 			{
@@ -26,7 +25,6 @@ func keyValueListBuilder(c *core.Command) *core.Command {
 				FieldName: "Key",
 			},
 			{
-				Label:     "Value ID",
 				FieldName: "ValueID",
 			},
 			{

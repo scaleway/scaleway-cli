@@ -102,7 +102,7 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 		"Enable beta mode",
 	)
 	// Ignore unknown flag
-	flags.ParseErrorsWhitelist.UnknownFlags = true
+	flags.ParseErrorsAllowlist.UnknownFlags = true
 	// Make sure usage is never print by the parse method. (It should only be print by cobra)
 	flags.Usage = func() {}
 
@@ -142,7 +142,6 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 	}
 	log.level = logLevel
 	logger.SetLogger(log)
-	log.Debugf("running: %s\n", config.Args)
 
 	// The printer must be the first thing set in order to print errors
 	printer, err := NewPrinter(&PrinterConfig{
@@ -312,7 +311,7 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 	}
 
 	if meta.command != nil {
-		printErr := printer.Print(meta.result, meta.command.getHumanMarshalerOpt())
+		printErr := printer.Print(meta.result, meta.command.getHumanLayout())
 		if printErr != nil {
 			_, _ = fmt.Fprintln(config.Stderr, printErr)
 		}

@@ -65,13 +65,13 @@ func fipMac() *core.Command {
 
 func fipIPCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new flexible IP`,
-		Long:      `Generate a new flexible IP within a given zone, specifying its configuration including Project ID and description.`,
-		Namespace: "fip",
-		Resource:  "ip",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[flexibleip.CreateFlexibleIPRequest](),
+		Short:      `Create a new flexible IP`,
+		Long:       `Generate a new flexible IP within a given zone, specifying its configuration including Project ID and description.`,
+		Namespace:  "fip",
+		Resource:   "ip",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[flexibleip.CreateFlexibleIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -131,13 +131,13 @@ func fipIPCreate() *core.Command {
 
 func fipIPGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an existing flexible IP`,
-		Long:      `Retrieve information about an existing flexible IP, specified by its ID and zone. Its full details, including Project ID, description and status, are returned in the response object.`,
-		Namespace: "fip",
-		Resource:  "ip",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[flexibleip.GetFlexibleIPRequest](),
+		Short:      `Get an existing flexible IP`,
+		Long:       `Retrieve information about an existing flexible IP, specified by its ID and zone. Its full details, including Project ID, description and status, are returned in the response object.`,
+		Namespace:  "fip",
+		Resource:   "ip",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[flexibleip.GetFlexibleIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "fip-id",
@@ -168,13 +168,13 @@ func fipIPGet() *core.Command {
 
 func fipIPList() *core.Command {
 	return &core.Command{
-		Short:     `List flexible IPs`,
-		Long:      `List all flexible IPs within a given zone.`,
-		Namespace: "fip",
-		Resource:  "ip",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[flexibleip.ListFlexibleIPsRequest](),
+		Short:      `List flexible IPs`,
+		Long:       `List all flexible IPs within a given zone.`,
+		Namespace:  "fip",
+		Resource:   "ip",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[flexibleip.ListFlexibleIPsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "order-by",
@@ -298,13 +298,13 @@ func fipIPList() *core.Command {
 
 func fipIPUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an existing flexible IP`,
-		Long:      `Update the parameters of an existing flexible IP, specified by its ID and zone. These parameters include tags and description.`,
-		Namespace: "fip",
-		Resource:  "ip",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[flexibleip.UpdateFlexibleIPRequest](),
+		Short:      `Update an existing flexible IP`,
+		Long:       `Update the parameters of an existing flexible IP, specified by its ID and zone. These parameters include tags and description.`,
+		Namespace:  "fip",
+		Resource:   "ip",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[flexibleip.UpdateFlexibleIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "fip-id",
@@ -356,13 +356,13 @@ func fipIPUpdate() *core.Command {
 
 func fipIPDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an existing flexible IP`,
-		Long:      `Delete an existing flexible IP, specified by its ID and zone. Note that deleting a flexible IP is permanent and cannot be undone.`,
-		Namespace: "fip",
-		Resource:  "ip",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[flexibleip.DeleteFlexibleIPRequest](),
+		Short:      `Delete an existing flexible IP`,
+		Long:       `Delete an existing flexible IP, specified by its ID and zone. Note that deleting a flexible IP is permanent and cannot be undone.`,
+		Namespace:  "fip",
+		Resource:   "ip",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[flexibleip.DeleteFlexibleIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "fip-id",
@@ -400,13 +400,13 @@ func fipIPDelete() *core.Command {
 
 func fipIPAttach() *core.Command {
 	return &core.Command{
-		Short:     `Attach an existing flexible IP to a server`,
-		Long:      `Attach an existing flexible IP to a specified Elastic Metal server.`,
-		Namespace: "fip",
-		Resource:  "ip",
-		Verb:      "attach",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[flexibleip.AttachFlexibleIPRequest](),
+		Short:      `Attach an existing flexible IP to a server`,
+		Long:       `Attach an existing flexible IP to a specified Elastic Metal server.`,
+		Namespace:  "fip",
+		Resource:   "ip",
+		Verb:       "attach",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[flexibleip.AttachFlexibleIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "fips-ids.{index}",
@@ -444,13 +444,13 @@ func fipIPAttach() *core.Command {
 
 func fipIPDetach() *core.Command {
 	return &core.Command{
-		Short:     `Detach an existing flexible IP from a server`,
-		Long:      `Detach an existing flexible IP from a specified Elastic Metal server.`,
-		Namespace: "fip",
-		Resource:  "ip",
-		Verb:      "detach",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[flexibleip.DetachFlexibleIPRequest](),
+		Short:      `Detach an existing flexible IP from a server`,
+		Long:       `Detach an existing flexible IP from a specified Elastic Metal server.`,
+		Namespace:  "fip",
+		Resource:   "ip",
+		Verb:       "detach",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[flexibleip.DetachFlexibleIPRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "fips-ids.{index}",
@@ -481,13 +481,13 @@ func fipIPDetach() *core.Command {
 
 func fipMacCreate() *core.Command {
 	return &core.Command{
-		Short:     `Generate a virtual MAC address on an existing flexible IP`,
-		Long:      `Generate a virtual MAC (Media Access Control) address on an existing flexible IP.`,
-		Namespace: "fip",
-		Resource:  "mac",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[flexibleip.GenerateMACAddrRequest](),
+		Short:      `Generate a virtual MAC address on an existing flexible IP`,
+		Long:       `Generate a virtual MAC (Media Access Control) address on an existing flexible IP.`,
+		Namespace:  "fip",
+		Resource:   "mac",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[flexibleip.GenerateMACAddrRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "fip-id",
@@ -531,13 +531,13 @@ func fipMacCreate() *core.Command {
 
 func fipMacDuplicate() *core.Command {
 	return &core.Command{
-		Short:     `Duplicate a virtual MAC address to another flexible IP`,
-		Long:      `Duplicate a virtual MAC address from a given flexible IP to another flexible IP attached to the same server.`,
-		Namespace: "fip",
-		Resource:  "mac",
-		Verb:      "duplicate",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[flexibleip.DuplicateMACAddrRequest](),
+		Short:      `Duplicate a virtual MAC address to another flexible IP`,
+		Long:       `Duplicate a virtual MAC address from a given flexible IP to another flexible IP attached to the same server.`,
+		Namespace:  "fip",
+		Resource:   "mac",
+		Verb:       "duplicate",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[flexibleip.DuplicateMACAddrRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "fip-id",
@@ -575,13 +575,13 @@ func fipMacDuplicate() *core.Command {
 
 func fipMacMove() *core.Command {
 	return &core.Command{
-		Short:     `Relocate an existing virtual MAC address to a different flexible IP`,
-		Long:      `Relocate a virtual MAC (Media Access Control) address from an existing flexible IP to a different flexible IP.`,
-		Namespace: "fip",
-		Resource:  "mac",
-		Verb:      "move",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[flexibleip.MoveMACAddrRequest](),
+		Short:      `Relocate an existing virtual MAC address to a different flexible IP`,
+		Long:       `Relocate a virtual MAC (Media Access Control) address from an existing flexible IP to a different flexible IP.`,
+		Namespace:  "fip",
+		Resource:   "mac",
+		Verb:       "move",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[flexibleip.MoveMACAddrRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "fip-id",
@@ -617,13 +617,13 @@ func fipMacMove() *core.Command {
 
 func fipMacDelete() *core.Command {
 	return &core.Command{
-		Short:     `Detach a given virtual MAC address from an existing flexible IP`,
-		Long:      `Detach a given MAC (Media Access Control) address from an existing flexible IP.`,
-		Namespace: "fip",
-		Resource:  "mac",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[flexibleip.DeleteMACAddrRequest](),
+		Short:      `Detach a given virtual MAC address from an existing flexible IP`,
+		Long:       `Detach a given MAC (Media Access Control) address from an existing flexible IP.`,
+		Namespace:  "fip",
+		Resource:   "mac",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[flexibleip.DeleteMACAddrRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "fip-id",

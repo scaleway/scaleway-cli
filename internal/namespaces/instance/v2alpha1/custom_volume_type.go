@@ -48,9 +48,9 @@ func volumeTypeListBuilder(cmd *core.Command) *core.Command {
 
 	cmd.View = &core.View{
 		Fields: []*core.ViewField{
-			{FieldName: "Name", Label: "NAME"},
-			{FieldName: "MinSize", Label: "MIN SIZE"},
-			{FieldName: "MaxSize", Label: "MAX SIZE"},
+			{FieldName: "Name"},
+			{FieldName: "MinSize"},
+			{FieldName: "MaxSize"},
 		},
 	}
 

@@ -1,8 +1,9 @@
 package domain
 
 import (
+	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
+	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	domain "github.com/scaleway/scaleway-sdk-go/api/domain/v2beta1"
 )
 
@@ -49,14 +50,19 @@ func GetCommands() *core.Commands {
 
 	cmds.MustFind("dns", "zone", "import").ArgSpecs.GetByName("bind-source.content").CanLoadFile = true
 
-	human.RegisterMarshalerFunc(
-		domain.DNSZoneStatus(""),
-		human.EnumMarshalFunc(zoneStatusMarshalSpecs),
-	)
-	human.RegisterMarshalerFunc(
-		domain.SSLCertificateStatus(""),
-		human.EnumMarshalFunc(certificateStatusMarshalSpecs),
-	)
+	human.RegisterEnumFormat(human.EnumFormats[domain.DNSZoneStatus]{
+		domain.DNSZoneStatusActive:  {Color: color.FgGreen},
+		domain.DNSZoneStatusError:   {Color: color.FgRed},
+		domain.DNSZoneStatusLocked:  {Color: color.FgRed},
+		domain.DNSZoneStatusPending: {Color: color.FgBlue},
+	})
+	human.RegisterEnumFormat(human.EnumFormats[domain.SSLCertificateStatus]{
+		domain.SSLCertificateStatusError:   {Color: color.FgRed},
+		domain.SSLCertificateStatusNew:     {Color: color.FgBlue},
+		domain.SSLCertificateStatusPending: {Color: color.FgBlue},
+		domain.SSLCertificateStatusSuccess: {Color: color.FgGreen},
+		domain.SSLCertificateStatusUnknown: {Color: color.Faint},
+	})
 
 	return cmds
 }

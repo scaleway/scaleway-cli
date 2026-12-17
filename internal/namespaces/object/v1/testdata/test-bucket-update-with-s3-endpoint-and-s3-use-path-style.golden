@@ -1,10 +1,12 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
 ✅ Success.
-ID                cli-test-bucket-update-
+
+Bucket:
+ID                cli-test-bucket-update-01234567890123456789
 Region            fr-par
 APIEndpoint       https://s3.fr-par.scw.cloud
-BucketEndpoint    https://s3.fr-par.scw.cloud/cli-test-bucket-update-
+BucketEndpoint    https://s3.fr-par.scw.cloud/cli-test-bucket-update-01234567890123456789
 EnableVersioning  false
 Owner             4d333544-41be-4b0b-8907-0b9036859747
 
@@ -22,10 +24,10 @@ GRANTEE                               PERMISSION
     "details": ""
   },
   "BucketInfo": {
-    "ID": "cli-test-bucket-update-",
+    "ID": "cli-test-bucket-update-01234567890123456789",
     "Region": "fr-par",
     "APIEndpoint": "https://s3.fr-par.scw.cloud",
-    "BucketEndpoint": "https://s3.fr-par.scw.cloud/cli-test-bucket-update-",
+    "BucketEndpoint": "https://s3.fr-par.scw.cloud/cli-test-bucket-update-01234567890123456789",
     "EnableVersioning": false,
     "Tags": [
       {

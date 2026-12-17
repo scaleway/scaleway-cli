@@ -1,10 +1,12 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
 ✅ Success.
-ID                cli-test-bucket-policy-
+
+Bucket:
+ID                cli-test-bucket-policy-01234567890123456789
 Region            fr-par
 APIEndpoint       https://s3.fr-par.scw.cloud
-BucketEndpoint    https://cli-test-bucket-policy-.s3.fr-par.scw.cloud
+BucketEndpoint    https://cli-test-bucket-policy-01234567890123456789.s3.fr-par.scw.cloud
 EnableVersioning  false
 Owner             4d333544-41be-4b0b-8907-0b9036859747
 
@@ -18,10 +20,10 @@ GRANTEE                               PERMISSION
     "details": ""
   },
   "BucketInfo": {
-    "ID": "cli-test-bucket-policy-",
+    "ID": "cli-test-bucket-policy-01234567890123456789",
     "Region": "fr-par",
     "APIEndpoint": "https://s3.fr-par.scw.cloud",
-    "BucketEndpoint": "https://cli-test-bucket-policy-.s3.fr-par.scw.cloud",
+    "BucketEndpoint": "https://cli-test-bucket-policy-01234567890123456789.s3.fr-par.scw.cloud",
     "EnableVersioning": false,
     "Tags": null,
     "ACL": [

@@ -118,13 +118,13 @@ func redisEndpoint() *core.Command {
 
 func redisClusterCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a Redis™ Database Instance`,
-		Long:      `Create a new Redis™ Database Instance (Redis™ cluster). You must set the ` + "`" + `zone` + "`" + `, ` + "`" + `project_id` + "`" + `, ` + "`" + `version` + "`" + `, ` + "`" + `node_type` + "`" + `, ` + "`" + `user_name` + "`" + ` and ` + "`" + `password` + "`" + ` parameters. Optionally you can define ` + "`" + `acl_rules` + "`" + `, ` + "`" + `endpoints` + "`" + `, ` + "`" + `tls_enabled` + "`" + ` and ` + "`" + `cluster_settings` + "`" + `.`,
-		Namespace: "redis",
-		Resource:  "cluster",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.CreateClusterRequest](),
+		Short:      `Create a Redis™ Database Instance`,
+		Long:       `Create a new Redis™ Database Instance (Redis™ cluster). You must set the ` + "`" + `zone` + "`" + `, ` + "`" + `project_id` + "`" + `, ` + "`" + `version` + "`" + `, ` + "`" + `node_type` + "`" + `, ` + "`" + `user_name` + "`" + ` and ` + "`" + `password` + "`" + ` parameters. Optionally you can define ` + "`" + `acl_rules` + "`" + `, ` + "`" + `endpoints` + "`" + `, ` + "`" + `tls_enabled` + "`" + ` and ` + "`" + `cluster_settings` + "`" + `.`,
+		Namespace:  "redis",
+		Resource:   "cluster",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.CreateClusterRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -262,13 +262,13 @@ func redisClusterCreate() *core.Command {
 
 func redisClusterUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a Redis™ Database Instance`,
-		Long:      `Update the parameters of a Redis™ Database Instance (Redis™ cluster), including ` + "`" + `name` + "`" + `, ` + "`" + `tags` + "`" + `, ` + "`" + `user_name` + "`" + ` and ` + "`" + `password` + "`" + `.`,
-		Namespace: "redis",
-		Resource:  "cluster",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.UpdateClusterRequest](),
+		Short:      `Update a Redis™ Database Instance`,
+		Long:       `Update the parameters of a Redis™ Database Instance (Redis™ cluster), including ` + "`" + `name` + "`" + `, ` + "`" + `tags` + "`" + `, ` + "`" + `user_name` + "`" + ` and ` + "`" + `password` + "`" + `.`,
+		Namespace:  "redis",
+		Resource:   "cluster",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.UpdateClusterRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -327,13 +327,13 @@ func redisClusterUpdate() *core.Command {
 
 func redisClusterGet() *core.Command {
 	return &core.Command{
-		Short:     `Get a Redis™ Database Instance`,
-		Long:      `Retrieve information about a Redis™ Database Instance (Redis™ cluster). Specify the ` + "`" + `cluster_id` + "`" + ` and ` + "`" + `region` + "`" + ` in your request to get information such as ` + "`" + `id` + "`" + `, ` + "`" + `status` + "`" + `, ` + "`" + `version` + "`" + `, ` + "`" + `tls_enabled` + "`" + `, ` + "`" + `cluster_settings` + "`" + `, ` + "`" + `upgradable_versions` + "`" + ` and ` + "`" + `endpoints` + "`" + ` about your cluster in the response.`,
-		Namespace: "redis",
-		Resource:  "cluster",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.GetClusterRequest](),
+		Short:      `Get a Redis™ Database Instance`,
+		Long:       `Retrieve information about a Redis™ Database Instance (Redis™ cluster). Specify the ` + "`" + `cluster_id` + "`" + ` and ` + "`" + `region` + "`" + ` in your request to get information such as ` + "`" + `id` + "`" + `, ` + "`" + `status` + "`" + `, ` + "`" + `version` + "`" + `, ` + "`" + `tls_enabled` + "`" + `, ` + "`" + `cluster_settings` + "`" + `, ` + "`" + `upgradable_versions` + "`" + ` and ` + "`" + `endpoints` + "`" + ` about your cluster in the response.`,
+		Namespace:  "redis",
+		Resource:   "cluster",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.GetClusterRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -364,13 +364,13 @@ func redisClusterGet() *core.Command {
 
 func redisClusterList() *core.Command {
 	return &core.Command{
-		Short:     `List Redis™ Database Instances`,
-		Long:      `List all Redis™ Database Instances (Redis™ cluster) in the specified zone. By default, the Database Instances returned in the list are ordered by creation date in ascending order, though this can be modified via the order_by field. You can define additional parameters for your query, such as ` + "`" + `tags` + "`" + `, ` + "`" + `name` + "`" + `, ` + "`" + `organization_id` + "`" + ` and ` + "`" + `version` + "`" + `.`,
-		Namespace: "redis",
-		Resource:  "cluster",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.ListClustersRequest](),
+		Short:      `List Redis™ Database Instances`,
+		Long:       `List all Redis™ Database Instances (Redis™ cluster) in the specified zone. By default, the Database Instances returned in the list are ordered by creation date in ascending order, though this can be modified via the order_by field. You can define additional parameters for your query, such as ` + "`" + `tags` + "`" + `, ` + "`" + `name` + "`" + `, ` + "`" + `organization_id` + "`" + ` and ` + "`" + `version` + "`" + `.`,
+		Namespace:  "redis",
+		Resource:   "cluster",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.ListClustersRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "tags.{index}",
@@ -452,13 +452,13 @@ func redisClusterList() *core.Command {
 
 func redisClusterMigrate() *core.Command {
 	return &core.Command{
-		Short:     `Scale up a Redis™ Database Instance`,
-		Long:      `Upgrade your Redis™ Database Instance, either by upgrading to a bigger node type (vertical scaling) or by adding more nodes to your Database Instance to increase your number of endpoints and distribute cache (horizontal scaling, available for clusters only). Note that scaling horizontally your Redis™ Database Instance will not renew its TLS certificate. In order to refresh the TLS certificate, you must use the Renew TLS certificate endpoint.`,
-		Namespace: "redis",
-		Resource:  "cluster",
-		Verb:      "migrate",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.MigrateClusterRequest](),
+		Short:      `Scale up a Redis™ Database Instance`,
+		Long:       `Upgrade your Redis™ Database Instance, either by upgrading to a bigger node type (vertical scaling) or by adding more nodes to your Database Instance to increase your number of endpoints and distribute cache (horizontal scaling, available for clusters only). Note that scaling horizontally your Redis™ Database Instance will not renew its TLS certificate. In order to refresh the TLS certificate, you must use the Renew TLS certificate endpoint.`,
+		Namespace:  "redis",
+		Resource:   "cluster",
+		Verb:       "migrate",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.MigrateClusterRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "version",
@@ -510,13 +510,13 @@ func redisClusterMigrate() *core.Command {
 
 func redisClusterDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a Redis™ Database Instance`,
-		Long:      `Delete a Redis™ Database Instance (Redis™ cluster), specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `cluster_id` + "`" + ` parameters. Deleting a Database Instance is permanent, and cannot be undone. Note that upon deletion all your data will be lost.`,
-		Namespace: "redis",
-		Resource:  "cluster",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.DeleteClusterRequest](),
+		Short:      `Delete a Redis™ Database Instance`,
+		Long:       `Delete a Redis™ Database Instance (Redis™ cluster), specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `cluster_id` + "`" + ` parameters. Deleting a Database Instance is permanent, and cannot be undone. Note that upon deletion all your data will be lost.`,
+		Namespace:  "redis",
+		Resource:   "cluster",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.DeleteClusterRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -547,13 +547,13 @@ func redisClusterDelete() *core.Command {
 
 func redisClusterMetrics() *core.Command {
 	return &core.Command{
-		Short:     `Get metrics of a Redis™ Database Instance`,
-		Long:      `Retrieve the metrics of a Redis™ Database Instance (Redis™ cluster). You can define the period from which to retrieve metrics by specifying the ` + "`" + `start_date` + "`" + ` and ` + "`" + `end_date` + "`" + `.`,
-		Namespace: "redis",
-		Resource:  "cluster",
-		Verb:      "metrics",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.GetClusterMetricsRequest](),
+		Short:      `Get metrics of a Redis™ Database Instance`,
+		Long:       `Retrieve the metrics of a Redis™ Database Instance (Redis™ cluster). You can define the period from which to retrieve metrics by specifying the ` + "`" + `start_date` + "`" + ` and ` + "`" + `end_date` + "`" + `.`,
+		Namespace:  "redis",
+		Resource:   "cluster",
+		Verb:       "metrics",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.GetClusterMetricsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -605,13 +605,13 @@ func redisClusterMetrics() *core.Command {
 
 func redisNodeTypeList() *core.Command {
 	return &core.Command{
-		Short:     `List available node types`,
-		Long:      `List all available node types. By default, the node types returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "redis",
-		Resource:  "node-type",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.ListNodeTypesRequest](),
+		Short:      `List available node types`,
+		Long:       `List all available node types. By default, the node types returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "redis",
+		Resource:   "node-type",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.ListNodeTypesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "include-disabled-types",
@@ -652,13 +652,13 @@ func redisNodeTypeList() *core.Command {
 
 func redisVersionList() *core.Command {
 	return &core.Command{
-		Short:     `List available Redis™ versions`,
-		Long:      `List the Redis™ database engine versions available. You can define additional parameters for your query, such as ` + "`" + `include_disabled` + "`" + `, ` + "`" + `include_beta` + "`" + `, ` + "`" + `include_deprecated` + "`" + ` and ` + "`" + `version` + "`" + `.`,
-		Namespace: "redis",
-		Resource:  "version",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.ListClusterVersionsRequest](),
+		Short:      `List available Redis™ versions`,
+		Long:       `List the Redis™ database engine versions available. You can define additional parameters for your query, such as ` + "`" + `include_disabled` + "`" + `, ` + "`" + `include_beta` + "`" + `, ` + "`" + `include_deprecated` + "`" + ` and ` + "`" + `version` + "`" + `.`,
+		Namespace:  "redis",
+		Resource:   "version",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.ListClusterVersionsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "include-disabled",
@@ -720,13 +720,13 @@ func redisVersionList() *core.Command {
 
 func redisClusterGetCertificate() *core.Command {
 	return &core.Command{
-		Short:     `Get the TLS certificate of a cluster`,
-		Long:      `Retrieve information about the TLS certificate of a Redis™ Database Instance (Redis™ cluster). Details like name and content are returned in the response.`,
-		Namespace: "redis",
-		Resource:  "cluster",
-		Verb:      "get-certificate",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.GetClusterCertificateRequest](),
+		Short:      `Get the TLS certificate of a cluster`,
+		Long:       `Retrieve information about the TLS certificate of a Redis™ Database Instance (Redis™ cluster). Details like name and content are returned in the response.`,
+		Namespace:  "redis",
+		Resource:   "cluster",
+		Verb:       "get-certificate",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.GetClusterCertificateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -757,13 +757,13 @@ func redisClusterGetCertificate() *core.Command {
 
 func redisClusterRenewCertificate() *core.Command {
 	return &core.Command{
-		Short:     `Renew the TLS certificate of a cluster`,
-		Long:      `Renew a TLS certificate for a Redis™ Database Instance (Redis™ cluster). Renewing a certificate means that you will not be able to connect to your Database Instance using the previous certificate. You will also need to download and update the new certificate for all database clients.`,
-		Namespace: "redis",
-		Resource:  "cluster",
-		Verb:      "renew-certificate",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.RenewClusterCertificateRequest](),
+		Short:      `Renew the TLS certificate of a cluster`,
+		Long:       `Renew a TLS certificate for a Redis™ Database Instance (Redis™ cluster). Renewing a certificate means that you will not be able to connect to your Database Instance using the previous certificate. You will also need to download and update the new certificate for all database clients.`,
+		Namespace:  "redis",
+		Resource:   "cluster",
+		Verb:       "renew-certificate",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.RenewClusterCertificateRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -794,13 +794,13 @@ func redisClusterRenewCertificate() *core.Command {
 
 func redisSettingAdd() *core.Command {
 	return &core.Command{
-		Short:     `Add advanced settings`,
-		Long:      `Add an advanced setting to a Redis™ Database Instance (Redis™ cluster). You must set the ` + "`" + `name` + "`" + ` and the ` + "`" + `value` + "`" + ` of each setting.`,
-		Namespace: "redis",
-		Resource:  "setting",
-		Verb:      "add",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.AddClusterSettingsRequest](),
+		Short:      `Add advanced settings`,
+		Long:       `Add an advanced setting to a Redis™ Database Instance (Redis™ cluster). You must set the ` + "`" + `name` + "`" + ` and the ` + "`" + `value` + "`" + ` of each setting.`,
+		Namespace:  "redis",
+		Resource:   "setting",
+		Verb:       "add",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.AddClusterSettingsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -845,13 +845,13 @@ func redisSettingAdd() *core.Command {
 
 func redisSettingDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete advanced setting`,
-		Long:      `Delete an advanced setting in a Redis™ Database Instance (Redis™ cluster). You must specify the names of the settings you want to delete in the request body.`,
-		Namespace: "redis",
-		Resource:  "setting",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.DeleteClusterSettingRequest](),
+		Short:      `Delete advanced setting`,
+		Long:       `Delete an advanced setting in a Redis™ Database Instance (Redis™ cluster). You must specify the names of the settings you want to delete in the request body.`,
+		Namespace:  "redis",
+		Resource:   "setting",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.DeleteClusterSettingRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -889,13 +889,13 @@ func redisSettingDelete() *core.Command {
 
 func redisSettingSet() *core.Command {
 	return &core.Command{
-		Short:     `Set advanced settings`,
-		Long:      `Update an advanced setting for a Redis™ Database Instance (Redis™ cluster). Settings added upon database engine initialization can only be defined once, and cannot, therefore, be updated.`,
-		Namespace: "redis",
-		Resource:  "setting",
-		Verb:      "set",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.SetClusterSettingsRequest](),
+		Short:      `Set advanced settings`,
+		Long:       `Update an advanced setting for a Redis™ Database Instance (Redis™ cluster). Settings added upon database engine initialization can only be defined once, and cannot, therefore, be updated.`,
+		Namespace:  "redis",
+		Resource:   "setting",
+		Verb:       "set",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.SetClusterSettingsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -940,13 +940,13 @@ func redisSettingSet() *core.Command {
 
 func redisACLSet() *core.Command {
 	return &core.Command{
-		Short:     `Set ACL rules for a cluster`,
-		Long:      `Replace all the ACL rules of a Redis™ Database Instance (Redis™ cluster).`,
-		Namespace: "redis",
-		Resource:  "acl",
-		Verb:      "set",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.SetACLRulesRequest](),
+		Short:      `Set ACL rules for a cluster`,
+		Long:       `Replace all the ACL rules of a Redis™ Database Instance (Redis™ cluster).`,
+		Namespace:  "redis",
+		Resource:   "acl",
+		Verb:       "set",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.SetACLRulesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -991,13 +991,13 @@ func redisACLSet() *core.Command {
 
 func redisACLAdd() *core.Command {
 	return &core.Command{
-		Short:     `Add ACL rules for a cluster`,
-		Long:      `Add an additional ACL rule to a Redis™ Database Instance (Redis™ cluster).`,
-		Namespace: "redis",
-		Resource:  "acl",
-		Verb:      "add",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.AddACLRulesRequest](),
+		Short:      `Add ACL rules for a cluster`,
+		Long:       `Add an additional ACL rule to a Redis™ Database Instance (Redis™ cluster).`,
+		Namespace:  "redis",
+		Resource:   "acl",
+		Verb:       "add",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.AddACLRulesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -1042,13 +1042,13 @@ func redisACLAdd() *core.Command {
 
 func redisACLDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an ACL rule for a cluster`,
-		Long:      `Delete an ACL rule of a Redis™ Database Instance (Redis™ cluster). You must specify the ` + "`" + `acl_id` + "`" + ` of the rule you want to delete in your request.`,
-		Namespace: "redis",
-		Resource:  "acl",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.DeleteACLRuleRequest](),
+		Short:      `Delete an ACL rule for a cluster`,
+		Long:       `Delete an ACL rule of a Redis™ Database Instance (Redis™ cluster). You must specify the ` + "`" + `acl_id` + "`" + ` of the rule you want to delete in your request.`,
+		Namespace:  "redis",
+		Resource:   "acl",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.DeleteACLRuleRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "acl-id",
@@ -1079,13 +1079,13 @@ func redisACLDelete() *core.Command {
 
 func redisACLGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an ACL rule`,
-		Long:      `Retrieve information about an ACL rule of a Redis™ Database Instance (Redis™ cluster). You must specify the ` + "`" + `acl_id` + "`" + ` of the rule in your request.`,
-		Namespace: "redis",
-		Resource:  "acl",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.GetACLRuleRequest](),
+		Short:      `Get an ACL rule`,
+		Long:       `Retrieve information about an ACL rule of a Redis™ Database Instance (Redis™ cluster). You must specify the ` + "`" + `acl_id` + "`" + ` of the rule in your request.`,
+		Namespace:  "redis",
+		Resource:   "acl",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.GetACLRuleRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "acl-id",
@@ -1116,13 +1116,13 @@ func redisACLGet() *core.Command {
 
 func redisEndpointSet() *core.Command {
 	return &core.Command{
-		Short:     `Set endpoints for a cluster`,
-		Long:      `Update an endpoint for a Redis™ Database Instance (Redis™ cluster). You must specify the ` + "`" + `cluster_id` + "`" + ` and the ` + "`" + `endpoints` + "`" + ` parameters in your request.`,
-		Namespace: "redis",
-		Resource:  "endpoint",
-		Verb:      "set",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.SetEndpointsRequest](),
+		Short:      `Set endpoints for a cluster`,
+		Long:       `Update an endpoint for a Redis™ Database Instance (Redis™ cluster). You must specify the ` + "`" + `cluster_id` + "`" + ` and the ` + "`" + `endpoints` + "`" + ` parameters in your request.`,
+		Namespace:  "redis",
+		Resource:   "endpoint",
+		Verb:       "set",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.SetEndpointsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -1181,13 +1181,13 @@ func redisEndpointSet() *core.Command {
 
 func redisEndpointAdd() *core.Command {
 	return &core.Command{
-		Short:     `Add endpoints for a cluster`,
-		Long:      `Add a new endpoint for a Redis™ Database Instance (Redis™ cluster). You can add ` + "`" + `private_network` + "`" + ` or ` + "`" + `public_network` + "`" + ` specifications to the body of the request.`,
-		Namespace: "redis",
-		Resource:  "endpoint",
-		Verb:      "add",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.AddEndpointsRequest](),
+		Short:      `Add endpoints for a cluster`,
+		Long:       `Add a new endpoint for a Redis™ Database Instance (Redis™ cluster). You can add ` + "`" + `private_network` + "`" + ` or ` + "`" + `public_network` + "`" + ` specifications to the body of the request.`,
+		Namespace:  "redis",
+		Resource:   "endpoint",
+		Verb:       "add",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.AddEndpointsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "cluster-id",
@@ -1246,13 +1246,13 @@ func redisEndpointAdd() *core.Command {
 
 func redisEndpointDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an endpoint for a cluster`,
-		Long:      `Delete the endpoint of a Redis™ Database Instance (Redis™ cluster). You must specify the ` + "`" + `region` + "`" + ` and ` + "`" + `endpoint_id` + "`" + ` parameters of the endpoint you want to delete. Note that might need to update any environment configurations that point to the deleted endpoint.`,
-		Namespace: "redis",
-		Resource:  "endpoint",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.DeleteEndpointRequest](),
+		Short:      `Delete an endpoint for a cluster`,
+		Long:       `Delete the endpoint of a Redis™ Database Instance (Redis™ cluster). You must specify the ` + "`" + `region` + "`" + ` and ` + "`" + `endpoint_id` + "`" + ` parameters of the endpoint you want to delete. Note that might need to update any environment configurations that point to the deleted endpoint.`,
+		Namespace:  "redis",
+		Resource:   "endpoint",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.DeleteEndpointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "endpoint-id",
@@ -1283,13 +1283,13 @@ func redisEndpointDelete() *core.Command {
 
 func redisEndpointGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an endpoint`,
-		Long:      `Retrieve information about a Redis™ Database Instance (Redis™ cluster) endpoint. Full details about the endpoint, like ` + "`" + `ips` + "`" + `, ` + "`" + `port` + "`" + `, ` + "`" + `private_network` + "`" + ` and ` + "`" + `public_network` + "`" + ` specifications are returned in the response.`,
-		Namespace: "redis",
-		Resource:  "endpoint",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.GetEndpointRequest](),
+		Short:      `Get an endpoint`,
+		Long:       `Retrieve information about a Redis™ Database Instance (Redis™ cluster) endpoint. Full details about the endpoint, like ` + "`" + `ips` + "`" + `, ` + "`" + `port` + "`" + `, ` + "`" + `private_network` + "`" + ` and ` + "`" + `public_network` + "`" + ` specifications are returned in the response.`,
+		Namespace:  "redis",
+		Resource:   "endpoint",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.GetEndpointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "endpoint-id",
@@ -1320,13 +1320,13 @@ func redisEndpointGet() *core.Command {
 
 func redisEndpointUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update an endpoint`,
-		Long:      `Update information about a Redis™ Database Instance (Redis™ cluster) endpoint. Full details about the endpoint, like ` + "`" + `ips` + "`" + `, ` + "`" + `port` + "`" + `, ` + "`" + `private_network` + "`" + ` and ` + "`" + `public_network` + "`" + ` specifications are returned in the response.`,
-		Namespace: "redis",
-		Resource:  "endpoint",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[redis.UpdateEndpointRequest](),
+		Short:      `Update an endpoint`,
+		Long:       `Update information about a Redis™ Database Instance (Redis™ cluster) endpoint. Full details about the endpoint, like ` + "`" + `ips` + "`" + `, ` + "`" + `port` + "`" + `, ` + "`" + `private_network` + "`" + ` and ` + "`" + `public_network` + "`" + ` specifications are returned in the response.`,
+		Namespace:  "redis",
+		Resource:   "endpoint",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[redis.UpdateEndpointRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "endpoint-id",

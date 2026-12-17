@@ -49,13 +49,13 @@ func accountProject() *core.Command {
 
 func accountProjectCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new Project for an Organization`,
-		Long:      `Generate a new Project for an Organization, specifying its configuration including name and description.`,
-		Namespace: "account",
-		Resource:  "project",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[account.ProjectAPICreateProjectRequest](),
+		Short:      `Create a new Project for an Organization`,
+		Long:       `Generate a new Project for an Organization, specifying its configuration including name and description.`,
+		Namespace:  "account",
+		Resource:   "project",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[account.ProjectAPICreateProjectRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -87,13 +87,13 @@ func accountProjectCreate() *core.Command {
 
 func accountProjectList() *core.Command {
 	return &core.Command{
-		Short:     `List all Projects of an Organization`,
-		Long:      `List all Projects of an Organization. The response will include the total number of Projects as well as their associated Organizations, names, and IDs. Other information includes the creation and update date of the Project.`,
-		Namespace: "account",
-		Resource:  "project",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[account.ProjectAPIListProjectsRequest](),
+		Short:      `List all Projects of an Organization`,
+		Long:       `List all Projects of an Organization. The response will include the total number of Projects as well as their associated Organizations, names, and IDs. Other information includes the creation and update date of the Project.`,
+		Namespace:  "account",
+		Resource:   "project",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[account.ProjectAPIListProjectsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -142,13 +142,13 @@ func accountProjectList() *core.Command {
 
 func accountProjectGet() *core.Command {
 	return &core.Command{
-		Short:     `Get an existing Project`,
-		Long:      `Retrieve information about an existing Project, specified by its Project ID. Its full details, including ID, name and description, are returned in the response object.`,
-		Namespace: "account",
-		Resource:  "project",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[account.ProjectAPIGetProjectRequest](),
+		Short:      `Get an existing Project`,
+		Long:       `Retrieve information about an existing Project, specified by its Project ID. Its full details, including ID, name and description, are returned in the response object.`,
+		Namespace:  "account",
+		Resource:   "project",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[account.ProjectAPIGetProjectRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 		},
@@ -165,13 +165,13 @@ func accountProjectGet() *core.Command {
 
 func accountProjectDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete an existing Project`,
-		Long:      `Delete an existing Project, specified by its Project ID. The Project needs to be empty (meaning there are no resources left in it) to be deleted effectively. Note that deleting a Project is permanent, and cannot be undone.`,
-		Namespace: "account",
-		Resource:  "project",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[account.ProjectAPIDeleteProjectRequest](),
+		Short:      `Delete an existing Project`,
+		Long:       `Delete an existing Project, specified by its Project ID. The Project needs to be empty (meaning there are no resources left in it) to be deleted effectively. Note that deleting a Project is permanent, and cannot be undone.`,
+		Namespace:  "account",
+		Resource:   "project",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[account.ProjectAPIDeleteProjectRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 		},
@@ -195,13 +195,13 @@ func accountProjectDelete() *core.Command {
 
 func accountProjectDeleteWithResources() *core.Command {
 	return &core.Command{
-		Short:     `Delete an existing Project with all its resources`,
-		Long:      `Delete an existing Project, specified by its Project ID and Name, along with all the resources it contains. Note that deleting a Project is permanent, and cannot be undone.`,
-		Namespace: "account",
-		Resource:  "project",
-		Verb:      "delete-with-resources",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[account.ProjectAPIDeleteProjectWithResourcesRequest](),
+		Short:      `Delete an existing Project with all its resources`,
+		Long:       `Delete an existing Project, specified by its Project ID and Name, along with all the resources it contains. Note that deleting a Project is permanent, and cannot be undone.`,
+		Namespace:  "account",
+		Resource:   "project",
+		Verb:       "delete-with-resources",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[account.ProjectAPIDeleteProjectWithResourcesRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -225,13 +225,13 @@ func accountProjectDeleteWithResources() *core.Command {
 
 func accountProjectUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update Project`,
-		Long:      `Update the parameters of an existing Project, specified by its Project ID. These parameters include the name and description.`,
-		Namespace: "account",
-		Resource:  "project",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[account.ProjectAPIUpdateProjectRequest](),
+		Short:      `Update Project`,
+		Long:       `Update the parameters of an existing Project, specified by its Project ID. These parameters include the name and description.`,
+		Namespace:  "account",
+		Resource:   "project",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[account.ProjectAPIUpdateProjectRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{

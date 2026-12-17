@@ -1,6 +1,7 @@
 package core_test
 
 import (
+	"context"
 	"testing"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
@@ -88,4 +89,26 @@ func Test_DeprecatedCommand(t *testing.T) {
 			core.TestCheckExitCode(0),
 		),
 	}))
+}
+
+func Test_DeprecatedCommandJSON(t *testing.T) {
+	cmd := &core.Command{
+		Namespace:          "test",
+		Deprecated:         true,
+		DeprecationMessage: "use the replacement command",
+		Run: func(_ context.Context, _ any) (any, error) {
+			return map[string]string{"status": "ok"}, nil
+		},
+	}
+	core.Test(&core.TestConfig{
+		Commands: core.NewCommands(cmd),
+		Cmd:      "scw test -o json",
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(0),
+			core.TestCheckStdout("{\"status\":\"ok\"}\n"),
+			core.TestCheckStderrContains(
+				"Command \"test\" is deprecated, use the replacement command",
+			),
+		),
+	})(t)
 }

@@ -7,30 +7,10 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
 	instance "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
-
-var privateNetworkInterfaceStateMarshalSpecs = human.EnumMarshalSpecs{
-	instance.PrivateNetworkInterfaceStatusAttaching: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-	},
-	instance.PrivateNetworkInterfaceStatusAvailable: &human.EnumMarshalSpec{
-		Attribute: color.FgGreen,
-	},
-	instance.PrivateNetworkInterfaceStatusDetaching: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-	},
-	instance.PrivateNetworkInterfaceStatusSyncing: &human.EnumMarshalSpec{
-		Attribute: color.FgBlue,
-	},
-	instance.PrivateNetworkInterfaceStatusUnknownStatus: &human.EnumMarshalSpec{
-		Attribute: color.Faint,
-	},
-}
 
 func privateNetworkInterfaceCreateBuilder(c *core.Command) *core.Command {
 	c.ArgSpecs.GetByName("private-network-id").Required = true
@@ -152,43 +132,33 @@ func privateNetworkInterfaceListBuilder(c *core.Command) *core.Command {
 	c.View = &core.View{
 		Fields: []*core.ViewField{
 			{
-				Label:     "ID",
 				FieldName: "ID",
 			},
 			{
-				Label:     "SERVER ID",
 				FieldName: "ServerID",
 			},
 			{
-				Label:     "PRIVATE NETWORK ID",
 				FieldName: "PrivateNetworkID",
 			},
 			{
-				Label:     "MAC ADDRESS",
 				FieldName: "MacAddress",
 			},
 			{
-				Label:     "TAGS",
 				FieldName: "Tags",
 			},
 			{
-				Label:     "STATUS",
 				FieldName: "Status",
 			},
 			{
-				Label:     "IP IDS",
 				FieldName: "IPIDs",
 			},
 			{
-				Label:     "PROJECT ID",
 				FieldName: "ProjectID",
 			},
 			{
-				Label:     "CREATED AT",
 				FieldName: "CreatedAt",
 			},
 			{
-				Label:     "UPDATED AT",
 				FieldName: "UpdatedAt",
 			},
 		},

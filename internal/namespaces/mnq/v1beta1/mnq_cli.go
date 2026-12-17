@@ -88,13 +88,13 @@ func mnqSqs() *core.Command {
 
 func mnqNatsCreateAccount() *core.Command {
 	return &core.Command{
-		Short:     `Create a NATS account`,
-		Long:      `Create a NATS account associated with a Project.`,
-		Namespace: "mnq",
-		Resource:  "nats",
-		Verb:      "create-account",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.NatsAPICreateNatsAccountRequest](),
+		Short:      `Create a NATS account`,
+		Long:       `Create a NATS account associated with a Project.`,
+		Namespace:  "mnq",
+		Resource:   "nats",
+		Verb:       "create-account",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.NatsAPICreateNatsAccountRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "name",
@@ -123,13 +123,13 @@ func mnqNatsCreateAccount() *core.Command {
 
 func mnqNatsDeleteAccount() *core.Command {
 	return &core.Command{
-		Short:     `Delete a NATS account`,
-		Long:      `Delete a NATS account, specified by its NATS account ID. Note that deleting a NATS account is irreversible, and any credentials, streams, consumer and stored messages belonging to this NATS account will also be deleted.`,
-		Namespace: "mnq",
-		Resource:  "nats",
-		Verb:      "delete-account",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.NatsAPIDeleteNatsAccountRequest](),
+		Short:      `Delete a NATS account`,
+		Long:       `Delete a NATS account, specified by its NATS account ID. Note that deleting a NATS account is irreversible, and any credentials, streams, consumer and stored messages belonging to this NATS account will also be deleted.`,
+		Namespace:  "mnq",
+		Resource:   "nats",
+		Verb:       "delete-account",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.NatsAPIDeleteNatsAccountRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "nats-account-id",
@@ -163,13 +163,13 @@ func mnqNatsDeleteAccount() *core.Command {
 
 func mnqNatsUpdateAccount() *core.Command {
 	return &core.Command{
-		Short:     `Update the name of a NATS account`,
-		Long:      `Update the name of a NATS account, specified by its NATS account ID.`,
-		Namespace: "mnq",
-		Resource:  "nats",
-		Verb:      "update-account",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.NatsAPIUpdateNatsAccountRequest](),
+		Short:      `Update the name of a NATS account`,
+		Long:       `Update the name of a NATS account, specified by its NATS account ID.`,
+		Namespace:  "mnq",
+		Resource:   "nats",
+		Verb:       "update-account",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.NatsAPIUpdateNatsAccountRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "nats-account-id",
@@ -203,13 +203,13 @@ func mnqNatsUpdateAccount() *core.Command {
 
 func mnqNatsGetAccount() *core.Command {
 	return &core.Command{
-		Short:     `Get a NATS account`,
-		Long:      `Retrieve information about an existing NATS account identified by its NATS account ID. Its full details, including name and endpoint, are returned in the response.`,
-		Namespace: "mnq",
-		Resource:  "nats",
-		Verb:      "get-account",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.NatsAPIGetNatsAccountRequest](),
+		Short:      `Get a NATS account`,
+		Long:       `Retrieve information about an existing NATS account identified by its NATS account ID. Its full details, including name and endpoint, are returned in the response.`,
+		Namespace:  "mnq",
+		Resource:   "nats",
+		Verb:       "get-account",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.NatsAPIGetNatsAccountRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "nats-account-id",
@@ -236,13 +236,13 @@ func mnqNatsGetAccount() *core.Command {
 
 func mnqNatsListAccounts() *core.Command {
 	return &core.Command{
-		Short:     `List NATS accounts`,
-		Long:      `List all NATS accounts in the specified region, for a Scaleway Organization or Project. By default, the NATS accounts returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
-		Namespace: "mnq",
-		Resource:  "nats",
-		Verb:      "list-accounts",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.NatsAPIListNatsAccountsRequest](),
+		Short:      `List NATS accounts`,
+		Long:       `List all NATS accounts in the specified region, for a Scaleway Organization or Project. By default, the NATS accounts returned in the list are ordered by creation date in ascending order, though this can be modified via the ` + "`" + `order_by` + "`" + ` field.`,
+		Namespace:  "mnq",
+		Resource:   "nats",
+		Verb:       "list-accounts",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.NatsAPIListNatsAccountsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -294,13 +294,13 @@ func mnqNatsListAccounts() *core.Command {
 
 func mnqNatsCreateCredentials() *core.Command {
 	return &core.Command{
-		Short:     `Create NATS credentials`,
-		Long:      `Create a set of credentials for a NATS account, specified by its NATS account ID.`,
-		Namespace: "mnq",
-		Resource:  "nats",
-		Verb:      "create-credentials",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.NatsAPICreateNatsCredentialsRequest](),
+		Short:      `Create NATS credentials`,
+		Long:       `Create a set of credentials for a NATS account, specified by its NATS account ID.`,
+		Namespace:  "mnq",
+		Resource:   "nats",
+		Verb:       "create-credentials",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.NatsAPICreateNatsCredentialsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "nats-account-id",
@@ -335,13 +335,13 @@ func mnqNatsCreateCredentials() *core.Command {
 
 func mnqNatsDeleteCredentials() *core.Command {
 	return &core.Command{
-		Short:     `Delete NATS credentials`,
-		Long:      `Delete a set of credentials, specified by their credentials ID. Deleting credentials is irreversible and cannot be undone. The credentials can no longer be used to access the NATS account, and active connections using this credentials will be closed.`,
-		Namespace: "mnq",
-		Resource:  "nats",
-		Verb:      "delete-credentials",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.NatsAPIDeleteNatsCredentialsRequest](),
+		Short:      `Delete NATS credentials`,
+		Long:       `Delete a set of credentials, specified by their credentials ID. Deleting credentials is irreversible and cannot be undone. The credentials can no longer be used to access the NATS account, and active connections using this credentials will be closed.`,
+		Namespace:  "mnq",
+		Resource:   "nats",
+		Verb:       "delete-credentials",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.NatsAPIDeleteNatsCredentialsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "nats-credentials-id",
@@ -375,13 +375,13 @@ func mnqNatsDeleteCredentials() *core.Command {
 
 func mnqNatsGetCredentials() *core.Command {
 	return &core.Command{
-		Short:     `Get NATS credentials`,
-		Long:      `Retrieve an existing set of credentials, identified by the ` + "`" + `nats_credentials_id` + "`" + `. The credentials themselves are NOT returned, only their metadata (NATS account ID, credentials name, etc), are returned in the response.`,
-		Namespace: "mnq",
-		Resource:  "nats",
-		Verb:      "get-credentials",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.NatsAPIGetNatsCredentialsRequest](),
+		Short:      `Get NATS credentials`,
+		Long:       `Retrieve an existing set of credentials, identified by the ` + "`" + `nats_credentials_id` + "`" + `. The credentials themselves are NOT returned, only their metadata (NATS account ID, credentials name, etc), are returned in the response.`,
+		Namespace:  "mnq",
+		Resource:   "nats",
+		Verb:       "get-credentials",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.NatsAPIGetNatsCredentialsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "nats-credentials-id",
@@ -408,13 +408,13 @@ func mnqNatsGetCredentials() *core.Command {
 
 func mnqNatsListCredentials() *core.Command {
 	return &core.Command{
-		Short:     `List NATS credentials`,
-		Long:      `List existing credentials in the specified NATS account. The response contains only the metadata for the credentials, not the credentials themselves, which are only returned after a **Create Credentials** call.`,
-		Namespace: "mnq",
-		Resource:  "nats",
-		Verb:      "list-credentials",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.NatsAPIListNatsCredentialsRequest](),
+		Short:      `List NATS credentials`,
+		Long:       `List existing credentials in the specified NATS account. The response contains only the metadata for the credentials, not the credentials themselves, which are only returned after a **Create Credentials** call.`,
+		Namespace:  "mnq",
+		Resource:   "nats",
+		Verb:       "list-credentials",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.NatsAPIListNatsCredentialsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -473,13 +473,13 @@ func mnqNatsListCredentials() *core.Command {
 
 func mnqSnsActivate() *core.Command {
 	return &core.Command{
-		Short:     `Activate Topics and Events`,
-		Long:      `Activate Topics and Events for the specified Project ID. Topics and Events must be activated before any usage. Activating Topics and Events does not trigger any billing, and you can deactivate at any time.`,
-		Namespace: "mnq",
-		Resource:  "sns",
-		Verb:      "activate",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.SnsAPIActivateSnsRequest](),
+		Short:      `Activate Topics and Events`,
+		Long:       `Activate Topics and Events for the specified Project ID. Topics and Events must be activated before any usage. Activating Topics and Events does not trigger any billing, and you can deactivate at any time.`,
+		Namespace:  "mnq",
+		Resource:   "sns",
+		Verb:       "activate",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.SnsAPIActivateSnsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			core.RegionArgSpec(
@@ -500,13 +500,13 @@ func mnqSnsActivate() *core.Command {
 
 func mnqSnsGetInfo() *core.Command {
 	return &core.Command{
-		Short:     `Get Topics and Events info`,
-		Long:      `Retrieve the Topics and Events information of the specified Project ID. information include the activation status and the Topics and Events API endpoint URL.`,
-		Namespace: "mnq",
-		Resource:  "sns",
-		Verb:      "get-info",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.SnsAPIGetSnsInfoRequest](),
+		Short:      `Get Topics and Events info`,
+		Long:       `Retrieve the Topics and Events information of the specified Project ID. information include the activation status and the Topics and Events API endpoint URL.`,
+		Namespace:  "mnq",
+		Resource:   "sns",
+		Verb:       "get-info",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.SnsAPIGetSnsInfoRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			core.RegionArgSpec(
@@ -527,13 +527,13 @@ func mnqSnsGetInfo() *core.Command {
 
 func mnqSnsDeactivate() *core.Command {
 	return &core.Command{
-		Short:     `Deactivate Topics and Events`,
-		Long:      `Deactivate Topics and Events for the specified Project ID. You must delete all topics and credentials before this call or you need to set the force_delete parameter.`,
-		Namespace: "mnq",
-		Resource:  "sns",
-		Verb:      "deactivate",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.SnsAPIDeactivateSnsRequest](),
+		Short:      `Deactivate Topics and Events`,
+		Long:       `Deactivate Topics and Events for the specified Project ID. You must delete all topics and credentials before this call or you need to set the force_delete parameter.`,
+		Namespace:  "mnq",
+		Resource:   "sns",
+		Verb:       "deactivate",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.SnsAPIDeactivateSnsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			core.RegionArgSpec(
@@ -554,13 +554,13 @@ func mnqSnsDeactivate() *core.Command {
 
 func mnqSnsCreateCredentials() *core.Command {
 	return &core.Command{
-		Short:     `Create Topics and Events credentials`,
-		Long:      `Create a set of credentials for Topics and Events, specified by a Project ID. Credentials give the bearer access to topics, and the level of permissions can be defined granularly.`,
-		Namespace: "mnq",
-		Resource:  "sns",
-		Verb:      "create-credentials",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.SnsAPICreateSnsCredentialsRequest](),
+		Short:      `Create Topics and Events credentials`,
+		Long:       `Create a set of credentials for Topics and Events, specified by a Project ID. Credentials give the bearer access to topics, and the level of permissions can be defined granularly.`,
+		Namespace:  "mnq",
+		Resource:   "sns",
+		Verb:       "create-credentials",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.SnsAPICreateSnsCredentialsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -610,13 +610,13 @@ func mnqSnsCreateCredentials() *core.Command {
 
 func mnqSnsDeleteCredentials() *core.Command {
 	return &core.Command{
-		Short:     `Delete Topics and Events credentials`,
-		Long:      `Delete a set of Topics and Events credentials, specified by their credentials ID. Deleting credentials is irreversible and cannot be undone. The credentials can then no longer be used to access Topics and Events.`,
-		Namespace: "mnq",
-		Resource:  "sns",
-		Verb:      "delete-credentials",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.SnsAPIDeleteSnsCredentialsRequest](),
+		Short:      `Delete Topics and Events credentials`,
+		Long:       `Delete a set of Topics and Events credentials, specified by their credentials ID. Deleting credentials is irreversible and cannot be undone. The credentials can then no longer be used to access Topics and Events.`,
+		Namespace:  "mnq",
+		Resource:   "sns",
+		Verb:       "delete-credentials",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.SnsAPIDeleteSnsCredentialsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "sns-credentials-id",
@@ -650,13 +650,13 @@ func mnqSnsDeleteCredentials() *core.Command {
 
 func mnqSnsUpdateCredentials() *core.Command {
 	return &core.Command{
-		Short:     `Update Topics and Events credentials`,
-		Long:      `Update a set of Topics and Events credentials. You can update the credentials' name, or their permissions.`,
-		Namespace: "mnq",
-		Resource:  "sns",
-		Verb:      "update-credentials",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.SnsAPIUpdateSnsCredentialsRequest](),
+		Short:      `Update Topics and Events credentials`,
+		Long:       `Update a set of Topics and Events credentials. You can update the credentials' name, or their permissions.`,
+		Namespace:  "mnq",
+		Resource:   "sns",
+		Verb:       "update-credentials",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.SnsAPIUpdateSnsCredentialsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "sns-credentials-id",
@@ -711,13 +711,13 @@ func mnqSnsUpdateCredentials() *core.Command {
 
 func mnqSnsGetCredentials() *core.Command {
 	return &core.Command{
-		Short:     `Get Topics and Events credentials`,
-		Long:      `Retrieve an existing set of credentials, identified by the ` + "`" + `credentials_id` + "`" + `. The credentials themselves, as well as their metadata (name, project ID etc), are returned in the response.`,
-		Namespace: "mnq",
-		Resource:  "sns",
-		Verb:      "get-credentials",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.SnsAPIGetSnsCredentialsRequest](),
+		Short:      `Get Topics and Events credentials`,
+		Long:       `Retrieve an existing set of credentials, identified by the ` + "`" + `credentials_id` + "`" + `. The credentials themselves, as well as their metadata (name, project ID etc), are returned in the response.`,
+		Namespace:  "mnq",
+		Resource:   "sns",
+		Verb:       "get-credentials",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.SnsAPIGetSnsCredentialsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "sns-credentials-id",
@@ -744,13 +744,13 @@ func mnqSnsGetCredentials() *core.Command {
 
 func mnqSnsListCredentials() *core.Command {
 	return &core.Command{
-		Short:     `List Topics and Events credentials`,
-		Long:      `List existing Topics and Events credentials in the specified region. The response contains only the metadata for the credentials, not the credentials themselves.`,
-		Namespace: "mnq",
-		Resource:  "sns",
-		Verb:      "list-credentials",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.SnsAPIListSnsCredentialsRequest](),
+		Short:      `List Topics and Events credentials`,
+		Long:       `List existing Topics and Events credentials in the specified region. The response contains only the metadata for the credentials, not the credentials themselves.`,
+		Namespace:  "mnq",
+		Resource:   "sns",
+		Verb:       "list-credentials",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.SnsAPIListSnsCredentialsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -802,13 +802,13 @@ func mnqSnsListCredentials() *core.Command {
 
 func mnqSqsActivate() *core.Command {
 	return &core.Command{
-		Short:     `Activate Queues`,
-		Long:      `Activate Queues for the specified Project ID. Queues must be activated before any usage such as creating credentials and queues. Activating Queues does not trigger any billing, and you can deactivate at any time.`,
-		Namespace: "mnq",
-		Resource:  "sqs",
-		Verb:      "activate",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.SqsAPIActivateSqsRequest](),
+		Short:      `Activate Queues`,
+		Long:       `Activate Queues for the specified Project ID. Queues must be activated before any usage such as creating credentials and queues. Activating Queues does not trigger any billing, and you can deactivate at any time.`,
+		Namespace:  "mnq",
+		Resource:   "sqs",
+		Verb:       "activate",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.SqsAPIActivateSqsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			core.RegionArgSpec(
@@ -829,13 +829,13 @@ func mnqSqsActivate() *core.Command {
 
 func mnqSqsGetInfo() *core.Command {
 	return &core.Command{
-		Short:     `Get Queues info`,
-		Long:      `Retrieve the Queues information of the specified Project ID. information include the activation status and the Queues API endpoint URL.`,
-		Namespace: "mnq",
-		Resource:  "sqs",
-		Verb:      "get-info",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.SqsAPIGetSqsInfoRequest](),
+		Short:      `Get Queues info`,
+		Long:       `Retrieve the Queues information of the specified Project ID. information include the activation status and the Queues API endpoint URL.`,
+		Namespace:  "mnq",
+		Resource:   "sqs",
+		Verb:       "get-info",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.SqsAPIGetSqsInfoRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			core.RegionArgSpec(
@@ -856,13 +856,13 @@ func mnqSqsGetInfo() *core.Command {
 
 func mnqSqsDeactivate() *core.Command {
 	return &core.Command{
-		Short:     `Deactivate Queues`,
-		Long:      `Deactivate Queues for the specified Project ID. You must delete all queues and credentials before this call or you need to set the force_delete parameter.`,
-		Namespace: "mnq",
-		Resource:  "sqs",
-		Verb:      "deactivate",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.SqsAPIDeactivateSqsRequest](),
+		Short:      `Deactivate Queues`,
+		Long:       `Deactivate Queues for the specified Project ID. You must delete all queues and credentials before this call or you need to set the force_delete parameter.`,
+		Namespace:  "mnq",
+		Resource:   "sqs",
+		Verb:       "deactivate",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.SqsAPIDeactivateSqsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			core.RegionArgSpec(
@@ -883,13 +883,13 @@ func mnqSqsDeactivate() *core.Command {
 
 func mnqSqsCreateCredentials() *core.Command {
 	return &core.Command{
-		Short:     `Create Queues credentials`,
-		Long:      `Create a set of credentials for Queues, specified by a Project ID. Credentials give the bearer access to queues, and the level of permissions can be defined granularly.`,
-		Namespace: "mnq",
-		Resource:  "sqs",
-		Verb:      "create-credentials",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.SqsAPICreateSqsCredentialsRequest](),
+		Short:      `Create Queues credentials`,
+		Long:       `Create a set of credentials for Queues, specified by a Project ID. Credentials give the bearer access to queues, and the level of permissions can be defined granularly.`,
+		Namespace:  "mnq",
+		Resource:   "sqs",
+		Verb:       "create-credentials",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.SqsAPICreateSqsCredentialsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -939,13 +939,13 @@ func mnqSqsCreateCredentials() *core.Command {
 
 func mnqSqsDeleteCredentials() *core.Command {
 	return &core.Command{
-		Short:     `Delete Queues credentials`,
-		Long:      `Delete a set of Queues credentials, specified by their credentials ID. Deleting credentials is irreversible and cannot be undone. The credentials can then no longer be used to access Queues.`,
-		Namespace: "mnq",
-		Resource:  "sqs",
-		Verb:      "delete-credentials",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.SqsAPIDeleteSqsCredentialsRequest](),
+		Short:      `Delete Queues credentials`,
+		Long:       `Delete a set of Queues credentials, specified by their credentials ID. Deleting credentials is irreversible and cannot be undone. The credentials can then no longer be used to access Queues.`,
+		Namespace:  "mnq",
+		Resource:   "sqs",
+		Verb:       "delete-credentials",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.SqsAPIDeleteSqsCredentialsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "sqs-credentials-id",
@@ -979,13 +979,13 @@ func mnqSqsDeleteCredentials() *core.Command {
 
 func mnqSqsUpdateCredentials() *core.Command {
 	return &core.Command{
-		Short:     `Update Queues credentials`,
-		Long:      `Update a set of Queues credentials. You can update the credentials' name, or their permissions.`,
-		Namespace: "mnq",
-		Resource:  "sqs",
-		Verb:      "update-credentials",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.SqsAPIUpdateSqsCredentialsRequest](),
+		Short:      `Update Queues credentials`,
+		Long:       `Update a set of Queues credentials. You can update the credentials' name, or their permissions.`,
+		Namespace:  "mnq",
+		Resource:   "sqs",
+		Verb:       "update-credentials",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.SqsAPIUpdateSqsCredentialsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "sqs-credentials-id",
@@ -1040,13 +1040,13 @@ func mnqSqsUpdateCredentials() *core.Command {
 
 func mnqSqsGetCredentials() *core.Command {
 	return &core.Command{
-		Short:     `Get Queues credentials`,
-		Long:      `Retrieve an existing set of credentials, identified by the ` + "`" + `credentials_id` + "`" + `. The credentials themselves, as well as their metadata (name, project ID etc), are returned in the response.`,
-		Namespace: "mnq",
-		Resource:  "sqs",
-		Verb:      "get-credentials",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.SqsAPIGetSqsCredentialsRequest](),
+		Short:      `Get Queues credentials`,
+		Long:       `Retrieve an existing set of credentials, identified by the ` + "`" + `credentials_id` + "`" + `. The credentials themselves, as well as their metadata (name, project ID etc), are returned in the response.`,
+		Namespace:  "mnq",
+		Resource:   "sqs",
+		Verb:       "get-credentials",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.SqsAPIGetSqsCredentialsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "sqs-credentials-id",
@@ -1073,13 +1073,13 @@ func mnqSqsGetCredentials() *core.Command {
 
 func mnqSqsListCredentials() *core.Command {
 	return &core.Command{
-		Short:     `List Queues credentials`,
-		Long:      `List existing Queues credentials in the specified region. The response contains only the metadata for the credentials, not the credentials themselves.`,
-		Namespace: "mnq",
-		Resource:  "sqs",
-		Verb:      "list-credentials",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[mnq.SqsAPIListSqsCredentialsRequest](),
+		Short:      `List Queues credentials`,
+		Long:       `List existing Queues credentials in the specified region. The response contains only the metadata for the credentials, not the credentials themselves.`,
+		Namespace:  "mnq",
+		Resource:   "sqs",
+		Verb:       "list-credentials",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[mnq.SqsAPIListSqsCredentialsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",

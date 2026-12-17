@@ -1,9 +1,9 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                cli-test-bucket-get-
+ID                cli-test-bucket-get-01234567890123456789
 Region            fr-par
 APIEndpoint       https://s3.fr-par.scw.cloud
-BucketEndpoint    https://cli-test-bucket-get-.s3.fr-par.scw.cloud
+BucketEndpoint    https://cli-test-bucket-get-01234567890123456789.s3.fr-par.scw.cloud
 EnableVersioning  false
 Owner             4d333544-41be-4b0b-8907-0b9036859747
 Size              0 B
@@ -15,10 +15,10 @@ GRANTEE                               PERMISSION
 4d333544-41be-4b0b-8907-0b9036859747  FULL_CONTROL
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "ID": "cli-test-bucket-get-",
+  "ID": "cli-test-bucket-get-01234567890123456789",
   "Region": "fr-par",
   "APIEndpoint": "https://s3.fr-par.scw.cloud",
-  "BucketEndpoint": "https://cli-test-bucket-get-.s3.fr-par.scw.cloud",
+  "BucketEndpoint": "https://cli-test-bucket-get-01234567890123456789.s3.fr-par.scw.cloud",
   "EnableVersioning": false,
   "Tags": null,
   "ACL": [

@@ -6,46 +6,8 @@ import (
 	"reflect"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/core/human"
 	instance "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 )
-
-func templateMarshalerFunc(i any, opt *human.MarshalOpt) (string, error) {
-	type tmp instance.Template
-	template := tmp(i.(instance.Template))
-
-	// Convert empty slices to nil so HideIfEmpty works correctly
-	if len(template.Tags) == 0 {
-		template.Tags = nil
-	}
-	if len(template.ServerTags) == 0 {
-		template.ServerTags = nil
-	}
-	if len(template.Volumes) == 0 {
-		template.Volumes = nil
-	}
-	if len(template.PrivateNetworks) == 0 {
-		template.PrivateNetworks = nil
-	}
-	if len(template.FilesystemIDs) == 0 {
-		template.FilesystemIDs = nil
-	}
-
-	opt.Sections = []*human.MarshalSection{
-		{FieldName: "Tags", HideIfEmpty: true},
-		{FieldName: "ServerTags", HideIfEmpty: true, Title: "Server Tags"},
-		{FieldName: "Volumes", HideIfEmpty: true},
-		{FieldName: "PrivateNetworks", HideIfEmpty: true, Title: "Private Networks"},
-		{FieldName: "FilesystemIDs", HideIfEmpty: true, Title: "Filesystems"},
-	}
-
-	str, err := human.Marshal(template, opt)
-	if err != nil {
-		return "", err
-	}
-
-	return str, nil
-}
 
 type customCreateTemplateRequest struct {
 	*instance.CreateTemplateRequest
@@ -160,59 +122,45 @@ func TemplateListBuilder(c *core.Command) *core.Command {
 	c.View = &core.View{
 		Fields: []*core.ViewField{
 			{
-				Label:     "ID",
 				FieldName: "ID",
 			},
 			{
-				Label:     "NAME",
 				FieldName: "Name",
 			},
 			{
-				Label:     "SERVER TYPE",
 				FieldName: "ServerType",
 			},
 			{
-				Label:     "ZONE",
 				FieldName: "Zone",
 			},
 			{
-				Label:     "TAGS",
 				FieldName: "Tags",
 			},
 			{
-				Label:     "SERVER TAGS",
 				FieldName: "ServerTags",
 			},
 			{
-				Label:     "PUBLIC IPv4 COUNT",
 				FieldName: "PublicIPV4Count",
 			},
 			{
-				Label:     "PUBLIC IPv6 COUNT",
 				FieldName: "PublicIPV6Count",
 			},
 			{
-				Label:     "SECURITY GROUP ID",
 				FieldName: "SecurityGroupID",
 			},
 			{
-				Label:     "PLACEMENT GROUP ID",
 				FieldName: "PlacementGroupID",
 			},
 			{
-				Label:     "FILESYSTEM IDS",
 				FieldName: "FilesystemIDs",
 			},
 			{
-				Label:     "PROJECT ID",
 				FieldName: "ProjectID",
 			},
 			{
-				Label:     "CREATED AT",
 				FieldName: "CreatedAt",
 			},
 			{
-				Label:     "UPDATED AT",
 				FieldName: "UpdatedAt",
 			},
 		},

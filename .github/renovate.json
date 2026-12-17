@@ -3,6 +3,7 @@
 	"extends": ["config:recommended", "schedule:earlyMondays"],
 	"minimumReleaseAge": "5 days",
 	"postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"],
+	"reviewers": ["team:devtools-doctor"],
 	"gomod": {
 		"managerFilePatterns": ["(^|/)go\\.mod$"]
 	},

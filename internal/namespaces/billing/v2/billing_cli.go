@@ -74,13 +74,13 @@ func billingBudgetAlertNotification() *core.Command {
 
 func billingBudgetList() *core.Command {
 	return &core.Command{
-		Short:     `List your budgets, filtering by ` + "`" + `organization_id` + "`" + `.`,
-		Long:      `List your budgets, filtering by ` + "`" + `organization_id` + "`" + `.`,
-		Namespace: "billing",
-		Resource:  "budget",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.ListBudgetsRequest](),
+		Short:      `List your budgets, filtering by ` + "`" + `organization_id` + "`" + `.`,
+		Long:       `List your budgets, filtering by ` + "`" + `organization_id` + "`" + `.`,
+		Namespace:  "billing",
+		Resource:   "budget",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.ListBudgetsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "organization-id",
@@ -108,13 +108,13 @@ func billingBudgetList() *core.Command {
 
 func billingBudgetGet() *core.Command {
 	return &core.Command{
-		Short:     `Fetch a budget.`,
-		Long:      `Fetch a budget.`,
-		Namespace: "billing",
-		Resource:  "budget",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.GetBudgetRequest](),
+		Short:      `Fetch a budget.`,
+		Long:       `Fetch a budget.`,
+		Namespace:  "billing",
+		Resource:   "budget",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.GetBudgetRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "budget-id",
@@ -137,13 +137,13 @@ func billingBudgetGet() *core.Command {
 
 func billingBudgetCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new budget.`,
-		Long:      `Create a new budget.`,
-		Namespace: "billing",
-		Resource:  "budget",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.CreateBudgetRequest](),
+		Short:      `Create a new budget.`,
+		Long:       `Create a new budget.`,
+		Namespace:  "billing",
+		Resource:   "budget",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.CreateBudgetRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "consumption-limit",
@@ -174,13 +174,13 @@ func billingBudgetCreate() *core.Command {
 
 func billingBudgetUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a budget.`,
-		Long:      `Update a budget.`,
-		Namespace: "billing",
-		Resource:  "budget",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.UpdateBudgetRequest](),
+		Short:      `Update a budget.`,
+		Long:       `Update a budget.`,
+		Namespace:  "billing",
+		Resource:   "budget",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.UpdateBudgetRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "budget-id",
@@ -217,13 +217,13 @@ func billingBudgetUpdate() *core.Command {
 
 func billingBudgetDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a budget.`,
-		Long:      `Delete a budget.`,
-		Namespace: "billing",
-		Resource:  "budget",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.DeleteBudgetRequest](),
+		Short:      `Delete a budget.`,
+		Long:       `Delete a budget.`,
+		Namespace:  "billing",
+		Resource:   "budget",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.DeleteBudgetRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "budget-id",
@@ -253,13 +253,13 @@ func billingBudgetDelete() *core.Command {
 
 func billingBudgetAlertCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new budget alert.`,
-		Long:      `Create a new budget alert.`,
-		Namespace: "billing",
-		Resource:  "budget-alert",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.CreateBudgetAlertRequest](),
+		Short:      `Create a new budget alert.`,
+		Long:       `Create a new budget alert.`,
+		Namespace:  "billing",
+		Resource:   "budget-alert",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.CreateBudgetAlertRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "budget-id",
@@ -289,13 +289,13 @@ func billingBudgetAlertCreate() *core.Command {
 
 func billingBudgetAlertUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a budget alert.`,
-		Long:      `Update a budget alert.`,
-		Namespace: "billing",
-		Resource:  "budget-alert",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.UpdateBudgetAlertRequest](),
+		Short:      `Update a budget alert.`,
+		Long:       `Update a budget alert.`,
+		Namespace:  "billing",
+		Resource:   "budget-alert",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.UpdateBudgetAlertRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "budget-alert-id",
@@ -325,13 +325,13 @@ func billingBudgetAlertUpdate() *core.Command {
 
 func billingBudgetAlertDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a budget alert.`,
-		Long:      `Delete a budget alert.`,
-		Namespace: "billing",
-		Resource:  "budget-alert",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.DeleteBudgetAlertRequest](),
+		Short:      `Delete a budget alert.`,
+		Long:       `Delete a budget alert.`,
+		Namespace:  "billing",
+		Resource:   "budget-alert",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.DeleteBudgetAlertRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "budget-alert-id",
@@ -361,13 +361,13 @@ func billingBudgetAlertDelete() *core.Command {
 
 func billingBudgetAlertNotificationCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a new budget alert notification.`,
-		Long:      `Create a new budget alert notification.`,
-		Namespace: "billing",
-		Resource:  "budget-alert-notification",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.CreateBudgetAlertNotificationRequest](),
+		Short:      `Create a new budget alert notification.`,
+		Long:       `Create a new budget alert notification.`,
+		Namespace:  "billing",
+		Resource:   "budget-alert-notification",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.CreateBudgetAlertNotificationRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "budget-alert-id",
@@ -411,13 +411,13 @@ func billingBudgetAlertNotificationCreate() *core.Command {
 
 func billingBudgetAlertNotificationUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a budget alert notification.`,
-		Long:      `Update a budget alert notification.`,
-		Namespace: "billing",
-		Resource:  "budget-alert-notification",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.UpdateBudgetAlertNotificationRequest](),
+		Short:      `Update a budget alert notification.`,
+		Long:       `Update a budget alert notification.`,
+		Namespace:  "billing",
+		Resource:   "budget-alert-notification",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.UpdateBudgetAlertNotificationRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "budget-alert-notification-id",
@@ -461,13 +461,13 @@ func billingBudgetAlertNotificationUpdate() *core.Command {
 
 func billingBudgetAlertNotificationDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a budget alert notification.`,
-		Long:      `Delete a budget alert notification.`,
-		Namespace: "billing",
-		Resource:  "budget-alert-notification",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[billing.DeleteBudgetAlertNotificationRequest](),
+		Short:      `Delete a budget alert notification.`,
+		Long:       `Delete a budget alert notification.`,
+		Namespace:  "billing",
+		Resource:   "budget-alert-notification",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[billing.DeleteBudgetAlertNotificationRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "budget-alert-notification-id",

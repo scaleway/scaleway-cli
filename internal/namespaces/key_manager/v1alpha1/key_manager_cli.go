@@ -58,13 +58,13 @@ func keymanagerKey() *core.Command {
 
 func keymanagerKeyCreate() *core.Command {
 	return &core.Command{
-		Short:     `Create a key`,
-		Long:      `Create a key in a given region specified by the ` + "`" + `region` + "`" + ` parameter. You can use keys to encrypt or decrypt arbitrary payloads, to sign and verify messages or to generate data encryption keys. **Data encryption keys are not stored in Key Manager**.`,
-		Namespace: "keymanager",
-		Resource:  "key",
-		Verb:      "create",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[key_manager.CreateKeyRequest](),
+		Short:      `Create a key`,
+		Long:       `Create a key in a given region specified by the ` + "`" + `region` + "`" + ` parameter. You can use keys to encrypt or decrypt arbitrary payloads, to sign and verify messages or to generate data encryption keys. **Data encryption keys are not stored in Key Manager**.`,
+		Namespace:  "keymanager",
+		Resource:   "key",
+		Verb:       "create",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[key_manager.CreateKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			core.ProjectIDArgSpec(),
 			{
@@ -210,13 +210,13 @@ func keymanagerKeyCreate() *core.Command {
 
 func keymanagerKeyGet() *core.Command {
 	return &core.Command{
-		Short:     `Get key metadata`,
-		Long:      `Retrieve metadata for a specified key using the ` + "`" + `region` + "`" + ` and ` + "`" + `key_id` + "`" + ` parameters.`,
-		Namespace: "keymanager",
-		Resource:  "key",
-		Verb:      "get",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[key_manager.GetKeyRequest](),
+		Short:      `Get key metadata`,
+		Long:       `Retrieve metadata for a specified key using the ` + "`" + `region` + "`" + ` and ` + "`" + `key_id` + "`" + ` parameters.`,
+		Namespace:  "keymanager",
+		Resource:   "key",
+		Verb:       "get",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[key_manager.GetKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "key-id",
@@ -244,13 +244,13 @@ func keymanagerKeyGet() *core.Command {
 
 func keymanagerKeyUpdate() *core.Command {
 	return &core.Command{
-		Short:     `Update a key`,
-		Long:      `Modify a key's metadata including name, description and tags, specified by the ` + "`" + `key_id` + "`" + ` and ` + "`" + `region` + "`" + ` parameters.`,
-		Namespace: "keymanager",
-		Resource:  "key",
-		Verb:      "update",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[key_manager.UpdateKeyRequest](),
+		Short:      `Update a key`,
+		Long:       `Modify a key's metadata including name, description and tags, specified by the ` + "`" + `key_id` + "`" + ` and ` + "`" + `region` + "`" + ` parameters.`,
+		Namespace:  "keymanager",
+		Resource:   "key",
+		Verb:       "update",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[key_manager.UpdateKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "key-id",
@@ -313,13 +313,13 @@ func keymanagerKeyUpdate() *core.Command {
 
 func keymanagerKeyDelete() *core.Command {
 	return &core.Command{
-		Short:     `Delete a key`,
-		Long:      `Permanently delete a key specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `key_id` + "`" + ` parameters. This action is irreversible. Any data encrypted with this key, including data encryption keys, will no longer be decipherable.`,
-		Namespace: "keymanager",
-		Resource:  "key",
-		Verb:      "delete",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[key_manager.DeleteKeyRequest](),
+		Short:      `Delete a key`,
+		Long:       `Permanently delete a key specified by the ` + "`" + `region` + "`" + ` and ` + "`" + `key_id` + "`" + ` parameters. This action is irreversible. Any data encrypted with this key, including data encryption keys, will no longer be decipherable.`,
+		Namespace:  "keymanager",
+		Resource:   "key",
+		Verb:       "delete",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[key_manager.DeleteKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "key-id",
@@ -354,13 +354,13 @@ func keymanagerKeyDelete() *core.Command {
 
 func keymanagerKeyRotate() *core.Command {
 	return &core.Command{
-		Short:     `Rotate a key`,
-		Long:      `Generate a new version of an existing key with new key material. Previous key versions remain usable to decrypt previously encrypted data, but the key's new version will be used for subsequent encryption operations and data key generation.`,
-		Namespace: "keymanager",
-		Resource:  "key",
-		Verb:      "rotate",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[key_manager.RotateKeyRequest](),
+		Short:      `Rotate a key`,
+		Long:       `Generate a new version of an existing key with new key material. Previous key versions remain usable to decrypt previously encrypted data, but the key's new version will be used for subsequent encryption operations and data key generation.`,
+		Namespace:  "keymanager",
+		Resource:   "key",
+		Verb:       "rotate",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[key_manager.RotateKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "key-id",
@@ -388,13 +388,13 @@ func keymanagerKeyRotate() *core.Command {
 
 func keymanagerKeyProtect() *core.Command {
 	return &core.Command{
-		Short:     `Apply key protection`,
-		Long:      `Apply protection to a given key specified by the ` + "`" + `key_id` + "`" + ` parameter. Applying key protection means that your key can be used and modified, but it cannot be deleted.`,
-		Namespace: "keymanager",
-		Resource:  "key",
-		Verb:      "protect",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[key_manager.ProtectKeyRequest](),
+		Short:      `Apply key protection`,
+		Long:       `Apply protection to a given key specified by the ` + "`" + `key_id` + "`" + ` parameter. Applying key protection means that your key can be used and modified, but it cannot be deleted.`,
+		Namespace:  "keymanager",
+		Resource:   "key",
+		Verb:       "protect",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[key_manager.ProtectKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "key-id",
@@ -422,13 +422,13 @@ func keymanagerKeyProtect() *core.Command {
 
 func keymanagerKeyUnprotect() *core.Command {
 	return &core.Command{
-		Short:     `Remove key protection`,
-		Long:      `Remove key protection from a given key specified by the ` + "`" + `key_id` + "`" + ` parameter. Removing key protection means that your key can be deleted anytime.`,
-		Namespace: "keymanager",
-		Resource:  "key",
-		Verb:      "unprotect",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[key_manager.UnprotectKeyRequest](),
+		Short:      `Remove key protection`,
+		Long:       `Remove key protection from a given key specified by the ` + "`" + `key_id` + "`" + ` parameter. Removing key protection means that your key can be deleted anytime.`,
+		Namespace:  "keymanager",
+		Resource:   "key",
+		Verb:       "unprotect",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[key_manager.UnprotectKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "key-id",
@@ -456,13 +456,13 @@ func keymanagerKeyUnprotect() *core.Command {
 
 func keymanagerKeyEnable() *core.Command {
 	return &core.Command{
-		Short:     `Enable key`,
-		Long:      `Enable a given key to be used for cryptographic operations. Enabling a key allows you to make a disabled key usable again. You must specify the ` + "`" + `region` + "`" + ` and ` + "`" + `key_id` + "`" + ` parameters.`,
-		Namespace: "keymanager",
-		Resource:  "key",
-		Verb:      "enable",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[key_manager.EnableKeyRequest](),
+		Short:      `Enable key`,
+		Long:       `Enable a given key to be used for cryptographic operations. Enabling a key allows you to make a disabled key usable again. You must specify the ` + "`" + `region` + "`" + ` and ` + "`" + `key_id` + "`" + ` parameters.`,
+		Namespace:  "keymanager",
+		Resource:   "key",
+		Verb:       "enable",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[key_manager.EnableKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "key-id",
@@ -490,13 +490,13 @@ func keymanagerKeyEnable() *core.Command {
 
 func keymanagerKeyDisable() *core.Command {
 	return &core.Command{
-		Short:     `Disable key`,
-		Long:      `Disable a given key, preventing it to be used for cryptographic operations. Disabling a key renders it unusable. You must specify the ` + "`" + `region` + "`" + ` and ` + "`" + `key_id` + "`" + ` parameters.`,
-		Namespace: "keymanager",
-		Resource:  "key",
-		Verb:      "disable",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[key_manager.DisableKeyRequest](),
+		Short:      `Disable key`,
+		Long:       `Disable a given key, preventing it to be used for cryptographic operations. Disabling a key renders it unusable. You must specify the ` + "`" + `region` + "`" + ` and ` + "`" + `key_id` + "`" + ` parameters.`,
+		Namespace:  "keymanager",
+		Resource:   "key",
+		Verb:       "disable",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[key_manager.DisableKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "key-id",
@@ -529,11 +529,11 @@ func keymanagerKeyList() *core.Command {
 If the user has permissions for all current and future projects: Either organization_id or project_id is required.
 If the user has permissions for all current projects or only specific projects: The project_id is required.
 The ` + "`" + `region` + "`" + ` parameter in path is needed in both case.`,
-		Namespace: "keymanager",
-		Resource:  "key",
-		Verb:      "list",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[key_manager.ListKeysRequest](),
+		Namespace:  "keymanager",
+		Resource:   "key",
+		Verb:       "list",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[key_manager.ListKeysRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "project-id",
@@ -643,11 +643,11 @@ func keymanagerKeyGenerateDataKey() *core.Command {
 		Long: `Create a new data encryption key for cryptographic operations outside of Key Manager. The data encryption key is encrypted and must be decrypted using the key you have created in Key Manager.
 
 The data encryption key is returned in plaintext and ciphertext but it should only be stored in its encrypted form (ciphertext). Key Manager does not store your data encryption key. To retrieve your key's plaintext, use the ` + "`" + `Decrypt` + "`" + ` method with your key's ID and ciphertext.`,
-		Namespace: "keymanager",
-		Resource:  "key",
-		Verb:      "generate-data-key",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[key_manager.GenerateDataKeyRequest](),
+		Namespace:  "keymanager",
+		Resource:   "key",
+		Verb:       "generate-data-key",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[key_manager.GenerateDataKeyRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "key-id",
@@ -694,13 +694,13 @@ The data encryption key is returned in plaintext and ciphertext but it should on
 
 func keymanagerKeyEncrypt() *core.Command {
 	return &core.Command{
-		Short:     `Encrypt a payload`,
-		Long:      `Encrypt a payload using an existing key, specified by the ` + "`" + `key_id` + "`" + ` parameter. The maximum payload size that can be encrypted is 64 KB of plaintext.`,
-		Namespace: "keymanager",
-		Resource:  "key",
-		Verb:      "encrypt",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[key_manager.EncryptRequest](),
+		Short:      `Encrypt a payload`,
+		Long:       `Encrypt a payload using an existing key, specified by the ` + "`" + `key_id` + "`" + ` parameter. The maximum payload size that can be encrypted is 64 KB of plaintext.`,
+		Namespace:  "keymanager",
+		Resource:   "key",
+		Verb:       "encrypt",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[key_manager.EncryptRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "key-id",
@@ -742,13 +742,13 @@ func keymanagerKeyEncrypt() *core.Command {
 
 func keymanagerKeyDecrypt() *core.Command {
 	return &core.Command{
-		Short:     `Decrypt an encrypted payload`,
-		Long:      `Decrypt an encrypted payload using an existing key, specified by the ` + "`" + `key_id` + "`" + ` parameter. The maximum payload size that can be decrypted is equivalent to the encrypted output of 64 KB of data (around 131 KB).`,
-		Namespace: "keymanager",
-		Resource:  "key",
-		Verb:      "decrypt",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[key_manager.DecryptRequest](),
+		Short:      `Decrypt an encrypted payload`,
+		Long:       `Decrypt an encrypted payload using an existing key, specified by the ` + "`" + `key_id` + "`" + ` parameter. The maximum payload size that can be decrypted is equivalent to the encrypted output of 64 KB of data (around 131 KB).`,
+		Namespace:  "keymanager",
+		Resource:   "key",
+		Verb:       "decrypt",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[key_manager.DecryptRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "key-id",
@@ -790,13 +790,13 @@ func keymanagerKeyDecrypt() *core.Command {
 
 func keymanagerKeyImportKeyMaterial() *core.Command {
 	return &core.Command{
-		Short:     `Import key material`,
-		Long:      `Import externally generated key material into Key Manager to derive a new cryptographic key. The key's origin must be ` + "`" + `external` + "`" + `.`,
-		Namespace: "keymanager",
-		Resource:  "key",
-		Verb:      "import-key-material",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[key_manager.ImportKeyMaterialRequest](),
+		Short:      `Import key material`,
+		Long:       `Import externally generated key material into Key Manager to derive a new cryptographic key. The key's origin must be ` + "`" + `external` + "`" + `.`,
+		Namespace:  "keymanager",
+		Resource:   "key",
+		Verb:       "import-key-material",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[key_manager.ImportKeyMaterialRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "key-id",
@@ -852,13 +852,13 @@ func keymanagerKeyImportKeyMaterial() *core.Command {
 
 func keymanagerKeyDeleteKeyMaterial() *core.Command {
 	return &core.Command{
-		Short:     `Delete key material`,
-		Long:      `Delete previously imported key material. This renders the associated cryptographic key unusable for any operation. The key's origin must be ` + "`" + `external` + "`" + `.`,
-		Namespace: "keymanager",
-		Resource:  "key",
-		Verb:      "delete-key-material",
-		// Deprecated:    false,
-		ArgsType: reflect.TypeFor[key_manager.DeleteKeyMaterialRequest](),
+		Short:      `Delete key material`,
+		Long:       `Delete previously imported key material. This renders the associated cryptographic key unusable for any operation. The key's origin must be ` + "`" + `external` + "`" + `.`,
+		Namespace:  "keymanager",
+		Resource:   "key",
+		Verb:       "delete-key-material",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[key_manager.DeleteKeyMaterialRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
 				Name:       "key-id",

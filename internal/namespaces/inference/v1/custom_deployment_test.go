@@ -18,7 +18,8 @@ func Test_DeploymentCreate(t *testing.T) {
 	cmds := inference.GetCommands()
 
 	t.Run("Simple deployment", core.Test(&core.TestConfig{
-		Commands: cmds,
+		Commands:   cmds,
+		BeforeFunc: skipIfNodeTypeOutOfStock(NodeTypeName),
 		Cmd: fmt.Sprintf(
 			"scw inference deployment create node-type-name=%s model-id=%s",
 			NodeTypeName,
@@ -31,7 +32,8 @@ func Test_DeploymentCreate(t *testing.T) {
 	}))
 
 	t.Run("Deployment with wait flag", core.Test(&core.TestConfig{
-		Commands: cmds,
+		Commands:   cmds,
+		BeforeFunc: skipIfNodeTypeOutOfStock(NodeTypeName),
 		Cmd: fmt.Sprintf(
 			"scw inference deployment create node-type-name=%s model-id=%s accept-eula=true --wait",
 			NodeTypeName, ModelID,
@@ -43,7 +45,8 @@ func Test_DeploymentCreate(t *testing.T) {
 	}))
 
 	t.Run("Deployment with no endpoints must fail", core.Test(&core.TestConfig{
-		Commands: cmds,
+		Commands:   cmds,
+		BeforeFunc: skipIfNodeTypeOutOfStock(NodeTypeName),
 		Cmd: fmt.Sprintf(
 			"scw inference deployment create node-type-name=%s model-id=%s endpoints.0.is-public=false",
 			NodeTypeName,
@@ -58,8 +61,11 @@ func Test_CreateDeploymentPrivateEndpoint(t *testing.T) {
 	cmds.Merge(vpc.GetCommands())
 
 	t.Run("Create Deployment Private Endpoint", core.Test(&core.TestConfig{
-		Commands:   cmds,
-		BeforeFunc: CreatePN(),
+		Commands: cmds,
+		BeforeFunc: core.BeforeFuncCombine(
+			skipIfNodeTypeOutOfStock("H100-SXM-2"),
+			CreatePN(),
+		),
 		Cmd: fmt.Sprintf(
 			"scw inference deployment create model-id=%s node-type-name=H100-SXM-2 accept-eula=true endpoints.0.private-network.private-network-id={{ .PN.ID }}",
 			ModelID,
@@ -78,9 +84,12 @@ func Test_DeploymentDelete(t *testing.T) {
 	cmds := inference.GetCommands()
 
 	t.Run("Delete deployment with wait flag", core.Test(&core.TestConfig{
-		Commands:   cmds,
-		BeforeFunc: CreateDeploymentPublicEndpoint(),
-		Cmd:        "scw inference deployment delete {{ .DEPLOYMENT.ID }} --wait",
-		Check:      core.TestCheckGolden(),
+		Commands: cmds,
+		BeforeFunc: core.BeforeFuncCombine(
+			skipIfNodeTypeOutOfStock(NodeTypeName),
+			CreateDeploymentPublicEndpoint(),
+		),
+		Cmd:   "scw inference deployment delete {{ .DEPLOYMENT.ID }} --wait",
+		Check: core.TestCheckGolden(),
 	}))
 }
