@@ -1,14 +1,6 @@
 package rdb
 
-import (
-	"github.com/scaleway/scaleway-cli/v2/core"
-	rdbSDK "github.com/scaleway/scaleway-sdk-go/api/rdb/v1"
-)
-
-// NeedsUpgrade is exported for black-box tests of the upgrade interceptor short-circuit.
-func NeedsUpgrade(req *rdbSDK.UpgradeInstanceRequest, instance *rdbSDK.Instance) bool {
-	return needsUpgrade(req, instance)
-}
+import "github.com/scaleway/scaleway-cli/v2/core"
 
 // Exported for black-box tests of config snippet rendering.
 
