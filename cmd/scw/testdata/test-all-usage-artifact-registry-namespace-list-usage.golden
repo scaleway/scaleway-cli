@@ -1,0 +1,31 @@
+🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
+🟩🟩🟩 STDOUT️ 🟩🟩🟩️
+List all namespaces for a registry.
+
+USAGE:
+  scw artifact-registry namespace list [arg=value ...]
+
+EXAMPLES:
+  List all namespaces of your default region for a given registry
+    scw artifact-registry namespace list registry-id=11111111-1111-1111-1111-111111111111
+
+  List the namespaces that match the given name on fr-par ('ns1' will return 'ns100' and 'ns1' but not 'foo')
+    scw artifact-registry namespace list region=fr-par name=ns1
+
+ARGS:
+  [order-by]        Sort order of returned namespaces, defaults to `created_at_asc` (created_at_asc | created_at_desc | name_asc | name_desc)
+  [name]            Name on which to filter the returned namespaces (partial match)
+  [registry-id]     Registry ID the namespace belongs to
+  [region=fr-par]   Region to target. If none is passed will use default region from the config (it-mil | all)
+
+FLAGS:
+  -h, --help[=true|false]                help for list
+      --list-sub-commands[=true|false]   List all subcommands
+
+GLOBAL FLAGS:
+  -B, --beta[=true|false]         Enable beta mode
+  -c, --config string             The path to the config file
+  -D, --debug[=true|false]        Enable debug mode
+  -H, --no-headers[=true|false]   Skip headers in human output
+  -o, --output string             Output format: json or human, see 'scw help output' for more info (default "human")
+  -p, --profile string            The config profile to use

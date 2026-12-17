@@ -1,0 +1,29 @@
+🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
+🟩🟩🟩 STDOUT️ 🟩🟩🟩️
+Create a new Artifact Registry namespace. You must specify the `name` and the `registry_id`.
+
+USAGE:
+  scw artifact-registry namespace create [arg=value ...]
+
+EXAMPLES:
+  Create a namespace named foo with a KMS key to encrypt artifacts
+    scw artifact-registry namespace create name=foo kms-key-id=11111111-1111-1111-1111-111111111111 registry-id=11111111-1111-1111-1111-111111111111
+
+ARGS:
+  name              Namespace name
+  [description]     Namespace description
+  [kms-key-id]      The KMS Key ID used to encrypt the data
+  registry-id       Registry ID the namespace belongs to
+  [region=fr-par]   Region to target. If none is passed will use default region from the config (it-mil)
+
+FLAGS:
+  -h, --help[=true|false]                help for create
+      --list-sub-commands[=true|false]   List all subcommands
+
+GLOBAL FLAGS:
+  -B, --beta[=true|false]         Enable beta mode
+  -c, --config string             The path to the config file
+  -D, --debug[=true|false]        Enable debug mode
+  -H, --no-headers[=true|false]   Skip headers in human output
+  -o, --output string             Output format: json or human, see 'scw help output' for more info (default "human")
+  -p, --profile string            The config profile to use
