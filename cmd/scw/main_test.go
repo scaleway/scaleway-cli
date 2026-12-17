@@ -110,6 +110,24 @@ func Test_DispatchPlugin(t *testing.T) {
 	}
 }
 
+func Test_DispatchPluginDottedName(t *testing.T) {
+	commands := commands.GetCommands(t.Context())
+
+	// A plugin whose name collides with an internal dotted command path
+	// (`instance server` => "instance.server") must still run, because
+	// "instance.server" is not a real top-level command.
+	dir := t.TempDir()
+	pluginPath := filepath.Join(dir, "scw-instance.server")
+	if err := os.WriteFile(pluginPath, []byte("#!/bin/sh\nexit 0\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", dir+string(os.PathListSeparator)+os.Getenv("PATH"))
+
+	if _, handled := dispatchPlugin([]string{"scw", "instance.server", "list"}, commands); !handled {
+		t.Fatal("expected scw-instance.server to be handled")
+	}
+}
+
 func Test_DispatchPluginSkipsBuiltinCommands(t *testing.T) {
 	commands := commands.GetCommands(t.Context())
 
