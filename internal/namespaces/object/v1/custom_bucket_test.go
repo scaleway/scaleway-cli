@@ -281,7 +281,7 @@ func Test_BucketGet(t *testing.T) {
 		BeforeFunc: createBucketWithManyObjects(bucketName4, 3000),
 		Cmd:        fmt.Sprintf("scw object bucket get %s with-size=true", bucketName4),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
