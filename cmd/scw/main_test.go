@@ -65,7 +65,10 @@ func Test_DispatchPlugin(t *testing.T) {
 	t.Setenv("PATH", dir+string(os.PathListSeparator)+os.Getenv("PATH"))
 	t.Setenv("SCW_TEST_OUT", argsOut)
 
-	exitCode, handled := dispatchPlugin([]string{"scw", "hello", "arg1", "--flag", "arg2"}, commands)
+	exitCode, handled := dispatchPlugin(
+		[]string{"scw", "hello", "arg1", "--flag", "arg2"},
+		commands,
+	)
 	if !handled {
 		t.Fatal("expected scw-hello to be handled")
 	}
