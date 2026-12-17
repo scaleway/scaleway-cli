@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"path/filepath"
 	"reflect"
 	"sync"
 
@@ -147,9 +146,24 @@ func (d *clusterConnectTemplateData) downloadCertificate() (string, error) {
 		return "", fmt.Errorf("failed to read certificate content: %w", err)
 	}
 
-	certPath := filepath.Join(os.TempDir(), fmt.Sprintf("redis-cert-%s.crt", d.ClusterID))
-	if err := os.WriteFile(certPath, certContent, 0o600); err != nil {
+	// CreateTemp opens the file with O_EXCL, so the random name cannot be
+	// pre-created or symlinked by another user in a shared /tmp (unlike a
+	// predictable os.WriteFile target, which would allow TLS interception).
+	certFile, err := os.CreateTemp("", "scw-redis-*.crt")
+	if err != nil {
+		return "", fmt.Errorf("failed to create temporary certificate: %w", err)
+	}
+	certPath := certFile.Name()
+	if _, err := certFile.Write(certContent); err != nil {
+		certFile.Close()
+		os.Remove(certPath)
+
 		return "", fmt.Errorf("failed to write certificate: %w", err)
+	}
+	if err := certFile.Close(); err != nil {
+		os.Remove(certPath)
+
+		return "", fmt.Errorf("failed to close certificate: %w", err)
 	}
 
 	return certPath, nil
