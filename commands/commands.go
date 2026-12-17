@@ -8,6 +8,7 @@ import (
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/alias"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/annotations/v1"
 	applesilicon "github.com/scaleway/scaleway-cli/v2/internal/namespaces/applesilicon/v1alpha1"
+	artifactregistry "github.com/scaleway/scaleway-cli/v2/internal/namespaces/artifactregistry/v1alpha1"
 	audit_trail "github.com/scaleway/scaleway-cli/v2/internal/namespaces/audit_trail/v1alpha1"
 	autocompleteNamespace "github.com/scaleway/scaleway-cli/v2/internal/namespaces/autocomplete"
 	autoscaling "github.com/scaleway/scaleway-cli/v2/internal/namespaces/autoscaling/v1alpha2"
@@ -142,6 +143,7 @@ func GetCommands(ctx context.Context) *core.Commands {
 		messageq.GetCommands(),
 		dataorchestrator.GetCommands(),
 		dataviz.GetCommands(),
+		artifactregistry.GetCommands(),
 	)
 
 	if core.ExtractBetaMode(ctx) {

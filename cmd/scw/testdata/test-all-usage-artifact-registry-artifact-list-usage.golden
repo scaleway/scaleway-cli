@@ -1,0 +1,28 @@
+🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
+🟩🟩🟩 STDOUT️ 🟩🟩🟩️
+List Artifacts.
+
+USAGE:
+  scw artifact-registry artifact list [arg=value ...]
+
+EXAMPLES:
+  List all artifacts for a repository
+    scw artifact-registry artifact list repository-id=11111111-1111-1111-1111-111111111111
+
+ARGS:
+  [order-by]        Sort order of returned artifacts, defaults to `created_at_asc` (created_at_asc | created_at_desc | name_asc | name_desc)
+  [repository-id]   Repository ID on which to filter the returned artifacts
+  [tags-filter]     Filter on artifacts that are tagged or untagged (sha256 addressed) (all | tagged_only | untagged_only)
+  [region=fr-par]   Region to target. If none is passed will use default region from the config (it-mil | all)
+
+FLAGS:
+  -h, --help[=true|false]                help for list
+      --list-sub-commands[=true|false]   List all subcommands
+
+GLOBAL FLAGS:
+  -B, --beta[=true|false]         Enable beta mode
+  -c, --config string             The path to the config file
+  -D, --debug[=true|false]        Enable debug mode
+  -H, --no-headers[=true|false]   Skip headers in human output
+  -o, --output string             Output format: json or human, see 'scw help output' for more info (default "human")
+  -p, --profile string            The config profile to use
