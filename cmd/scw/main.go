@@ -77,14 +77,20 @@ func main() {
 // from an executable `git-foo` on PATH: `scw foo` looks for `scw-foo` and
 // executes it with the remaining arguments passed through unchanged.
 // Built-in commands always win over plugins (like git does): a plugin is only
-// looked up when args[1] is not a registered command, so an executable named
+// looked up when args[1] is not a top-level command, so an executable named
 // `scw-instance` on PATH can never shadow the real `scw instance` command.
 func dispatchPlugin(args []string, commands *core.Commands) (exitCode int, handled bool) {
 	if len(args) < 2 || strings.HasPrefix(args[1], "-") {
 		return 0, false
 	}
-	if commands.Find(args[1]) != nil {
-		return 0, false
+	// Compare against namespaces, not commands.Find: Find resolves dotted
+	// paths, so Find("instance.server") would match the internal `instance
+	// server` command key and suppress a scw-instance.server plugin even
+	// though "instance.server" is not a valid command invocation.
+	for _, cmd := range commands.GetAll() {
+		if cmd.Namespace == args[1] {
+			return 0, false
+		}
 	}
 	bin, err := exec.LookPath("scw-" + args[1])
 	if err != nil {
