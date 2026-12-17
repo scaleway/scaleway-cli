@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"reflect"
 	"strings"
+	"time"
 
 	"github.com/aws/aws-sdk-go-v2/service/s3"
 	"github.com/aws/aws-sdk-go-v2/service/s3/types"
@@ -105,6 +106,12 @@ func bucketCreateCommand() *core.Command {
 			})
 			if err != nil {
 				return nil, fmt.Errorf("could not create bucket: %w", err)
+			}
+
+			err = s3.NewBucketExistsWaiter(client).
+				Wait(ctx, &s3.HeadBucketInput{Bucket: &args.Name}, 1*time.Minute)
+			if err != nil {
+				return nil, fmt.Errorf("waiting for bucket to exist: %w", err)
 			}
 
 			err = putBucketVersioning(ctx, client, args.Name, args.EnableVersioning)

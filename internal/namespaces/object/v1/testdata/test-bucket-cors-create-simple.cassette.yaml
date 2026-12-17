@@ -8,18 +8,18 @@ interactions:
       Accept-Encoding:
       - identity
       Amz-Sdk-Invocation-Id:
-      - 68f79107-871f-447b-b7e5-407b195876d3
+      - ea448d79-e2db-4e7b-98be-9b845b31b538
       Amz-Sdk-Request:
       - attempt=1; max=3
       Authorization:
-      - AWS4-HMAC-SHA256 Credential=SCWPAXSFMY8TSNBBBDJV@4d333544-41be-4b0b-8907-0b9036859747/20261012/fr-par/s3/aws4_request,
+      - AWS4-HMAC-SHA256 Credential=SCWMNEWKGKN3BMB2BQC8@5ebc0159-7cb7-406c-9521-9347d1987fb2/20261217/fr-par/s3/aws4_request,
         SignedHeaders=accept-encoding;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-acl;x-amz-bucket-object-lock-enabled;x-amz-content-sha256;x-amz-date,
-        Signature=8dae7f4f72b651325dbd85814fd971eca4610b6bb8d048299ccc07e6705a7544
+        Signature=17ef289cdf075d2153305ef1b1c0189612a89084cc62a7883c37b3e9b5157e8d
       Content-Type:
       - application/xml
       User-Agent:
-      - aws-sdk-go-v2/1.47.1 ua/2.1 os/macos lang/go#1.27.1 md/GOOS#darwin md/GOARCH#arm64
-        api/s3#1.114.0 scaleway-cli/0.0.0+test m/E
+      - aws-sdk-go-v2/1.48.0 ua/2.1 os/linux lang/go#1.27.4 md/GOOS#linux md/GOARCH#amd64
+        api/s3#1.114.10 scaleway-cli/0.0.0+test m/E
       X-Amz-Acl:
       - private
       X-Amz-Bucket-Object-Lock-Enabled:
@@ -27,8 +27,8 @@ interactions:
       X-Amz-Content-Sha256:
       - 2cb57fad7b7168921a4c94426cfcb9ee2953f126430595df844e22d50f029060
       X-Amz-Date:
-      - 20261012T122944Z
-    url: https://cli-test-bucket-cors-6985619837043468294.s3.fr-par.scw.cloud/
+      - 20261217T161720Z
+    url: https://cli-test-bucket-cors-03678194207010324421.s3.fr-par.scw.cloud/
     method: PUT
   response:
     body: ""
@@ -36,13 +36,52 @@ interactions:
       Content-Length:
       - "0"
       Date:
-      - Mon, 12 Oct 2026 12:29:44 GMT
+      - Thu, 17 Dec 2026 16:17:20 GMT
       Location:
-      - /cli-test-bucket-cors-6985619837043468294
+      - /cli-test-bucket-cors-03678194207010324421
       X-Amz-Id-2:
-      - txgc00854819edb436bb0c3-006accd2b8
+      - txg1b748ef5607246c1bc01-006b240b10
       X-Amz-Request-Id:
-      - txgc00854819edb436bb0c3-006accd2b8
+      - txg1b748ef5607246c1bc01-006b240b10
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      Accept-Encoding:
+      - identity
+      Amz-Sdk-Invocation-Id:
+      - 0ce93a04-1cd0-454b-961a-47f5899b088a
+      Amz-Sdk-Request:
+      - attempt=1; max=3
+      Authorization:
+      - AWS4-HMAC-SHA256 Credential=SCWMNEWKGKN3BMB2BQC8@5ebc0159-7cb7-406c-9521-9347d1987fb2/20261217/fr-par/s3/aws4_request,
+        SignedHeaders=accept-encoding;amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date,
+        Signature=53b3ef61fd940a45f6c5e2f46d0ada45ee606da1146553fd3e94b3b51a2a017d
+      User-Agent:
+      - aws-sdk-go-v2/1.48.0 ua/2.1 os/linux lang/go#1.27.4 md/GOOS#linux md/GOARCH#amd64
+        api/s3#1.114.10 scaleway-cli/0.0.0+test m/B,E
+      X-Amz-Content-Sha256:
+      - e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      X-Amz-Date:
+      - 20261217T161720Z
+    url: https://cli-test-bucket-cors-03678194207010324421.s3.fr-par.scw.cloud/
+    method: HEAD
+  response:
+    body: ""
+    headers:
+      Content-Type:
+      - application/xml
+      Date:
+      - Thu, 17 Dec 2026 16:17:21 GMT
+      X-Amz-Bucket-Region:
+      - fr-par
+      X-Amz-Id-2:
+      - txgc29a1235f4144fda82c9-006b240b11
+      X-Amz-Request-Id:
+      - txgc29a1235f4144fda82c9-006b240b11
     status: 200 OK
     code: 200
     duration: ""
@@ -53,25 +92,25 @@ interactions:
       Accept-Encoding:
       - identity
       Amz-Sdk-Invocation-Id:
-      - 3e95c2bf-c47d-4b6f-a934-8c220d5058db
+      - 1ecd2a95-c51f-4423-a681-22f07205ce3f
       Amz-Sdk-Request:
       - attempt=1; max=3
       Authorization:
-      - AWS4-HMAC-SHA256 Credential=SCWPAXSFMY8TSNBBBDJV@4d333544-41be-4b0b-8907-0b9036859747/20261012/fr-par/s3/aws4_request,
+      - AWS4-HMAC-SHA256 Credential=SCWMNEWKGKN3BMB2BQC8@5ebc0159-7cb7-406c-9521-9347d1987fb2/20261217/fr-par/s3/aws4_request,
         SignedHeaders=accept-encoding;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date,
-        Signature=84f1e353c772c4af1c5e1bb82eb20db77326914c5f1fd561705700a03570c16e
+        Signature=d82b58dc3065bf1349b614181962945167cbd5b8293cb47c6c562c246832e89e
       Content-Type:
       - application/xml
       User-Agent:
-      - aws-sdk-go-v2/1.47.1 ua/2.1 os/macos lang/go#1.27.1 md/GOOS#darwin md/GOARCH#arm64
-        api/s3#1.114.0 scaleway-cli/0.0.0+test m/E
+      - aws-sdk-go-v2/1.48.0 ua/2.1 os/linux lang/go#1.27.4 md/GOOS#linux md/GOARCH#amd64
+        api/s3#1.114.10 scaleway-cli/0.0.0+test m/E
       X-Amz-Checksum-Crc32:
       - gZ/csg==
       X-Amz-Content-Sha256:
       - d7f1d7ed35d188f6a89d394cc2055f5910c14a3abccf41e808e7f7327d21e129
       X-Amz-Date:
-      - 20261012T122946Z
-    url: https://cli-test-bucket-cors-6985619837043468294.s3.fr-par.scw.cloud/?versioning=
+      - 20261217T161721Z
+    url: https://cli-test-bucket-cors-03678194207010324421.s3.fr-par.scw.cloud/?versioning=
     method: PUT
   response:
     body: ""
@@ -79,11 +118,11 @@ interactions:
       Content-Length:
       - "0"
       Date:
-      - Mon, 12 Oct 2026 12:29:48 GMT
+      - Thu, 17 Dec 2026 16:17:21 GMT
       X-Amz-Id-2:
-      - txg4724101db75e4a8da0be-006accd2bc
+      - txgca3b7a35f8f841ec94b4-006b240b11
       X-Amz-Request-Id:
-      - txg4724101db75e4a8da0be-006accd2bc
+      - txgca3b7a35f8f841ec94b4-006b240b11
     status: 200 OK
     code: 200
     duration: ""
@@ -94,21 +133,21 @@ interactions:
       Accept-Encoding:
       - identity
       Amz-Sdk-Invocation-Id:
-      - 3dd50f53-c49d-4af9-a5b1-199f718b4326
+      - 30a3a542-b426-4ace-98d2-7f8bc62009a9
       Amz-Sdk-Request:
       - attempt=1; max=3
       Authorization:
-      - AWS4-HMAC-SHA256 Credential=SCWPAXSFMY8TSNBBBDJV@4d333544-41be-4b0b-8907-0b9036859747/20261012/fr-par/s3/aws4_request,
+      - AWS4-HMAC-SHA256 Credential=SCWMNEWKGKN3BMB2BQC8@5ebc0159-7cb7-406c-9521-9347d1987fb2/20261217/fr-par/s3/aws4_request,
         SignedHeaders=accept-encoding;amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date,
-        Signature=427b216bd9c38d03e7289f0920ca1c6c339b85f9500133b8e821f31e48a7889a
+        Signature=d2d8bb341e0b4049dc593cb0f406aa20312e2e1a803db72450258f4078f181de
       User-Agent:
-      - aws-sdk-go-v2/1.47.1 ua/2.1 os/macos lang/go#1.27.1 md/GOOS#darwin md/GOARCH#arm64
-        api/s3#1.114.0 scaleway-cli/0.0.0+test m/E
+      - aws-sdk-go-v2/1.48.0 ua/2.1 os/linux lang/go#1.27.4 md/GOOS#linux md/GOARCH#amd64
+        api/s3#1.114.10 scaleway-cli/0.0.0+test m/E
       X-Amz-Content-Sha256:
       - e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
       X-Amz-Date:
-      - 20261012T122948Z
-    url: https://cli-test-bucket-cors-6985619837043468294.s3.fr-par.scw.cloud/?versioning=
+      - 20261217T161721Z
+    url: https://cli-test-bucket-cors-03678194207010324421.s3.fr-par.scw.cloud/?versioning=
     method: GET
   response:
     body: |-
@@ -120,11 +159,11 @@ interactions:
       Content-Type:
       - text/xml; charset=utf-8
       Date:
-      - Mon, 12 Oct 2026 12:29:48 GMT
+      - Thu, 17 Dec 2026 16:17:22 GMT
       X-Amz-Id-2:
-      - txg45ed5e784919412d8dcb-006accd2bc
+      - txg712004fe37b84ef990bc-006b240b12
       X-Amz-Request-Id:
-      - txg45ed5e784919412d8dcb-006accd2bc
+      - txg712004fe37b84ef990bc-006b240b12
     status: 200 OK
     code: 200
     duration: ""
@@ -135,35 +174,35 @@ interactions:
       Accept-Encoding:
       - identity
       Amz-Sdk-Invocation-Id:
-      - 4fa8e3e7-8132-41a1-aaec-2f7159794538
+      - 1f98220f-c7fe-4aa7-bf23-d54135ec4d8f
       Amz-Sdk-Request:
       - attempt=1; max=3
       Authorization:
-      - AWS4-HMAC-SHA256 Credential=SCWPAXSFMY8TSNBBBDJV@4d333544-41be-4b0b-8907-0b9036859747/20261012/fr-par/s3/aws4_request,
+      - AWS4-HMAC-SHA256 Credential=SCWMNEWKGKN3BMB2BQC8@5ebc0159-7cb7-406c-9521-9347d1987fb2/20261217/fr-par/s3/aws4_request,
         SignedHeaders=accept-encoding;amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date,
-        Signature=604ef780f098c81dcdafae14d3a7c7745f3366f08ac9fa50146a3d2e4bbddc25
+        Signature=99ab76c452c343d40c500f8483c38f0077a5f9f1d9c9a74c836557aee93c89ba
       User-Agent:
-      - aws-sdk-go-v2/1.47.1 ua/2.1 os/macos lang/go#1.27.1 md/GOOS#darwin md/GOARCH#arm64
-        api/s3#1.114.0 scaleway-cli/0.0.0+test m/E
+      - aws-sdk-go-v2/1.48.0 ua/2.1 os/linux lang/go#1.27.4 md/GOOS#linux md/GOARCH#amd64
+        api/s3#1.114.10 scaleway-cli/0.0.0+test m/E
       X-Amz-Content-Sha256:
       - e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
       X-Amz-Date:
-      - 20261012T122948Z
-    url: https://cli-test-bucket-cors-6985619837043468294.s3.fr-par.scw.cloud/?tagging=
+      - 20261217T161722Z
+    url: https://cli-test-bucket-cors-03678194207010324421.s3.fr-par.scw.cloud/?tagging=
     method: GET
   response:
-    body: <Error><Code>NoSuchTagSet</Code><Message>The TagSet does not exist</Message><RequestId>txg0bd8376a418c4b0aa5ec-006accd2bc</RequestId><HostId>txg0bd8376a418c4b0aa5ec-006accd2bc</HostId><Resource>/cli-test-bucket-cors-6985619837043468294</Resource><BucketName>cli-test-bucket-cors-6985619837043468294</BucketName></Error>
+    body: <Error><Code>NoSuchTagSet</Code><Message>The TagSet does not exist</Message><RequestId>txg8c7a9337d0804955b1b5-006b240b12</RequestId><HostId>txg8c7a9337d0804955b1b5-006b240b12</HostId><Resource>/cli-test-bucket-cors-03678194207010324421</Resource><BucketName>cli-test-bucket-cors-03678194207010324421</BucketName></Error>
     headers:
       Content-Length:
-      - "319"
+      - "321"
       Content-Type:
       - application/xml
       Date:
-      - Mon, 12 Oct 2026 12:29:48 GMT
+      - Thu, 17 Dec 2026 16:17:22 GMT
       X-Amz-Id-2:
-      - txg0bd8376a418c4b0aa5ec-006accd2bc
+      - txg8c7a9337d0804955b1b5-006b240b12
       X-Amz-Request-Id:
-      - txg0bd8376a418c4b0aa5ec-006accd2bc
+      - txg8c7a9337d0804955b1b5-006b240b12
     status: 404 Not Found
     code: 404
     duration: ""
@@ -174,37 +213,37 @@ interactions:
       Accept-Encoding:
       - identity
       Amz-Sdk-Invocation-Id:
-      - b512fd3f-b4fd-41e6-ab4d-d116645af9fc
+      - 8271aeec-f847-41aa-a68e-29a24c55f2a6
       Amz-Sdk-Request:
       - attempt=1; max=3
       Authorization:
-      - AWS4-HMAC-SHA256 Credential=SCWPAXSFMY8TSNBBBDJV@4d333544-41be-4b0b-8907-0b9036859747/20261012/fr-par/s3/aws4_request,
+      - AWS4-HMAC-SHA256 Credential=SCWMNEWKGKN3BMB2BQC8@5ebc0159-7cb7-406c-9521-9347d1987fb2/20261217/fr-par/s3/aws4_request,
         SignedHeaders=accept-encoding;amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date,
-        Signature=70da9e7bb3da928520549c3c258a6dcb4427fd8c06b040db13b3bde4be9c45fb
+        Signature=722c2f168d92b76c67a00eba887fd772ee18bdb67384ce375bbb0ac1e6e6a978
       User-Agent:
-      - aws-sdk-go-v2/1.47.1 ua/2.1 os/macos lang/go#1.27.1 md/GOOS#darwin md/GOARCH#arm64
-        api/s3#1.114.0 scaleway-cli/0.0.0+test m/E
+      - aws-sdk-go-v2/1.48.0 ua/2.1 os/linux lang/go#1.27.4 md/GOOS#linux md/GOARCH#amd64
+        api/s3#1.114.10 scaleway-cli/0.0.0+test m/E
       X-Amz-Content-Sha256:
       - e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
       X-Amz-Date:
-      - 20261012T122948Z
-    url: https://cli-test-bucket-cors-6985619837043468294.s3.fr-par.scw.cloud/?acl=
+      - 20261217T161722Z
+    url: https://cli-test-bucket-cors-03678194207010324421.s3.fr-par.scw.cloud/?acl=
     method: GET
   response:
     body: |-
       <?xml version="1.0" encoding="UTF-8"?>
-      <AccessControlPolicy xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Owner><DisplayName>4d333544-41be-4b0b-8907-0b9036859747:4d333544-41be-4b0b-8907-0b9036859747</DisplayName><ID>4d333544-41be-4b0b-8907-0b9036859747:4d333544-41be-4b0b-8907-0b9036859747</ID></Owner><AccessControlList><Grant><Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CanonicalUser"><ID>4d333544-41be-4b0b-8907-0b9036859747:4d333544-41be-4b0b-8907-0b9036859747</ID><DisplayName>4d333544-41be-4b0b-8907-0b9036859747:4d333544-41be-4b0b-8907-0b9036859747</DisplayName></Grantee><Permission>FULL_CONTROL</Permission></Grant></AccessControlList></AccessControlPolicy>
+      <AccessControlPolicy xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Owner><DisplayName>5ebc0159-7cb7-406c-9521-9347d1987fb2:5ebc0159-7cb7-406c-9521-9347d1987fb2</DisplayName><ID>5ebc0159-7cb7-406c-9521-9347d1987fb2:5ebc0159-7cb7-406c-9521-9347d1987fb2</ID></Owner><AccessControlList><Grant><Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CanonicalUser"><ID>5ebc0159-7cb7-406c-9521-9347d1987fb2:5ebc0159-7cb7-406c-9521-9347d1987fb2</ID><DisplayName>5ebc0159-7cb7-406c-9521-9347d1987fb2:5ebc0159-7cb7-406c-9521-9347d1987fb2</DisplayName></Grantee><Permission>FULL_CONTROL</Permission></Grant></AccessControlList></AccessControlPolicy>
     headers:
       Content-Length:
       - "698"
       Content-Type:
       - text/xml; charset=utf-8
       Date:
-      - Mon, 12 Oct 2026 12:29:48 GMT
+      - Thu, 17 Dec 2026 16:17:22 GMT
       X-Amz-Id-2:
-      - txg12fb16d5d01e408b979c-006accd2bc
+      - txg76939d56473d4373bb18-006b240b12
       X-Amz-Request-Id:
-      - txg12fb16d5d01e408b979c-006accd2bc
+      - txg76939d56473d4373bb18-006b240b12
     status: 200 OK
     code: 200
     duration: ""
@@ -215,25 +254,25 @@ interactions:
       Accept-Encoding:
       - identity
       Amz-Sdk-Invocation-Id:
-      - e3e5a427-bbca-446d-a309-4cb9c984b87c
+      - 3487baf9-e0a1-4d00-97fd-923bbb761de1
       Amz-Sdk-Request:
       - attempt=1; max=3
       Authorization:
-      - AWS4-HMAC-SHA256 Credential=SCWPAXSFMY8TSNBBBDJV@4d333544-41be-4b0b-8907-0b9036859747/20261012/fr-par/s3/aws4_request,
+      - AWS4-HMAC-SHA256 Credential=SCWMNEWKGKN3BMB2BQC8@5ebc0159-7cb7-406c-9521-9347d1987fb2/20261217/fr-par/s3/aws4_request,
         SignedHeaders=accept-encoding;amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-checksum-crc32;x-amz-content-sha256;x-amz-date,
-        Signature=4157dd8bbe2c75d512234331d21fe333f3563b6e4efeb416dcf31c27b68fb0dd
+        Signature=ce8ee51fe4663b237e535581d7c0ac55699887f672c9bec3c19312b0d8c6d6b0
       Content-Type:
       - application/xml
       User-Agent:
-      - aws-sdk-go-v2/1.47.1 ua/2.1 os/macos lang/go#1.27.1 md/GOOS#darwin md/GOARCH#arm64
-        api/s3#1.114.0 scaleway-cli/0.0.0+test m/E
+      - aws-sdk-go-v2/1.48.0 ua/2.1 os/linux lang/go#1.27.4 md/GOOS#linux md/GOARCH#amd64
+        api/s3#1.114.10 scaleway-cli/0.0.0+test m/E
       X-Amz-Checksum-Crc32:
       - AQOseQ==
       X-Amz-Content-Sha256:
       - 1dc56900ec4e48bd4692a0c17eb2dce95084390c889e2366d0891f0a6ee606db
       X-Amz-Date:
-      - 20261012T122948Z
-    url: https://cli-test-bucket-cors-6985619837043468294.s3.fr-par.scw.cloud/?cors=
+      - 20261217T161722Z
+    url: https://cli-test-bucket-cors-03678194207010324421.s3.fr-par.scw.cloud/?cors=
     method: PUT
   response:
     body: ""
@@ -241,11 +280,11 @@ interactions:
       Content-Length:
       - "0"
       Date:
-      - Mon, 12 Oct 2026 12:29:48 GMT
+      - Thu, 17 Dec 2026 16:17:22 GMT
       X-Amz-Id-2:
-      - txg7709bfd3cdb54cb397b7-006accd2bc
+      - txg66225d4c0e8348d0b522-006b240b12
       X-Amz-Request-Id:
-      - txg7709bfd3cdb54cb397b7-006accd2bc
+      - txg66225d4c0e8348d0b522-006b240b12
     status: 200 OK
     code: 200
     duration: ""
@@ -256,21 +295,21 @@ interactions:
       Accept-Encoding:
       - identity
       Amz-Sdk-Invocation-Id:
-      - 7fb5566c-3c23-479d-9d5e-469059b4212d
+      - 1a5dc90c-0174-463e-ae69-e28418843ae1
       Amz-Sdk-Request:
       - attempt=1; max=3
       Authorization:
-      - AWS4-HMAC-SHA256 Credential=SCWPAXSFMY8TSNBBBDJV@4d333544-41be-4b0b-8907-0b9036859747/20261012/fr-par/s3/aws4_request,
+      - AWS4-HMAC-SHA256 Credential=SCWMNEWKGKN3BMB2BQC8@5ebc0159-7cb7-406c-9521-9347d1987fb2/20261217/fr-par/s3/aws4_request,
         SignedHeaders=accept-encoding;amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date,
-        Signature=a8de288b4211899ce2ee646e7240c9f7b4f289bed2893040a6bbc834ae1b2d25
+        Signature=f9735cb8e710190345b4f0a79752559997142ec9a763e1dd643202eebf62daba
       User-Agent:
-      - aws-sdk-go-v2/1.47.1 ua/2.1 os/macos lang/go#1.27.1 md/GOOS#darwin md/GOARCH#arm64
-        api/s3#1.114.0 scaleway-cli/0.0.0+test m/E
+      - aws-sdk-go-v2/1.48.0 ua/2.1 os/linux lang/go#1.27.4 md/GOOS#linux md/GOARCH#amd64
+        api/s3#1.114.10 scaleway-cli/0.0.0+test m/E
       X-Amz-Content-Sha256:
       - e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
       X-Amz-Date:
-      - 20261012T122949Z
-    url: https://cli-test-bucket-cors-6985619837043468294.s3.fr-par.scw.cloud/?versioning=
+      - 20261217T161722Z
+    url: https://cli-test-bucket-cors-03678194207010324421.s3.fr-par.scw.cloud/?versioning=
     method: GET
   response:
     body: |-
@@ -282,11 +321,11 @@ interactions:
       Content-Type:
       - text/xml; charset=utf-8
       Date:
-      - Mon, 12 Oct 2026 12:29:49 GMT
+      - Thu, 17 Dec 2026 16:17:23 GMT
       X-Amz-Id-2:
-      - txg2e8d28aae89041608270-006accd2bd
+      - txg3ee2af7b4b554bedb99a-006b240b13
       X-Amz-Request-Id:
-      - txg2e8d28aae89041608270-006accd2bd
+      - txg3ee2af7b4b554bedb99a-006b240b13
     status: 200 OK
     code: 200
     duration: ""
@@ -297,35 +336,35 @@ interactions:
       Accept-Encoding:
       - identity
       Amz-Sdk-Invocation-Id:
-      - 3b8cb4b1-311a-4848-979d-f2249348b1f4
+      - 14503d78-91c8-4a31-a42a-0ca21a6e4aae
       Amz-Sdk-Request:
       - attempt=1; max=3
       Authorization:
-      - AWS4-HMAC-SHA256 Credential=SCWPAXSFMY8TSNBBBDJV@4d333544-41be-4b0b-8907-0b9036859747/20261012/fr-par/s3/aws4_request,
+      - AWS4-HMAC-SHA256 Credential=SCWMNEWKGKN3BMB2BQC8@5ebc0159-7cb7-406c-9521-9347d1987fb2/20261217/fr-par/s3/aws4_request,
         SignedHeaders=accept-encoding;amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date,
-        Signature=2b4d8feaca405feff3d0e1f631d120f457402437cd87f8c4a2b1042b5d1b5414
+        Signature=71e3d102f99f346462f622df53eed5786a81936fb082b43d4de957a1ec034a9f
       User-Agent:
-      - aws-sdk-go-v2/1.47.1 ua/2.1 os/macos lang/go#1.27.1 md/GOOS#darwin md/GOARCH#arm64
-        api/s3#1.114.0 scaleway-cli/0.0.0+test m/E
+      - aws-sdk-go-v2/1.48.0 ua/2.1 os/linux lang/go#1.27.4 md/GOOS#linux md/GOARCH#amd64
+        api/s3#1.114.10 scaleway-cli/0.0.0+test m/E
       X-Amz-Content-Sha256:
       - e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
       X-Amz-Date:
-      - 20261012T122949Z
-    url: https://cli-test-bucket-cors-6985619837043468294.s3.fr-par.scw.cloud/?tagging=
+      - 20261217T161723Z
+    url: https://cli-test-bucket-cors-03678194207010324421.s3.fr-par.scw.cloud/?tagging=
     method: GET
   response:
-    body: <Error><Code>NoSuchTagSet</Code><Message>The TagSet does not exist</Message><RequestId>txg456f1bc16b0844c3a1e8-006accd2bd</RequestId><HostId>txg456f1bc16b0844c3a1e8-006accd2bd</HostId><Resource>/cli-test-bucket-cors-6985619837043468294</Resource><BucketName>cli-test-bucket-cors-6985619837043468294</BucketName></Error>
+    body: <Error><Code>NoSuchTagSet</Code><Message>The TagSet does not exist</Message><RequestId>txg6719c59425ef4484b040-006b240b13</RequestId><HostId>txg6719c59425ef4484b040-006b240b13</HostId><Resource>/cli-test-bucket-cors-03678194207010324421</Resource><BucketName>cli-test-bucket-cors-03678194207010324421</BucketName></Error>
     headers:
       Content-Length:
-      - "319"
+      - "321"
       Content-Type:
       - application/xml
       Date:
-      - Mon, 12 Oct 2026 12:29:49 GMT
+      - Thu, 17 Dec 2026 16:17:23 GMT
       X-Amz-Id-2:
-      - txg456f1bc16b0844c3a1e8-006accd2bd
+      - txg6719c59425ef4484b040-006b240b13
       X-Amz-Request-Id:
-      - txg456f1bc16b0844c3a1e8-006accd2bd
+      - txg6719c59425ef4484b040-006b240b13
     status: 404 Not Found
     code: 404
     duration: ""
@@ -336,37 +375,37 @@ interactions:
       Accept-Encoding:
       - identity
       Amz-Sdk-Invocation-Id:
-      - a65ec168-d480-4c2f-9932-92badcdc1758
+      - 51dcad28-dffe-4cc7-b088-62b756e1f750
       Amz-Sdk-Request:
       - attempt=1; max=3
       Authorization:
-      - AWS4-HMAC-SHA256 Credential=SCWPAXSFMY8TSNBBBDJV@4d333544-41be-4b0b-8907-0b9036859747/20261012/fr-par/s3/aws4_request,
+      - AWS4-HMAC-SHA256 Credential=SCWMNEWKGKN3BMB2BQC8@5ebc0159-7cb7-406c-9521-9347d1987fb2/20261217/fr-par/s3/aws4_request,
         SignedHeaders=accept-encoding;amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date,
-        Signature=6fd31655fb8bc74de879ad2d4450127db9953c45531d6db117330f1f965cc8a7
+        Signature=f5136c90d9b31a1f4c734204935296f309e9b1ce6dea4a8783077c5c2cb39c27
       User-Agent:
-      - aws-sdk-go-v2/1.47.1 ua/2.1 os/macos lang/go#1.27.1 md/GOOS#darwin md/GOARCH#arm64
-        api/s3#1.114.0 scaleway-cli/0.0.0+test m/E
+      - aws-sdk-go-v2/1.48.0 ua/2.1 os/linux lang/go#1.27.4 md/GOOS#linux md/GOARCH#amd64
+        api/s3#1.114.10 scaleway-cli/0.0.0+test m/E
       X-Amz-Content-Sha256:
       - e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
       X-Amz-Date:
-      - 20261012T122949Z
-    url: https://cli-test-bucket-cors-6985619837043468294.s3.fr-par.scw.cloud/?acl=
+      - 20261217T161723Z
+    url: https://cli-test-bucket-cors-03678194207010324421.s3.fr-par.scw.cloud/?acl=
     method: GET
   response:
     body: |-
       <?xml version="1.0" encoding="UTF-8"?>
-      <AccessControlPolicy xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Owner><DisplayName>4d333544-41be-4b0b-8907-0b9036859747:4d333544-41be-4b0b-8907-0b9036859747</DisplayName><ID>4d333544-41be-4b0b-8907-0b9036859747:4d333544-41be-4b0b-8907-0b9036859747</ID></Owner><AccessControlList><Grant><Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CanonicalUser"><ID>4d333544-41be-4b0b-8907-0b9036859747:4d333544-41be-4b0b-8907-0b9036859747</ID><DisplayName>4d333544-41be-4b0b-8907-0b9036859747:4d333544-41be-4b0b-8907-0b9036859747</DisplayName></Grantee><Permission>FULL_CONTROL</Permission></Grant></AccessControlList></AccessControlPolicy>
+      <AccessControlPolicy xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Owner><DisplayName>5ebc0159-7cb7-406c-9521-9347d1987fb2:5ebc0159-7cb7-406c-9521-9347d1987fb2</DisplayName><ID>5ebc0159-7cb7-406c-9521-9347d1987fb2:5ebc0159-7cb7-406c-9521-9347d1987fb2</ID></Owner><AccessControlList><Grant><Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CanonicalUser"><ID>5ebc0159-7cb7-406c-9521-9347d1987fb2:5ebc0159-7cb7-406c-9521-9347d1987fb2</ID><DisplayName>5ebc0159-7cb7-406c-9521-9347d1987fb2:5ebc0159-7cb7-406c-9521-9347d1987fb2</DisplayName></Grantee><Permission>FULL_CONTROL</Permission></Grant></AccessControlList></AccessControlPolicy>
     headers:
       Content-Length:
       - "698"
       Content-Type:
       - text/xml; charset=utf-8
       Date:
-      - Mon, 12 Oct 2026 12:29:49 GMT
+      - Thu, 17 Dec 2026 16:17:23 GMT
       X-Amz-Id-2:
-      - txg1dffa6e2861a4fe59fa1-006accd2bd
+      - txg745c224f006e4a1794ca-006b240b13
       X-Amz-Request-Id:
-      - txg1dffa6e2861a4fe59fa1-006accd2bd
+      - txg745c224f006e4a1794ca-006b240b13
     status: 200 OK
     code: 200
     duration: ""
@@ -377,31 +416,31 @@ interactions:
       Accept-Encoding:
       - identity
       Amz-Sdk-Invocation-Id:
-      - e52488a9-9559-4f44-85e5-e902093c5b05
+      - 9d2d4eb4-9bcd-423d-889c-69c457acb919
       Amz-Sdk-Request:
       - attempt=1; max=3
       Authorization:
-      - AWS4-HMAC-SHA256 Credential=SCWPAXSFMY8TSNBBBDJV@4d333544-41be-4b0b-8907-0b9036859747/20261012/fr-par/s3/aws4_request,
+      - AWS4-HMAC-SHA256 Credential=SCWMNEWKGKN3BMB2BQC8@5ebc0159-7cb7-406c-9521-9347d1987fb2/20261217/fr-par/s3/aws4_request,
         SignedHeaders=accept-encoding;amz-sdk-invocation-id;amz-sdk-request;host;x-amz-content-sha256;x-amz-date,
-        Signature=ffa3b5cee5781ef18f4e87ce45e5810b1d440a6588c7b6614b287fbaa866e101
+        Signature=f5f52a1f89a049a4ba111f9c33b9925753dfe051400fa52b726b4744ed7a4542
       User-Agent:
-      - aws-sdk-go-v2/1.47.1 ua/2.1 os/macos lang/go#1.27.1 md/GOOS#darwin md/GOARCH#arm64
-        api/s3#1.114.0 scaleway-cli/0.0.0+test m/E
+      - aws-sdk-go-v2/1.48.0 ua/2.1 os/linux lang/go#1.27.4 md/GOOS#linux md/GOARCH#amd64
+        api/s3#1.114.10 scaleway-cli/0.0.0+test m/E
       X-Amz-Content-Sha256:
       - e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
       X-Amz-Date:
-      - 20261012T122949Z
-    url: https://cli-test-bucket-cors-6985619837043468294.s3.fr-par.scw.cloud/
+      - 20261217T161723Z
+    url: https://cli-test-bucket-cors-03678194207010324421.s3.fr-par.scw.cloud/
     method: DELETE
   response:
     body: ""
     headers:
       Date:
-      - Mon, 12 Oct 2026 12:29:49 GMT
+      - Thu, 17 Dec 2026 16:17:23 GMT
       X-Amz-Id-2:
-      - txgf1938c516d2340959524-006accd2bd
+      - txg1eee32f88e99445480f7-006b240b13
       X-Amz-Request-Id:
-      - txgf1938c516d2340959524-006accd2bd
+      - txg1eee32f88e99445480f7-006b240b13
     status: 204 No Content
     code: 204
     duration: ""

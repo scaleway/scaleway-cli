@@ -8,7 +8,7 @@ Region            fr-par
 APIEndpoint       https://s3.fr-par.scw.cloud
 BucketEndpoint    https://cli-test-bucket-update-01234567890123456789.s3.fr-par.scw.cloud
 EnableVersioning  true
-Owner             4d333544-41be-4b0b-8907-0b9036859747
+Owner             5ebc0159-7cb7-406c-9521-9347d1987fb2
 
 Tags:
 KEY   VALUE
@@ -17,7 +17,7 @@ key2  value2
 
 Acl:
 GRANTEE                               PERMISSION
-4d333544-41be-4b0b-8907-0b9036859747  FULL_CONTROL
+5ebc0159-7cb7-406c-9521-9347d1987fb2  FULL_CONTROL
 AllUsers                              READ
 AllUsers                              WRITE
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
@@ -44,7 +44,7 @@ AllUsers                              WRITE
     ],
     "ACL": [
       {
-        "Grantee": "4d333544-41be-4b0b-8907-0b9036859747",
+        "Grantee": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
         "Permission": "FULL_CONTROL"
       },
       {
@@ -56,6 +56,6 @@ AllUsers                              WRITE
         "Permission": "WRITE"
       }
     ],
-    "Owner": "4d333544-41be-4b0b-8907-0b9036859747"
+    "Owner": "5ebc0159-7cb7-406c-9521-9347d1987fb2"
   }
 }
