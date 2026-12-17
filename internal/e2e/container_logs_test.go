@@ -48,20 +48,20 @@ func TestContainerLogsLive(t *testing.T) {
 	)
 	containerID := createLogsContainer(t, projectID, accessKey, secretKey, bin, env)
 
-	// Wait for a new log before making a one-shot query, so Cockpit has ingested our logs.
-	checkLiveLog(t, secretKey, bin, containerID, env)
+	// Ingest more logs than the limit used by the one-shot query below.
+	checkLiveLogs(t, secretKey, bin, containerID, env)
 
 	ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
 	defer cancel()
 
 	recent := exec.CommandContext(ctx, bin, "container", "container", "logs", containerID,
-		"region="+string(logsTestRegion), "entry-count=1", "-o", "human")
+		"region="+string(logsTestRegion), "entry-count=5", "-o", "human")
 	recent.Env = env
 	recentOutput, err := recent.CombinedOutput()
 	requireNoLogSecret(t, secretKey, recentOutput)
 	require.NoError(t, err, "%s", recentOutput)
 	lines := strings.Split(strings.TrimSpace(string(recentOutput)), "\n")
-	require.Len(t, lines, 2, "expected one log row and a header")
+	require.Len(t, lines, 6, "expected five log rows and a header")
 	require.Contains(t, lines[0], "TIMESTAMP")
 	require.Contains(t, lines[0], "RESOURCE INSTANCE")
 	require.Contains(t, lines[0], "MESSAGE")
@@ -159,7 +159,7 @@ while True:
 	return id
 }
 
-func checkLiveLog(t *testing.T, secretKey, bin, containerID string, env []string) {
+func checkLiveLogs(t *testing.T, secretKey, bin, containerID string, env []string) {
 	t.Helper()
 
 	ctx, cancel := context.WithTimeout(t.Context(), 90*time.Second)
@@ -174,13 +174,14 @@ func checkLiveLog(t *testing.T, secretKey, bin, containerID string, env []string
 	pipe, err := stream.StdoutPipe()
 	require.NoError(t, err)
 
-	started := time.Now()
+	lastTimestamp := time.Now()
 	require.NoError(t, stream.Start())
 
 	output := io.TeeReader(pipe, &stdout)
 	scanner := bufio.NewScanner(output)
 	scanner.Buffer(nil, 1<<20)
-	found := false
+	const expectedLogs = 6
+	received := 0
 	for scanner.Scan() {
 		var entry struct {
 			Timestamp time.Time `json:"timestamp"`
@@ -189,9 +190,12 @@ func checkLiveLog(t *testing.T, secretKey, bin, containerID string, env []string
 		if err := json.Unmarshal(scanner.Bytes(), &entry); err != nil {
 			break
 		}
-		if entry.Timestamp.After(started) && entry.Message == logsTestMessage {
-			found = true
+		if entry.Timestamp.After(lastTimestamp) && entry.Message == logsTestMessage {
+			received++
+			lastTimestamp = entry.Timestamp
+		}
 
+		if received == expectedLogs {
 			break
 		}
 	}
@@ -200,10 +204,11 @@ func checkLiveLog(t *testing.T, secretKey, bin, containerID string, env []string
 	waitErr := stream.Wait()
 
 	requireNoLogSecret(t, secretKey, stdout.Bytes(), stderr.Bytes())
-	require.True(
+	require.Equal(
 		t,
-		found,
-		"no live fixture log received (%v, %v): %s",
+		expectedLogs,
+		received,
+		"unexpected count of live fixture logs (%v, %v): %s",
 		scanner.Err(),
 		waitErr,
 		stderr.Bytes(),
