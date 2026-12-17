@@ -90,6 +90,7 @@ Default path for configuration file is based on the following priority order:
 				Name:         "secret-key",
 				Short:        "Scaleway secret-key",
 				ValidateFunc: core.ValidateSecretKey(),
+				Sensitive:    true,
 			},
 			{
 				Name:         "access-key",

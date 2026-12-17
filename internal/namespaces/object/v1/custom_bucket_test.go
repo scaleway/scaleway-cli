@@ -35,7 +35,7 @@ func Test_BucketCreate(t *testing.T) {
 				assert.Equal(t, []types.Tag(nil), bucket.Tags)
 				checkACL(t, "private", bucket.ACL, bucket.Owner)
 			},
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 		),
 		AfterFunc: deleteBucket(bucketName1),
@@ -46,11 +46,12 @@ func Test_BucketCreate(t *testing.T) {
 	t.Run("With tags", core.Test(&core.TestConfig{
 		Commands: object.GetCommands(),
 		Cmd: fmt.Sprintf(
-			"scw object bucket create %s tags.0=\"key1=value1\" tags.1=\"key2=value2\"",
+			"scw object bucket create %s "+
+				"tags.0=\"key1=value1\" tags.1=\"key2=value2\" tags.2=\"alonekey=\" tags.3=\"multi=equal=signs=\"",
 			bucketName2,
 		),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -66,6 +67,14 @@ func Test_BucketCreate(t *testing.T) {
 						Key:   new("key2"),
 						Value: new("value2"),
 					},
+					{
+						Key:   new("alonekey="),
+						Value: new("alonekey="),
+					},
+					{
+						Key:   new("multi"),
+						Value: new("equal=signs="),
+					},
 				}, bucket.Tags)
 				checkACL(t, "private", bucket.ACL, bucket.Owner)
 			},
@@ -79,7 +88,7 @@ func Test_BucketCreate(t *testing.T) {
 		Commands: object.GetCommands(),
 		Cmd:      fmt.Sprintf("scw object bucket create %s enable-versioning=true", bucketName3),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -99,7 +108,7 @@ func Test_BucketCreate(t *testing.T) {
 		Commands: object.GetCommands(),
 		Cmd:      fmt.Sprintf("scw object bucket create %s acl=authenticated-read", bucketName4),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -122,7 +131,7 @@ func Test_BucketCreate(t *testing.T) {
 			bucketName5,
 		),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -150,7 +159,7 @@ func Test_BucketCreate(t *testing.T) {
 			bucketName6,
 		),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -178,7 +187,7 @@ func Test_BucketDelete(t *testing.T) {
 		BeforeFunc: createBucket(bucketName),
 		Cmd:        "scw object bucket delete " + bucketName,
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 		),
 	}))
@@ -192,7 +201,7 @@ func Test_BucketGet(t *testing.T) {
 		BeforeFunc: createBucket(bucketName1),
 		Cmd:        "scw object bucket get " + bucketName1,
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -213,7 +222,7 @@ func Test_BucketGet(t *testing.T) {
 		BeforeFunc: createBucket(bucketName2),
 		Cmd:        fmt.Sprintf("scw object bucket get %s with-size=true", bucketName2),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -240,7 +249,7 @@ func Test_BucketGet(t *testing.T) {
 			bucketName3,
 		),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -272,7 +281,7 @@ func Test_BucketList(t *testing.T) {
 		),
 		Cmd: "scw object bucket list",
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 		),
 		AfterFunc: core.AfterFuncCombine(
@@ -290,7 +299,7 @@ func Test_BucketUpdate(t *testing.T) {
 		BeforeFunc: createBucket(bucketName1),
 		Cmd:        fmt.Sprintf("scw object bucket update %s tags.0=\"key1=value1\"", bucketName1),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -319,7 +328,7 @@ func Test_BucketUpdate(t *testing.T) {
 			bucketName2,
 		),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -352,7 +361,7 @@ func Test_BucketUpdate(t *testing.T) {
 			bucketName3,
 		),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -383,7 +392,7 @@ func randomNameWithPrefix(prefix string) string {
 		return ""
 	}
 
-	return fmt.Sprintf("%s-%d", prefix, randomInt)
+	return fmt.Sprintf("%s-%020d", prefix, randomInt)
 }
 
 func createBucket(name string) core.BeforeFunc {

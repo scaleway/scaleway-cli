@@ -119,6 +119,9 @@ type ArgSpec struct {
 
 	// CanLoadFile allow to use @ prefix to load a file as content
 	CanLoadFile bool
+
+	// Sensitive masks the argument's value in command debug logs.
+	Sensitive bool
 }
 
 func (a *ArgSpec) Prefix() string {

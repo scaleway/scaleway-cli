@@ -153,9 +153,7 @@ func Test_Volume(t *testing.T) {
 
 				for index, found := range volumesFound {
 					if !found {
-						errorMsg.WriteString(
-							fmt.Sprintf("- \"list-test-vol%d\" was missing\n", index),
-						)
+						fmt.Fprintf(&errorMsg, "- \"list-test-vol%d\" was missing\n", index)
 						printMsg = true
 					}
 				}

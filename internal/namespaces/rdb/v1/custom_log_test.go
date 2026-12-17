@@ -47,16 +47,16 @@ func testStreamOutput(t *testing.T, output string) {
 	srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 
-		switch {
-		case r.URL.Path == "/metadata":
+		switch r.URL.Path {
+		case "/metadata":
 			_, _ = w.Write([]byte(`{"domain":"scw.cloud"}`))
-		case r.URL.Path == "/rdb/v1/regions/fr-par/instances/"+instanceID:
+		case "/rdb/v1/regions/fr-par/instances/" + instanceID:
 			body := `{"id":"` + instanceID + `","engine":"PostgreSQL-16","project_id":"` + projectID + `"}`
 			_, _ = w.Write([]byte(body))
-		case r.URL.Path == "/cockpit/v1/regions/fr-par/data-sources":
+		case "/cockpit/v1/regions/fr-par/data-sources":
 			assert.Equal(t, projectID, r.URL.Query().Get("project_id"))
 			_, _ = w.Write([]byte(`{"data_sources":[{"url":"` + srv.URL + `"}],"total_count":1}`))
-		case r.URL.Path == "/loki/api/v1/query_range":
+		case "/loki/api/v1/query_range":
 			call := lokiCalls.Add(1)
 			assert.Equal(t, secretKey, r.Header.Get("X-Auth-Token"))
 			assert.Equal(

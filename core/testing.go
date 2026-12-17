@@ -841,57 +841,15 @@ func TestCheckGolden() TestCheck {
 		actual := marshalGolden(t, ctx)
 
 		goldenPath := getTestFilePath(t, ".golden")
-		// In order to avoid diff in goldens we set all timestamp to the same date
 		if *UpdateGoldens {
 			require.NoError(t, os.MkdirAll(path.Dir(goldenPath), 0o755))
-			require.NoError(t, os.WriteFile(goldenPath, []byte(actual), 0o644)) //nolint:gosec
+			require.NoError(t, os.WriteFile(goldenPath, []byte(actual), 0o644))
 		}
 
 		expected, err := os.ReadFile(goldenPath)
 		require.NoError(t, err, "expected to find golden file %s", goldenPath)
-		assert.Equal(
-			t,
-			uniformTimestampsWithOffSet(string(expected)),
-			uniformTimestampsWithOffSet(actual),
-		)
+		assert.Equal(t, string(expected), actual)
 	}
-}
-
-// TestCheckS3Golden assert stderr and stdout using golden, and omits the random suffix in the bucket name
-func TestCheckS3Golden() TestCheck {
-	return func(t *testing.T, ctx *CheckFuncCtx) {
-		t.Helper()
-		actual := marshalGolden(t, ctx)
-		normalizedActual := removeRandomPrefixFromOutput(actual)
-
-		goldenPath := getTestFilePath(t, ".golden")
-		// In order to avoid diff in goldens we set all timestamp to the same date
-		if *UpdateGoldens {
-			require.NoError(t, os.MkdirAll(path.Dir(goldenPath), 0o755))
-			require.NoError(
-				t,
-				os.WriteFile(goldenPath, []byte(normalizedActual), 0o644),
-			)
-		}
-
-		expected, err := os.ReadFile(goldenPath)
-		require.NoError(t, err, "expected to find golden file %s", goldenPath)
-		normalizedExpected := removeRandomPrefixFromOutput(string(expected))
-
-		assert.Equal(t, normalizedExpected, normalizedActual)
-	}
-}
-
-func removeRandomPrefixFromOutput(output string) string {
-	begin := strings.Index(output, TestBucketNamePrefix)
-	if begin < 0 {
-		return output
-	}
-	end := strings.IndexByte(output[begin:], '\n')
-	actualBucketName := output[begin : begin+end]
-	normalizedBucketName := strings.TrimRight(actualBucketName, "0123456789")
-
-	return strings.ReplaceAll(output, actualBucketName, normalizedBucketName)
 }
 
 // TestCheckError asserts error
@@ -933,6 +891,7 @@ var (
 	regTimestampWithOffset = regexp.MustCompile(
 		`(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+[+-]\d{2}:\d{2})`,
 	) // 1970-01-01T00:00:00.000000000+00:00
+	regBucketName = regexp.MustCompile(TestBucketNamePrefix + `(-\w+)?-\d+`)
 )
 
 // uniformTimestamps replaces all timestamp to the date "1970-01-01T00:00:00.0Z"
@@ -943,6 +902,10 @@ func uniformTimestamps(input string) string {
 // uniformTimestampsOffSet replaces all timestamps of the form "2026-06-22T12:40:57.180528946+02:00" to the date "1970-01-01T00:00:00.000000000+00:00"
 func uniformTimestampsWithOffSet(input string) string {
 	return regTimestampWithOffset.ReplaceAllString(input, "1970-01-01T00:00:00.0Z")
+}
+
+func uniformBucketNames(input string) string {
+	return regBucketName.ReplaceAllString(input, TestBucketNamePrefix+`$1-01234567890123456789`)
 }
 
 func validateJSONGolden(t *testing.T, jsonStdout, jsonStderr *bytes.Buffer) {
@@ -984,11 +947,10 @@ func marshalGolden(t *testing.T, ctx *CheckFuncCtx) string {
 	}
 
 	buffer := bytes.Buffer{}
-	buffer.WriteString(
-		fmt.Sprintf(
-			"\U0001F3B2\U0001F3B2\U0001F3B2 EXIT CODE: %d \U0001F3B2\U0001F3B2\U0001F3B2\n",
-			ctx.ExitCode,
-		),
+	fmt.Fprintf(
+		&buffer,
+		"\U0001F3B2\U0001F3B2\U0001F3B2 EXIT CODE: %d \U0001F3B2\U0001F3B2\U0001F3B2\n",
+		ctx.ExitCode,
 	)
 
 	if len(ctx.Stdout) > 0 {
@@ -1023,6 +985,7 @@ func marshalGolden(t *testing.T, ctx *CheckFuncCtx) string {
 	// In order to avoid diff in goldens we set all timestamp to the same date
 	str = uniformTimestamps(str)
 	str = uniformTimestampsWithOffSet(str)
+	str = uniformBucketNames(str)
 	// Replace Windows return carriage.
 	str = strings.ReplaceAll(str, "\r", "")
 
