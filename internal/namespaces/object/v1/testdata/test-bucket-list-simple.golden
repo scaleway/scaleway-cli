@@ -1,48 +1,34 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-NAME                                                        CREATION DATE
-cli-test-bucket-list-01234567890123456789                    few seconds ago
-cli-test-bucket-list-01234567890123456789                    few seconds ago
-geoffreyjount01                                             few seconds ago
-geoffreyjount02                                             few seconds ago
-tf-test-acc-7291120209694216651                             few seconds ago
-tf-test-scaleway-export-block-snapshot-8484367840926241880  few seconds ago
+NAME                                          CREATION DATE
+cli-test-bucket-create-01234567890123456789   few seconds ago
+cli-test-bucket-lifecycle-01234567890123456789  few seconds ago
+cli-test-bucket-list-01234567890123456789     few seconds ago
+cli-test-bucket-list-01234567890123456789     few seconds ago
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 [
   {
     "BucketArn": null,
     "BucketRegion": null,
-    "CreationDate": "2026-10-12T12:30:41Z",
+    "CreationDate": "2026-12-17T03:56:53Z",
+    "Name": "cli-test-bucket-create-01234567890123456789"
+  },
+  {
+    "BucketArn": null,
+    "BucketRegion": null,
+    "CreationDate": "2026-12-15T17:41:45Z",
+    "Name": "cli-test-bucket-lifecycle-01234567890123456789"
+  },
+  {
+    "BucketArn": null,
+    "BucketRegion": null,
+    "CreationDate": "2026-12-17T16:20:19Z",
     "Name": "cli-test-bucket-list-01234567890123456789"
   },
   {
     "BucketArn": null,
     "BucketRegion": null,
-    "CreationDate": "2026-10-12T12:30:36Z",
+    "CreationDate": "2026-12-17T16:20:23Z",
     "Name": "cli-test-bucket-list-01234567890123456789"
-  },
-  {
-    "BucketArn": null,
-    "BucketRegion": null,
-    "CreationDate": "2026-10-01T09:28:46Z",
-    "Name": "geoffreyjount01"
-  },
-  {
-    "BucketArn": null,
-    "BucketRegion": null,
-    "CreationDate": "2026-10-01T13:35:33Z",
-    "Name": "geoffreyjount02"
-  },
-  {
-    "BucketArn": null,
-    "BucketRegion": null,
-    "CreationDate": "2026-10-09T07:36:28Z",
-    "Name": "tf-test-acc-7291120209694216651"
-  },
-  {
-    "BucketArn": null,
-    "BucketRegion": null,
-    "CreationDate": "2026-10-08T15:51:30Z",
-    "Name": "tf-test-scaleway-export-block-snapshot-8484367840926241880"
   }
 ]
