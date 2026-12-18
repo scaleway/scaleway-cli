@@ -1,32 +1,32 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                   f6dd67cc-d77b-4e47-b16d-8e64dd626404
-Name                 cli-snp-intelligent-brown
-ParentVolume.ID      698b3fca-df98-4787-b3b4-fae24b66f92f
+ID                   f22a4a84-04a7-4301-b815-9881eedeab07
+Name                 cli-snp-musing-golick
+ParentVolume.ID      c744d601-891c-47fd-ac18-f697f295bf0b
 ParentVolume.Name    Ubuntu 22.04 Jammy Jellyfish_sbs_volume_0
 ParentVolume.Type    sbs_5k
 ParentVolume.Status  in_use
 Size                 10 GB
-ProjectID            fa1e3217-dc80-42ac-85c3-3f034b78b552
+ProjectID            5ebc0159-7cb7-406c-9521-9347d1987fb2
 CreatedAt            few seconds ago
 UpdatedAt            few seconds ago
 Status               available
 Zone                 fr-par-1
 Class                sbs
 Public               false
-Srn                  -
+Srn                  srn://block.scw.eu/zones/fr-par-1/snapshots/f22a4a84-04a7-4301-b815-9881eedeab07
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "f6dd67cc-d77b-4e47-b16d-8e64dd626404",
-  "name": "cli-snp-intelligent-brown",
+  "id": "f22a4a84-04a7-4301-b815-9881eedeab07",
+  "name": "cli-snp-musing-golick",
   "parent_volume": {
-    "id": "698b3fca-df98-4787-b3b4-fae24b66f92f",
+    "id": "c744d601-891c-47fd-ac18-f697f295bf0b",
     "name": "Ubuntu 22.04 Jammy Jellyfish_sbs_volume_0",
     "type": "sbs_5k",
     "status": "in_use"
   },
   "size": 10000000000,
-  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+  "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
   "created_at": "1970-01-01T00:00:00.0Z",
   "updated_at": "1970-01-01T00:00:00.0Z",
   "references": [],
@@ -36,5 +36,5 @@ Srn                  -
   "class": "sbs",
   "public": false,
   "kms_key_id": null,
-  "srn": ""
+  "srn": "srn://block.scw.eu/zones/fr-par-1/snapshots/f22a4a84-04a7-4301-b815-9881eedeab07"
 }

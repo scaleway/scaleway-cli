@@ -1,9 +1,9 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-Server.ID                           dd9f2911-a8c7-4a5d-933b-de93e493b03a
-Server.Name                         cli-srv-frosty-noyce
-Server.Organization                 fa1e3217-dc80-42ac-85c3-3f034b78b552
-Server.Project                      fa1e3217-dc80-42ac-85c3-3f034b78b552
+Server.ID                           eaa364b8-34ec-4f56-adec-09a79f6219db
+Server.Name                         cli-srv-zen-austin
+Server.Organization                 5ebc0159-7cb7-406c-9521-9347d1987fb2
+Server.Project                      5ebc0159-7cb7-406c-9521-9347d1987fb2
 Server.AllowedActions.0             poweron
 Server.AllowedActions.1             backup
 Server.CommercialType               POP2-2C-8G
@@ -11,8 +11,8 @@ Server.CreationDate                 few seconds ago
 Server.DynamicIPRequired            false
 Server.RoutedIPEnabled              true
 Server.EnableIPv6                   false
-Server.Hostname                     cli-srv-frosty-noyce
-Server.Image.ID                     4baa8d9f-fbbe-46f6-8599-610eb16dcec1
+Server.Hostname                     cli-srv-zen-austin
+Server.Image.ID                     104a55d6-2713-44bc-91a6-d95d369011d7
 Server.Image.Name                   Ubuntu 22.04 Jammy Jellyfish
 Server.Image.Arch                   x86_64
 Server.Image.CreationDate           few seconds ago
@@ -20,7 +20,7 @@ Server.Image.ModificationDate       few seconds ago
 Server.Image.FromServer             -
 Server.Image.Organization           51b656e3-4865-41e8-adbc-0c45bdd780db
 Server.Image.Public                 true
-Server.Image.RootVolume.ID          6df771cd-0833-4372-b016-2de09988e626
+Server.Image.RootVolume.ID          f9ddb2d4-f7cb-4565-a683-a8ecd3a8c37b
 Server.Image.RootVolume.Name        -
 Server.Image.RootVolume.Size        0 B
 Server.Image.RootVolume.VolumeType  sbs_snapshot
@@ -28,32 +28,32 @@ Server.Image.State                  available
 Server.Image.Project                51b656e3-4865-41e8-adbc-0c45bdd780db
 Server.Image.Zone                   fr-par-1
 Server.Protected                    false
-Server.MacAddress                   de:00:00:a9:f8:9e
+Server.MacAddress                   de:00:00:42:e3:dc
 Server.ModificationDate             few seconds ago
 Server.State                        archived
 Server.BootType                     local
-Server.Volumes.0.ID                 1764d6f9-e077-4dff-b3c5-321a77910e56
+Server.Volumes.0.ID                 f9f91ba1-aa33-4e66-82fd-7bfc9639f8e1
 Server.Volumes.0.VolumeType         sbs_volume
 Server.Volumes.0.State              available
 Server.Volumes.0.Boot               false
 Server.Volumes.0.Zone               fr-par-1
-Server.SecurityGroup.ID             da505169-540e-4c2b-b0da-c854139224e0
+Server.SecurityGroup.ID             5bad66e4-7e6a-4959-9c6e-2a618e529b32
 Server.SecurityGroup.Name           Default security group
 Server.StateDetail                  -
 Server.Arch                         x86_64
 Server.Zone                         fr-par-1
-Server.Filesystems.0.FilesystemID   14615cea-71d8-40e1-aa2d-c25f29bb364a
+Server.Filesystems.0.FilesystemID   b15cfca4-2b89-4a4c-a0d2-4cd5f2b7ce98
 Server.Filesystems.0.State          available
 Server.EndOfService                 false
-Server.DNS                          dd9f2911-a8c7-4a5d-933b-de93e493b03a.pub.instances.scw.cloud
+Server.DNS                          eaa364b8-34ec-4f56-adec-09a79f6219db.pub.instances.scw.cloud
 Server.Srn                          -
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
   "server": {
-    "id": "dd9f2911-a8c7-4a5d-933b-de93e493b03a",
-    "name": "cli-srv-frosty-noyce",
-    "organization": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
-    "project": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "id": "eaa364b8-34ec-4f56-adec-09a79f6219db",
+    "name": "cli-srv-zen-austin",
+    "organization": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "project": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
     "allowed_actions": [
       "poweron",
       "backup"
@@ -64,9 +64,9 @@ Server.Srn                          -
     "dynamic_ip_required": false,
     "routed_ip_enabled": true,
     "enable_ipv6": false,
-    "hostname": "cli-srv-frosty-noyce",
+    "hostname": "cli-srv-zen-austin",
     "image": {
-      "id": "4baa8d9f-fbbe-46f6-8599-610eb16dcec1",
+      "id": "104a55d6-2713-44bc-91a6-d95d369011d7",
       "name": "Ubuntu 22.04 Jammy Jellyfish",
       "arch": "x86_64",
       "creation_date": "1970-01-01T00:00:00.0Z",
@@ -77,7 +77,7 @@ Server.Srn                          -
       "organization": "51b656e3-4865-41e8-adbc-0c45bdd780db",
       "public": true,
       "root_volume": {
-        "id": "6df771cd-0833-4372-b016-2de09988e626",
+        "id": "f9ddb2d4-f7cb-4565-a683-a8ecd3a8c37b",
         "name": "",
         "size": 0,
         "volume_type": "sbs_snapshot"
@@ -91,7 +91,7 @@ Server.Srn                          -
     "private_ip": null,
     "public_ip": null,
     "public_ips": [],
-    "mac_address": "de:00:00:a9:f8:9e",
+    "mac_address": "de:00:00:42:e3:dc",
     "modification_date": "1970-01-01T00:00:00.0Z",
     "state": "stopped",
     "location": null,
@@ -99,7 +99,7 @@ Server.Srn                          -
     "boot_type": "local",
     "volumes": {
       "0": {
-        "id": "1764d6f9-e077-4dff-b3c5-321a77910e56",
+        "id": "f9f91ba1-aa33-4e66-82fd-7bfc9639f8e1",
         "name": null,
         "export_uri": null,
         "organization": null,
@@ -115,7 +115,7 @@ Server.Srn                          -
       }
     },
     "security_group": {
-      "id": "da505169-540e-4c2b-b0da-c854139224e0",
+      "id": "5bad66e4-7e6a-4959-9c6e-2a618e529b32",
       "name": "Default security group"
     },
     "maintenances": [],
@@ -128,11 +128,11 @@ Server.Srn                          -
     "admin_password_encrypted_value": null,
     "filesystems": [
       {
-        "filesystem_id": "14615cea-71d8-40e1-aa2d-c25f29bb364a",
+        "filesystem_id": "b15cfca4-2b89-4a4c-a0d2-4cd5f2b7ce98",
         "state": "available"
       }
     ],
     "end_of_service": false,
-    "dns": "dd9f2911-a8c7-4a5d-933b-de93e493b03a.pub.instances.scw.cloud"
+    "dns": "eaa364b8-34ec-4f56-adec-09a79f6219db.pub.instances.scw.cloud"
   }
 }
