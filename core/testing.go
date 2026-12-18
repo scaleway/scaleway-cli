@@ -342,6 +342,7 @@ var foldersUsingVCRv4 = []string{
 	"internal/namespaces/secret/v1beta1",
 	"internal/namespaces/test/custom",
 	"internal/namespaces/webhosting/v1",
+	"internal/namespaces/vpc/v2",
 }
 
 func folderUsesVCRv4(path string) bool {
