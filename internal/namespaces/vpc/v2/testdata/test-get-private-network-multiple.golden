@@ -1,125 +1,125 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                              95578471-43e4-463e-b403-3b0c8837a7e6
-Srn                             srn://vpc.scw.eu/regions/fr-par/private-networks/95578471-43e4-463e-b403-3b0c8837a7e6
-Name                            cli-pn-thirsty-lovelace
-OrganizationID                  5ebc0159-7cb7-406c-9521-9347d1987fb2
-ProjectID                       5ebc0159-7cb7-406c-9521-9347d1987fb2
+ID                              50f2d566-95b6-4e67-aa9e-9f80e5a11b99
+Srn                             srn://vpc.scw.eu/regions/fr-par/private-networks/50f2d566-95b6-4e67-aa9e-9f80e5a11b99
+Name                            cli-pn-lucid-euclid
+OrganizationID                  de2b260d-2c2e-4be9-baa0-99d8ed17f1da
+ProjectID                       de2b260d-2c2e-4be9-baa0-99d8ed17f1da
 Region                          fr-par
 CreatedAt                       few seconds ago
 UpdatedAt                       few seconds ago
-VpcID                           23270651-dde6-4327-97d2-555da5222ae3
+VpcID                           ae572853-cea9-4233-ab01-5597c7116efa
 DHCPEnabled                     true
 DefaultRoutePropagationEnabled  false
 HasObjectStoragePrivateAccess   false
 
 Subnets:
 ID                                    SRN                                                                           CREATED AT       UPDATED AT       SUBNET                    PROJECT ID                            PRIVATE NETWORK ID                    VPC ID                                REGION
-df1d6ecb-f451-4c6f-8cbf-19cfe8027f8f  srn://vpc.scw.eu/regions/fr-par/subnets/df1d6ecb-f451-4c6f-8cbf-19cfe8027f8f  few seconds ago  few seconds ago  172.16.12.0/22            5ebc0159-7cb7-406c-9521-9347d1987fb2  95578471-43e4-463e-b403-3b0c8837a7e6  23270651-dde6-4327-97d2-555da5222ae3  fr-par
-91cc20d8-0e91-49f7-ab0d-a5a52fe8aa4c  srn://vpc.scw.eu/regions/fr-par/subnets/91cc20d8-0e91-49f7-ab0d-a5a52fe8aa4c  few seconds ago  few seconds ago  fdcd:e4f1:8712:8e16::/64  5ebc0159-7cb7-406c-9521-9347d1987fb2  95578471-43e4-463e-b403-3b0c8837a7e6  23270651-dde6-4327-97d2-555da5222ae3  fr-par
+f66f93ff-ecbf-4aad-9050-307aa0de781e  srn://vpc.scw.eu/regions/fr-par/subnets/f66f93ff-ecbf-4aad-9050-307aa0de781e  few seconds ago  few seconds ago  172.16.8.0/22             de2b260d-2c2e-4be9-baa0-99d8ed17f1da  50f2d566-95b6-4e67-aa9e-9f80e5a11b99  ae572853-cea9-4233-ab01-5597c7116efa  fr-par
+a24284fd-9fc2-4dfe-839f-a9f1583cf434  srn://vpc.scw.eu/regions/fr-par/subnets/a24284fd-9fc2-4dfe-839f-a9f1583cf434  few seconds ago  few seconds ago  fdb9:eb31:3ccc:f0e3::/64  de2b260d-2c2e-4be9-baa0-99d8ed17f1da  50f2d566-95b6-4e67-aa9e-9f80e5a11b99  ae572853-cea9-4233-ab01-5597c7116efa  fr-par
 
 Instance Servers:
-ID                                    NAME               STATE     NIC ID                                MAC ADDRESS
-21e5b818-9a4f-44bf-b13d-d9734ec4c2be  cli-srv-epic-benz  archived  d856c305-2f49-4278-88dc-1a7ca2d76e4f  02:00:00:19:4c:68
+ID                                    NAME                         STATE     NIC ID                                MAC ADDRESS
+d349733a-37ae-4936-a213-1a5036ada2f4  cli-srv-beautiful-matsumoto  archived  bc5ee499-a5cf-460b-adee-ffec852b5ffd  02:00:00:13:59:42
 
 Load-Balancers:
 ID                                    NAME      STATE
-4f88a045-398f-4edf-928d-9dcb4d5afead  cli-test  ready
+18964105-1450-4854-a6f6-99cebf177777  cli-test  ready
 
 Rdb Instances:
 ID                                    NAME      STATE  ENDPOINT ID
-04f4b962-8d4b-4127-97fd-b3225b893f14  cli-test  ready  dc2dafbe-e1e6-4350-bed2-096af877d465
+c0cf562c-d659-44ca-9e7b-7a24d272674c  cli-test  ready  cfe3cc09-87c8-4235-99ba-b0b6dd7def00
 
 IPAM IPs:
 ID                                    ADDRESS
-9d40f47e-b907-4bfe-a5b1-78b46ea9b010  fdcd:e4f1:8712:8e16:90ff:c763:289f:47f4/64
-4b7ab13d-594a-47d5-8be4-a267325c6859  172.16.12.4/22
-5cbc2bf1-389f-40de-8f37-60848c4f0d5d  172.16.12.3/22
-603a45fa-1621-4ca9-9cc3-eb96149ca86d  fdcd:e4f1:8712:8e16:92a:e0f1:dc52:b56d/64
-e49421f7-b526-4c27-817b-6cb485c7b3d7  172.16.12.2/22
+bc882988-021d-4102-89b1-dadd8c7e5e77  fdb9:eb31:3ccc:f0e3:809f:e00e:5359:699c/64
+423a0e54-c514-4be2-8067-333c426000b3  172.16.8.4/22
+e78c8c92-f12e-4821-a144-e2eed10c0432  172.16.8.3/22
+7e30cb29-82f6-4227-8cfc-4ec1eaf551a7  fdb9:eb31:3ccc:f0e3:240b:4551:95e5:3dfd/64
+7aa4a72e-41ba-48c7-8162-7feff2df491a  172.16.8.2/22
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "95578471-43e4-463e-b403-3b0c8837a7e6",
-  "srn": "srn://vpc.scw.eu/regions/fr-par/private-networks/95578471-43e4-463e-b403-3b0c8837a7e6",
-  "name": "cli-pn-thirsty-lovelace",
-  "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
-  "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+  "id": "50f2d566-95b6-4e67-aa9e-9f80e5a11b99",
+  "srn": "srn://vpc.scw.eu/regions/fr-par/private-networks/50f2d566-95b6-4e67-aa9e-9f80e5a11b99",
+  "name": "cli-pn-lucid-euclid",
+  "organization_id": "de2b260d-2c2e-4be9-baa0-99d8ed17f1da",
+  "project_id": "de2b260d-2c2e-4be9-baa0-99d8ed17f1da",
   "region": "fr-par",
   "tags": [],
   "created_at": "1970-01-01T00:00:00.0Z",
   "updated_at": "1970-01-01T00:00:00.0Z",
   "subnets": [
     {
-      "id": "df1d6ecb-f451-4c6f-8cbf-19cfe8027f8f",
-      "srn": "srn://vpc.scw.eu/regions/fr-par/subnets/df1d6ecb-f451-4c6f-8cbf-19cfe8027f8f",
+      "id": "f66f93ff-ecbf-4aad-9050-307aa0de781e",
+      "srn": "srn://vpc.scw.eu/regions/fr-par/subnets/f66f93ff-ecbf-4aad-9050-307aa0de781e",
       "created_at": "1970-01-01T00:00:00.0Z",
       "updated_at": "1970-01-01T00:00:00.0Z",
-      "subnet": "172.16.12.0/22",
-      "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "private_network_id": "95578471-43e4-463e-b403-3b0c8837a7e6",
-      "vpc_id": "23270651-dde6-4327-97d2-555da5222ae3",
+      "subnet": "172.16.8.0/22",
+      "project_id": "de2b260d-2c2e-4be9-baa0-99d8ed17f1da",
+      "private_network_id": "50f2d566-95b6-4e67-aa9e-9f80e5a11b99",
+      "vpc_id": "ae572853-cea9-4233-ab01-5597c7116efa",
       "region": "fr-par"
     },
     {
-      "id": "91cc20d8-0e91-49f7-ab0d-a5a52fe8aa4c",
-      "srn": "srn://vpc.scw.eu/regions/fr-par/subnets/91cc20d8-0e91-49f7-ab0d-a5a52fe8aa4c",
+      "id": "a24284fd-9fc2-4dfe-839f-a9f1583cf434",
+      "srn": "srn://vpc.scw.eu/regions/fr-par/subnets/a24284fd-9fc2-4dfe-839f-a9f1583cf434",
       "created_at": "1970-01-01T00:00:00.0Z",
       "updated_at": "1970-01-01T00:00:00.0Z",
-      "subnet": "fdcd:e4f1:8712:8e16::/64",
-      "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "private_network_id": "95578471-43e4-463e-b403-3b0c8837a7e6",
-      "vpc_id": "23270651-dde6-4327-97d2-555da5222ae3",
+      "subnet": "fdb9:eb31:3ccc:f0e3::/64",
+      "project_id": "de2b260d-2c2e-4be9-baa0-99d8ed17f1da",
+      "private_network_id": "50f2d566-95b6-4e67-aa9e-9f80e5a11b99",
+      "vpc_id": "ae572853-cea9-4233-ab01-5597c7116efa",
       "region": "fr-par"
     }
   ],
-  "vpc_id": "23270651-dde6-4327-97d2-555da5222ae3",
+  "vpc_id": "ae572853-cea9-4233-ab01-5597c7116efa",
   "dhcp_enabled": true,
   "default_route_propagation_enabled": false,
   "has_object_storage_private_access": false,
   "instance_servers": [
     {
-      "id": "21e5b818-9a4f-44bf-b13d-d9734ec4c2be",
-      "name": "cli-srv-epic-benz",
+      "id": "d349733a-37ae-4936-a213-1a5036ada2f4",
+      "name": "cli-srv-beautiful-matsumoto",
       "state": "stopped",
-      "nic_id": "d856c305-2f49-4278-88dc-1a7ca2d76e4f",
-      "mac": "02:00:00:19:4c:68"
+      "nic_id": "bc5ee499-a5cf-460b-adee-ffec852b5ffd",
+      "mac": "02:00:00:13:59:42"
     }
   ],
   "lbs": [
     {
-      "id": "4f88a045-398f-4edf-928d-9dcb4d5afead",
+      "id": "18964105-1450-4854-a6f6-99cebf177777",
       "name": "cli-test",
       "state": "ready"
     }
   ],
   "rdb_instances": [
     {
-      "id": "04f4b962-8d4b-4127-97fd-b3225b893f14",
+      "id": "c0cf562c-d659-44ca-9e7b-7a24d272674c",
       "name": "cli-test",
       "state": "ready",
-      "endpoint_id": "dc2dafbe-e1e6-4350-bed2-096af877d465"
+      "endpoint_id": "cfe3cc09-87c8-4235-99ba-b0b6dd7def00"
     }
   ],
   "ipam_ips": [
     {
-      "id": "9d40f47e-b907-4bfe-a5b1-78b46ea9b010",
-      "address": "fdcd:e4f1:8712:8e16:90ff:c763:289f:47f4/64"
+      "id": "bc882988-021d-4102-89b1-dadd8c7e5e77",
+      "address": "fdb9:eb31:3ccc:f0e3:809f:e00e:5359:699c/64"
     },
     {
-      "id": "4b7ab13d-594a-47d5-8be4-a267325c6859",
-      "address": "172.16.12.4/22"
+      "id": "423a0e54-c514-4be2-8067-333c426000b3",
+      "address": "172.16.8.4/22"
     },
     {
-      "id": "5cbc2bf1-389f-40de-8f37-60848c4f0d5d",
-      "address": "172.16.12.3/22"
+      "id": "e78c8c92-f12e-4821-a144-e2eed10c0432",
+      "address": "172.16.8.3/22"
     },
     {
-      "id": "603a45fa-1621-4ca9-9cc3-eb96149ca86d",
-      "address": "fdcd:e4f1:8712:8e16:92a:e0f1:dc52:b56d/64"
+      "id": "7e30cb29-82f6-4227-8cfc-4ec1eaf551a7",
+      "address": "fdb9:eb31:3ccc:f0e3:240b:4551:95e5:3dfd/64"
     },
     {
-      "id": "e49421f7-b526-4c27-817b-6cb485c7b3d7",
-      "address": "172.16.12.2/22"
+      "id": "7aa4a72e-41ba-48c7-8162-7feff2df491a",
+      "address": "172.16.8.2/22"
     }
   ]
 }
