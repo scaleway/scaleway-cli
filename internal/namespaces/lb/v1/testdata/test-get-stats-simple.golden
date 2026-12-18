@@ -1,19 +1,19 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
 Backends Statistics:
-INSTANCE ID                           BACKEND ID                            IP            SERVER STATE  SERVER STATE CHANGED AT  LAST HEALTH CHECK STATUS
-f2a3ff2a-d60a-4676-9aee-2eff4d3143b8  3d34b048-5014-48b9-8ad5-0846118ae6ce  78.232.59.37  stopped       few seconds ago          unknown
+INSTANCE ID                           BACKEND ID                            IP               SERVER STATE  SERVER STATE CHANGED AT  LAST HEALTH CHECK STATUS
+e11cd923-432d-4665-9f9f-79fdf2300862  a8bbad48-b111-40c0-894a-cb9437ecee06  163.172.143.241  stopped       few seconds ago          unknown
 🟥🟥🟥 STDERR️️ 🟥🟥🟥️
 Command "get-stats" is deprecated
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
   "backend_servers_stats": [
     {
-      "instance_id": "f2a3ff2a-d60a-4676-9aee-2eff4d3143b8",
-      "backend_id": "3d34b048-5014-48b9-8ad5-0846118ae6ce",
-      "ip": "78.232.59.37",
+      "instance_id": "e11cd923-432d-4665-9f9f-79fdf2300862",
+      "backend_id": "a8bbad48-b111-40c0-894a-cb9437ecee06",
+      "ip": "163.172.143.241",
       "server_state": "stopped",
-      "server_state_changed_at": "2026-12-04T10:17:41Z",
+      "server_state_changed_at": "2026-12-18T10:45:10Z",
       "last_health_check_status": "unknown"
     }
   ]

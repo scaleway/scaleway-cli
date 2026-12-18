@@ -109,21 +109,57 @@ func TestParseKeepWithinDuration(t *testing.T) {
 func Test_PruneBackup(t *testing.T) {
 	t.Run("DryRun", core.Test(&core.TestConfig{
 		Commands: rdb.GetCommands(),
-		Cmd:      "scw rdb backup prune instance-id=11111111-1111-1111-1111-111111111111 keep-last=1 dry-run=true region=fr-par",
+		BeforeFunc: core.BeforeFuncCombine(
+			createInstance(engine),
+			core.ExecStoreBeforeCmd(
+				"BackupOld",
+				"scw rdb backup create name=prune-old expires-at=2032-01-02T15:04:05-07:00 instance-id={{ .Instance.ID }} database-name=rdb --wait",
+			),
+			core.ExecStoreBeforeCmd(
+				"BackupNew",
+				"scw rdb backup create name=prune-new expires-at=2032-01-02T15:04:05-07:00 instance-id={{ .Instance.ID }} database-name=rdb --wait",
+			),
+		),
+		Cmd: "scw rdb backup prune instance-id={{ .Instance.ID }} keep-last=1 dry-run=true",
 		Check: core.TestCheckCombine(
 			core.TestCheckExitCode(0),
 			core.TestCheckGolden(),
 		),
+		AfterFunc: core.AfterFuncCombine(
+			core.AfterFuncWhenUpdatingCassette(
+				core.AfterFuncCombine(
+					core.ExecAfterCmd("scw rdb backup delete {{ .BackupOld.ID }}"),
+					core.ExecAfterCmd("scw rdb backup delete {{ .BackupNew.ID }}"),
+				),
+			),
+			deleteInstance(),
+		),
 	}))
 
-	t.Run("PartialFailure", core.Test(&core.TestConfig{
+	t.Run("Apply", core.Test(&core.TestConfig{
 		Commands: rdb.GetCommands(),
-		Cmd:      "scw rdb backup prune instance-id=11111111-1111-1111-1111-111111111111 keep-last=0 region=fr-par",
-		Check: core.TestCheckCombine(
-			core.TestCheckExitCode(1),
-			core.TestCheckStderrContains(
-				"33333333-3333-3333-3333-333333333333 after deleting 1 of 2 backups",
+		BeforeFunc: core.BeforeFuncCombine(
+			createInstance(engine),
+			core.ExecStoreBeforeCmd(
+				"BackupOld",
+				"scw rdb backup create name=prune-old expires-at=2032-01-02T15:04:05-07:00 instance-id={{ .Instance.ID }} database-name=rdb --wait",
 			),
+			core.ExecStoreBeforeCmd(
+				"BackupNew",
+				"scw rdb backup create name=prune-new expires-at=2032-01-02T15:04:05-07:00 instance-id={{ .Instance.ID }} database-name=rdb --wait",
+			),
+		),
+		Cmd: "scw rdb backup prune instance-id={{ .Instance.ID }} keep-last=1",
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(0),
+			core.TestCheckGolden(),
+		),
+		AfterFunc: core.AfterFuncCombine(
+			// keep-last=1 keeps the newest backup; only it remains to clean up.
+			core.AfterFuncWhenUpdatingCassette(
+				core.ExecAfterCmd("scw rdb backup delete {{ .BackupNew.ID }}"),
+			),
+			deleteInstance(),
 		),
 	}))
 }

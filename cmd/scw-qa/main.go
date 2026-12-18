@@ -3,23 +3,24 @@ package main
 import (
 	"context"
 	"fmt"
-	"os"
+	"strconv"
 	"strings"
 
-	"github.com/fatih/color"
+	"charm.land/lipgloss/v2"
+	"charm.land/lipgloss/v2/table"
 	"github.com/scaleway/scaleway-cli/v2/commands"
 	"github.com/scaleway/scaleway-cli/v2/internal/qa"
-	"github.com/scaleway/scaleway-cli/v2/internal/tabwriter"
-	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
 )
 
 func main() {
 	cmds := commands.GetCommands(context.Background())
 	errors := qa.LintCommands(cmds)
 
-	fmt.Println(terminal.Style("Errors:", color.Bold))
+	style := lipgloss.NewStyle().Bold(true)
+
+	lipgloss.Println(style.Render("Errors:"))
 	for _, err := range errors {
-		fmt.Printf("%v\n", err)
+		lipgloss.Println(err)
 	}
 
 	errorCounts := map[string]int{}
@@ -27,10 +28,12 @@ func main() {
 		errorCounts[fmt.Sprintf("%T", err)]++
 	}
 
-	fmt.Println(terminal.Style("\nSummary:", color.Bold))
-	w := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
+	lipgloss.Println("")
+	lipgloss.Println(style.Render("Summary:"))
+	t := table.New()
+	t.Headers("Key", "Count")
 	for key, count := range errorCounts {
-		_, _ = fmt.Fprintf(w, "%s\t%d\n", strings.TrimPrefix(key, "*qa."), count)
+		t.Row(strings.TrimPrefix(key, "*qa."), strconv.Itoa(count))
 	}
-	_ = w.Flush()
+	lipgloss.Println(t.Render())
 }

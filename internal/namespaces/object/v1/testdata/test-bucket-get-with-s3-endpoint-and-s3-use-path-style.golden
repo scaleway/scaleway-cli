@@ -5,11 +5,11 @@ Region            fr-par
 APIEndpoint       https://s3.fr-par.scw.cloud
 BucketEndpoint    https://s3.fr-par.scw.cloud/cli-test-bucket-get-01234567890123456789
 EnableVersioning  false
-Owner             4d333544-41be-4b0b-8907-0b9036859747
+Owner             5ebc0159-7cb7-406c-9521-9347d1987fb2
 
 Acl:
 GRANTEE                               PERMISSION
-4d333544-41be-4b0b-8907-0b9036859747  FULL_CONTROL
+5ebc0159-7cb7-406c-9521-9347d1987fb2  FULL_CONTROL
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
   "ID": "cli-test-bucket-get-01234567890123456789",
@@ -20,11 +20,11 @@ GRANTEE                               PERMISSION
   "Tags": null,
   "ACL": [
     {
-      "Grantee": "4d333544-41be-4b0b-8907-0b9036859747",
+      "Grantee": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
       "Permission": "FULL_CONTROL"
     }
   ],
-  "Owner": "4d333544-41be-4b0b-8907-0b9036859747",
+  "Owner": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
   "Size": null,
   "NbObjects": null,
   "NbParts": null

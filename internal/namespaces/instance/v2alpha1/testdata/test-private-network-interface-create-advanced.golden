@@ -1,14 +1,14 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                35cb277a-07d0-4cf1-a920-4da598b0daec
-Srn               srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/35cb277a-07d0-4cf1-a920-4da598b0daec
-PrivateNetworkID  b9369646-efbb-442b-955d-f7359abc2f29
-ProjectID         fa1e3217-dc80-42ac-85c3-3f034b78b552
-ServerID          96660321-41e3-4b61-b12a-a0665299d5d6
+ID                64d3c11c-4148-45a4-9dfa-68eaa28e974d
+Srn               srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/64d3c11c-4148-45a4-9dfa-68eaa28e974d
+PrivateNetworkID  525cb9f0-3557-47c5-a1b7-3b96d2d78f7f
+ProjectID         5ebc0159-7cb7-406c-9521-9347d1987fb2
+ServerID          897dca1b-899b-4b94-b1c5-7d4dc9063846
 SecurityGroupID   -
-MacAddress        02:00:00:1f:7d:fa
+MacAddress        02:00:00:1f:f1:ef
 Status            available
-IPIDs.0           cce3ba25-f8ff-4234-8032-21ab9eb4ed00
+IPIDs.0           96989148-7f09-4d3a-8907-7e0855eb1643
 Tags.0            cli
 Tags.1            test
 CreatedAt         few seconds ago
@@ -16,16 +16,16 @@ UpdatedAt         few seconds ago
 Zone              fr-par-1
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "35cb277a-07d0-4cf1-a920-4da598b0daec",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/35cb277a-07d0-4cf1-a920-4da598b0daec",
-  "private_network_id": "b9369646-efbb-442b-955d-f7359abc2f29",
-  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
-  "server_id": "96660321-41e3-4b61-b12a-a0665299d5d6",
+  "id": "64d3c11c-4148-45a4-9dfa-68eaa28e974d",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/64d3c11c-4148-45a4-9dfa-68eaa28e974d",
+  "private_network_id": "525cb9f0-3557-47c5-a1b7-3b96d2d78f7f",
+  "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+  "server_id": "897dca1b-899b-4b94-b1c5-7d4dc9063846",
   "security_group_id": "",
-  "mac_address": "02:00:00:1f:7d:fa",
+  "mac_address": "02:00:00:1f:f1:ef",
   "status": "available",
   "ip_ids": [
-    "cce3ba25-f8ff-4234-8032-21ab9eb4ed00"
+    "96989148-7f09-4d3a-8907-7e0855eb1643"
   ],
   "tags": [
     "cli",

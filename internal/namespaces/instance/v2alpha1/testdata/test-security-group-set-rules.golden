@@ -1,10 +1,10 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                     3abd2cee-5545-4439-a9d2-018790d26af9
-Srn                    srn://instance.scw.eu/zones/fr-par-2/security-groups/3abd2cee-5545-4439-a9d2-018790d26af9
-Name                   cli-sg-youthful-diffie
+ID                     2e871f7c-e1cb-458f-9f0f-cea962a17a2b
+Srn                    srn://instance.scw.eu/zones/fr-par-2/security-groups/2e871f7c-e1cb-458f-9f0f-cea962a17a2b
+Name                   cli-sg-admiring-banzai
 Description            -
-ProjectID              fa1e3217-dc80-42ac-85c3-3f034b78b552
+ProjectID              5ebc0159-7cb7-406c-9521-9347d1987fb2
 DisableDefaultRules    false
 ProjectDefault         false
 InboundDefaultAction   accept
@@ -19,25 +19,25 @@ Tags:
 
 Rules:
 ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  DEST PORTS
-6f5da7cd-2223-4715-8843-8b98b79dbc09  tcp       inbound    drop    1.1.1.1/32       ALL           -              ALL
-707744f2-9eb9-46f5-85f2-e57546d6265b  udp       outbound   drop    2.2.2.2/32       ALL           -              ALL
-f425fc83-566e-407d-b2dc-311126c11b73  icmp      inbound    accept  3.3.3.3/32       ALL           -              ALL
+53af90d3-8517-4e06-bccf-920baf0f1dc6  tcp       inbound    drop    1.1.1.1/32       1-65535       -              1-65535
+d55f8f1e-c99a-42c1-b879-fb02625eba69  udp       outbound   drop    2.2.2.2/32       1-65535       -              1-65535
+d631f031-4e77-4fc1-b4c4-88c5c3c5671d  icmp      inbound    accept  3.3.3.3/32       1-65535       -              1-65535
 
 Default Rules:
 ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  DEST PORTS
-11111111-2222-4333-8444-000000000001  tcp       outbound   drop    0.0.0.0/0        ALL           -              25
-11111111-2222-4333-8444-000000000002  tcp       outbound   drop    0.0.0.0/0        ALL           -              465
-11111111-2222-4333-8444-000000000003  tcp       outbound   drop    0.0.0.0/0        ALL           -              587
-11111111-2222-4333-8444-000000000004  tcp       outbound   drop    ::/0             ALL           -              25
-11111111-2222-4333-8444-000000000005  tcp       outbound   drop    ::/0             ALL           -              465
-11111111-2222-4333-8444-000000000006  tcp       outbound   drop    ::/0             ALL           -              587
+11111111-2222-4333-8444-000000000001  tcp       outbound   drop    0.0.0.0/0        1-65535       -              25
+11111111-2222-4333-8444-000000000002  tcp       outbound   drop    0.0.0.0/0        1-65535       -              465
+11111111-2222-4333-8444-000000000003  tcp       outbound   drop    0.0.0.0/0        1-65535       -              587
+11111111-2222-4333-8444-000000000004  tcp       outbound   drop    ::/0             1-65535       -              25
+11111111-2222-4333-8444-000000000005  tcp       outbound   drop    ::/0             1-65535       -              465
+11111111-2222-4333-8444-000000000006  tcp       outbound   drop    ::/0             1-65535       -              587
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "3abd2cee-5545-4439-a9d2-018790d26af9",
-  "srn": "srn://instance.scw.eu/zones/fr-par-2/security-groups/3abd2cee-5545-4439-a9d2-018790d26af9",
-  "name": "cli-sg-youthful-diffie",
+  "id": "2e871f7c-e1cb-458f-9f0f-cea962a17a2b",
+  "srn": "srn://instance.scw.eu/zones/fr-par-2/security-groups/2e871f7c-e1cb-458f-9f0f-cea962a17a2b",
+  "name": "cli-sg-admiring-banzai",
   "description": "",
-  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+  "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
   "tags": [],
   "disable_default_rules": false,
   "project_default": false,
@@ -56,7 +56,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "destination_ip_range": "",
       "source_ports": {
         "start": 1,
-        "end": 65536
+        "end": 65535
       },
       "destination_ports": {
         "start": 25,
@@ -73,7 +73,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "destination_ip_range": "",
       "source_ports": {
         "start": 1,
-        "end": 65536
+        "end": 65535
       },
       "destination_ports": {
         "start": 465,
@@ -90,7 +90,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "destination_ip_range": "",
       "source_ports": {
         "start": 1,
-        "end": 65536
+        "end": 65535
       },
       "destination_ports": {
         "start": 587,
@@ -107,7 +107,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "destination_ip_range": "",
       "source_ports": {
         "start": 1,
-        "end": 65536
+        "end": 65535
       },
       "destination_ports": {
         "start": 25,
@@ -124,7 +124,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "destination_ip_range": "",
       "source_ports": {
         "start": 1,
-        "end": 65536
+        "end": 65535
       },
       "destination_ports": {
         "start": 465,
@@ -141,7 +141,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "destination_ip_range": "",
       "source_ports": {
         "start": 1,
-        "end": 65536
+        "end": 65535
       },
       "destination_ports": {
         "start": 587,
@@ -152,7 +152,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
   ],
   "rules": [
     {
-      "id": "6f5da7cd-2223-4715-8843-8b98b79dbc09",
+      "id": "53af90d3-8517-4e06-bccf-920baf0f1dc6",
       "protocol": "tcp",
       "direction": "inbound",
       "action": "drop",
@@ -160,16 +160,16 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "destination_ip_range": "",
       "source_ports": {
         "start": 1,
-        "end": 65536
+        "end": 65535
       },
       "destination_ports": {
         "start": 1,
-        "end": 65536
+        "end": 65535
       },
       "position": 1
     },
     {
-      "id": "707744f2-9eb9-46f5-85f2-e57546d6265b",
+      "id": "d55f8f1e-c99a-42c1-b879-fb02625eba69",
       "protocol": "udp",
       "direction": "outbound",
       "action": "drop",
@@ -177,16 +177,16 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "destination_ip_range": "",
       "source_ports": {
         "start": 1,
-        "end": 65536
+        "end": 65535
       },
       "destination_ports": {
         "start": 1,
-        "end": 65536
+        "end": 65535
       },
       "position": 2
     },
     {
-      "id": "f425fc83-566e-407d-b2dc-311126c11b73",
+      "id": "d631f031-4e77-4fc1-b4c4-88c5c3c5671d",
       "protocol": "icmp",
       "direction": "inbound",
       "action": "accept",
@@ -194,11 +194,11 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "destination_ip_range": "",
       "source_ports": {
         "start": 1,
-        "end": 65536
+        "end": 65535
       },
       "destination_ports": {
         "start": 1,
-        "end": 65536
+        "end": 65535
       },
       "position": 3
     }

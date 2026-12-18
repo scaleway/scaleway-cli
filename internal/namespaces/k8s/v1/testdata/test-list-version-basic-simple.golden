@@ -1,66 +1,66 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-NAME    AVAILABLE CNIS                           AVAILABLE FEATURE GATES                                                            AVAILABLE ADMISSION PLUGINS                                  AVAILABLE KUBELET ARGS
-1.37.4  [cilium cilium_native calico kilo none]  [HPAScaleToZero CPUManagerPolicyAlphaOptions ImageVolume MutatingAdmissionPolicy]  [AlwaysPullImages PodNodeSelector PodTolerationRestriction]  containerLogMaxFiles         uint16
-containerLogMaxSize          quantity
-cpuCFSQuota                  bool
-cpuCFSQuotaPeriod            duration
-cpuManagerPolicy             enum:none|static
-cpuManagerPolicyOptions      map[string]string
-enableDebuggingHandlers      bool
-evictionHard                 map[string]string
-evictionMinimumReclaim       map[string]string
-evictionSoft                 map[string]string
-evictionSoftGracePeriod      map[string]string
-failSwapOn                   bool
-imageGCHighThresholdPercent  uint32
-imageGCLowThresholdPercent   uint32
-maxParallelImagePulls        int32
-maxPods                      uint16
-memorySwap.swapBehavior      enum:LimitedSwap|NoSwap
-registryBurst                int32
-registryPullQPS              int32
-serializeImagePulls          bool
-1.36.8  [cilium cilium_native calico kilo none]  [HPAScaleToZero CPUManagerPolicyAlphaOptions ImageVolume MutatingAdmissionPolicy]  [AlwaysPullImages PodNodeSelector PodTolerationRestriction]  containerLogMaxFiles         uint16
-containerLogMaxSize          quantity
-cpuCFSQuota                  bool
-cpuCFSQuotaPeriod            duration
-cpuManagerPolicy             enum:none|static
-cpuManagerPolicyOptions      map[string]string
-enableDebuggingHandlers      bool
-evictionHard                 map[string]string
-evictionMinimumReclaim       map[string]string
-evictionSoft                 map[string]string
-evictionSoftGracePeriod      map[string]string
-failSwapOn                   bool
-imageGCHighThresholdPercent  uint32
-imageGCLowThresholdPercent   uint32
-maxParallelImagePulls        int32
-maxPods                      uint16
-memorySwap.swapBehavior      enum:LimitedSwap|NoSwap
-registryBurst                int32
-registryPullQPS              int32
-serializeImagePulls          bool
+NAME     AVAILABLE CNIS                           AVAILABLE FEATURE GATES                                                            AVAILABLE ADMISSION PLUGINS                                  AVAILABLE KUBELET ARGS
+1.37.4   [cilium cilium_native calico kilo none]  [HPAScaleToZero CPUManagerPolicyAlphaOptions ImageVolume MutatingAdmissionPolicy]  [AlwaysPullImages PodNodeSelector PodTolerationRestriction]  containerLogMaxFiles         uint16
+                                                                                                                                                                                                  containerLogMaxSize          quantity
+                                                                                                                                                                                                  cpuCFSQuota                  bool
+                                                                                                                                                                                                  cpuCFSQuotaPeriod            duration
+                                                                                                                                                                                                  cpuManagerPolicy             enum:none|static
+                                                                                                                                                                                                  cpuManagerPolicyOptions      map[string]string
+                                                                                                                                                                                                  enableDebuggingHandlers      bool
+                                                                                                                                                                                                  evictionHard                 map[string]string
+                                                                                                                                                                                                  evictionMinimumReclaim       map[string]string
+                                                                                                                                                                                                  evictionSoft                 map[string]string
+                                                                                                                                                                                                  evictionSoftGracePeriod      map[string]string
+                                                                                                                                                                                                  failSwapOn                   bool
+                                                                                                                                                                                                  imageGCHighThresholdPercent  uint32
+                                                                                                                                                                                                  imageGCLowThresholdPercent   uint32
+                                                                                                                                                                                                  maxParallelImagePulls        int32
+                                                                                                                                                                                                  maxPods                      uint16
+                                                                                                                                                                                                  memorySwap.swapBehavior      enum:LimitedSwap|NoSwap
+                                                                                                                                                                                                  registryBurst                int32
+                                                                                                                                                                                                  registryPullQPS              int32
+                                                                                                                                                                                                  serializeImagePulls          bool
+1.36.8   [cilium cilium_native calico kilo none]  [HPAScaleToZero CPUManagerPolicyAlphaOptions ImageVolume MutatingAdmissionPolicy]  [AlwaysPullImages PodNodeSelector PodTolerationRestriction]  containerLogMaxFiles         uint16
+                                                                                                                                                                                                  containerLogMaxSize          quantity
+                                                                                                                                                                                                  cpuCFSQuota                  bool
+                                                                                                                                                                                                  cpuCFSQuotaPeriod            duration
+                                                                                                                                                                                                  cpuManagerPolicy             enum:none|static
+                                                                                                                                                                                                  cpuManagerPolicyOptions      map[string]string
+                                                                                                                                                                                                  enableDebuggingHandlers      bool
+                                                                                                                                                                                                  evictionHard                 map[string]string
+                                                                                                                                                                                                  evictionMinimumReclaim       map[string]string
+                                                                                                                                                                                                  evictionSoft                 map[string]string
+                                                                                                                                                                                                  evictionSoftGracePeriod      map[string]string
+                                                                                                                                                                                                  failSwapOn                   bool
+                                                                                                                                                                                                  imageGCHighThresholdPercent  uint32
+                                                                                                                                                                                                  imageGCLowThresholdPercent   uint32
+                                                                                                                                                                                                  maxParallelImagePulls        int32
+                                                                                                                                                                                                  maxPods                      uint16
+                                                                                                                                                                                                  memorySwap.swapBehavior      enum:LimitedSwap|NoSwap
+                                                                                                                                                                                                  registryBurst                int32
+                                                                                                                                                                                                  registryPullQPS              int32
+                                                                                                                                                                                                  serializeImagePulls          bool
 1.35.12  [cilium cilium_native calico kilo none]  [HPAScaleToZero CPUManagerPolicyAlphaOptions ImageVolume MutatingAdmissionPolicy]  [AlwaysPullImages PodNodeSelector PodTolerationRestriction]  containerLogMaxFiles         uint16
-containerLogMaxSize          quantity
-cpuCFSQuota                  bool
-cpuCFSQuotaPeriod            duration
-cpuManagerPolicy             enum:none|static
-cpuManagerPolicyOptions      map[string]string
-enableDebuggingHandlers      bool
-evictionHard                 map[string]string
-evictionMinimumReclaim       map[string]string
-evictionSoft                 map[string]string
-evictionSoftGracePeriod      map[string]string
-failSwapOn                   bool
-imageGCHighThresholdPercent  uint32
-imageGCLowThresholdPercent   uint32
-maxParallelImagePulls        int32
-maxPods                      uint16
-memorySwap.swapBehavior      enum:LimitedSwap|NoSwap
-registryBurst                int32
-registryPullQPS              int32
-serializeImagePulls          bool
+                                                                                                                                                                                                  containerLogMaxSize          quantity
+                                                                                                                                                                                                  cpuCFSQuota                  bool
+                                                                                                                                                                                                  cpuCFSQuotaPeriod            duration
+                                                                                                                                                                                                  cpuManagerPolicy             enum:none|static
+                                                                                                                                                                                                  cpuManagerPolicyOptions      map[string]string
+                                                                                                                                                                                                  enableDebuggingHandlers      bool
+                                                                                                                                                                                                  evictionHard                 map[string]string
+                                                                                                                                                                                                  evictionMinimumReclaim       map[string]string
+                                                                                                                                                                                                  evictionSoft                 map[string]string
+                                                                                                                                                                                                  evictionSoftGracePeriod      map[string]string
+                                                                                                                                                                                                  failSwapOn                   bool
+                                                                                                                                                                                                  imageGCHighThresholdPercent  uint32
+                                                                                                                                                                                                  imageGCLowThresholdPercent   uint32
+                                                                                                                                                                                                  maxParallelImagePulls        int32
+                                                                                                                                                                                                  maxPods                      uint16
+                                                                                                                                                                                                  memorySwap.swapBehavior      enum:LimitedSwap|NoSwap
+                                                                                                                                                                                                  registryBurst                int32
+                                                                                                                                                                                                  registryPullQPS              int32
+                                                                                                                                                                                                  serializeImagePulls          bool
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 [
   {

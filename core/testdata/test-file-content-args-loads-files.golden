@@ -1,0 +1,11 @@
+🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
+🟩🟩🟩 STDOUT️ 🟩🟩🟩️
+cloud-init="hello from file"
+content="hello from file"
+reader="hello from file"
+user-data-cloud-init="hello from file"
+user-data-other="plain"
+pool-0-cloud-init="hello from file"
+pool-1-other="plain"
+🟩🟩🟩 JSON STDOUT 🟩🟩🟩
+"cloud-init=\"hello from file\"\ncontent=\"hello from file\"\nreader=\"hello from file\"\nuser-data-cloud-init=\"hello from file\"\nuser-data-other=\"plain\"\npool-0-cloud-init=\"hello from file\"\npool-1-other=\"plain\""

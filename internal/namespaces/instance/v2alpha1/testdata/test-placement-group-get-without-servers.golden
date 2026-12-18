@@ -1,22 +1,22 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID               91679f66-e9a2-48ed-b342-27c353ada80b
-Srn              srn://instance.scw.eu/zones/fr-par-1/placement-groups/91679f66-e9a2-48ed-b342-27c353ada80b
-ProjectID        fa1e3217-dc80-42ac-85c3-3f034b78b552
-Name             cli-pg-relaxed-tu
+ID               33783615-735c-4b7a-8f5b-2a041ee773cd
+Srn              srn://instance.scw.eu/zones/fr-par-1/placement-groups/33783615-735c-4b7a-8f5b-2a041ee773cd
+ProjectID        5ebc0159-7cb7-406c-9521-9347d1987fb2
+Name             cli-pg-heuristic-proskuriakova
 PolicyType       max_availability
-PolicyRespected  false
+PolicyRespected  true
 CreatedAt        few seconds ago
 UpdatedAt        few seconds ago
 Zone             fr-par-1
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "91679f66-e9a2-48ed-b342-27c353ada80b",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/placement-groups/91679f66-e9a2-48ed-b342-27c353ada80b",
-  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
-  "name": "cli-pg-relaxed-tu",
+  "id": "33783615-735c-4b7a-8f5b-2a041ee773cd",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/placement-groups/33783615-735c-4b7a-8f5b-2a041ee773cd",
+  "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+  "name": "cli-pg-heuristic-proskuriakova",
   "policy_type": "max_availability",
-  "policy_respected": false,
+  "policy_respected": true,
   "tags": [],
   "created_at": "1970-01-01T00:00:00.0Z",
   "updated_at": "1970-01-01T00:00:00.0Z",
