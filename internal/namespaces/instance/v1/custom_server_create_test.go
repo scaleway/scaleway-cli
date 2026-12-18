@@ -404,36 +404,29 @@ func Test_CreateServer(t *testing.T) {
 			),
 		}))
 
-		t.Run("create sbs root volume", func(t *testing.T) {
-			t.Skip("race condition won't exist in v2, skipping until migration")
-			core.Test(&core.TestConfig{
-				Commands: core.NewCommandsMerge(
-					instance.GetCommands(),
-					block.GetCommands(),
-				),
-				Cmd: testServerCommand("image=ubuntu_jammy root-volume=sbs:20GB stopped=true"),
-				Check: core.TestCheckCombine(
-					core.TestCheckExitCode(0),
-					func(t *testing.T, ctx *core.CheckFuncCtx) {
-						t.Helper()
-						assert.NotNil(t, ctx.Result)
-						server := testhelpers.Value[*instance.ServerWithWarningsResponse](
-							t,
-							ctx.Result,
-						).Server
-						volume := testhelpers.MapTValue(t, server.Volumes, "0")
-						assert.Equal(
-							t,
-							instanceSDK.VolumeServerVolumeTypeSbsVolume,
-							volume.VolumeType,
-						)
-					},
-				),
-				AfterFunc: core.AfterFuncCombine(
-					deleteServerAfterFunc(),
-				),
-			})(t)
-		})
+		t.Run("create sbs root volume", core.Test(&core.TestConfig{
+			Commands: core.NewCommandsMerge(
+				instance.GetCommands(),
+				block.GetCommands(),
+			),
+			Cmd: testServerCommand("image=ubuntu_jammy root-volume=sbs:20GB stopped=true"),
+			Check: core.TestCheckCombine(
+				core.TestCheckExitCode(0),
+				func(t *testing.T, ctx *core.CheckFuncCtx) {
+					t.Helper()
+					assert.NotNil(t, ctx.Result)
+					server := testhelpers.Value[*instance.ServerWithWarningsResponse](
+						t,
+						ctx.Result,
+					).Server
+					volume := testhelpers.MapTValue(t, server.Volumes, "0")
+					assert.Equal(t, instanceSDK.VolumeServerVolumeTypeSbsVolume, volume.VolumeType)
+				},
+			),
+			AfterFunc: core.AfterFuncCombine(
+				deleteServerAfterFunc(),
+			),
+		}))
 
 		t.Run("create sbs root volume with iops", core.Test(&core.TestConfig{
 			Commands: core.NewCommandsMerge(
