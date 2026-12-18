@@ -86,14 +86,13 @@ func (l Layout) Resolve(data any) ([]Block, error) {
 		}
 
 		block, err := sections[0].Resolve(data, nil)
+		block.NoHeaders = l.NoHeaders
 		if err != nil {
 			return nil, fmt.Errorf("rendering section: %w", err)
 		}
 		if block.Empty() {
 			return nil, nil
 		}
-
-		block.NoHeaders = l.NoHeaders
 
 		return []Block{block}, nil
 
@@ -118,11 +117,11 @@ func (l Layout) Resolve(data any) ([]Block, error) {
 			}
 
 			block, err := section.Resolve(sectionData, claimed)
+			block.NoHeaders = l.NoHeaders
 			if err != nil {
 				return nil, fmt.Errorf("rendering section %d: %w", i, err)
 			}
 			if !block.Empty() {
-				block.NoHeaders = l.NoHeaders
 				blocks = append(blocks, block)
 			}
 		}
@@ -388,7 +387,7 @@ type Field struct {
 }
 
 // getLabel returns the field's display label: the explicit Label if set,
-// otherwise the Path bash-arg spaced and uppercased.
+// otherwise the Path bash-arg spaced.
 func (f Field) getLabel() string {
 	if f.Label != "" {
 		return f.Label
@@ -438,13 +437,14 @@ func isLeaf(t reflect.Type) (ok bool) {
 	}
 }
 
-// deriveLabel renders a path as an ALL-CAPS column header.
+// deriveLabel renders a path as a spaced column header. Header case is a
+// draw concern, normalized in Render.
 func deriveLabel(path string) string {
 	label := strings.ReplaceAll(path, ".", " ")
 	label = strcase.ToBashArg(label)
 	label = strings.ReplaceAll(label, "-", " ")
 
-	return strings.ToUpper(label)
+	return label
 }
 
 // isOmittable reports whether v is empty per encoding/json's omitempty:

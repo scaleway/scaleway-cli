@@ -9,101 +9,6 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestBlock_Draw(t *testing.T) {
-	for _, tc := range []struct {
-		name  string
-		block human.Block
-		width int
-		want  string
-	}{
-		{
-			name: "table",
-			block: human.Block{
-				Header: []string{"Foo", "Bar"},
-				Rows:   [][]string{{"foo", "1"}, {"bar", "2"}},
-			},
-			want: `FOO  BAR
-foo  1
-bar  2`,
-		},
-		{
-			name: "key value lines",
-			block: human.Block{
-				Rows: [][]string{{"Foo", "foo"}, {"Bar", "1"}},
-			},
-			want: `Foo  foo
-Bar  1`,
-		},
-		{
-			name: "title and table",
-			block: human.Block{
-				Title:  "Required List",
-				Header: []string{"FirstLevelFieldA", "FirstLevelFieldB"},
-			},
-			want: `Required List:
-FIRSTLEVELFIELDA  FIRSTLEVELFIELDB`,
-		},
-		{
-			name: "title and lines",
-			block: human.Block{
-				Title: "Fields",
-				Rows:  [][]string{{"a", "one"}, {"b", "two"}},
-			},
-			want: `Fields:
-a    one
-b    two`,
-		},
-		{
-			name: "single cell",
-			block: human.Block{
-				Rows: [][]string{{"-"}},
-			},
-			want: `-`,
-		},
-		{
-			name: "table without headers",
-			block: human.Block{
-				Header:    []string{"Foo", "Bar"},
-				Rows:      [][]string{{"foo", "1"}, {"bar", "2"}},
-				NoHeaders: true,
-			},
-			want: `foo  1
-bar  2`,
-		},
-		{
-			name: "table shrinks to fit width",
-			block: human.Block{
-				Header: []string{"ID", "NAME", "TYPE"},
-				Rows:   [][]string{{"1", "xavier", "instance"}},
-			},
-			// Columns beyond the second drop once the running column width
-			// exceeds the given width; tabwriter pads 2-char cells to 5.
-			want: `ID   NAME
-1    xavier`,
-			width: 12,
-		},
-		{
-			name: "no-headers table shrinks data rows",
-			block: human.Block{
-				Header:    []string{"ID", "NAME", "TYPE"},
-				Rows:      [][]string{{"1", "xavier", "instance"}},
-				NoHeaders: true,
-			},
-			want:  `1    xavier`,
-			width: 12,
-		},
-		{
-			name:  "empty block draws nothing",
-			block: human.Block{},
-			want:  ``,
-		},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			require.Equal(t, tc.want, tc.block.Draw(tc.width))
-		})
-	}
-}
-
 func TestRender(t *testing.T) {
 	for _, tc := range []struct {
 		name   string
@@ -159,6 +64,18 @@ foo  1
 bar  2`,
 		},
 		{
+			name: "layout title with table",
+			data: []DummyStruct{
+				{Foo: "foo", Bar: 1},
+				{Foo: "bar", Bar: 2},
+			},
+			layout: human.Layout{Title: "Required List"},
+			want: `Required List:
+FOO  BAR
+foo  1
+bar  2`,
+		},
+		{
 			name: "plain struct",
 			data: DummyStruct{Foo: "foo", Bar: 1},
 			want: `Foo  foo
@@ -192,8 +109,8 @@ FirstLevelFieldB  bbb`,
 RootB  bbb
 
 Sub:
-X    one
-Y    two`,
+X  one
+Y  two`,
 		},
 		{
 			name: "scalar sections joined with blank line",
@@ -258,8 +175,8 @@ RootA  aaa
 RootB  bbb
 
 Sub:
-X    one
-Y    two`,
+X  one
+Y  two`,
 		},
 		{
 			name: "layout title wraps leaf",
@@ -319,25 +236,172 @@ text`,
 	}
 }
 
-func TestMaxCols(t *testing.T) {
-	grid := [][]string{
-		{"ID", "NAME", "TYPE", "STATE", "ZONE", "PUBLIC IP"},
-		{"1", "xavier", "instance", "running", "fr-par-1", "1.2.3.4"},
-	}
+func TestFitColumns(t *testing.T) {
+	// Column max display widths: 2, 6, 8, 7, 8, 9. Zero-chrome prefix totals
+	// are 2, 8, 16, 23, 31, 40.
+	header := []string{"ID", "NAME", "TYPE", "STATE", "ZONE", "PUBLIC IP"}
+	row := []string{"1", "xavier", "instance", "running", "fr-par-1", "1.2.3.4"}
+
+	green := "\x1b[32m"
+	reset := "\x1b[0m"
+
 	for _, tc := range []struct {
-		width      int
-		colPadding int
-		want       int
+		name   string
+		header []string
+		rows   [][]string
+		width  int
+		chrome human.TableChrome
+		want   int
 	}{
-		{width: 3, colPadding: 2, want: 0},
-		{width: 30, colPadding: 2, want: 3},
-		{width: 40, colPadding: 2, want: 4},
-		{width: 51, colPadding: 2, want: 5},
-		{width: 60, colPadding: 2, want: 6},
-		// colPadding is part of each column's estimated width: without it the
-		// same width fits every column.
-		{width: 40, colPadding: 0, want: 6},
+		{
+			name:   "non-positive width keeps all",
+			header: header,
+			rows:   [][]string{row},
+			width:  0,
+			want:   6,
+		},
+		{
+			name:   "negative width keeps all",
+			header: header,
+			rows:   [][]string{row},
+			width:  -1,
+			want:   6,
+		},
+		{
+			name:   "exact fit keeps all",
+			header: header,
+			rows:   [][]string{row},
+			width:  40,
+			want:   6,
+		},
+		{
+			name:   "drop last column",
+			header: header,
+			rows:   [][]string{row},
+			width:  39,
+			want:   5,
+		},
+		{
+			name:   "exact prefix fit",
+			header: header,
+			rows:   [][]string{row},
+			width:  23,
+			want:   4,
+		},
+		{
+			name:   "drop to two columns",
+			header: header,
+			rows:   [][]string{row},
+			width:  15,
+			want:   2,
+		},
+		{
+			name:   "first column only",
+			header: header,
+			rows:   [][]string{row},
+			width:  2,
+			want:   1,
+		},
+		{
+			name:   "degenerate width keeps all",
+			header: header,
+			rows:   [][]string{row},
+			width:  1,
+			want:   6,
+		},
+		{
+			name:   "header row is measured",
+			header: []string{"ID", "NAME"},
+			rows:   [][]string{{"a", "b"}},
+			width:  3,
+			want:   1,
+		},
+		{
+			name:   "header only, no rows",
+			header: header,
+			width:  15,
+			want:   4,
+		},
+		{
+			name:   "ansi cells measured by display width",
+			header: header,
+			rows:   [][]string{{"1", "xavier", "instance", green + "running" + reset, "fr-par-1", "1.2.3.4"}},
+			// The STATE cell is 21 bytes but 7 display cells; a byte-length
+			// measurement would drop STATE at this width.
+			width: 23,
+			want:  4,
+		},
+		{
+			name:   "multiline cell measured by longest line",
+			header: []string{"A", "B"},
+			rows:   [][]string{{"x\nabcd", "y"}},
+			width:  4,
+			want:   1,
+		},
+		{
+			name:   "multiline cell fits on longest line",
+			header: []string{"A", "B"},
+			rows:   [][]string{{"x\nabcd", "y"}},
+			width:  5,
+			want:   2,
+		},
+		{
+			name:   "empty cells count zero",
+			header: []string{"A123", "B123"},
+			rows:   [][]string{{"", ""}},
+			width:  7,
+			want:   1,
+		},
+		{
+			name:   "current table chrome", // First 2, Next 1, as rendered by newTable.
+			header: header,
+			rows:   [][]string{row},
+			width:  47, // 2 + 5 + (2+6+8+7+8+9)
+			chrome: human.TableChrome{First: 2, Next: 1},
+			want:   6,
+		},
+		{
+			name:   "chrome shifts the drop point",
+			header: header,
+			rows:   [][]string{row},
+			width:  45,
+			chrome: human.TableChrome{First: 2, Next: 1},
+			want:   5,
+		},
+		{
+			name:   "chrome exact prefix fit",
+			header: header,
+			rows:   [][]string{row},
+			width:  28, // 2 + 3 + (2+6+8+7)
+			chrome: human.TableChrome{First: 2, Next: 1},
+			want:   4,
+		},
+		{
+			name:   "chrome degenerate keeps all",
+			header: header,
+			rows:   [][]string{row},
+			width:  3, // first column alone is 2 + 2
+			chrome: human.TableChrome{First: 2, Next: 1},
+			want:   6,
+		},
+		{
+			name:   "separator chrome",
+			header: header,
+			rows:   [][]string{row},
+			width:  26, // 3 + (2+6+8+7)
+			chrome: human.TableChrome{First: 0, Next: 1},
+			want:   4,
+		},
 	} {
-		require.Equal(t, tc.want, human.MaxCols(grid, tc.width, tc.colPadding))
+		t.Run(tc.name, func(t *testing.T) {
+			require.Equal(t, tc.want, human.FitColumns(tc.header, tc.rows, tc.width, tc.chrome))
+		})
 	}
+}
+
+func TestCurrentTableChrome(t *testing.T) {
+	// The derived chrome must match what newTable actually renders: a single
+	// empty column at width First, plus Next for a second column. This fails
+	// when newTable's styling changes, to force a review of the projection.
+	require.Equal(t, human.TableChrome{First: 0, Next: 2}, human.CurrentTableChrome())
 }

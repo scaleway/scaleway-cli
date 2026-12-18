@@ -239,7 +239,7 @@ func TestLayout_Resolve(t *testing.T) {
 			},
 			want: []human.Block{
 				{
-					Header: []string{"FOO", "BAR"},
+					Header: []string{"foo", "bar"},
 					Rows: [][]string{
 						{"foo", "1"},
 						{"bar", "2"},
@@ -257,7 +257,7 @@ func TestLayout_Resolve(t *testing.T) {
 			},
 			want: []human.Block{
 				{
-					Header: []string{"FOO", "BAR"},
+					Header: []string{"foo", "bar"},
 					Rows: [][]string{
 						{"foo", "1"},
 					},
@@ -273,7 +273,7 @@ func TestLayout_Resolve(t *testing.T) {
 			},
 			want: []human.Block{
 				{
-					Header: []string{"FIRST LEVEL FIELD A", "FIRST LEVEL FIELD B"},
+					Header: []string{"first level field a", "first level field b"},
 					Rows: [][]string{
 						{"a", "b"},
 						{"c", "d"},
@@ -289,7 +289,7 @@ func TestLayout_Resolve(t *testing.T) {
 			},
 			want: []human.Block{
 				{
-					Header: []string{"FIRST LEVEL FIELD A", "FIRST LEVEL FIELD B"},
+					Header: []string{"first level field a", "first level field b"},
 					Rows: [][]string{
 						{"-", "-"},
 						{"c", "d"},
@@ -304,7 +304,7 @@ func TestLayout_Resolve(t *testing.T) {
 			},
 			want: []human.Block{
 				{
-					Header: []string{"FOO", "BAR"},
+					Header: []string{"foo", "bar"},
 					Rows: [][]string{
 						{"-", "1"},
 					},
@@ -436,7 +436,7 @@ func TestLayout_Resolve(t *testing.T) {
 			want: []human.Block{
 				{
 					Title:  "Required List",
-					Header: []string{"FIRST LEVEL FIELD A", "FIRST LEVEL FIELD B"},
+					Header: []string{"first level field a", "first level field b"},
 				},
 			},
 		},
@@ -456,7 +456,7 @@ func TestLayout_Resolve(t *testing.T) {
 			want: []human.Block{
 				{
 					Title:  "Required List",
-					Header: []string{"FIRST LEVEL FIELD A", "FIRST LEVEL FIELD B"},
+					Header: []string{"first level field a", "first level field b"},
 				},
 			},
 		},
@@ -476,14 +476,14 @@ func TestLayout_Resolve(t *testing.T) {
 			want: []human.Block{
 				{
 					Title:  "Omittable List",
-					Header: []string{"FIRST LEVEL FIELD A", "FIRST LEVEL FIELD B"},
+					Header: []string{"first level field a", "first level field b"},
 					Rows: [][]string{
 						{"x", "y"},
 					},
 				},
 				{
 					Title:  "Required List",
-					Header: []string{"FIRST LEVEL FIELD A", "FIRST LEVEL FIELD B"},
+					Header: []string{"first level field a", "first level field b"},
 				},
 			},
 		},
@@ -613,7 +613,7 @@ func TestLayout_Resolve(t *testing.T) {
 			layout: human.Layout{},
 			want: []human.Block{
 				{
-					Header: []string{"TOP LEVEL", "INNER A", "INNER B"},
+					Header: []string{"top level", "inner a", "inner b"},
 					Rows: [][]string{
 						{"top", "a", "b"},
 					},
@@ -901,7 +901,7 @@ func TestLayout_Resolve(t *testing.T) {
 			},
 			want: []human.Block{
 				{
-					Header: []string{"BAR"},
+					Header: []string{"bar"},
 					Rows: [][]string{
 						{"1"},
 						{"2"},
@@ -918,7 +918,7 @@ func TestLayout_Resolve(t *testing.T) {
 			// Scalar slices inline, nil slices fold to "-", composite slices count.
 			want: []human.Block{
 				{
-					Header: []string{"NAME", "TAGS", "NIL TAGS", "SERVERS"},
+					Header: []string{"name", "tags", "nil tags", "servers"},
 					Rows: [][]string{
 						{"a", "[x y]", "-", "2"},
 						{"b", "-", "-", "-"},
@@ -959,7 +959,7 @@ func TestLayout_Resolve(t *testing.T) {
 			},
 			want: []human.Block{
 				{
-					Header: []string{"ROOT A", "SUB X"},
+					Header: []string{"root a", "sub x"},
 					Rows: [][]string{
 						{"a", "x"},
 					},
@@ -980,7 +980,7 @@ func TestLayout_Resolve(t *testing.T) {
 			// to "-" instead of failing the whole table.
 			want: []human.Block{
 				{
-					Header: []string{"SUB FOO"},
+					Header: []string{"sub foo"},
 					Rows: [][]string{
 						{"-"},
 					},
