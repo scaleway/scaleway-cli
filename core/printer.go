@@ -51,6 +51,11 @@ type PrinterConfig struct {
 	NoHeaders bool
 }
 
+// HumanTable supplies display rows while keeping the original result for structured output.
+type HumanTable interface {
+	HumanTable() any
+}
+
 type Printer struct {
 	printerType PrinterType
 	stdout      io.Writer
@@ -212,6 +217,11 @@ func (p *Printer) printHuman(data any, opt *human.Layout) error {
 	}
 	opt.NoHeaders = p.noHeaders
 
+	if table, ok := data.(HumanTable); ok {
+		data = table.HumanTable()
+		opt.NoShrinking = true // The last column contains the log message.
+	}
+
 	if !isError {
 		if len(p.humanFields) > 0 && reflect.TypeOf(data).Kind() != reflect.Slice {
 			return p.printHuman(
@@ -223,17 +233,7 @@ func (p *Printer) printHuman(data any, opt *human.Layout) error {
 		}
 
 		if len(p.humanFields) > 0 {
-			fields := make([]human.Field, 0, len(p.humanFields))
-			for _, field := range p.humanFields {
-				fields = append(fields, human.Field{Path: field})
-			}
-			sections := []human.Section{{Path: "", Fields: fields, Main: true}}
-			for _, s := range opt.Sections {
-				if !s.Main {
-					sections = append(sections, s)
-				}
-			}
-			opt.Sections = sections
+			p.selectHumanFields(opt)
 		}
 	}
 
@@ -261,6 +261,20 @@ func (p *Printer) printHuman(data any, opt *human.Layout) error {
 	}
 
 	return err
+}
+
+func (p *Printer) selectHumanFields(opt *human.Layout) {
+	fields := make([]human.Field, 0, len(p.humanFields))
+	for _, field := range p.humanFields {
+		fields = append(fields, human.Field{Path: field})
+	}
+	sections := []human.Section{{Path: "", Fields: fields, Main: true}}
+	for _, s := range opt.Sections {
+		if !s.Main {
+			sections = append(sections, s)
+		}
+	}
+	opt.Sections = sections
 }
 
 func (p *Printer) printWide(data any, opt *human.Layout) error {
