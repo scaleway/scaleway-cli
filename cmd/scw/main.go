@@ -76,11 +76,21 @@ func main() {
 // dispatchPlugin implements external plugins, the same way git runs `git foo`
 // from an executable `git-foo` on PATH: `scw foo` looks for `scw-foo` and
 // executes it with the remaining arguments passed through unchanged.
-// No built-in command starts with "scw-" so this can safely run before
-// Bootstrap.
-func dispatchPlugin(args []string) (exitCode int, handled bool) {
+// Built-in commands always win over plugins (like git does): a plugin is only
+// looked up when args[1] is not a top-level command, so an executable named
+// `scw-instance` on PATH can never shadow the real `scw instance` command.
+func dispatchPlugin(args []string, commands *core.Commands) (exitCode int, handled bool) {
 	if len(args) < 2 || strings.HasPrefix(args[1], "-") {
 		return 0, false
+	}
+	// Compare against namespaces, not commands.Find: Find resolves dotted
+	// paths, so Find("instance.server") would match the internal `instance
+	// server` command key and suppress a scw-instance.server plugin even
+	// though "instance.server" is not a valid command invocation.
+	for _, cmd := range commands.GetAll() {
+		if cmd.Namespace == args[1] {
+			return 0, false
+		}
 	}
 	bin, err := exec.LookPath("scw-" + args[1])
 	if err != nil {
@@ -102,10 +112,6 @@ func dispatchPlugin(args []string) (exitCode int, handled bool) {
 }
 
 func mainNoExit() int {
-	if exitCode, handled := dispatchPlugin(os.Args); handled {
-		return exitCode
-	}
-
 	buildInfo := &core.BuildInfo{
 		Version: version.Must(
 			version.NewSemver(buildVersion()),
@@ -134,9 +140,17 @@ func mainNoExit() int {
 	ctx := context.Background()
 	ctx = core.InjectMeta(ctx, &core.Meta{BetaMode: betaMode})
 
+	commandList := commands.GetCommands(ctx)
+
+	// Built-in commands always win over external plugins, so plugin dispatch must
+	// run after the command tree is built (needed to detect built-ins).
+	if exitCode, handled := dispatchPlugin(os.Args, commandList); handled {
+		return exitCode
+	}
+
 	exitCode, _, _ := core.Bootstrap(ctx, &core.BootstrapConfig{
 		Args:      os.Args,
-		Commands:  commands.GetCommands(ctx),
+		Commands:  commandList,
 		BuildInfo: buildInfo,
 		Stdout:    colorable.NewColorableStdout(),
 		Stderr:    colorable.NewColorableStderr(),
