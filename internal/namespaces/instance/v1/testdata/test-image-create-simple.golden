@@ -1,41 +1,41 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                     d0c0b99f-a48b-40fe-92d5-3289efc983c8
-Name                   cli-img-crazy-lalande
+ID                     52bafc57-2383-42e5-8bb9-bb60005a6ae7
+Name                   cli-img-inspiring-jepsen
 Arch                   x86_64
 CreationDate           few seconds ago
 ModificationDate       few seconds ago
 FromServer             -
-Organization           fa1e3217-dc80-42ac-85c3-3f034b78b552
+Organization           5ebc0159-7cb7-406c-9521-9347d1987fb2
 Public                 false
-RootVolume.ID          84b0593d-01d2-4eb8-a174-504e1ea3d5e5
-RootVolume.Name        cli-snap-thirsty-poincare
+RootVolume.ID          e2489b0b-0133-435e-8de5-e2972be032eb
+RootVolume.Name        cli-snap-vigilant-goldstine
 RootVolume.Size        20 GB
 RootVolume.VolumeType  l_ssd
 State                  available
-Project                fa1e3217-dc80-42ac-85c3-3f034b78b552
+Project                5ebc0159-7cb7-406c-9521-9347d1987fb2
 Zone                   fr-par-1
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
   "image": {
-    "id": "d0c0b99f-a48b-40fe-92d5-3289efc983c8",
-    "name": "cli-img-crazy-lalande",
+    "id": "52bafc57-2383-42e5-8bb9-bb60005a6ae7",
+    "name": "cli-img-inspiring-jepsen",
     "arch": "x86_64",
     "creation_date": "1970-01-01T00:00:00.0Z",
     "modification_date": "1970-01-01T00:00:00.0Z",
     "default_bootscript": null,
     "extra_volumes": {},
     "from_server": "",
-    "organization": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "organization": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
     "public": false,
     "root_volume": {
-      "id": "84b0593d-01d2-4eb8-a174-504e1ea3d5e5",
-      "name": "cli-snap-thirsty-poincare",
+      "id": "e2489b0b-0133-435e-8de5-e2972be032eb",
+      "name": "cli-snap-vigilant-goldstine",
       "size": 20000000000,
       "volume_type": "l_ssd"
     },
     "state": "available",
-    "project": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "project": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
     "tags": [],
     "zone": "fr-par-1"
   }

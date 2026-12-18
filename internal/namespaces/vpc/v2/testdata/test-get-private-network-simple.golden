@@ -1,8 +1,8 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                              b63506e3-eece-4d83-a17e-1357ec47eb28
-Srn                             srn://vpc.scw.eu/regions/fr-par/private-networks/b63506e3-eece-4d83-a17e-1357ec47eb28
-Name                            cli-pn-affectionate-hermann
+ID                              06b3935a-3253-4234-93e1-2c58499a19b1
+Srn                             srn://vpc.scw.eu/regions/fr-par/private-networks/06b3935a-3253-4234-93e1-2c58499a19b1
+Name                            cli-pn-suspicious-galileo
 OrganizationID                  5ebc0159-7cb7-406c-9521-9347d1987fb2
 ProjectID                       5ebc0159-7cb7-406c-9521-9347d1987fb2
 Region                          fr-par
@@ -15,22 +15,22 @@ HasObjectStoragePrivateAccess   false
 
 Subnets:
 ID                                    SRN                                                                           CREATED AT       UPDATED AT       SUBNET                    PROJECT ID                            PRIVATE NETWORK ID                    VPC ID                                REGION
-131d631c-9a35-4c59-8851-34b3a1ea6b59  srn://vpc.scw.eu/regions/fr-par/subnets/131d631c-9a35-4c59-8851-34b3a1ea6b59  few seconds ago  few seconds ago  172.16.20.0/22            5ebc0159-7cb7-406c-9521-9347d1987fb2  b63506e3-eece-4d83-a17e-1357ec47eb28  23270651-dde6-4327-97d2-555da5222ae3  fr-par
-817fcfb9-1a00-4b6d-ba4f-1597172def7b  srn://vpc.scw.eu/regions/fr-par/subnets/817fcfb9-1a00-4b6d-ba4f-1597172def7b  few seconds ago  few seconds ago  fdcd:e4f1:8712:2254::/64  5ebc0159-7cb7-406c-9521-9347d1987fb2  b63506e3-eece-4d83-a17e-1357ec47eb28  23270651-dde6-4327-97d2-555da5222ae3  fr-par
+cb8d35af-4b06-40c8-9748-626e845d64bd  srn://vpc.scw.eu/regions/fr-par/subnets/cb8d35af-4b06-40c8-9748-626e845d64bd  few seconds ago  few seconds ago  172.16.16.0/22            5ebc0159-7cb7-406c-9521-9347d1987fb2  06b3935a-3253-4234-93e1-2c58499a19b1  23270651-dde6-4327-97d2-555da5222ae3  fr-par
+4dfddd59-be57-4f1f-bc77-11c9af582231  srn://vpc.scw.eu/regions/fr-par/subnets/4dfddd59-be57-4f1f-bc77-11c9af582231  few seconds ago  few seconds ago  fdcd:e4f1:8712:4f04::/64  5ebc0159-7cb7-406c-9521-9347d1987fb2  06b3935a-3253-4234-93e1-2c58499a19b1  23270651-dde6-4327-97d2-555da5222ae3  fr-par
 
 Instance Servers:
-ID                                    NAME                     STATE     NIC ID                                MAC ADDRESS
-a884b4b8-cc62-4f59-88e8-8ee786fd03d8  cli-srv-vibrant-lumiere  archived  e41374a5-d381-4fa4-8aaa-2a4c072e1e63  02:00:00:1f:77:87
+ID                                    NAME                    STATE     NIC ID                                MAC ADDRESS
+60fe0108-2210-4884-945d-36cf62a46ef9  cli-srv-clever-hermann  archived  34ab0cf9-a53a-4679-ada3-a2dea6d2a7af  02:00:00:19:fe:dd
 
 IPAM IPs:
 ID                                    ADDRESS
-bbf74999-fe26-4140-8b13-d90539c041cd  fdcd:e4f1:8712:2254:aef6:deb0:9ecd:53a4/64
-cf0853f2-9732-4975-a881-dce99b268a2b  172.16.20.2/22
+306498c1-a8e8-42b2-a124-06c7c6825750  fdcd:e4f1:8712:4f04:cc71:e593:24c6:8263/64
+39f4d4d9-5696-4db8-9219-3ac064280cff  172.16.16.2/22
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "b63506e3-eece-4d83-a17e-1357ec47eb28",
-  "srn": "srn://vpc.scw.eu/regions/fr-par/private-networks/b63506e3-eece-4d83-a17e-1357ec47eb28",
-  "name": "cli-pn-affectionate-hermann",
+  "id": "06b3935a-3253-4234-93e1-2c58499a19b1",
+  "srn": "srn://vpc.scw.eu/regions/fr-par/private-networks/06b3935a-3253-4234-93e1-2c58499a19b1",
+  "name": "cli-pn-suspicious-galileo",
   "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
   "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
   "region": "fr-par",
@@ -39,24 +39,24 @@ cf0853f2-9732-4975-a881-dce99b268a2b  172.16.20.2/22
   "updated_at": "1970-01-01T00:00:00.0Z",
   "subnets": [
     {
-      "id": "131d631c-9a35-4c59-8851-34b3a1ea6b59",
-      "srn": "srn://vpc.scw.eu/regions/fr-par/subnets/131d631c-9a35-4c59-8851-34b3a1ea6b59",
+      "id": "cb8d35af-4b06-40c8-9748-626e845d64bd",
+      "srn": "srn://vpc.scw.eu/regions/fr-par/subnets/cb8d35af-4b06-40c8-9748-626e845d64bd",
       "created_at": "1970-01-01T00:00:00.0Z",
       "updated_at": "1970-01-01T00:00:00.0Z",
-      "subnet": "172.16.20.0/22",
+      "subnet": "172.16.16.0/22",
       "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "private_network_id": "b63506e3-eece-4d83-a17e-1357ec47eb28",
+      "private_network_id": "06b3935a-3253-4234-93e1-2c58499a19b1",
       "vpc_id": "23270651-dde6-4327-97d2-555da5222ae3",
       "region": "fr-par"
     },
     {
-      "id": "817fcfb9-1a00-4b6d-ba4f-1597172def7b",
-      "srn": "srn://vpc.scw.eu/regions/fr-par/subnets/817fcfb9-1a00-4b6d-ba4f-1597172def7b",
+      "id": "4dfddd59-be57-4f1f-bc77-11c9af582231",
+      "srn": "srn://vpc.scw.eu/regions/fr-par/subnets/4dfddd59-be57-4f1f-bc77-11c9af582231",
       "created_at": "1970-01-01T00:00:00.0Z",
       "updated_at": "1970-01-01T00:00:00.0Z",
-      "subnet": "fdcd:e4f1:8712:2254::/64",
+      "subnet": "fdcd:e4f1:8712:4f04::/64",
       "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "private_network_id": "b63506e3-eece-4d83-a17e-1357ec47eb28",
+      "private_network_id": "06b3935a-3253-4234-93e1-2c58499a19b1",
       "vpc_id": "23270651-dde6-4327-97d2-555da5222ae3",
       "region": "fr-par"
     }
@@ -67,21 +67,21 @@ cf0853f2-9732-4975-a881-dce99b268a2b  172.16.20.2/22
   "has_object_storage_private_access": false,
   "instance_servers": [
     {
-      "id": "a884b4b8-cc62-4f59-88e8-8ee786fd03d8",
-      "name": "cli-srv-vibrant-lumiere",
+      "id": "60fe0108-2210-4884-945d-36cf62a46ef9",
+      "name": "cli-srv-clever-hermann",
       "state": "stopped",
-      "nic_id": "e41374a5-d381-4fa4-8aaa-2a4c072e1e63",
-      "mac": "02:00:00:1f:77:87"
+      "nic_id": "34ab0cf9-a53a-4679-ada3-a2dea6d2a7af",
+      "mac": "02:00:00:19:fe:dd"
     }
   ],
   "ipam_ips": [
     {
-      "id": "bbf74999-fe26-4140-8b13-d90539c041cd",
-      "address": "fdcd:e4f1:8712:2254:aef6:deb0:9ecd:53a4/64"
+      "id": "306498c1-a8e8-42b2-a124-06c7c6825750",
+      "address": "fdcd:e4f1:8712:4f04:cc71:e593:24c6:8263/64"
     },
     {
-      "id": "cf0853f2-9732-4975-a881-dce99b268a2b",
-      "address": "172.16.20.2/22"
+      "id": "39f4d4d9-5696-4db8-9219-3ac064280cff",
+      "address": "172.16.16.2/22"
     }
   ]
 }

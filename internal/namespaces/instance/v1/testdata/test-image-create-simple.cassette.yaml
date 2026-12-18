@@ -13,7 +13,7 @@ interactions:
                 - "1"
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.39.1-0.20261112091134-7dcaff287d45 (go1.27.3; linux; amd64) cli-e2e-test
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/instance/v1/zones/fr-par-1/products/servers?page=1
         method: GET
       response:
@@ -28,11 +28,11 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Mon, 16 Nov 2026 14:10:16 GMT
+                - Fri, 18 Dec 2026 10:07:12 GMT
             Link:
                 - </products/servers?page=2&per_page=50&>; rel="next",</products/servers?page=3&per_page=50&>; rel="last"
             Server:
-                - Scaleway API Gateway (fr-par-3;edge03)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
@@ -40,12 +40,12 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 765cbcd7-cc6f-4cb8-ad56-7dc046106e3e
+                - a620754f-45d8-4a32-bfed-8dc85acce1a3
             X-Total-Count:
                 - "124"
         status: 200 OK
         code: 200
-        duration: 74.946651ms
+        duration: 69.747729ms
     - id: 1
       request:
         proto: HTTP/1.1
@@ -58,7 +58,7 @@ interactions:
                 - "2"
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.39.1-0.20261112091134-7dcaff287d45 (go1.27.3; linux; amd64) cli-e2e-test
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/instance/v1/zones/fr-par-1/products/servers?page=2
         method: GET
       response:
@@ -73,24 +73,24 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Mon, 16 Nov 2026 14:10:16 GMT
+                - Fri, 18 Dec 2026 10:07:12 GMT
             Link:
                 - </products/servers?page=1&per_page=50&>; rel="first",</products/servers?page=1&per_page=50&>; rel="previous",</products/servers?page=3&per_page=50&>; rel="next",</products/servers?page=3&per_page=50&>; rel="last"
             Server:
-                - Scaleway API Gateway (fr-par-3;edge03)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "48"
+                - "49"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 8882e2ef-d805-4b5b-81c0-c0421bf77f8b
+                - adf876bb-9a03-413d-9829-9fb17c94a524
             X-Total-Count:
                 - "124"
         status: 200 OK
         code: 200
-        duration: 34.279581ms
+        duration: 34.21018ms
     - id: 2
       request:
         proto: HTTP/1.1
@@ -103,7 +103,7 @@ interactions:
                 - "3"
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.39.1-0.20261112091134-7dcaff287d45 (go1.27.3; linux; amd64) cli-e2e-test
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/instance/v1/zones/fr-par-1/products/servers?page=3
         method: GET
       response:
@@ -118,11 +118,11 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Mon, 16 Nov 2026 14:10:16 GMT
+                - Fri, 18 Dec 2026 10:07:12 GMT
             Link:
                 - </products/servers?page=1&per_page=50&>; rel="first",</products/servers?page=2&per_page=50&>; rel="previous",</products/servers?page=3&per_page=50&>; rel="last"
             Server:
-                - Scaleway API Gateway (fr-par-3;edge03)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
@@ -130,12 +130,12 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 6ec18d96-868d-4586-a646-93d3dbd65a42
+                - 7f4d1f02-ce74-47fe-8109-e496f3c9bfc7
             X-Total-Count:
                 - "124"
         status: 200 OK
         code: 200
-        duration: 34.364691ms
+        duration: 35.378438ms
     - id: 3
       request:
         proto: HTTP/1.1
@@ -154,35 +154,35 @@ interactions:
                 - fr-par-1
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.39.1-0.20261112091134-7dcaff287d45 (go1.27.3; linux; amd64) cli-e2e-test
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/marketplace/v2/local-images?image_label=ubuntu_jammy&order_by=type_asc&type=instance_local&zone=fr-par-1
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 674
-        body: '{"local_images":[{"id":"30018562-e1ef-4203-ba37-778644547860", "arch":"x86_64", "zone":"fr-par-1", "compatible_commercial_types":["DEV1-L", "DEV1-M", "DEV1-S", "DEV1-XL", "GP1-L", "GP1-M", "GP1-S", "GP1-XL", "GP1-XS", "BASIC1-X1C-2G", "BASIC1-X2C-2G", "BASIC1-X2C-4G", "BASIC1-X2C-8G", "BASIC1-X4C-8G", "BASIC1-X4C-16G", "BASIC1-X6C-12G", "BASIC1-X6C-48G", "BASIC1-X8C-16G", "BASIC1-X8C-32G", "BASIC1-X12C-24G", "BASIC1-X12C-48G", "BASIC1-X16C-32G", "BASIC1-X16C-64G", "STARDUST1-S", "START1-L", "START1-M", "START1-S", "START1-XS", "VC1L", "VC1M", "VC1S", "X64-120GB", "X64-15GB", "X64-30GB", "X64-60GB"], "label":"ubuntu_jammy", "type":"instance_local"}], "total_count":1}'
+        content_length: 634
+        body: '{"local_images":[{"id":"79b89bd6-02b1-463d-9937-3582abf6023b","arch":"x86_64","zone":"fr-par-1","compatible_commercial_types":["DEV1-L","DEV1-M","DEV1-S","DEV1-XL","GP1-L","GP1-M","GP1-S","GP1-XL","GP1-XS","BASIC1-X1C-2G","BASIC1-X2C-2G","BASIC1-X2C-4G","BASIC1-X2C-8G","BASIC1-X4C-8G","BASIC1-X4C-16G","BASIC1-X6C-12G","BASIC1-X6C-48G","BASIC1-X8C-16G","BASIC1-X8C-32G","BASIC1-X12C-24G","BASIC1-X12C-48G","BASIC1-X16C-32G","BASIC1-X16C-64G","STARDUST1-S","START1-L","START1-M","START1-S","START1-XS","VC1L","VC1M","VC1S","X64-120GB","X64-15GB","X64-30GB","X64-60GB"],"label":"ubuntu_jammy","type":"instance_local"}],"total_count":1}'
         headers:
             Content-Length:
-                - "674"
+                - "634"
             Content-Type:
                 - application/json
             Date:
-                - Mon, 16 Nov 2026 14:10:16 GMT
+                - Fri, 18 Dec 2026 10:07:12 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge03)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "47"
+                - "48"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - be903b9c-991e-4bd6-b9d5-e5e9753106f3
+                - cb8cfa95-e9dc-4346-b06a-c88de6273f76
         status: 200 OK
         code: 200
-        duration: 57.244737ms
+        duration: 66.464741ms
     - id: 4
       request:
         proto: HTTP/1.1
@@ -192,67 +192,67 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.39.1-0.20261112091134-7dcaff287d45 (go1.27.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v1/zones/fr-par-1/images/30018562-e1ef-4203-ba37-778644547860
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v1/zones/fr-par-1/images/79b89bd6-02b1-463d-9937-3582abf6023b
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
         content_length: 618
-        body: '{"image": {"id": "30018562-e1ef-4203-ba37-778644547860", "name": "Ubuntu 22.04 Jammy Jellyfish", "organization": "51b656e3-4865-41e8-adbc-0c45bdd780db", "project": "51b656e3-4865-41e8-adbc-0c45bdd780db", "root_volume": {"id": "a6234378-d363-436e-8bdb-ece687d6dd38", "name": "Ubuntu 22.04 Jammy Jellyfish", "volume_type": "l_ssd", "size": 10000000000}, "extra_volumes": {}, "public": true, "arch": "x86_64", "creation_date": "2026-11-16T09:14:36.988866+00:00", "modification_date": "2026-11-16T09:14:36.988866+00:00", "default_bootscript": null, "from_server": "", "state": "available", "tags": [], "zone": "fr-par-1"}}'
+        body: '{"image": {"id": "79b89bd6-02b1-463d-9937-3582abf6023b", "name": "Ubuntu 22.04 Jammy Jellyfish", "organization": "51b656e3-4865-41e8-adbc-0c45bdd780db", "project": "51b656e3-4865-41e8-adbc-0c45bdd780db", "root_volume": {"id": "ef5a9f87-c9fc-46ab-a23d-ebbe8cafa8ea", "name": "Ubuntu 22.04 Jammy Jellyfish", "volume_type": "l_ssd", "size": 10000000000}, "extra_volumes": {}, "public": true, "arch": "x86_64", "creation_date": "2026-12-18T08:07:21.127785+00:00", "modification_date": "2026-12-18T08:07:21.127785+00:00", "default_bootscript": null, "from_server": "", "state": "available", "tags": [], "zone": "fr-par-1"}}'
         headers:
             Content-Length:
                 - "618"
             Content-Type:
                 - application/json
             Date:
-                - Mon, 16 Nov 2026 14:10:16 GMT
+                - Fri, 18 Dec 2026 10:07:12 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge03)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "46"
+                - "49"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - c0b7cbed-7efc-4a3b-b590-ae2a2c40704d
+                - 974d8bb8-62dc-4d3e-9aff-11c5007d9017
         status: 200 OK
         code: 200
-        duration: 31.745354ms
+        duration: 29.126696ms
     - id: 5
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 288
+        content_length: 284
         host: api.scaleway.com
-        body: '{"name":"cli-srv-intelligent-ritchie","dynamic_ip_required":false,"commercial_type":"DEV1-S","image":"30018562-e1ef-4203-ba37-778644547860","volumes":{"0":{"size":20000000000,"volume_type":"l_ssd"}},"enable_ipv6":false,"boot_type":"local","project":"fa1e3217-dc80-42ac-85c3-3f034b78b552"}'
+        body: '{"name":"cli-srv-festive-shirley","dynamic_ip_required":false,"commercial_type":"DEV1-S","image":"79b89bd6-02b1-463d-9937-3582abf6023b","volumes":{"0":{"size":20000000000,"volume_type":"l_ssd"}},"enable_ipv6":false,"boot_type":"local","project":"5ebc0159-7cb7-406c-9521-9347d1987fb2"}'
         headers:
             Content-Type:
                 - application/json
             User-Agent:
-                - scaleway-sdk-go/v1.39.1-0.20261112091134-7dcaff287d45 (go1.27.3; linux; amd64) cli-e2e-test
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/instance/v1/zones/fr-par-1/servers
         method: POST
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 2258
-        body: '{"server": {"id": "7d423aff-0793-437b-82e7-5ffd91023c63", "name": "cli-srv-intelligent-ritchie", "arch": "x86_64", "commercial_type": "DEV1-S", "boot_type": "local", "organization": "fa1e3217-dc80-42ac-85c3-3f034b78b552", "project": "fa1e3217-dc80-42ac-85c3-3f034b78b552", "hostname": "cli-srv-intelligent-ritchie", "image": {"id": "30018562-e1ef-4203-ba37-778644547860", "name": "Ubuntu 22.04 Jammy Jellyfish", "organization": "51b656e3-4865-41e8-adbc-0c45bdd780db", "project": "51b656e3-4865-41e8-adbc-0c45bdd780db", "root_volume": {"id": "a6234378-d363-436e-8bdb-ece687d6dd38", "name": "Ubuntu 22.04 Jammy Jellyfish", "volume_type": "l_ssd", "size": 10000000000}, "extra_volumes": {}, "public": true, "arch": "x86_64", "creation_date": "2026-11-16T09:14:36.988866+00:00", "modification_date": "2026-11-16T09:14:36.988866+00:00", "default_bootscript": null, "from_server": "", "state": "available", "tags": [], "zone": "fr-par-1"}, "volumes": {"0": {"boot": false, "id": "64391cd3-788a-4cf5-823c-e0156ffb33ff", "name": "Ubuntu 22.04 Jammy Jellyfish", "volume_type": "l_ssd", "export_uri": null, "organization": "fa1e3217-dc80-42ac-85c3-3f034b78b552", "project": "fa1e3217-dc80-42ac-85c3-3f034b78b552", "server": {"id": "7d423aff-0793-437b-82e7-5ffd91023c63", "name": "cli-srv-intelligent-ritchie"}, "size": 20000000000, "state": "available", "creation_date": "2026-11-16T14:10:16.817440+00:00", "modification_date": "2026-11-16T14:10:16.817440+00:00", "tags": [], "zone": "fr-par-1"}}, "tags": [], "state": "stopped", "protected": false, "state_detail": "", "public_ip": null, "public_ips": [], "mac_address": "de:00:00:d7:9b:32", "routed_ip_enabled": true, "ipv6": null, "extra_networks": [], "dynamic_ip_required": false, "enable_ipv6": false, "private_ip": null, "creation_date": "2026-11-16T14:10:16.817440+00:00", "modification_date": "2026-11-16T14:10:16.817440+00:00", "bootscript": null, "security_group": {"id": "da505169-540e-4c2b-b0da-c854139224e0", "name": "Default security group"}, "location": null, "maintenances": [], "allowed_actions": ["poweron", "backup"], "placement_group": null, "private_nics": [], "zone": "fr-par-1", "filesystems": [], "end_of_service": false, "dns": "7d423aff-0793-437b-82e7-5ffd91023c63.pub.instances.scw.cloud"}}'
+        content_length: 2246
+        body: '{"server": {"id": "0f3feaf6-32e0-40ef-91d3-d05f13c5b485", "name": "cli-srv-festive-shirley", "arch": "x86_64", "commercial_type": "DEV1-S", "boot_type": "local", "organization": "5ebc0159-7cb7-406c-9521-9347d1987fb2", "project": "5ebc0159-7cb7-406c-9521-9347d1987fb2", "hostname": "cli-srv-festive-shirley", "image": {"id": "79b89bd6-02b1-463d-9937-3582abf6023b", "name": "Ubuntu 22.04 Jammy Jellyfish", "organization": "51b656e3-4865-41e8-adbc-0c45bdd780db", "project": "51b656e3-4865-41e8-adbc-0c45bdd780db", "root_volume": {"id": "ef5a9f87-c9fc-46ab-a23d-ebbe8cafa8ea", "name": "Ubuntu 22.04 Jammy Jellyfish", "volume_type": "l_ssd", "size": 10000000000}, "extra_volumes": {}, "public": true, "arch": "x86_64", "creation_date": "2026-12-18T08:07:21.127785+00:00", "modification_date": "2026-12-18T08:07:21.127785+00:00", "default_bootscript": null, "from_server": "", "state": "available", "tags": [], "zone": "fr-par-1"}, "volumes": {"0": {"boot": false, "id": "6cb714e4-1df8-4f7b-99a3-a7d037ac0331", "name": "Ubuntu 22.04 Jammy Jellyfish", "volume_type": "l_ssd", "export_uri": null, "organization": "5ebc0159-7cb7-406c-9521-9347d1987fb2", "project": "5ebc0159-7cb7-406c-9521-9347d1987fb2", "server": {"id": "0f3feaf6-32e0-40ef-91d3-d05f13c5b485", "name": "cli-srv-festive-shirley"}, "size": 20000000000, "state": "available", "creation_date": "2026-12-18T10:07:12.345712+00:00", "modification_date": "2026-12-18T10:07:12.345712+00:00", "tags": [], "zone": "fr-par-1"}}, "tags": [], "state": "stopped", "protected": false, "state_detail": "", "public_ip": null, "public_ips": [], "mac_address": "de:00:00:0d:9d:06", "routed_ip_enabled": true, "ipv6": null, "extra_networks": [], "dynamic_ip_required": false, "enable_ipv6": false, "private_ip": null, "creation_date": "2026-12-18T10:07:12.345712+00:00", "modification_date": "2026-12-18T10:07:12.345712+00:00", "bootscript": null, "security_group": {"id": "5bad66e4-7e6a-4959-9c6e-2a618e529b32", "name": "Default security group"}, "location": null, "maintenances": [], "allowed_actions": ["poweron", "backup"], "placement_group": null, "private_nics": [], "zone": "fr-par-1", "filesystems": [], "end_of_service": false, "dns": "0f3feaf6-32e0-40ef-91d3-d05f13c5b485.pub.instances.scw.cloud"}}'
         headers:
             Content-Length:
-                - "2258"
+                - "2246"
             Content-Type:
                 - application/json
             Date:
-                - Mon, 16 Nov 2026 14:10:17 GMT
+                - Fri, 18 Dec 2026 10:07:12 GMT
             Location:
-                - https://api.scaleway.com/instance/v1/zones/fr-par-1/servers/7d423aff-0793-437b-82e7-5ffd91023c63
+                - https://api.scaleway.com/instance/v1/zones/fr-par-1/servers/0f3feaf6-32e0-40ef-91d3-d05f13c5b485
             Server:
-                - Scaleway API Gateway (fr-par-3;edge03)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
@@ -260,52 +260,95 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 9d43d012-2e22-4260-9f2e-7bcf257dcecb
+                - 3fd42eb1-849c-4977-8788-90cd83a51876
         status: 201 Created
         code: 201
-        duration: 308.848835ms
+        duration: 353.102284ms
     - id: 6
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 171
+        content_length: 173
         host: api.scaleway.com
-        body: '{"project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-snap-thirsty-poincare","tags":null,"base_volume_id":"64391cd3-788a-4cf5-823c-e0156ffb33ff","public":false}'
+        body: '{"project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","name":"cli-snap-vigilant-goldstine","tags":null,"base_volume_id":"6cb714e4-1df8-4f7b-99a3-a7d037ac0331","public":false}'
         headers:
             Content-Type:
                 - application/json
             User-Agent:
-                - scaleway-sdk-go/v1.39.1-0.20261112091134-7dcaff287d45 (go1.27.3; linux; amd64) cli-e2e-test
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/snapshots
         method: POST
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 483
-        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/snapshots/84b0593d-01d2-4eb8-a174-504e1ea3d5e5", "id":"84b0593d-01d2-4eb8-a174-504e1ea3d5e5", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "name":"cli-snap-thirsty-poincare", "tags":[], "size":20000000000, "status":"available", "base_volume_id":"64391cd3-788a-4cf5-823c-e0156ffb33ff", "volume_type":"l_ssd", "created_at":"2026-11-16T14:10:17.113808Z", "updated_at":"2026-11-16T14:10:17.113808Z", "public":false, "zone":"fr-par-1"}'
+        content_length: 473
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/snapshots/e2489b0b-0133-435e-8de5-e2972be032eb","id":"e2489b0b-0133-435e-8de5-e2972be032eb","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","name":"cli-snap-vigilant-goldstine","tags":[],"size":20000000000,"status":"available","base_volume_id":"6cb714e4-1df8-4f7b-99a3-a7d037ac0331","volume_type":"l_ssd","created_at":"2026-12-18T10:07:12.662085Z","updated_at":"2026-12-18T10:07:12.662085Z","public":false,"zone":"fr-par-1"}'
         headers:
             Content-Length:
-                - "483"
+                - "473"
             Content-Type:
                 - application/json
             Date:
-                - Mon, 16 Nov 2026 14:10:17 GMT
+                - Fri, 18 Dec 2026 10:07:12 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge03)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "45"
+                - "47"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 635ebac9-6d65-455f-b162-a488a91ca307
+                - 5087bc86-d854-40ff-b011-a90ff55bb364
         status: 200 OK
         code: 200
-        duration: 274.587849ms
+        duration: 213.065752ms
     - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 153
+        host: api.scaleway.com
+        body: '{"name":"cli-img-inspiring-jepsen","root_volume":"e2489b0b-0133-435e-8de5-e2972be032eb","arch":"x86_64","project":"5ebc0159-7cb7-406c-9521-9347d1987fb2"}'
+        headers:
+            Content-Type:
+                - application/json
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v1/zones/fr-par-1/images
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 614
+        body: '{"image": {"id": "52bafc57-2383-42e5-8bb9-bb60005a6ae7", "name": "cli-img-inspiring-jepsen", "organization": "5ebc0159-7cb7-406c-9521-9347d1987fb2", "project": "5ebc0159-7cb7-406c-9521-9347d1987fb2", "root_volume": {"id": "e2489b0b-0133-435e-8de5-e2972be032eb", "name": "cli-snap-vigilant-goldstine", "volume_type": "l_ssd", "size": 20000000000}, "extra_volumes": {}, "public": false, "arch": "x86_64", "creation_date": "2026-12-18T10:07:12.925843+00:00", "modification_date": "2026-12-18T10:07:12.925843+00:00", "default_bootscript": null, "from_server": "", "state": "available", "tags": [], "zone": "fr-par-1"}}'
+        headers:
+            Content-Length:
+                - "614"
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 18 Dec 2026 10:07:13 GMT
+            Location:
+                - https://api.scaleway.com/instance/v1/zones/fr-par-1/images/52bafc57-2383-42e5-8bb9-bb60005a6ae7
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge02)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "46"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 0f504705-c331-438b-a569-5246913dfc39
+        status: 201 Created
+        code: 201
+        duration: 233.457153ms
+    - id: 8
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -314,78 +357,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.39.1-0.20261112091134-7dcaff287d45 (go1.27.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/metadata
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v1/zones/fr-par-1/servers/0f3feaf6-32e0-40ef-91d3-d05f13c5b485
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 59
-        body: '{"platform":"external","partition":"scw","domain":"scw.eu"}'
+        content_length: 2246
+        body: '{"server": {"id": "0f3feaf6-32e0-40ef-91d3-d05f13c5b485", "name": "cli-srv-festive-shirley", "arch": "x86_64", "commercial_type": "DEV1-S", "boot_type": "local", "organization": "5ebc0159-7cb7-406c-9521-9347d1987fb2", "project": "5ebc0159-7cb7-406c-9521-9347d1987fb2", "hostname": "cli-srv-festive-shirley", "image": {"id": "79b89bd6-02b1-463d-9937-3582abf6023b", "name": "Ubuntu 22.04 Jammy Jellyfish", "organization": "51b656e3-4865-41e8-adbc-0c45bdd780db", "project": "51b656e3-4865-41e8-adbc-0c45bdd780db", "root_volume": {"id": "ef5a9f87-c9fc-46ab-a23d-ebbe8cafa8ea", "name": "Ubuntu 22.04 Jammy Jellyfish", "volume_type": "l_ssd", "size": 10000000000}, "extra_volumes": {}, "public": true, "arch": "x86_64", "creation_date": "2026-12-18T08:07:21.127785+00:00", "modification_date": "2026-12-18T08:07:21.127785+00:00", "default_bootscript": null, "from_server": "", "state": "available", "tags": [], "zone": "fr-par-1"}, "volumes": {"0": {"boot": false, "id": "6cb714e4-1df8-4f7b-99a3-a7d037ac0331", "name": "Ubuntu 22.04 Jammy Jellyfish", "volume_type": "l_ssd", "export_uri": null, "organization": "5ebc0159-7cb7-406c-9521-9347d1987fb2", "project": "5ebc0159-7cb7-406c-9521-9347d1987fb2", "server": {"id": "0f3feaf6-32e0-40ef-91d3-d05f13c5b485", "name": "cli-srv-festive-shirley"}, "size": 20000000000, "state": "available", "creation_date": "2026-12-18T10:07:12.345712+00:00", "modification_date": "2026-12-18T10:07:12.345712+00:00", "tags": [], "zone": "fr-par-1"}}, "tags": [], "state": "stopped", "protected": false, "state_detail": "", "public_ip": null, "public_ips": [], "mac_address": "de:00:00:0d:9d:06", "routed_ip_enabled": true, "ipv6": null, "extra_networks": [], "dynamic_ip_required": false, "enable_ipv6": false, "private_ip": null, "creation_date": "2026-12-18T10:07:12.345712+00:00", "modification_date": "2026-12-18T10:07:12.345712+00:00", "bootscript": null, "security_group": {"id": "5bad66e4-7e6a-4959-9c6e-2a618e529b32", "name": "Default security group"}, "location": null, "maintenances": [], "allowed_actions": ["poweron", "backup"], "placement_group": null, "private_nics": [], "zone": "fr-par-1", "filesystems": [], "end_of_service": false, "dns": "0f3feaf6-32e0-40ef-91d3-d05f13c5b485.pub.instances.scw.cloud"}}'
         headers:
             Content-Length:
-                - "59"
+                - "2246"
             Content-Type:
                 - application/json
             Date:
-                - Mon, 16 Nov 2026 14:10:17 GMT
+                - Fri, 18 Dec 2026 10:07:13 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge03)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "47"
+                - "49"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - d22b3840-6d16-4cbb-929f-38fe80ce1c96
+                - 92795dde-6a58-4765-8fdc-cc0c80255ad3
         status: 200 OK
         code: 200
-        duration: 13.441435ms
-    - id: 8
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 150
-        host: api.scaleway.com
-        body: '{"name":"cli-img-crazy-lalande","root_volume":"84b0593d-01d2-4eb8-a174-504e1ea3d5e5","arch":"x86_64","project":"fa1e3217-dc80-42ac-85c3-3f034b78b552"}'
-        headers:
-            Content-Type:
-                - application/json
-            User-Agent:
-                - scaleway-sdk-go/v1.39.1-0.20261112091134-7dcaff287d45 (go1.27.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v1/zones/fr-par-1/images
-        method: POST
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        content_length: 609
-        body: '{"image": {"id": "d0c0b99f-a48b-40fe-92d5-3289efc983c8", "name": "cli-img-crazy-lalande", "organization": "fa1e3217-dc80-42ac-85c3-3f034b78b552", "project": "fa1e3217-dc80-42ac-85c3-3f034b78b552", "root_volume": {"id": "84b0593d-01d2-4eb8-a174-504e1ea3d5e5", "name": "cli-snap-thirsty-poincare", "volume_type": "l_ssd", "size": 20000000000}, "extra_volumes": {}, "public": false, "arch": "x86_64", "creation_date": "2026-11-16T14:10:17.384425+00:00", "modification_date": "2026-11-16T14:10:17.384425+00:00", "default_bootscript": null, "from_server": "", "state": "available", "tags": [], "zone": "fr-par-1"}}'
-        headers:
-            Content-Length:
-                - "609"
-            Content-Type:
-                - application/json
-            Date:
-                - Mon, 16 Nov 2026 14:10:17 GMT
-            Location:
-                - https://api.scaleway.com/instance/v1/zones/fr-par-1/images/d0c0b99f-a48b-40fe-92d5-3289efc983c8
-            Server:
-                - Scaleway API Gateway (fr-par-3;edge03)
-            X-Ratelimit-Limit:
-                - 50, 50;w=1
-            X-Ratelimit-Remaining:
-                - "44"
-            X-Ratelimit-Reset:
-                - "1"
-            X-Request-Id:
-                - 4d5e5f07-64fc-4f10-a6ab-4c30c4f050e0
-        status: 201 Created
-        code: 201
-        duration: 176.452983ms
+        duration: 105.425944ms
     - id: 9
       request:
         proto: HTTP/1.1
@@ -395,35 +395,33 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.39.1-0.20261112091134-7dcaff287d45 (go1.27.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v1/zones/fr-par-1/servers/7d423aff-0793-437b-82e7-5ffd91023c63
-        method: GET
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v1/zones/fr-par-1/servers/0f3feaf6-32e0-40ef-91d3-d05f13c5b485
+        method: DELETE
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 2258
-        body: '{"server": {"id": "7d423aff-0793-437b-82e7-5ffd91023c63", "name": "cli-srv-intelligent-ritchie", "arch": "x86_64", "commercial_type": "DEV1-S", "boot_type": "local", "organization": "fa1e3217-dc80-42ac-85c3-3f034b78b552", "project": "fa1e3217-dc80-42ac-85c3-3f034b78b552", "hostname": "cli-srv-intelligent-ritchie", "image": {"id": "30018562-e1ef-4203-ba37-778644547860", "name": "Ubuntu 22.04 Jammy Jellyfish", "organization": "51b656e3-4865-41e8-adbc-0c45bdd780db", "project": "51b656e3-4865-41e8-adbc-0c45bdd780db", "root_volume": {"id": "a6234378-d363-436e-8bdb-ece687d6dd38", "name": "Ubuntu 22.04 Jammy Jellyfish", "volume_type": "l_ssd", "size": 10000000000}, "extra_volumes": {}, "public": true, "arch": "x86_64", "creation_date": "2026-11-16T09:14:36.988866+00:00", "modification_date": "2026-11-16T09:14:36.988866+00:00", "default_bootscript": null, "from_server": "", "state": "available", "tags": [], "zone": "fr-par-1"}, "volumes": {"0": {"boot": false, "id": "64391cd3-788a-4cf5-823c-e0156ffb33ff", "name": "Ubuntu 22.04 Jammy Jellyfish", "volume_type": "l_ssd", "export_uri": null, "organization": "fa1e3217-dc80-42ac-85c3-3f034b78b552", "project": "fa1e3217-dc80-42ac-85c3-3f034b78b552", "server": {"id": "7d423aff-0793-437b-82e7-5ffd91023c63", "name": "cli-srv-intelligent-ritchie"}, "size": 20000000000, "state": "available", "creation_date": "2026-11-16T14:10:16.817440+00:00", "modification_date": "2026-11-16T14:10:16.817440+00:00", "tags": [], "zone": "fr-par-1"}}, "tags": [], "state": "stopped", "protected": false, "state_detail": "", "public_ip": null, "public_ips": [], "mac_address": "de:00:00:d7:9b:32", "routed_ip_enabled": true, "ipv6": null, "extra_networks": [], "dynamic_ip_required": false, "enable_ipv6": false, "private_ip": null, "creation_date": "2026-11-16T14:10:16.817440+00:00", "modification_date": "2026-11-16T14:10:16.817440+00:00", "bootscript": null, "security_group": {"id": "da505169-540e-4c2b-b0da-c854139224e0", "name": "Default security group"}, "location": null, "maintenances": [], "allowed_actions": ["poweron", "backup"], "placement_group": null, "private_nics": [], "zone": "fr-par-1", "filesystems": [], "end_of_service": false, "dns": "7d423aff-0793-437b-82e7-5ffd91023c63.pub.instances.scw.cloud"}}'
+        content_length: 0
+        body: ""
         headers:
-            Content-Length:
-                - "2258"
             Content-Type:
                 - application/json
             Date:
-                - Mon, 16 Nov 2026 14:10:17 GMT
+                - Fri, 18 Dec 2026 10:07:13 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge03)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "43"
+                - "49"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 6f011abe-f069-4019-86b8-525061d70a48
-        status: 200 OK
-        code: 200
-        duration: 93.883244ms
+                - ddf82509-c077-4c9f-ae11-be935e8eda96
+        status: 204 No Content
+        code: 204
+        duration: 229.327485ms
     - id: 10
       request:
         proto: HTTP/1.1
@@ -433,33 +431,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.39.1-0.20261112091134-7dcaff287d45 (go1.27.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v1/zones/fr-par-1/servers/7d423aff-0793-437b-82e7-5ffd91023c63
-        method: DELETE
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v1/zones/fr-par-1/volumes/6cb714e4-1df8-4f7b-99a3-a7d037ac0331
+        method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 0
-        body: ""
+        content_length: 450
+        body: '{"volume": {"id": "6cb714e4-1df8-4f7b-99a3-a7d037ac0331", "name": "Ubuntu 22.04 Jammy Jellyfish", "volume_type": "l_ssd", "export_uri": null, "organization": "5ebc0159-7cb7-406c-9521-9347d1987fb2", "project": "5ebc0159-7cb7-406c-9521-9347d1987fb2", "server": null, "size": 20000000000, "state": "available", "creation_date": "2026-12-18T10:07:12.345712+00:00", "modification_date": "2026-12-18T10:07:13.170432+00:00", "tags": [], "zone": "fr-par-1"}}'
         headers:
+            Content-Length:
+                - "450"
             Content-Type:
                 - application/json
             Date:
-                - Mon, 16 Nov 2026 14:10:17 GMT
+                - Fri, 18 Dec 2026 10:07:13 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge03)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "49"
+                - "48"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 271f5e28-6ea9-429d-a763-bb2433db6b59
-        status: 204 No Content
-        code: 204
-        duration: 163.574629ms
+                - 1fef0767-69bb-4e78-92bd-dcaf29ef4c6f
+        status: 200 OK
+        code: 200
+        duration: 66.204618ms
     - id: 11
       request:
         proto: HTTP/1.1
@@ -469,35 +469,33 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.39.1-0.20261112091134-7dcaff287d45 (go1.27.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v1/zones/fr-par-1/volumes/64391cd3-788a-4cf5-823c-e0156ffb33ff
-        method: GET
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v1/zones/fr-par-1/volumes/6cb714e4-1df8-4f7b-99a3-a7d037ac0331
+        method: DELETE
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 450
-        body: '{"volume": {"id": "64391cd3-788a-4cf5-823c-e0156ffb33ff", "name": "Ubuntu 22.04 Jammy Jellyfish", "volume_type": "l_ssd", "export_uri": null, "organization": "fa1e3217-dc80-42ac-85c3-3f034b78b552", "project": "fa1e3217-dc80-42ac-85c3-3f034b78b552", "server": null, "size": 20000000000, "state": "available", "creation_date": "2026-11-16T14:10:16.817440+00:00", "modification_date": "2026-11-16T14:10:17.619619+00:00", "tags": [], "zone": "fr-par-1"}}'
+        content_length: 0
+        body: ""
         headers:
-            Content-Length:
-                - "450"
             Content-Type:
                 - application/json
             Date:
-                - Mon, 16 Nov 2026 14:10:17 GMT
+                - Fri, 18 Dec 2026 10:07:13 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge03)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "49"
+                - "48"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - e2275119-dc5a-4b96-9a14-19342da35c8a
-        status: 200 OK
-        code: 200
-        duration: 87.291629ms
+                - 7c17aad0-7071-40e7-833d-c1818b2ceb19
+        status: 204 No Content
+        code: 204
+        duration: 139.47567ms
     - id: 12
       request:
         proto: HTTP/1.1
@@ -507,8 +505,8 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.39.1-0.20261112091134-7dcaff287d45 (go1.27.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v1/zones/fr-par-1/volumes/64391cd3-788a-4cf5-823c-e0156ffb33ff
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v1/zones/fr-par-1/images/52bafc57-2383-42e5-8bb9-bb60005a6ae7
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -520,20 +518,20 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Mon, 16 Nov 2026 14:10:17 GMT
+                - Fri, 18 Dec 2026 10:07:13 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge03)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "49"
+                - "47"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 0277f540-beb0-4994-ad82-9c662e332ba1
+                - a9cf1863-1ad7-47ff-8724-18d9282888e1
         status: 204 No Content
         code: 204
-        duration: 122.045585ms
+        duration: 382.365289ms
     - id: 13
       request:
         proto: HTTP/1.1
@@ -543,8 +541,8 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.39.1-0.20261112091134-7dcaff287d45 (go1.27.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v1/zones/fr-par-1/images/d0c0b99f-a48b-40fe-92d5-3289efc983c8
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/snapshots/e2489b0b-0133-435e-8de5-e2972be032eb
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -556,53 +554,17 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Mon, 16 Nov 2026 14:10:18 GMT
+                - Fri, 18 Dec 2026 10:07:14 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge03)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "48"
+                - "49"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 4de318aa-1312-4512-bea6-e294f5abb331
+                - d2a734a9-ffd6-4e3f-a904-091e74e9b46f
         status: 204 No Content
         code: 204
-        duration: 297.862118ms
-    - id: 14
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        host: api.scaleway.com
-        headers:
-            User-Agent:
-                - scaleway-sdk-go/v1.39.1-0.20261112091134-7dcaff287d45 (go1.27.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/snapshots/84b0593d-01d2-4eb8-a174-504e1ea3d5e5
-        method: DELETE
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        content_length: 0
-        body: ""
-        headers:
-            Content-Type:
-                - application/json
-            Date:
-                - Mon, 16 Nov 2026 14:10:18 GMT
-            Server:
-                - Scaleway API Gateway (fr-par-3;edge03)
-            X-Ratelimit-Limit:
-                - 50, 50;w=1
-            X-Ratelimit-Remaining:
-                - "48"
-            X-Ratelimit-Reset:
-                - "1"
-            X-Request-Id:
-                - c5a0722a-972d-4d23-aa8b-660945a8ac8b
-        status: 204 No Content
-        code: 204
-        duration: 143.702383ms
+        duration: 168.565037ms

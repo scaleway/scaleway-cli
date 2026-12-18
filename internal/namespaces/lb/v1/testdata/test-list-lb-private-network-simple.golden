@@ -1,12 +1,12 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
 IPAM IDS                                DHCP CONFIG IPID                      STATIC CONFIG IP ADDRESS  PRIVATE NETWORK ID                    STATUS   CREATED AT       UPDATED AT
-[abbf9319-55e5-43b6-beb0-c2a52b683a03]  abbf9319-55e5-43b6-beb0-c2a52b683a03  -                         7af59a84-570d-4e73-b6ee-72a19c1c2b7d  pending  few seconds ago  few seconds ago
+[cee28707-042b-4624-9c23-38f563f9f8db]  cee28707-042b-4624-9c23-38f563f9f8db  -                         50363554-e6b9-4425-9c4b-edb159dfae7e  pending  few seconds ago  few seconds ago
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 [
   {
     "lb": {
-      "id": "84212f29-bf3e-425f-957a-93fb8ac760d4",
+      "id": "4fc159ff-3fed-4246-a3ff-b36c8fafb273",
       "name": "cli-test",
       "description": "cli-test",
       "status": "ready",
@@ -15,17 +15,17 @@ IPAM IDS                                DHCP CONFIG IPID                      ST
       "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
       "ip": [
         {
-          "id": "74836ae8-328d-41aa-a39c-ffcf2158fd56",
-          "ip_address": "51.15.224.226",
+          "id": "43c433be-8aaf-437e-ac57-741bc70451bf",
+          "ip_address": "51.15.194.233",
           "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
           "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
-          "lb_id": "84212f29-bf3e-425f-957a-93fb8ac760d4",
-          "reverse": "51-15-224-226.lb.fr-par.scw.cloud",
+          "lb_id": "4fc159ff-3fed-4246-a3ff-b36c8fafb273",
+          "reverse": "51-15-194-233.lb.fr-par.scw.cloud",
           "tags": [],
           "ipam_ip_id": null,
           "region": "fr-par",
           "zone": "fr-par-1",
-          "srn": "srn://lb.0x55.fr/zones/fr-par-1/ips/74836ae8-328d-41aa-a39c-ffcf2158fd56"
+          "srn": "srn://lb.scw.eu/zones/fr-par-1/ips/43c433be-8aaf-437e-ac57-741bc70451bf"
         }
       ],
       "ipam_ips": [],
@@ -41,15 +41,15 @@ IPAM IDS                                DHCP CONFIG IPID                      ST
       "route_count": 0,
       "region": "fr-par",
       "zone": "fr-par-1",
-      "srn": "srn://lb.0x55.fr/zones/fr-par-1/lbs/84212f29-bf3e-425f-957a-93fb8ac760d4"
+      "srn": "srn://lb.scw.eu/zones/fr-par-1/lbs/4fc159ff-3fed-4246-a3ff-b36c8fafb273"
     },
     "ipam_ids": [
-      "abbf9319-55e5-43b6-beb0-c2a52b683a03"
+      "cee28707-042b-4624-9c23-38f563f9f8db"
     ],
     "dhcp_config": {
-      "ip_id": "abbf9319-55e5-43b6-beb0-c2a52b683a03"
+      "ip_id": "cee28707-042b-4624-9c23-38f563f9f8db"
     },
-    "private_network_id": "7af59a84-570d-4e73-b6ee-72a19c1c2b7d",
+    "private_network_id": "50363554-e6b9-4425-9c4b-edb159dfae7e",
     "status": "pending",
     "created_at": "1970-01-01T00:00:00.0Z",
     "updated_at": "1970-01-01T00:00:00.0Z"

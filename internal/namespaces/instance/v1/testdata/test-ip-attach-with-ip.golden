@@ -1,33 +1,33 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-IP.ID            fe3afc1e-a1ea-48d8-8df4-663952b362a7
-IP.Address       51.15.129.35
-IP.Server.ID     f1df3a43-41d2-4f29-a97b-651104e751f4
-IP.Server.Name   cli-srv-upbeat-edison
-IP.Organization  fa1e3217-dc80-42ac-85c3-3f034b78b552
-IP.Project       fa1e3217-dc80-42ac-85c3-3f034b78b552
+IP.ID            673886d8-cf22-481d-943a-a78bf58fab06
+IP.Address       51.15.136.140
+IP.Server.ID     da3a0586-a256-4b9a-b108-6d28935f84c9
+IP.Server.Name   cli-srv-fervent-gauss
+IP.Organization  5ebc0159-7cb7-406c-9521-9347d1987fb2
+IP.Project       5ebc0159-7cb7-406c-9521-9347d1987fb2
 IP.Type          routed_ipv4
 IP.State         attached
 IP.Prefix        -
-IP.IpamID        9146ff9c-3314-49ed-a2d5-5a60bcb95e10
+IP.IpamID        673886d8-cf22-481d-943a-a78bf58fab06
 IP.Zone          fr-par-1
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
   "ip": {
-    "id": "fe3afc1e-a1ea-48d8-8df4-663952b362a7",
-    "address": "51.15.129.35",
+    "id": "673886d8-cf22-481d-943a-a78bf58fab06",
+    "address": "51.15.136.140",
     "reverse": null,
     "server": {
-      "id": "f1df3a43-41d2-4f29-a97b-651104e751f4",
-      "name": "cli-srv-upbeat-edison"
+      "id": "da3a0586-a256-4b9a-b108-6d28935f84c9",
+      "name": "cli-srv-fervent-gauss"
     },
-    "organization": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "organization": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
     "tags": [],
-    "project": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "project": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
     "type": "routed_ipv4",
     "state": "attached",
     "prefix": "",
-    "ipam_id": "9146ff9c-3314-49ed-a2d5-5a60bcb95e10",
+    "ipam_id": "673886d8-cf22-481d-943a-a78bf58fab06",
     "zone": "fr-par-1"
   }
 }

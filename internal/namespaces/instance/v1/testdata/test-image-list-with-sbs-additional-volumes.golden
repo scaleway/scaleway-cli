@@ -1,20 +1,19 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                                    NAME                       STATE      ZONE      VOLUMES              SERVER NAME  SERVER ID  ARCH    ORGANIZATION ID                       PROJECT ID                            CREATION DATE    MODIFICATION DATE
-e1fedbee-93aa-4892-ac5b-bc4b111eee7b  cli-img-charming-mahavira  available  fr-par-1  20 GB, 10 GB, 15 GB  -            -          x86_64  fa1e3217-dc80-42ac-85c3-3f034b78b552  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago
-aedd9530-ed38-4104-a4e3-3878313ca3ee  image-windows-configured   available  fr-par-1  40 GB                -            -          x86_64  fa1e3217-dc80-42ac-85c3-3f034b78b552  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago
+ID                                    NAME                      STATE      ZONE      VOLUMES              SERVER NAME  SERVER ID  ARCH    ORGANIZATION ID                       PROJECT ID                            CREATION DATE    MODIFICATION DATE
+85c8df62-a527-4c45-8c67-897999d376e5  cli-img-loving-aryabhata  available  fr-par-1  20 GB, 10 GB, 15 GB  -            -          x86_64  5ebc0159-7cb7-406c-9521-9347d1987fb2  5ebc0159-7cb7-406c-9521-9347d1987fb2  few seconds ago  few seconds ago
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 [
   {
-    "id": "e1fedbee-93aa-4892-ac5b-bc4b111eee7b",
-    "name": "cli-img-charming-mahavira",
+    "id": "85c8df62-a527-4c45-8c67-897999d376e5",
+    "name": "cli-img-loving-aryabhata",
     "arch": "x86_64",
     "creation_date": "1970-01-01T00:00:00.0Z",
     "modification_date": "1970-01-01T00:00:00.0Z",
     "default_bootscript": null,
     "extra_volumes": {
       "1": {
-        "id": "07950a19-f68e-4d8a-8e3a-3d3e56403fef",
+        "id": "a030759a-ced6-4e40-a5d6-59ebb37eb4b1",
         "name": "",
         "export_uri": null,
         "size": 10000000000,
@@ -29,7 +28,7 @@ aedd9530-ed38-4104-a4e3-3878313ca3ee  image-windows-configured   available  fr-p
         "zone": ""
       },
       "2": {
-        "id": "a251e3d3-ad4c-4d58-92a9-c5d5a6f0b888",
+        "id": "f8bd5749-5895-4f24-838c-317ec5f6cee6",
         "name": "",
         "export_uri": null,
         "size": 15000000000,
@@ -45,43 +44,19 @@ aedd9530-ed38-4104-a4e3-3878313ca3ee  image-windows-configured   available  fr-p
       }
     },
     "from_server": "",
-    "organization": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "organization": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
     "public": false,
     "root_volume": {
-      "id": "da4c086d-a253-457c-9a31-52129825c62e",
-      "name": "cli-snap-eloquent-merkle",
+      "id": "5ff5c809-4b24-4f8c-9dbf-0b080b48d825",
+      "name": "cli-snap-optimistic-bartik",
       "size": 20000000000,
       "volume_type": "l_ssd"
     },
     "state": "available",
-    "project": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "project": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
     "tags": [],
     "zone": "fr-par-1",
     "server_id": "",
     "server_name": ""
-  },
-  {
-    "id": "aedd9530-ed38-4104-a4e3-3878313ca3ee",
-    "name": "image-windows-configured",
-    "arch": "x86_64",
-    "creation_date": "1970-01-01T00:00:00.0Z",
-    "modification_date": "1970-01-01T00:00:00.0Z",
-    "default_bootscript": null,
-    "extra_volumes": {},
-    "from_server": "fbe2e3c3-411c-4ba5-b3f1-2eded5a8b985",
-    "organization": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
-    "public": false,
-    "root_volume": {
-      "id": "1d6c36f5-bffb-40f1-89e4-2674e08a9c67",
-      "name": "",
-      "size": 40000000000,
-      "volume_type": "sbs_snapshot"
-    },
-    "state": "available",
-    "project": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
-    "tags": [],
-    "zone": "fr-par-1",
-    "server_id": "",
-    "server_name": "-"
   }
 ]
