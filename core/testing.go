@@ -26,6 +26,7 @@ import (
 	"github.com/scaleway/scaleway-cli/v2/internal/interactive"
 	"github.com/scaleway/scaleway-cli/v2/internal/pkg/shlex"
 	"github.com/scaleway/scaleway-cli/v2/internal/platform/terminal"
+	"github.com/scaleway/scaleway-cli/v2/internal/vcr"
 	"github.com/scaleway/scaleway-sdk-go/api/test/v1"
 	"github.com/scaleway/scaleway-sdk-go/logger"
 	"github.com/scaleway/scaleway-sdk-go/scw"
@@ -141,12 +142,20 @@ type OverrideExecFunc func(cmd *exec.Cmd) (exitCode int, err error)
 type OverrideExecTestFunc func(ctx *ExecFuncCtx, cmd *exec.Cmd) (exitCode int, err error)
 
 type BeforeFuncCtx struct {
-	T           *testing.T
-	Client      *scw.Client
-	ExecuteCmd  func(args []string) any
-	Meta        TestMetadata
-	OverrideEnv map[string]string
-	Logger      *Logger
+	T          *testing.T
+	Client     *scw.Client
+	ExecuteCmd func(args []string) any
+	// ExecuteCmdTolerant runs a command like ExecuteCmd but returns its
+	// error instead of failing the test. It is meant for cleanups, where
+	// a t.Fatal would skip the remaining cleanups (e.g. the cassette save).
+	ExecuteCmdTolerant func(args []string) (any, error)
+	Meta               TestMetadata
+	OverrideEnv        map[string]string
+	Logger             *Logger
+	// Player is the VCR sharing player of the test transport, or nil when
+	// the recorder is a legacy VCRv3 one or a client is provided. It
+	// enables sharing a resource between the tests of the binary.
+	Player *vcr.Player
 }
 
 type AfterFuncCtx struct {
@@ -417,16 +426,20 @@ func Test(config *TestConfig) func(t *testing.T) {
 		var (
 			httpClient *http.Client
 			cleanup    func()
+			player     *vcr.Player
 		)
 
 		if folderUsesVCRv4(folder) {
-			httpClient, cleanup, err = newHTTPRecorder(t, folder, *UpdateCassettes)
+			httpClient, cleanup, player, err = newHTTPRecorder(t, folder, *UpdateCassettes)
 		} else {
 			httpClient, cleanup, err = getHTTPRecoder(t, *UpdateCassettes)
 		}
 
 		require.NoError(t, err)
-		defer cleanup()
+		// The recorder cleanup is registered as a test cleanup instead of a
+		// defer so that cleanups registered during the test (e.g. the release
+		// of a shared resource) run before the cassette is saved (LIFO).
+		t.Cleanup(cleanup)
 
 		// We try to use the client provided in the config
 		// if no client is provided in the config we create a test client
@@ -495,7 +508,10 @@ func Test(config *TestConfig) func(t *testing.T) {
 			}
 		}
 
-		executeCmd := func(args []string) any {
+		// executeCmdTolerant runs a command like executeCmd but returns its
+		// error instead of failing the test. It is meant for cleanups, where
+		// a t.Fatal would skip the remaining cleanups (e.g. the cassette save).
+		executeCmdTolerant := func(args []string) (any, error) {
 			stdoutBuffer := &bytes.Buffer{}
 			stderrBuffer := &bytes.Buffer{}
 			_, result, err := Bootstrap(ctx, &BootstrapConfig{
@@ -513,14 +529,22 @@ func Test(config *TestConfig) func(t *testing.T) {
 				HTTPClient:       httpClient,
 				Platform:         terminal.NewPlatform(buildInfo.GetUserAgent()),
 			})
-			require.NoError(
-				t,
-				err,
-				"error executing cmd (%s)\nstdout: %s\nstderr: %s",
-				args,
-				stdoutBuffer.String(),
-				stderrBuffer.String(),
-			)
+			if err != nil {
+				return result, fmt.Errorf(
+					"error executing cmd (%s)\nstdout: %s\nstderr: %s\n%w",
+					args,
+					stdoutBuffer.String(),
+					stderrBuffer.String(),
+					err,
+				)
+			}
+
+			return result, nil
+		}
+
+		executeCmd := func(args []string) any {
+			result, err := executeCmdTolerant(args)
+			require.NoError(t, err)
 
 			return result
 		}
@@ -529,12 +553,14 @@ func Test(config *TestConfig) func(t *testing.T) {
 		if config.BeforeFunc != nil {
 			testLogger.Debug("Start BeforeFunc")
 			require.NoError(t, config.BeforeFunc(&BeforeFuncCtx{
-				T:           t,
-				Client:      client,
-				ExecuteCmd:  executeCmd,
-				Meta:        meta,
-				OverrideEnv: overrideEnv,
-				Logger:      testLogger,
+				T:                  t,
+				Client:             client,
+				ExecuteCmd:         executeCmd,
+				ExecuteCmdTolerant: executeCmdTolerant,
+				Meta:               meta,
+				OverrideEnv:        overrideEnv,
+				Logger:             testLogger,
+				Player:             player,
 			}), "error executing BeforeFunc")
 			testLogger.Debug("End BeforeFunc")
 		}
@@ -545,7 +571,7 @@ func Test(config *TestConfig) func(t *testing.T) {
 		renderedArgs := []string(nil)
 		rawArgs := config.Args
 		if config.Cmd != "" {
-			renderedArgs = cmdToArgs(meta, config.Cmd)
+			renderedArgs = CmdToArgs(meta, config.Cmd)
 		} else {
 			// We Render raw arguments from meta
 			for _, arg := range rawArgs {
@@ -620,7 +646,9 @@ func Test(config *TestConfig) func(t *testing.T) {
 	}
 }
 
-func cmdToArgs(meta TestMetadata, s string) []string {
+// CmdToArgs renders the command templates against the test meta and splits
+// the result in shell-like arguments.
+func CmdToArgs(meta TestMetadata, s string) []string {
 	args, err := shlex.Split(meta.Render(s))
 	if err != nil {
 		panic("malformed command: " + err.Error())
@@ -681,7 +709,7 @@ func AfterFuncWhenUpdatingCassette(afterFunc AfterFunc) AfterFunc {
 // in the context Meta at metaKey.
 func ExecStoreBeforeCmd(metaKey, cmd string) BeforeFunc {
 	return func(ctx *BeforeFuncCtx) error {
-		args := cmdToArgs(ctx.Meta, cmd)
+		args := CmdToArgs(ctx.Meta, cmd)
 		ctx.Logger.Debugf("ExecStoreBeforeCmd: metaKey=%s args=%s\n", metaKey, args)
 		ctx.Meta[metaKey] = ctx.ExecuteCmd(args)
 
@@ -693,7 +721,7 @@ func ExecStoreBeforeCmd(metaKey, cmd string) BeforeFunc {
 // in the context Meta at metaKey. The result is transformed by the resulter function.
 func ExecStoreBeforeCmdWithResulter(metaKey, cmd string, resulter func(any) any) BeforeFunc {
 	return func(ctx *BeforeFuncCtx) error {
-		args := cmdToArgs(ctx.Meta, cmd)
+		args := CmdToArgs(ctx.Meta, cmd)
 		ctx.Logger.Debugf("ExecStoreBeforeCmd: metaKey=%s args=%s\n", metaKey, args)
 		result := ctx.ExecuteCmd(args)
 		ctx.Meta[metaKey] = resulter(result)
@@ -719,7 +747,7 @@ func BeforeFuncOsExec(cmd string, args ...string) BeforeFunc {
 // ExecBeforeCmd executes the given before command.
 func ExecBeforeCmd(cmd string) BeforeFunc {
 	return func(ctx *BeforeFuncCtx) error {
-		args := cmdToArgs(ctx.Meta, cmd)
+		args := CmdToArgs(ctx.Meta, cmd)
 		ctx.Logger.Debugf("ExecBeforeCmd: args=%s\n", args)
 		ctx.ExecuteCmd(args)
 
@@ -742,7 +770,7 @@ func ExecBeforeCmdArgs(args []string) BeforeFunc {
 
 // ExecBeforeCmdWithResult executes the given command and returns its result.
 func ExecBeforeCmdWithResult(ctx *BeforeFuncCtx, cmd string) any {
-	args := cmdToArgs(ctx.Meta, cmd)
+	args := CmdToArgs(ctx.Meta, cmd)
 	ctx.Logger.Debugf("ExecBeforeCmd: args=%s\n", args)
 
 	return ctx.ExecuteCmd(args)
@@ -751,7 +779,7 @@ func ExecBeforeCmdWithResult(ctx *BeforeFuncCtx, cmd string) any {
 // ExecAfterCmd executes the given before command.
 func ExecAfterCmd(cmd string) AfterFunc {
 	return func(ctx *AfterFuncCtx) error {
-		args := cmdToArgs(ctx.Meta, cmd)
+		args := CmdToArgs(ctx.Meta, cmd)
 		ctx.Logger.Debugf("ExecAfterCmd: args=%s\n", args)
 		ctx.ExecuteCmd(args)
 

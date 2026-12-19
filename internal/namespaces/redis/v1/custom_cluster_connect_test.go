@@ -3,6 +3,7 @@ package redis_test
 import (
 	"fmt"
 	"net"
+	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -12,7 +13,9 @@ import (
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/redis/v1"
-	"github.com/stretchr/testify/assert"
+	"github.com/scaleway/scaleway-cli/v2/internal/testshared"
+	"github.com/scaleway/scaleway-cli/v2/internal/vcr"
+	"github.com/stretchr/testify/require"
 )
 
 // connectInterruptedClusterID is a syntactically valid uuid. The interrupted
@@ -20,6 +23,25 @@ import (
 // calls the API and does not need a real cluster (it also passes in cassette
 // update mode).
 const connectInterruptedClusterID = "66666666-7777-8888-9999-000000000000"
+
+// sharedConnectCluster is the cluster shared by the connect subtests: the
+// first subtest to run creates it (and captures the create interaction for
+// the others), the last one to finish destroys it. All subtests use the
+// same creation arguments, TLS enabled, so the create POST bodies are
+// identical and the capture can be replayed.
+// TLS is enabled explicitly so the default template exercises the
+// certificate download path.
+var sharedConnectCluster = testshared.NewResource(
+	"redis/v1/cluster-connect",
+	"Cluster",
+	fmt.Sprintf(baseCommand+"tls-enabled=true", "cli-tests-shared-connect"),
+	"scw redis cluster delete {{ .Cluster.ID }} --wait",
+	vcr.CreateRequestRule{
+		Method:      http.MethodPost,
+		URLContains: "/redis/",
+		URLSuffix:   "/clusters",
+	},
+)
 
 // envRedisAuth returns the value of REDISCLI_AUTH in the child process
 // environment, or "" if it is not set.
@@ -33,36 +55,26 @@ func envRedisAuth(cmd *exec.Cmd) string {
 	return ""
 }
 
-// createConnectCluster creates a real cluster for a connect subtest and
-// stores it in the test meta as "Cluster". TLS is enabled explicitly so the
-// default template exercises the certificate download path. In cassette
-// replay mode it replays the recorded create; in cassette update mode
-// (nightly) it creates a real cluster, so the subtest stays re-recordable.
-func createConnectCluster(name string) core.BeforeFunc {
-	return core.ExecStoreBeforeCmd("Cluster", fmt.Sprintf(baseCommand+"tls-enabled=true", name))
-}
-
-func deleteConnectCluster() core.AfterFunc {
-	return core.ExecAfterCmd("scw redis cluster delete {{ .Cluster.ID }} --wait")
-}
-
-// checkNoCertLeftover asserts the temporary TLS certificate of the given
-// cluster has been removed from os.TempDir.
+// checkNoCertLeftover asserts no temporary TLS certificate of the given
+// cluster is left in os.TempDir. The certificate filename is unique per
+// connect invocation (the cluster may be shared between concurrent
+// subtests), so match by pattern.
 func checkNoCertLeftover(t *testing.T, clusterID string) {
 	t.Helper()
 
 	// The connect command writes the certificate to os.TempDir() (custom_connect.go).
-	_, err := os.Stat(filepath.Join(
+	matches, err := filepath.Glob(filepath.Join(
 		os.TempDir(), //nolint:usetesting
-		"redis-cert-"+clusterID+".crt",
+		"redis-cert-"+clusterID+"-*.crt",
 	))
-	assert.True(t, os.IsNotExist(err), "temporary certificate must be removed")
+	require.NoError(t, err)
+	require.Empty(t, matches, "temporary certificate must be removed")
 }
 
 func Test_ClusterConnect(t *testing.T) {
 	t.Run("not-installed", core.Test(&core.TestConfig{
 		Commands:   redis.GetCommands(),
-		BeforeFunc: createConnectCluster("connect-test-not-installed"),
+		BeforeFunc: sharedConnectCluster.Before(),
 		// No OverrideExec: the command really tries to exec a tool that does
 		// not exist, and the child process must fail to start.
 		Cmd: "scw redis cluster connect {{ .Cluster.ID }}" +
@@ -73,12 +85,11 @@ func Test_ClusterConnect(t *testing.T) {
 			core.TestCheckExitCode(1),
 			core.TestCheckStderrContains(`exec: "not-a-real-tool-xyz": executable file not found`),
 		),
-		AfterFunc: deleteConnectCluster(),
 	}))
 
 	t.Run("simple", core.Test(&core.TestConfig{
 		Commands:   redis.GetCommands(),
-		BeforeFunc: createConnectCluster("connect-test-simple"),
+		BeforeFunc: sharedConnectCluster.Before(),
 		// The default template must build the redis-cli invocation: host,
 		// port, --tls, --cacert and --user. The password is not in the
 		// command: it must be exported as REDISCLI_AUTH.
@@ -118,12 +129,11 @@ func Test_ClusterConnect(t *testing.T) {
 				checkNoCertLeftover(t, ctx.Meta["Cluster"].(redis.ClusterResult).ID)
 			},
 		),
-		AfterFunc: deleteConnectCluster(),
 	}))
 
 	t.Run("password-arg", core.Test(&core.TestConfig{
 		Commands:   redis.GetCommands(),
-		BeforeFunc: createConnectCluster("connect-test-password-arg"),
+		BeforeFunc: sharedConnectCluster.Before(),
 		Cmd:        "scw redis cluster connect {{ .Cluster.ID }} password=P@sSw0Rd",
 		// The user must not be prompted when password= is provided: if the
 		// prompt fires it returns this trap value and the args assertion
@@ -159,12 +169,11 @@ func Test_ClusterConnect(t *testing.T) {
 				checkNoCertLeftover(t, ctx.Meta["Cluster"].(redis.ClusterResult).ID)
 			},
 		),
-		AfterFunc: deleteConnectCluster(),
 	}))
 
 	t.Run("template", core.Test(&core.TestConfig{
 		Commands:   redis.GetCommands(),
-		BeforeFunc: createConnectCluster("connect-test-template"),
+		BeforeFunc: sharedConnectCluster.Before(),
 		// The template braces are escaped so the test framework's own templating leaves them for the CLI
 		Cmd: "scw redis cluster connect {{ .Cluster.ID }}" +
 			` template="sleep {{"{{"}}.Endpoint.Port{{"}}"}}"`,
@@ -181,7 +190,6 @@ func Test_ClusterConnect(t *testing.T) {
 		Check: core.TestCheckCombine(
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteConnectCluster(),
 	}))
 
 	t.Run("interrupted", core.Test(&core.TestConfig{
