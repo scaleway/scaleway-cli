@@ -49,7 +49,7 @@ func Test_InstallKubeconfig(t *testing.T) {
 		Commands:   k8s.GetCommands(),
 		TmpHomeDir: true,
 		BeforeFunc: core.BeforeFuncCombine(
-			createCluster("install-kubeconfig-simple", true),
+			sharedCluster.Before(),
 			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw k8s kubeconfig install {{ ." + clusterMetaKey + ".ID }}",
@@ -88,7 +88,6 @@ func Test_InstallKubeconfig(t *testing.T) {
 			},
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteCluster(),
 		OverrideEnv: map[string]string{
 			scw.ScwAccessKeyEnv: "", // Hide keys in test env
 			scw.ScwSecretKeyEnv: "", // Hide keys in test env
@@ -104,7 +103,7 @@ func Test_InstallKubeconfig(t *testing.T) {
 		TmpHomeDir: true,
 		BeforeFunc: core.BeforeFuncCombine(
 			writeKubeconfigFile([]byte(existingKubeconfig)),
-			createCluster("install-kubeconfig-merge", true),
+			sharedCluster.Before(),
 			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw k8s kubeconfig install {{ ." + clusterMetaKey + ".ID }}",
@@ -153,7 +152,6 @@ func Test_InstallKubeconfig(t *testing.T) {
 			},
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteCluster(),
 		OverrideEnv: map[string]string{
 			scw.ScwAccessKeyEnv: "", // Hide keys in test env
 			scw.ScwSecretKeyEnv: "", // Hide keys in test env
@@ -169,7 +167,7 @@ func Test_InstallKubeconfig(t *testing.T) {
 		TmpHomeDir: true,
 		BeforeFunc: core.BeforeFuncCombine(
 			writeKubeconfigFile([]byte(existingKubeconfig)),
-			createCluster("install-kubeconfig-merge-keep", true),
+			sharedCluster.Before(),
 			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw k8s kubeconfig install {{ ." + clusterMetaKey + ".ID }} keep-current-context=true",
@@ -218,7 +216,6 @@ func Test_InstallKubeconfig(t *testing.T) {
 			},
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteCluster(),
 		OverrideEnv: map[string]string{
 			scw.ScwAccessKeyEnv: "", // Hide keys in test env
 			scw.ScwSecretKeyEnv: "", // Hide keys in test env
@@ -246,7 +243,7 @@ func Test_InstallKubeconfig(t *testing.T) {
 			TmpHomeDir: true,
 			BeforeFunc: core.BeforeFuncCombine(
 				writeKubeconfigFile([]byte(existingKubeconfig)),
-				createCluster("install-kubeconfig-merge-kubeconfig", true),
+				sharedCluster.Before(),
 				fetchClusterKubeconfigMetadata(),
 			),
 			Cmd: "scw k8s kubeconfig install {{ ." + clusterMetaKey + ".ID }}",
@@ -296,7 +293,6 @@ func Test_InstallKubeconfig(t *testing.T) {
 				},
 				core.TestCheckExitCode(0),
 			),
-			AfterFunc: deleteCluster(),
 			OverrideEnv: map[string]string{
 				"KUBECONFIG":        f.Name(),
 				scw.ScwAccessKeyEnv: "", // Hide keys in test env
@@ -313,7 +309,7 @@ func Test_InstallKubeconfig(t *testing.T) {
 		Commands:   k8s.GetCommands(),
 		TmpHomeDir: true,
 		BeforeFunc: core.BeforeFuncCombine(
-			createCluster("install-kubeconfig-vpc-endpoint", true),
+			sharedCluster.Before(),
 			fetchClusterKubeconfigMetadataWithEndpoint(
 				k8sSDK.GetClusterKubeConfigRequestEndpointVpc,
 			),
@@ -366,7 +362,6 @@ func Test_InstallKubeconfig(t *testing.T) {
 			},
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteCluster(),
 		OverrideEnv: map[string]string{
 			scw.ScwAccessKeyEnv: "", // Hide keys in test env
 			scw.ScwSecretKeyEnv: "", // Hide keys in test env

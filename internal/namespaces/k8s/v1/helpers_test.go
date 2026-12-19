@@ -11,6 +11,7 @@ import (
 	"github.com/scaleway/scaleway-cli/v2/core"
 	go_api "github.com/scaleway/scaleway-cli/v2/internal/namespaces/k8s/v1/types"
 	"github.com/scaleway/scaleway-cli/v2/internal/semver"
+	"github.com/scaleway/scaleway-cli/v2/internal/testshared"
 	k8s "github.com/scaleway/scaleway-sdk-go/api/k8s/v1"
 )
 
@@ -156,4 +157,41 @@ func deleteCluster() core.AfterFunc {
 	return core.ExecAfterCmd(
 		"scw k8s cluster delete {{ ." + clusterMetaKey + ".ID }} with-additional-resources=true --wait",
 	)
+}
+
+// sharedCluster is the cluster shared by the read-only kubeconfig tests
+// (get, install, uninstall): it is created once per test run, its create
+// response is replayed to every consumer, and it is destroyed by the
+// last consumer. Tests mutating the cluster or its pools keep their own
+// cluster.
+var sharedCluster = testshared.NewResource(
+	"k8s/v1/cluster",
+	destroySharedCluster,
+	testshared.Step{
+		MetaKey: clusterMetaKey,
+		Cmd: "scw k8s cluster create name=cli-tests-shared" +
+			" pools.0.node-type=DEV1-M pools.0.size=1 pools.0.name=default --wait",
+	},
+)
+
+// destroySharedCluster deletes the shared cluster with its additional
+// resources. It only runs when recording, after the last test released
+// the shared resource: the recorder has already stopped, so this delete
+// is a best-effort real API call, never recorded in a cassette.
+func destroySharedCluster(ctx *testshared.DestroyCtx) error {
+	cluster, ok := ctx.Meta[clusterMetaKey].(*k8s.Cluster)
+	if !ok || cluster.ID == "" {
+		return nil
+	}
+
+	_, err := k8s.NewAPI(ctx.Client).DeleteCluster(&k8s.DeleteClusterRequest{
+		Region:                  cluster.Region,
+		ClusterID:               cluster.ID,
+		WithAdditionalResources: true,
+	})
+	if core.IsNotFoundError(err) {
+		return nil
+	}
+
+	return err
 }

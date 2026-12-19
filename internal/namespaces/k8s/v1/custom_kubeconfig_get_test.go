@@ -21,7 +21,7 @@ func Test_GetKubeconfig(t *testing.T) {
 	t.Run("simple", core.Test(&core.TestConfig{
 		Commands: k8s.GetCommands(),
 		BeforeFunc: core.BeforeFuncCombine(
-			createCluster("get-kubeconfig-simple", true),
+			sharedCluster.Before(),
 			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw k8s kubeconfig get {{ ." + clusterMetaKey + ".ID }}",
@@ -74,7 +74,6 @@ func Test_GetKubeconfig(t *testing.T) {
 			},
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteCluster(),
 	}))
 
 	////
@@ -83,7 +82,7 @@ func Test_GetKubeconfig(t *testing.T) {
 	t.Run("with_flags", core.Test(&core.TestConfig{
 		Commands: k8s.GetCommands(),
 		BeforeFunc: core.BeforeFuncCombine(
-			createCluster("get-kubeconfig-with-flags", true),
+			sharedCluster.Before(),
 			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw k8s --profile=default kubeconfig get {{ ." + clusterMetaKey + ".ID }}",
@@ -141,7 +140,6 @@ func Test_GetKubeconfig(t *testing.T) {
 			},
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteCluster(),
 	}))
 	////
 	// Default use case with envs presents
@@ -150,7 +148,7 @@ func Test_GetKubeconfig(t *testing.T) {
 	t.Run("with_envs", core.Test(&core.TestConfig{
 		Commands: k8s.GetCommands(),
 		BeforeFunc: core.BeforeFuncCombine(
-			createCluster("get-kubeconfig-with-envs", true),
+			sharedCluster.Before(),
 			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw k8s kubeconfig get {{ ." + clusterMetaKey + ".ID }}",
@@ -207,7 +205,6 @@ func Test_GetKubeconfig(t *testing.T) {
 			},
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteCluster(),
 	}))
 
 	////
@@ -216,7 +213,7 @@ func Test_GetKubeconfig(t *testing.T) {
 	t.Run("with_flags_and_envs", core.Test(&core.TestConfig{
 		Commands: k8s.GetCommands(),
 		BeforeFunc: core.BeforeFuncCombine(
-			createCluster("get-kubeconfig-with-flags-and-envs", true),
+			sharedCluster.Before(),
 			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw --profile=default k8s kubeconfig get {{ ." + clusterMetaKey + ".ID }}",
@@ -278,7 +275,6 @@ func Test_GetKubeconfig(t *testing.T) {
 			},
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteCluster(),
 	}))
 
 	////
@@ -287,7 +283,7 @@ func Test_GetKubeconfig(t *testing.T) {
 	t.Run("copy_cli_token", core.Test(&core.TestConfig{
 		Commands: k8s.GetCommands(),
 		BeforeFunc: core.BeforeFuncCombine(
-			createCluster("get-kubeconfig-copy-cli-token", true),
+			sharedCluster.Before(),
 			fetchClusterKubeconfigMetadata(),
 		),
 		Cmd: "scw k8s kubeconfig get {{ ." + clusterMetaKey + ".ID }} auth-method=copy-cli-token",
@@ -372,7 +368,6 @@ func Test_GetKubeconfig(t *testing.T) {
 				assert.Equal(t, validNamedContext, cliKubeconfig.Contexts[0])
 			},
 		),
-		AfterFunc: deleteCluster(),
 	}))
 
 	////
@@ -381,7 +376,7 @@ func Test_GetKubeconfig(t *testing.T) {
 	t.Run("vpc_endpoint", core.Test(&core.TestConfig{
 		Commands: k8s.GetCommands(),
 		BeforeFunc: core.BeforeFuncCombine(
-			createCluster("get-kubeconfig-vpc-endpoint", true),
+			sharedCluster.Before(),
 			fetchClusterKubeconfigMetadataWithEndpoint(
 				k8sSDK.GetClusterKubeConfigRequestEndpointVpc,
 			),
@@ -430,6 +425,5 @@ func Test_GetKubeconfig(t *testing.T) {
 				)
 			},
 		),
-		AfterFunc: deleteCluster(),
 	}))
 }
