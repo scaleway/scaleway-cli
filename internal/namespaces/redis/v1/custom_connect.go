@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"path/filepath"
 	"reflect"
 	"sync"
 
@@ -147,12 +146,20 @@ func (d *clusterConnectTemplateData) downloadCertificate() (string, error) {
 		return "", fmt.Errorf("failed to read certificate content: %w", err)
 	}
 
-	certPath := filepath.Join(os.TempDir(), fmt.Sprintf("redis-cert-%s.crt", d.ClusterID))
-	if err := os.WriteFile(certPath, certContent, 0o600); err != nil {
+	// The certificate file name is unique per connect call (and not only
+	// per cluster) so concurrent connect calls to the same cluster, as in
+	// tests sharing a cluster, never overwrite each other.
+	certFile, err := os.CreateTemp(os.TempDir(), "redis-cert-"+d.ClusterID+"-*.crt")
+	if err != nil {
+		return "", fmt.Errorf("failed to create certificate file: %w", err)
+	}
+	defer certFile.Close()
+
+	if _, err := certFile.Write(certContent); err != nil {
 		return "", fmt.Errorf("failed to write certificate: %w", err)
 	}
 
-	return certPath, nil
+	return certFile.Name(), nil
 }
 
 func clusterConnectCommand() *core.Command {

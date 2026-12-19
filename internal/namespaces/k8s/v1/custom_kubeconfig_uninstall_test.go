@@ -203,7 +203,7 @@ func Test_UninstallKubeconfig(t *testing.T) {
 		Commands:   k8s.GetCommands(),
 		TmpHomeDir: true,
 		BeforeFunc: core.BeforeFuncCombine(
-			createCluster("uninstall-kubeconfig-merge", true),
+			sharedCluster.Before(),
 			fetchClusterKubeconfigMetadata(),
 			cliInstallKubeconfig(),
 		),
@@ -230,7 +230,6 @@ func Test_UninstallKubeconfig(t *testing.T) {
 			},
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteCluster(),
 		OverrideEnv: map[string]string{
 			scw.ScwAccessKeyEnv: "", // Hide keys in test env
 			scw.ScwSecretKeyEnv: "", // Hide keys in test env

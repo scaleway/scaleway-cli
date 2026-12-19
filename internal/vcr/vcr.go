@@ -128,9 +128,12 @@ func NewHTTPRecorder(
 	}
 	recorderOptions = append(recorderOptions, recorder.WithMode(recorderMode))
 
-	// Set up custom transport (for the CLI only)
+	// Set up custom transport (for the CLI only), wrapped by the shared
+	// player so shared test resources (see internal/testshared) are
+	// created once and replayed to their other consumers.
 	if realTransport != nil {
-		recorderOptions = append(recorderOptions, recorder.WithRealTransport(realTransport))
+		recorderOptions = append(recorderOptions,
+			recorder.WithRealTransport(newSharedPlayerTransport(realTransport)))
 	}
 
 	// Set up specific hooks for each DevTool
