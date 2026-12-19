@@ -2,12 +2,15 @@ package redis_test
 
 import (
 	"fmt"
+	"net/http"
 	"strings"
 	"testing"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/redis/v1"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/vpc/v2"
+	"github.com/scaleway/scaleway-cli/v2/internal/testshared"
+	"github.com/scaleway/scaleway-cli/v2/internal/vcr"
 	redisSDK "github.com/scaleway/scaleway-sdk-go/api/redis/v1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 	"github.com/stretchr/testify/assert"
@@ -23,74 +26,80 @@ const (
 	metaNamePNB      = "PrivateNetworkB"
 )
 
-func Test_PasswordGenerator(t *testing.T) {
-	t.Run("Create cluster", core.Test(&core.TestConfig{
-		Commands: redis.GetCommands(),
-		Cmd: "scw redis cluster create --wait name=cli-pwd-gen2 version=" + redisTestVersion +
+// The private networks and the clusters created by the positive create
+// tests below are shared resources (see internal/testshared): each one is
+// provisioned once per test binary. The create tests run the create
+// command of their resource as the test command, served from the capture,
+// so a variant's cluster is created once and destroyed by its own test
+// (it is its only consumer). The private networks are consumed by several
+// tests and destroyed by the last one.
+//
+// The create commands are the exact commands of the tests before the
+// sharing, so the recorded cassettes replay unchanged.
+var (
+	sharedPrivateNetworkA = testshared.NewResource(
+		"redis/v1/private-network-a",
+		metaNamePNA,
+		"scw vpc private-network create",
+		fmt.Sprintf("scw vpc private-network delete {{ .%s.ID }}", metaNamePNA),
+		vcr.CreateRequestRule{
+			Method:      http.MethodPost,
+			URLContains: "/vpc/",
+			URLSuffix:   "/private-networks",
+		},
+	)
+	sharedPrivateNetworkB = testshared.NewResource(
+		"redis/v1/private-network-b",
+		metaNamePNB,
+		"scw vpc private-network create",
+		fmt.Sprintf("scw vpc private-network delete {{ .%s.ID }}", metaNamePNB),
+		vcr.CreateRequestRule{
+			Method:      http.MethodPost,
+			URLContains: "/vpc/",
+			URLSuffix:   "/private-networks",
+		},
+	)
+
+	sharedPwdGenCluster = testshared.NewResource(
+		"redis/v1/cluster-create/password-generator",
+		"Cluster",
+		"scw redis cluster create --wait name=cli-pwd-gen2 version="+redisTestVersion+
 			" node-type=RED1-micro user-name=admin",
-		Check: core.TestCheckCombine(
-			core.TestCheckExitCode(0),
-			func(t *testing.T, ctx *core.CheckFuncCtx) {
-				t.Helper()
-				result, ok := ctx.Result.(redis.ClusterResult)
-				require.True(t, ok)
-				require.NotEmpty(t, result.Password)
-			},
-		),
-		AfterFunc: deleteCluster(),
-	}))
-}
-
-func Test_Endpoints(t *testing.T) {
-	cmds := redis.GetCommands()
-	cmds.Merge(vpc.GetCommands())
-
-	t.Run("Single public endpoint", core.Test(&core.TestConfig{
-		Commands: redis.GetCommands(),
-		Cmd:      fmt.Sprintf(strings.TrimSpace(baseCommand), "1-pub-endpoint"),
-		Check: core.TestCheckCombine(
-			core.TestCheckGolden(),
-			func(t *testing.T, ctx *core.CheckFuncCtx) {
-				t.Helper()
-				if ctx.Result != nil {
-					result := ctx.Result.(redis.ClusterResult)
-					assert.Empty(t, result.Password)
-					checkEndpoints(t, result.Endpoints, 1, 0, 0)
-				}
-			},
-		),
-		AfterFunc: deleteCluster(),
-	}))
-
-	t.Run("Single static private endpoint", core.Test(&core.TestConfig{
-		Commands:   cmds,
-		BeforeFunc: core.ExecStoreBeforeCmd(metaNamePNA, "scw vpc private-network create"),
-		Cmd: fmt.Sprintf(baseCommand+
+		"scw redis cluster delete {{ .Cluster.ID }} --wait",
+		vcr.CreateRequestRule{
+			Method:      http.MethodPost,
+			URLContains: "/redis/",
+			URLSuffix:   "/clusters",
+		},
+	)
+	sharedPublicCluster = testshared.NewResource(
+		"redis/v1/cluster-create/public-endpoint",
+		"Cluster",
+		fmt.Sprintf(strings.TrimSpace(baseCommand), "1-pub-endpoint"),
+		"scw redis cluster delete {{ .Cluster.ID }} --wait",
+		vcr.CreateRequestRule{
+			Method:      http.MethodPost,
+			URLContains: "/redis/",
+			URLSuffix:   "/clusters",
+		},
+	)
+	sharedStaticOneCluster = testshared.NewResource(
+		"redis/v1/cluster-create/static-endpoint-1",
+		"Cluster",
+		fmt.Sprintf(baseCommand+
 			"endpoints.0.private-network.id={{ .%s.ID }} endpoints.0.private-network.service-ips.0=%s",
 			"1-static-priv-endpoint", metaNamePNA, serviceIPsA),
-		Check: core.TestCheckCombine(
-			core.TestCheckGolden(),
-			func(t *testing.T, ctx *core.CheckFuncCtx) {
-				t.Helper()
-				if ctx.Result != nil {
-					endpoints := ctx.Result.(redis.ClusterResult).Endpoints
-					checkEndpoints(t, endpoints, 0, 1, 0)
-				}
-			},
-		),
-		AfterFunc: core.AfterFuncCombine(
-			deleteCluster(),
-			deletePrivateNetwork(metaNamePNA),
-		),
-	}))
-
-	t.Run("Two static private endpoints", core.Test(&core.TestConfig{
-		Commands: cmds,
-		BeforeFunc: core.BeforeFuncCombine(
-			core.ExecStoreBeforeCmd(metaNamePNA, "scw vpc private-network create"),
-			core.ExecStoreBeforeCmd(metaNamePNB, "scw vpc private-network create"),
-		),
-		Cmd: fmt.Sprintf(
+		"scw redis cluster delete {{ .Cluster.ID }} --wait",
+		vcr.CreateRequestRule{
+			Method:      http.MethodPost,
+			URLContains: "/redis/",
+			URLSuffix:   "/clusters",
+		},
+	)
+	sharedStaticTwoCluster = testshared.NewResource(
+		"redis/v1/cluster-create/static-endpoint-2",
+		"Cluster",
+		fmt.Sprintf(
 			"scw redis cluster create --wait name=%s version="+redisTestVersion+" node-type=RED1-micro user-name=admin password=P@sSw0Rd --wait "+
 				"endpoints.0.private-network.id={{ .%s.ID }} endpoints.0.private-network.service-ips.0=%s "+
 				"endpoints.1.private-network.id={{ .%s.ID }} endpoints.1.private-network.service-ips.0=%s",
@@ -100,103 +109,191 @@ func Test_Endpoints(t *testing.T) {
 			metaNamePNB,
 			serviceIPsB,
 		),
+		"scw redis cluster delete {{ .Cluster.ID }} --wait",
+		vcr.CreateRequestRule{
+			Method:      http.MethodPost,
+			URLContains: "/redis/",
+			URLSuffix:   "/clusters",
+		},
+	)
+	sharedIPAMOneCluster = testshared.NewResource(
+		"redis/v1/cluster-create/ipam-endpoint-1",
+		"Cluster",
+		fmt.Sprintf(baseCommand+
+			"endpoints.0.private-network.enable-ipam=true endpoints.0.private-network.id={{ .%s.ID }}",
+			"1-ipam-priv-endpoint", metaNamePNA),
+		"scw redis cluster delete {{ .Cluster.ID }} --wait",
+		vcr.CreateRequestRule{
+			Method:      http.MethodPost,
+			URLContains: "/redis/",
+			URLSuffix:   "/clusters",
+		},
+	)
+	sharedIPAMTwoCluster = testshared.NewResource(
+		"redis/v1/cluster-create/ipam-endpoint-2",
+		"Cluster",
+		fmt.Sprintf(baseCommand+
+			"endpoints.0.private-network.enable-ipam=true endpoints.0.private-network.id={{ .%s.ID }} "+
+			"endpoints.1.private-network.enable-ipam=true endpoints.1.private-network.id={{ .%s.ID }}",
+			"2-ipam-priv-endpoints", metaNamePNA, metaNamePNB),
+		"scw redis cluster delete {{ .Cluster.ID }} --wait",
+		vcr.CreateRequestRule{
+			Method:      http.MethodPost,
+			URLContains: "/redis/",
+			URLSuffix:   "/clusters",
+		},
+	)
+	sharedIPAMStaticCluster = testshared.NewResource(
+		"redis/v1/cluster-create/ipam-static-endpoints",
+		"Cluster",
+		fmt.Sprintf(baseCommand+
+			"endpoints.0.private-network.id={{ .%s.ID }} endpoints.0.private-network.enable-ipam=true "+
+			"endpoints.1.private-network.id={{ .%s.ID }} endpoints.1.private-network.service-ips.0=%s",
+			"1-ipam-1-static-priv-endpoints", metaNamePNA, metaNamePNB, serviceIPsB),
+		"scw redis cluster delete {{ .Cluster.ID }} --wait",
+		vcr.CreateRequestRule{
+			Method:      http.MethodPost,
+			URLContains: "/redis/",
+			URLSuffix:   "/clusters",
+		},
+	)
+)
+
+func Test_PasswordGenerator(t *testing.T) {
+	(&testshared.CreateVariant{
+		Name:     "Create cluster",
+		Commands: redis.GetCommands(),
+		Resource: sharedPwdGenCluster,
 		Check: core.TestCheckCombine(
-			core.TestCheckGolden(),
+			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
-				if ctx.Result != nil {
-					endpoints := ctx.Result.(redis.ClusterResult).Endpoints
-					checkEndpoints(t, endpoints, 0, 2, 0)
-				}
+				result, ok := ctx.Result.(redis.ClusterResult)
+				require.True(t, ok)
+				require.NotEmpty(t, result.Password)
 			},
 		),
-		AfterFunc: core.AfterFuncCombine(
-			deleteCluster(),
-			deletePrivateNetwork(metaNamePNA),
-			deletePrivateNetwork(metaNamePNB),
-		),
-	}))
+	}).Run(t)
+}
+
+func Test_Endpoints(t *testing.T) {
+	cmds := redis.GetCommands()
+	cmds.Merge(vpc.GetCommands())
+
+	variants := []*testshared.CreateVariant{
+		{
+			Name:     "Single public endpoint",
+			Commands: redis.GetCommands(),
+			Resource: sharedPublicCluster,
+			Check: core.TestCheckCombine(
+				core.TestCheckGolden(),
+				func(t *testing.T, ctx *core.CheckFuncCtx) {
+					t.Helper()
+					if ctx.Result != nil {
+						result := ctx.Result.(redis.ClusterResult)
+						assert.Empty(t, result.Password)
+						checkEndpoints(t, result.Endpoints, 1, 0, 0)
+					}
+				},
+			),
+		},
+		{
+			Name:     "Single static private endpoint",
+			Commands: cmds,
+			Aux:      []*testshared.Resource{sharedPrivateNetworkA},
+			Resource: sharedStaticOneCluster,
+			Check: core.TestCheckCombine(
+				core.TestCheckGolden(),
+				func(t *testing.T, ctx *core.CheckFuncCtx) {
+					t.Helper()
+					if ctx.Result != nil {
+						endpoints := ctx.Result.(redis.ClusterResult).Endpoints
+						checkEndpoints(t, endpoints, 0, 1, 0)
+					}
+				},
+			),
+		},
+		{
+			Name:     "Two static private endpoints",
+			Commands: cmds,
+			Aux:      []*testshared.Resource{sharedPrivateNetworkA, sharedPrivateNetworkB},
+			Resource: sharedStaticTwoCluster,
+			Check: core.TestCheckCombine(
+				core.TestCheckGolden(),
+				func(t *testing.T, ctx *core.CheckFuncCtx) {
+					t.Helper()
+					if ctx.Result != nil {
+						endpoints := ctx.Result.(redis.ClusterResult).Endpoints
+						checkEndpoints(t, endpoints, 0, 2, 0)
+					}
+				},
+			),
+		},
+	}
+
+	for _, variant := range variants {
+		variant.Run(t)
+	}
 }
 
 func Test_IpamConfig(t *testing.T) {
 	cmds := redis.GetCommands()
 	cmds.Merge(vpc.GetCommands())
 
-	t.Run("Single IPAM private endpoint", core.Test(&core.TestConfig{
-		Commands:   cmds,
-		BeforeFunc: core.ExecStoreBeforeCmd(metaNamePNA, "scw vpc private-network create"),
-		Cmd: fmt.Sprintf(baseCommand+
-			"endpoints.0.private-network.enable-ipam=true endpoints.0.private-network.id={{ .%s.ID }}",
-			"1-ipam-priv-endpoint", metaNamePNA),
-		Check: core.TestCheckCombine(
-			core.TestCheckGolden(),
-			func(t *testing.T, ctx *core.CheckFuncCtx) {
-				t.Helper()
-				if ctx.Result != nil {
-					endpoints := ctx.Result.(redis.ClusterResult).Endpoints
-					checkEndpoints(t, endpoints, 0, 0, 1)
-				}
-			},
-		),
-		AfterFunc: core.AfterFuncCombine(
-			deleteCluster(),
-			deletePrivateNetwork(metaNamePNA),
-		),
-	}))
+	variants := []*testshared.CreateVariant{
+		{
+			Name:     "Single IPAM private endpoint",
+			Commands: cmds,
+			Aux:      []*testshared.Resource{sharedPrivateNetworkA},
+			Resource: sharedIPAMOneCluster,
+			Check: core.TestCheckCombine(
+				core.TestCheckGolden(),
+				func(t *testing.T, ctx *core.CheckFuncCtx) {
+					t.Helper()
+					if ctx.Result != nil {
+						endpoints := ctx.Result.(redis.ClusterResult).Endpoints
+						checkEndpoints(t, endpoints, 0, 0, 1)
+					}
+				},
+			),
+		},
+		{
+			Name:     "Two IPAM private endpoints",
+			Commands: cmds,
+			Aux:      []*testshared.Resource{sharedPrivateNetworkA, sharedPrivateNetworkB},
+			Resource: sharedIPAMTwoCluster,
+			Check: core.TestCheckCombine(
+				core.TestCheckGolden(),
+				func(t *testing.T, ctx *core.CheckFuncCtx) {
+					t.Helper()
+					if ctx.Result != nil {
+						endpoints := ctx.Result.(redis.ClusterResult).Endpoints
+						checkEndpoints(t, endpoints, 0, 0, 2)
+					}
+				},
+			),
+		},
+		{
+			Name:     "Both IPAM and Static private endpoints",
+			Commands: cmds,
+			Aux:      []*testshared.Resource{sharedPrivateNetworkA, sharedPrivateNetworkB},
+			Resource: sharedIPAMStaticCluster,
+			Check: core.TestCheckCombine(
+				core.TestCheckGolden(),
+				func(t *testing.T, ctx *core.CheckFuncCtx) {
+					t.Helper()
+					if ctx.Result != nil {
+						endpoints := ctx.Result.(redis.ClusterResult).Endpoints
+						checkEndpoints(t, endpoints, 0, 1, 1)
+					}
+				},
+			),
+		},
+	}
 
-	t.Run("Two IPAM private endpoints", core.Test(&core.TestConfig{
-		Commands: cmds,
-		BeforeFunc: core.BeforeFuncCombine(
-			core.ExecStoreBeforeCmd(metaNamePNA, "scw vpc private-network create"),
-			core.ExecStoreBeforeCmd(metaNamePNB, "scw vpc private-network create"),
-		),
-		Cmd: fmt.Sprintf(baseCommand+
-			"endpoints.0.private-network.enable-ipam=true endpoints.0.private-network.id={{ .%s.ID }} "+
-			"endpoints.1.private-network.enable-ipam=true endpoints.1.private-network.id={{ .%s.ID }}",
-			"2-ipam-priv-endpoints", metaNamePNA, metaNamePNB),
-		Check: core.TestCheckCombine(
-			core.TestCheckGolden(),
-			func(t *testing.T, ctx *core.CheckFuncCtx) {
-				t.Helper()
-				if ctx.Result != nil {
-					endpoints := ctx.Result.(redis.ClusterResult).Endpoints
-					checkEndpoints(t, endpoints, 0, 0, 2)
-				}
-			},
-		),
-		AfterFunc: core.AfterFuncCombine(
-			deleteCluster(),
-			deletePrivateNetwork(metaNamePNA),
-			deletePrivateNetwork(metaNamePNB),
-		),
-	}))
-
-	t.Run("Both IPAM and Static private endpoints", core.Test(&core.TestConfig{
-		Commands: cmds,
-		BeforeFunc: core.BeforeFuncCombine(
-			core.ExecStoreBeforeCmd(metaNamePNA, "scw vpc private-network create"),
-			core.ExecStoreBeforeCmd(metaNamePNB, "scw vpc private-network create"),
-		),
-		Cmd: fmt.Sprintf(baseCommand+
-			"endpoints.0.private-network.id={{ .%s.ID }} endpoints.0.private-network.enable-ipam=true "+
-			"endpoints.1.private-network.id={{ .%s.ID }} endpoints.1.private-network.service-ips.0=%s",
-			"1-ipam-1-static-priv-endpoints", metaNamePNA, metaNamePNB, serviceIPsB),
-		Check: core.TestCheckCombine(
-			core.TestCheckGolden(),
-			func(t *testing.T, ctx *core.CheckFuncCtx) {
-				t.Helper()
-				if ctx.Result != nil {
-					endpoints := ctx.Result.(redis.ClusterResult).Endpoints
-					checkEndpoints(t, endpoints, 0, 1, 1)
-				}
-			},
-		),
-		AfterFunc: core.AfterFuncCombine(
-			deleteCluster(),
-			deletePrivateNetwork(metaNamePNA),
-			deletePrivateNetwork(metaNamePNB),
-		),
-	}))
+	for _, variant := range variants {
+		variant.Run(t)
+	}
 }
 
 func Test_EndpointsEdgeCases(t *testing.T) {
@@ -241,10 +338,6 @@ func Test_EndpointsEdgeCases(t *testing.T) {
 			deletePrivateNetwork(metaNamePNA),
 		),
 	}))
-}
-
-func deleteCluster() core.AfterFunc {
-	return core.ExecAfterCmd("scw redis cluster delete {{ .CmdResult.ID }} --wait")
 }
 
 func deletePrivateNetwork(metaName string) core.AfterFunc {
