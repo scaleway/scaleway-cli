@@ -155,15 +155,23 @@ func getHTTPRecoder(t *testing.T, update bool) (client *http.Client, cleanup fun
 	}, nil
 }
 
-func newHTTPRecorder(t *testing.T, folder string, update bool) (*http.Client, func(), error) {
+func newHTTPRecorder(
+	t *testing.T,
+	folder string,
+	update bool,
+) (*http.Client, func(), *vcr.Player, error) {
 	t.Helper()
 
-	r, err := vcr.NewHTTPRecorder(t, folder, update, &SocketPassthroughTransport{})
+	// The player is the real transport of the recorder, enabling shared
+	// resources between the tests of the binary (see internal/vcr.Player).
+	player := vcr.NewPlayer(&SocketPassthroughTransport{})
+
+	r, err := vcr.NewHTTPRecorder(t, folder, update, player)
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 
 	return &http.Client{Transport: &retryableHTTPTransport{transport: r}}, func() {
 		assert.NoError(t, r.Stop()) // Make sure recorder is stopped once done with it
-	}, nil
+	}, player, nil
 }

@@ -12,6 +12,10 @@ type Logger struct {
 	level  logger.LogLevel
 }
 
+func NewLogger(writer io.Writer, level logger.LogLevel) *Logger {
+	return &Logger{writer: writer, level: level}
+}
+
 func (l *Logger) Debugf(format string, args ...any) {
 	if l.ShouldLog(logger.LogLevelDebug) {
 		_, _ = fmt.Fprintf(l.writer, format, args...)
