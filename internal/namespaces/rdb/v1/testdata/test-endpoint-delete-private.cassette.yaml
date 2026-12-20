@@ -1,1293 +1,1031 @@
 ---
-version: 1
+version: 2
 interactions:
-- request:
-    body: '{"id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0", "name":"pn-wizardly-margulis",
-      "tags":[], "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "created_at":"2025-01-07T14:04:03.472611Z",
-      "updated_at":"2025-01-07T14:04:03.472611Z", "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "subnets":[{"id":"f0d1eff6-a4b0-4eff-918c-173ba6d8a38d", "created_at":"2025-01-07T14:04:03.472611Z",
-      "updated_at":"2025-01-07T14:04:03.472611Z", "subnet":"172.16.124.0/22", "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0", "vpc_id":"d4535842-cddd-478d-a978-1797d57da787"},
-      {"id":"ec826e68-3d81-4def-ab15-f8120ce74f01", "created_at":"2025-01-07T14:04:03.472611Z",
-      "updated_at":"2025-01-07T14:04:03.472611Z", "subnet":"fdcd:e4f1:8712:5665::/64",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "vpc_id":"d4535842-cddd-478d-a978-1797d57da787"}], "vpc_id":"d4535842-cddd-478d-a978-1797d57da787",
-      "dhcp_enabled":true, "region":"fr-par"}'
-    form: {}
-    headers:
-      Content-Type:
-      - application/json
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/vpc/v2/regions/fr-par/private-networks
-    method: POST
-  response:
-    body: '{"id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0", "name":"pn-wizardly-margulis",
-      "tags":[], "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "created_at":"2025-01-07T14:04:03.472611Z",
-      "updated_at":"2025-01-07T14:04:03.472611Z", "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "subnets":[{"id":"f0d1eff6-a4b0-4eff-918c-173ba6d8a38d", "created_at":"2025-01-07T14:04:03.472611Z",
-      "updated_at":"2025-01-07T14:04:03.472611Z", "subnet":"172.16.124.0/22", "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0", "vpc_id":"d4535842-cddd-478d-a978-1797d57da787"},
-      {"id":"ec826e68-3d81-4def-ab15-f8120ce74f01", "created_at":"2025-01-07T14:04:03.472611Z",
-      "updated_at":"2025-01-07T14:04:03.472611Z", "subnet":"fdcd:e4f1:8712:5665::/64",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "vpc_id":"d4535842-cddd-478d-a978-1797d57da787"}], "vpc_id":"d4535842-cddd-478d-a978-1797d57da787",
-      "dhcp_enabled":true, "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1048"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:04:04 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - fe54e39b-a34c-452d-b033-7e513d27f48a
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"provisioning",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    form: {}
-    headers:
-      Content-Type:
-      - application/json
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances
-    method: POST
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"provisioning",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1033"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:04:05 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - e3af0d9f-04a6-401e-8459-b842bc851a88
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"provisioning",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"provisioning",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1033"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:04:05 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - ea712758-508a-4d0c-ade9-7d9b656db921
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"provisioning",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"provisioning",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1033"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:04:20 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - dc8e30b0-90d9-48bc-a1b2-76b5bd02730a
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"provisioning",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"provisioning",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1033"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:04:35 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - fe03a64e-155a-4bbf-89b1-5c51cbc50066
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"provisioning",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"provisioning",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1033"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:04:51 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - a86da19f-fb4c-4c12-a52a-d67053873789
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"initializing",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"initializing",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1033"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:05:06 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - fdc7e88c-7b91-477e-afaf-5ddacc9bb099
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"initializing",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"initializing",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1033"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:05:21 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - 9e63c61f-3ce1-4f03-8167-80cd08289685
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"initializing",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"initializing",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1033"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:05:36 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - 8836696c-ba82-4024-9d95-d077bec32867
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"initializing",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"initializing",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1033"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:05:51 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - b92bd69e-56af-485a-b7bb-476f1d1a1c8e
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"initializing",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"initializing",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1033"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:06:06 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - f40c6799-e0c4-4023-9df0-19d164e4df64
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"initializing",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"initializing",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1033"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:06:21 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - fb521d28-c3ae-409f-94d6-2cd9dd15e733
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"initializing",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[{"name":"effective_cache_size", "value":"1300"}, {"name":"maintenance_work_mem",
-      "value":"150"}, {"name":"max_connections", "value":"100"}, {"name":"max_parallel_workers",
-      "value":"0"}, {"name":"max_parallel_workers_per_gather", "value":"0"}, {"name":"work_mem",
-      "value":"4"}], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"initializing",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[{"name":"effective_cache_size", "value":"1300"}, {"name":"maintenance_work_mem",
-      "value":"150"}, {"name":"max_connections", "value":"100"}, {"name":"max_parallel_workers",
-      "value":"0"}, {"name":"max_parallel_workers_per_gather", "value":"0"}, {"name":"work_mem",
-      "value":"4"}], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1308"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:06:36 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - 72bacf22-23a0-4abf-a0cb-0e2a815b5df6
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"initializing",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[{"name":"effective_cache_size", "value":"1300"}, {"name":"maintenance_work_mem",
-      "value":"150"}, {"name":"max_connections", "value":"100"}, {"name":"max_parallel_workers",
-      "value":"0"}, {"name":"max_parallel_workers_per_gather", "value":"0"}, {"name":"work_mem",
-      "value":"4"}], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"initializing",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":null, "tags":[],
-      "settings":[{"name":"effective_cache_size", "value":"1300"}, {"name":"maintenance_work_mem",
-      "value":"150"}, {"name":"max_connections", "value":"100"}, {"name":"max_parallel_workers",
-      "value":"0"}, {"name":"max_parallel_workers_per_gather", "value":"0"}, {"name":"work_mem",
-      "value":"4"}], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}}],
-      "logs_policy":{"max_age_retention":30, "total_disk_retention":null}, "backup_same_region":false,
-      "maintenances":[], "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1308"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:06:52 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - cdc5dc6d-102e-4acf-9718-d10d793fb6d5
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"ready", "engine":"PostgreSQL-15",
-      "upgradable_version":[], "endpoint":{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}, "tags":[],
-      "settings":[{"name":"effective_cache_size", "value":"1300"}, {"name":"maintenance_work_mem",
-      "value":"150"}, {"name":"max_connections", "value":"100"}, {"name":"max_parallel_workers",
-      "value":"0"}, {"name":"max_parallel_workers_per_gather", "value":"0"}, {"name":"work_mem",
-      "value":"4"}], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}},
-      {"ip":"195.154.69.50", "port":16911, "name":null, "id":"ec317642-611b-4234-b9cd-f909c7dfe2de",
-      "load_balancer":{}}], "logs_policy":{"max_age_retention":30, "total_disk_retention":null},
-      "backup_same_region":false, "maintenances":[], "encryption":{"enabled":false},
-      "created_at":"2025-01-07T14:04:04.790580Z", "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"ready", "engine":"PostgreSQL-15",
-      "upgradable_version":[], "endpoint":{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}, "tags":[],
-      "settings":[{"name":"effective_cache_size", "value":"1300"}, {"name":"maintenance_work_mem",
-      "value":"150"}, {"name":"max_connections", "value":"100"}, {"name":"max_parallel_workers",
-      "value":"0"}, {"name":"max_parallel_workers_per_gather", "value":"0"}, {"name":"work_mem",
-      "value":"4"}], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}},
-      {"ip":"195.154.69.50", "port":16911, "name":null, "id":"ec317642-611b-4234-b9cd-f909c7dfe2de",
-      "load_balancer":{}}], "logs_policy":{"max_age_retention":30, "total_disk_retention":null},
-      "backup_same_region":false, "maintenances":[], "encryption":{"enabled":false},
-      "created_at":"2025-01-07T14:04:04.790580Z", "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1527"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:07:07 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - eaafa3b6-07dd-4f9a-af3c-12daa99965b2
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: ""
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/endpoints/44cae8be-10da-47e4-abd3-a0dd32736313
-    method: DELETE
-  response:
-    body: ""
-    headers:
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:07:07 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - 0081a31b-9c7b-441d-8900-77342885c933
-    status: 204 No Content
-    code: 204
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"configuring",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":{"ip":"195.154.69.50",
-      "port":16911, "name":null, "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}},
-      "tags":[], "settings":[{"name":"effective_cache_size", "value":"1300"}, {"name":"maintenance_work_mem",
-      "value":"150"}, {"name":"max_connections", "value":"100"}, {"name":"max_parallel_workers",
-      "value":"0"}, {"name":"max_parallel_workers_per_gather", "value":"0"}, {"name":"work_mem",
-      "value":"4"}], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}},
-      {"ip":"195.154.69.50", "port":16911, "name":null, "id":"ec317642-611b-4234-b9cd-f909c7dfe2de",
-      "load_balancer":{}}], "logs_policy":{"max_age_retention":30, "total_disk_retention":null},
-      "backup_same_region":false, "maintenances":[], "encryption":{"enabled":false},
-      "created_at":"2025-01-07T14:04:04.790580Z", "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"configuring",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":{"ip":"195.154.69.50",
-      "port":16911, "name":null, "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}},
-      "tags":[], "settings":[{"name":"effective_cache_size", "value":"1300"}, {"name":"maintenance_work_mem",
-      "value":"150"}, {"name":"max_connections", "value":"100"}, {"name":"max_parallel_workers",
-      "value":"0"}, {"name":"max_parallel_workers_per_gather", "value":"0"}, {"name":"work_mem",
-      "value":"4"}], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"172.16.0.3", "port":5432, "name":null,
-      "id":"44cae8be-10da-47e4-abd3-a0dd32736313", "private_network":{"private_network_id":"29f6afd4-a6c2-40c8-920f-43c40b68c3b0",
-      "service_ip":"172.16.0.3/22", "zone":"fr-par-1", "provisioning_mode":"static"}},
-      {"ip":"195.154.69.50", "port":16911, "name":null, "id":"ec317642-611b-4234-b9cd-f909c7dfe2de",
-      "load_balancer":{}}], "logs_policy":{"max_age_retention":30, "total_disk_retention":null},
-      "backup_same_region":false, "maintenances":[], "encryption":{"enabled":false},
-      "created_at":"2025-01-07T14:04:04.790580Z", "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1533"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:07:07 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - e54870b0-6083-42b1-8c94-43a7fc51e7fc
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"configuring",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":{"ip":"195.154.69.50",
-      "port":16911, "name":null, "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}},
-      "tags":[], "settings":[{"name":"effective_cache_size", "value":"1300"}, {"name":"maintenance_work_mem",
-      "value":"150"}, {"name":"max_connections", "value":"100"}, {"name":"max_parallel_workers",
-      "value":"0"}, {"name":"max_parallel_workers_per_gather", "value":"0"}, {"name":"work_mem",
-      "value":"4"}], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}], "logs_policy":{"max_age_retention":30,
-      "total_disk_retention":null}, "backup_same_region":false, "maintenances":[],
-      "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"configuring",
-      "engine":"PostgreSQL-15", "upgradable_version":[], "endpoint":{"ip":"195.154.69.50",
-      "port":16911, "name":null, "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}},
-      "tags":[], "settings":[{"name":"effective_cache_size", "value":"1300"}, {"name":"maintenance_work_mem",
-      "value":"150"}, {"name":"max_connections", "value":"100"}, {"name":"max_parallel_workers",
-      "value":"0"}, {"name":"max_parallel_workers_per_gather", "value":"0"}, {"name":"work_mem",
-      "value":"4"}], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}], "logs_policy":{"max_age_retention":30,
-      "total_disk_retention":null}, "backup_same_region":false, "maintenances":[],
-      "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1281"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:07:22 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - 357b1346-868c-4628-bb70-0dc16b735fd6
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"ready", "engine":"PostgreSQL-15",
-      "upgradable_version":[], "endpoint":{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}, "tags":[],
-      "settings":[{"name":"effective_cache_size", "value":"1300"}, {"name":"maintenance_work_mem",
-      "value":"150"}, {"name":"max_connections", "value":"100"}, {"name":"max_parallel_workers",
-      "value":"0"}, {"name":"max_parallel_workers_per_gather", "value":"0"}, {"name":"work_mem",
-      "value":"4"}], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}], "logs_policy":{"max_age_retention":30,
-      "total_disk_retention":null}, "backup_same_region":false, "maintenances":[],
-      "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"ready", "engine":"PostgreSQL-15",
-      "upgradable_version":[], "endpoint":{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}, "tags":[],
-      "settings":[{"name":"effective_cache_size", "value":"1300"}, {"name":"maintenance_work_mem",
-      "value":"150"}, {"name":"max_connections", "value":"100"}, {"name":"max_parallel_workers",
-      "value":"0"}, {"name":"max_parallel_workers_per_gather", "value":"0"}, {"name":"work_mem",
-      "value":"4"}], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}], "logs_policy":{"max_age_retention":30,
-      "total_disk_retention":null}, "backup_same_region":false, "maintenances":[],
-      "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1275"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:07:37 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - 8b6e4edb-21b6-4400-abcb-dbd6b47d3fa0
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"ready", "engine":"PostgreSQL-15",
-      "upgradable_version":[], "endpoint":{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}, "tags":[],
-      "settings":[{"name":"effective_cache_size", "value":"1300"}, {"name":"maintenance_work_mem",
-      "value":"150"}, {"name":"max_connections", "value":"100"}, {"name":"max_parallel_workers",
-      "value":"0"}, {"name":"max_parallel_workers_per_gather", "value":"0"}, {"name":"work_mem",
-      "value":"4"}], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}], "logs_policy":{"max_age_retention":30,
-      "total_disk_retention":null}, "backup_same_region":false, "maintenances":[],
-      "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"ready", "engine":"PostgreSQL-15",
-      "upgradable_version":[], "endpoint":{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}, "tags":[],
-      "settings":[{"name":"effective_cache_size", "value":"1300"}, {"name":"maintenance_work_mem",
-      "value":"150"}, {"name":"max_connections", "value":"100"}, {"name":"max_parallel_workers",
-      "value":"0"}, {"name":"max_parallel_workers_per_gather", "value":"0"}, {"name":"work_mem",
-      "value":"4"}], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}], "logs_policy":{"max_age_retention":30,
-      "total_disk_retention":null}, "backup_same_region":false, "maintenances":[],
-      "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1275"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:07:37 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - 66f20cf3-639b-426f-a1f1-6c513e7b6d68
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"deleting", "engine":"PostgreSQL-15",
-      "upgradable_version":[], "endpoint":{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}, "tags":[],
-      "settings":[{"name":"effective_cache_size", "value":"1300"}, {"name":"maintenance_work_mem",
-      "value":"150"}, {"name":"max_connections", "value":"100"}, {"name":"max_parallel_workers",
-      "value":"0"}, {"name":"max_parallel_workers_per_gather", "value":"0"}, {"name":"work_mem",
-      "value":"4"}], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}], "logs_policy":{"max_age_retention":30,
-      "total_disk_retention":null}, "backup_same_region":false, "maintenances":[],
-      "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: DELETE
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"deleting", "engine":"PostgreSQL-15",
-      "upgradable_version":[], "endpoint":{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}, "tags":[],
-      "settings":[{"name":"effective_cache_size", "value":"1300"}, {"name":"maintenance_work_mem",
-      "value":"150"}, {"name":"max_connections", "value":"100"}, {"name":"max_parallel_workers",
-      "value":"0"}, {"name":"max_parallel_workers_per_gather", "value":"0"}, {"name":"work_mem",
-      "value":"4"}], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}], "logs_policy":{"max_age_retention":30,
-      "total_disk_retention":null}, "backup_same_region":false, "maintenances":[],
-      "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1278"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:07:38 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - a87319d7-76b2-499d-8b03-15fd3da25a8f
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"deleting", "engine":"PostgreSQL-15",
-      "upgradable_version":[], "endpoint":{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}, "tags":[],
-      "settings":[{"name":"effective_cache_size", "value":"1300"}, {"name":"maintenance_work_mem",
-      "value":"150"}, {"name":"max_connections", "value":"100"}, {"name":"max_parallel_workers",
-      "value":"0"}, {"name":"max_parallel_workers_per_gather", "value":"0"}, {"name":"work_mem",
-      "value":"4"}], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}], "logs_policy":{"max_age_retention":30,
-      "total_disk_retention":null}, "backup_same_region":false, "maintenances":[],
-      "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f", "name":"cli-test", "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2",
-      "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"deleting", "engine":"PostgreSQL-15",
-      "upgradable_version":[], "endpoint":{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}, "tags":[],
-      "settings":[{"name":"effective_cache_size", "value":"1300"}, {"name":"maintenance_work_mem",
-      "value":"150"}, {"name":"max_connections", "value":"100"}, {"name":"max_parallel_workers",
-      "value":"0"}, {"name":"max_parallel_workers_per_gather", "value":"0"}, {"name":"work_mem",
-      "value":"4"}], "backup_schedule":{"frequency":24, "retention":7, "disabled":false,
-      "next_run_at":"2025-01-08T14:04:04.790580Z"}, "is_ha_cluster":false, "read_replicas":[],
-      "node_type":"db-dev-s", "volume":{"type":"lssd", "size":5000000000, "class":"lssd"},
-      "init_settings":[], "endpoints":[{"ip":"195.154.69.50", "port":16911, "name":null,
-      "id":"ec317642-611b-4234-b9cd-f909c7dfe2de", "load_balancer":{}}], "logs_policy":{"max_age_retention":30,
-      "total_disk_retention":null}, "backup_same_region":false, "maintenances":[],
-      "encryption":{"enabled":false}, "created_at":"2025-01-07T14:04:04.790580Z",
-      "region":"fr-par"}'
-    headers:
-      Content-Length:
-      - "1278"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:07:38 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - a3cd990d-d25c-4091-ae95-1b15f0f5452f
-    status: 200 OK
-    code: 200
-    duration: ""
-- request:
-    body: '{"message":"resource is not found","resource":"instance","resource_id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f","type":"not_found"}'
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/b0a5ae29-b1d2-40fb-aecb-86b13f304c7f
-    method: GET
-  response:
-    body: '{"message":"resource is not found","resource":"instance","resource_id":"b0a5ae29-b1d2-40fb-aecb-86b13f304c7f","type":"not_found"}'
-    headers:
-      Content-Length:
-      - "129"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:07:53 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - b68575ae-324d-4dab-a289-b9d1341189de
-    status: 404 Not Found
-    code: 404
-    duration: ""
-- request:
-    body: ""
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.23.3; darwin; arm64) cli-e2e-test
-    url: https://api.scaleway.com/vpc/v2/regions/fr-par/private-networks/29f6afd4-a6c2-40c8-920f-43c40b68c3b0
-    method: DELETE
-  response:
-    body: ""
-    headers:
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 07 Jan 2025 14:07:55 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-2;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - d015b66c-9131-4451-b6d8-1ad16ad3d5c6
-    status: 204 No Content
-    code: 204
-    duration: ""
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 150
+        host: api.scaleway.com
+        body: '{"name":"pn-determined-boyd","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","tags":null,"subnets":null,"default_route_propagation_enabled":false}'
+        headers:
+            Content-Type:
+                - application/json
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/vpc/v2/regions/fr-par/private-networks
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1406
+        body: '{"srn":"srn://vpc.scw.eu/regions/fr-par/private-networks/aed2fb1b-d926-4b32-96f6-b763bc433035","id":"aed2fb1b-d926-4b32-96f6-b763bc433035","name":"pn-determined-boyd","tags":[],"organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","created_at":"2026-12-19T14:26:15.091987Z","updated_at":"2026-12-19T14:26:15.091987Z","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","subnets":[{"srn":"srn://vpc.scw.eu/regions/fr-par/subnets/db26caf8-4acb-46f9-ae0e-36541c77c129","id":"db26caf8-4acb-46f9-ae0e-36541c77c129","created_at":"2026-12-19T14:26:15.091987Z","updated_at":"2026-12-19T14:26:15.091987Z","subnet":"172.16.20.0/22","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","vpc_id":"23270651-dde6-4327-97d2-555da5222ae3","region":"fr-par"},{"srn":"srn://vpc.scw.eu/regions/fr-par/subnets/2972ae82-4770-4945-8a61-499eac60eb6c","id":"2972ae82-4770-4945-8a61-499eac60eb6c","created_at":"2026-12-19T14:26:15.091987Z","updated_at":"2026-12-19T14:26:15.091987Z","subnet":"fdcd:e4f1:8712:124c::/64","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","vpc_id":"23270651-dde6-4327-97d2-555da5222ae3","region":"fr-par"}],"vpc_id":"23270651-dde6-4327-97d2-555da5222ae3","dhcp_enabled":true,"default_route_propagation_enabled":false,"has_object_storage_private_access":false,"region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1406"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:26:15 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 35f4600b-a4fc-4c65-8863-3a0dfe4b67dc
+        status: 200 OK
+        code: 200
+        duration: 958.958199ms
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 531
+        host: api.scaleway.com
+        body: '{"project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","name":"cli-test","engine":"PostgreSQL-15","user_name":"foobar","password":"{4xdl*#QOoP+\u00263XRkGA)]","node_type":"db-dev-s","is_ha_cluster":false,"high_availability_mode":"unknown_high_availability_mode","disable_backup":false,"tags":null,"init_settings":null,"volume_type":"lssd","volume_size":0,"init_endpoints":[{"private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22"}},{"load_balancer":{}}],"backup_same_region":false}'
+        headers:
+            Content-Type:
+                - application/json
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1267
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"provisioning","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":null,"tags":[],"settings":[],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"172.16.0.3","port":5432,"name":null,"id":"0d3edce3-e595-427e-b175-5069721ff50f","private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22","zone":"fr-par-1","provisioning_mode":"static"}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1267"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:26:16 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "47"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 0ed966da-f9ea-4226-aa91-196e1f160a50
+        status: 200 OK
+        code: 200
+        duration: 856.532715ms
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1267
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"provisioning","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":null,"tags":[],"settings":[],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"172.16.0.3","port":5432,"name":null,"id":"0d3edce3-e595-427e-b175-5069721ff50f","private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22","zone":"fr-par-1","provisioning_mode":"static"}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1267"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:26:16 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "48"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - a5f3efd0-825b-4639-a9d3-6795aa8811d1
+        status: 200 OK
+        code: 200
+        duration: 160.47809ms
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1267
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"provisioning","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":null,"tags":[],"settings":[],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"172.16.0.3","port":5432,"name":null,"id":"0d3edce3-e595-427e-b175-5069721ff50f","private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22","zone":"fr-par-1","provisioning_mode":"static"}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1267"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:26:31 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 251563d0-261c-42d0-975b-c328181a8c97
+        status: 200 OK
+        code: 200
+        duration: 119.300565ms
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1267
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"provisioning","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":null,"tags":[],"settings":[],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"172.16.0.3","port":5432,"name":null,"id":"0d3edce3-e595-427e-b175-5069721ff50f","private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22","zone":"fr-par-1","provisioning_mode":"static"}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1267"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:26:47 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "47"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - eade8106-7bd6-4f18-a22d-f483862eaa8b
+        status: 200 OK
+        code: 200
+        duration: 122.675862ms
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1267
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"provisioning","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":null,"tags":[],"settings":[],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"172.16.0.3","port":5432,"name":null,"id":"0d3edce3-e595-427e-b175-5069721ff50f","private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22","zone":"fr-par-1","provisioning_mode":"static"}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1267"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:27:02 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "48"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 10311939-312e-44e0-92eb-259eec8b44d6
+        status: 200 OK
+        code: 200
+        duration: 164.123224ms
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1267
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"provisioning","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":null,"tags":[],"settings":[],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"172.16.0.3","port":5432,"name":null,"id":"0d3edce3-e595-427e-b175-5069721ff50f","private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22","zone":"fr-par-1","provisioning_mode":"static"}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1267"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:27:17 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "48"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - eac939e1-be09-4a83-bf10-c4535b893695
+        status: 200 OK
+        code: 200
+        duration: 165.646067ms
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1267
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"initializing","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":null,"tags":[],"settings":[],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"172.16.0.3","port":5432,"name":null,"id":"0d3edce3-e595-427e-b175-5069721ff50f","private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22","zone":"fr-par-1","provisioning_mode":"static"}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1267"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:27:32 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 28044850-dcd3-444e-8bfa-0359a8136705
+        status: 200 OK
+        code: 200
+        duration: 126.319896ms
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1267
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"initializing","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":null,"tags":[],"settings":[],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"172.16.0.3","port":5432,"name":null,"id":"0d3edce3-e595-427e-b175-5069721ff50f","private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22","zone":"fr-par-1","provisioning_mode":"static"}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1267"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:27:47 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 9f3e9ed4-3b19-46c2-9992-5cefa106b8c8
+        status: 200 OK
+        code: 200
+        duration: 155.292774ms
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1267
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"initializing","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":null,"tags":[],"settings":[],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"172.16.0.3","port":5432,"name":null,"id":"0d3edce3-e595-427e-b175-5069721ff50f","private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22","zone":"fr-par-1","provisioning_mode":"static"}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1267"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:28:02 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 7ca46c15-19fc-45d6-8b21-79ef0b6f2742
+        status: 200 OK
+        code: 200
+        duration: 139.180601ms
+    - id: 10
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1267
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"initializing","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":null,"tags":[],"settings":[],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"172.16.0.3","port":5432,"name":null,"id":"0d3edce3-e595-427e-b175-5069721ff50f","private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22","zone":"fr-par-1","provisioning_mode":"static"}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1267"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:28:17 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "45"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 58d6d078-c312-4bef-94ef-29c5e54cf7b0
+        status: 200 OK
+        code: 200
+        duration: 189.493174ms
+    - id: 11
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1267
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"initializing","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":null,"tags":[],"settings":[],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"172.16.0.3","port":5432,"name":null,"id":"0d3edce3-e595-427e-b175-5069721ff50f","private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22","zone":"fr-par-1","provisioning_mode":"static"}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1267"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:28:33 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "48"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - c3173ad8-94ba-4833-b274-696f764c129c
+        status: 200 OK
+        code: 200
+        duration: 131.277404ms
+    - id: 12
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1267
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"initializing","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":null,"tags":[],"settings":[],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"172.16.0.3","port":5432,"name":null,"id":"0d3edce3-e595-427e-b175-5069721ff50f","private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22","zone":"fr-par-1","provisioning_mode":"static"}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1267"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:28:48 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - e72cd027-aebe-40d4-b3b4-1173c3553a8e
+        status: 200 OK
+        code: 200
+        duration: 188.306482ms
+    - id: 13
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1267
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"initializing","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":null,"tags":[],"settings":[],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"172.16.0.3","port":5432,"name":null,"id":"0d3edce3-e595-427e-b175-5069721ff50f","private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22","zone":"fr-par-1","provisioning_mode":"static"}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1267"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:29:03 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "48"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 765e38fb-25e6-44f1-9923-9f3acc792ebf
+        status: 200 OK
+        code: 200
+        duration: 158.334665ms
+    - id: 14
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1267
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"initializing","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":null,"tags":[],"settings":[],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"172.16.0.3","port":5432,"name":null,"id":"0d3edce3-e595-427e-b175-5069721ff50f","private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22","zone":"fr-par-1","provisioning_mode":"static"}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1267"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:29:18 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - f8f30959-731b-4f8c-9b3a-eb7a2d6dfe7a
+        status: 200 OK
+        code: 200
+        duration: 108.858131ms
+    - id: 15
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1531
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"initializing","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":null,"tags":[],"settings":[{"name":"effective_cache_size","value":"1300"},{"name":"maintenance_work_mem","value":"150"},{"name":"max_connections","value":"100"},{"name":"max_parallel_workers","value":"0"},{"name":"max_parallel_workers_per_gather","value":"0"},{"name":"work_mem","value":"4"}],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"172.16.0.3","port":5432,"name":null,"id":"0d3edce3-e595-427e-b175-5069721ff50f","private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22","zone":"fr-par-1","provisioning_mode":"static"}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1531"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:29:33 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 884acd03-36ff-41b0-90f2-5465ec56e933
+        status: 200 OK
+        code: 200
+        duration: 140.356729ms
+    - id: 16
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1531
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"initializing","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":null,"tags":[],"settings":[{"name":"effective_cache_size","value":"1300"},{"name":"maintenance_work_mem","value":"150"},{"name":"max_connections","value":"100"},{"name":"max_parallel_workers","value":"0"},{"name":"max_parallel_workers_per_gather","value":"0"},{"name":"work_mem","value":"4"}],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"172.16.0.3","port":5432,"name":null,"id":"0d3edce3-e595-427e-b175-5069721ff50f","private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22","zone":"fr-par-1","provisioning_mode":"static"}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1531"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:29:48 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 07fcb622-1b29-479e-a45c-3e0c42317fb7
+        status: 200 OK
+        code: 200
+        duration: 145.451838ms
+    - id: 17
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1745
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"ready","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":{"ip":"163.172.173.225","port":11945,"name":null,"id":"75f37024-c884-4453-b47e-49f7f1c987d6","load_balancer":{}},"tags":[],"settings":[{"name":"effective_cache_size","value":"1300"},{"name":"maintenance_work_mem","value":"150"},{"name":"max_connections","value":"100"},{"name":"max_parallel_workers","value":"0"},{"name":"max_parallel_workers_per_gather","value":"0"},{"name":"work_mem","value":"4"}],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"172.16.0.3","port":5432,"name":null,"id":"0d3edce3-e595-427e-b175-5069721ff50f","private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22","zone":"fr-par-1","provisioning_mode":"static"}},{"ip":"163.172.173.225","port":11945,"name":null,"id":"75f37024-c884-4453-b47e-49f7f1c987d6","load_balancer":{}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1745"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:30:04 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 11e596ef-9602-4510-a23d-22fc6c1e7146
+        status: 200 OK
+        code: 200
+        duration: 130.53513ms
+    - id: 18
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/endpoints/0d3edce3-e595-427e-b175-5069721ff50f
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:30:04 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "48"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - caaa4168-aec4-4ed5-80ee-45c901f6bdb2
+        status: 204 No Content
+        code: 204
+        duration: 229.565154ms
+    - id: 19
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1751
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"configuring","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":{"ip":"163.172.173.225","port":11945,"name":null,"id":"75f37024-c884-4453-b47e-49f7f1c987d6","load_balancer":{}},"tags":[],"settings":[{"name":"effective_cache_size","value":"1300"},{"name":"maintenance_work_mem","value":"150"},{"name":"max_connections","value":"100"},{"name":"max_parallel_workers","value":"0"},{"name":"max_parallel_workers_per_gather","value":"0"},{"name":"work_mem","value":"4"}],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"172.16.0.3","port":5432,"name":null,"id":"0d3edce3-e595-427e-b175-5069721ff50f","private_network":{"private_network_id":"aed2fb1b-d926-4b32-96f6-b763bc433035","service_ip":"172.16.0.3/22","zone":"fr-par-1","provisioning_mode":"static"}},{"ip":"163.172.173.225","port":11945,"name":null,"id":"75f37024-c884-4453-b47e-49f7f1c987d6","load_balancer":{}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1751"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:30:04 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - b409620b-cc77-4105-ab4f-12d4e43f5689
+        status: 200 OK
+        code: 200
+        duration: 163.411107ms
+    - id: 20
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1507
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"configuring","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":{"ip":"163.172.173.225","port":11945,"name":null,"id":"75f37024-c884-4453-b47e-49f7f1c987d6","load_balancer":{}},"tags":[],"settings":[{"name":"effective_cache_size","value":"1300"},{"name":"maintenance_work_mem","value":"150"},{"name":"max_connections","value":"100"},{"name":"max_parallel_workers","value":"0"},{"name":"max_parallel_workers_per_gather","value":"0"},{"name":"work_mem","value":"4"}],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"163.172.173.225","port":11945,"name":null,"id":"75f37024-c884-4453-b47e-49f7f1c987d6","load_balancer":{}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1507"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:30:19 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 92cf9913-2c48-4de5-bc55-44188c03a608
+        status: 200 OK
+        code: 200
+        duration: 122.126981ms
+    - id: 21
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1501
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"ready","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":{"ip":"163.172.173.225","port":11945,"name":null,"id":"75f37024-c884-4453-b47e-49f7f1c987d6","load_balancer":{}},"tags":[],"settings":[{"name":"effective_cache_size","value":"1300"},{"name":"maintenance_work_mem","value":"150"},{"name":"max_connections","value":"100"},{"name":"max_parallel_workers","value":"0"},{"name":"max_parallel_workers_per_gather","value":"0"},{"name":"work_mem","value":"4"}],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"163.172.173.225","port":11945,"name":null,"id":"75f37024-c884-4453-b47e-49f7f1c987d6","load_balancer":{}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1501"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:30:34 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 61eda618-1e6c-4986-823c-c5891a159c01
+        status: 200 OK
+        code: 200
+        duration: 134.244833ms
+    - id: 22
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1501
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"ready","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":{"ip":"163.172.173.225","port":11945,"name":null,"id":"75f37024-c884-4453-b47e-49f7f1c987d6","load_balancer":{}},"tags":[],"settings":[{"name":"effective_cache_size","value":"1300"},{"name":"maintenance_work_mem","value":"150"},{"name":"max_connections","value":"100"},{"name":"max_parallel_workers","value":"0"},{"name":"max_parallel_workers_per_gather","value":"0"},{"name":"work_mem","value":"4"}],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"163.172.173.225","port":11945,"name":null,"id":"75f37024-c884-4453-b47e-49f7f1c987d6","load_balancer":{}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1501"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:30:34 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "47"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 149c9681-5939-4ac5-aaa8-4148ee54b6e0
+        status: 200 OK
+        code: 200
+        duration: 152.023049ms
+    - id: 23
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1504
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"deleting","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":{"ip":"163.172.173.225","port":11945,"name":null,"id":"75f37024-c884-4453-b47e-49f7f1c987d6","load_balancer":{}},"tags":[],"settings":[{"name":"effective_cache_size","value":"1300"},{"name":"maintenance_work_mem","value":"150"},{"name":"max_connections","value":"100"},{"name":"max_parallel_workers","value":"0"},{"name":"max_parallel_workers_per_gather","value":"0"},{"name":"work_mem","value":"4"}],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"163.172.173.225","port":11945,"name":null,"id":"75f37024-c884-4453-b47e-49f7f1c987d6","load_balancer":{}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1504"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:30:35 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "48"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - fde0b0a1-4afd-449d-b21f-9d130898e92d
+        status: 200 OK
+        code: 200
+        duration: 344.04052ms
+    - id: 24
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1504
+        body: '{"id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","name":"cli-test","organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","status":"deleting","engine":"PostgreSQL-15","upgradable_version":[{"id":"3a4d4739-5487-4ae0-86b1-f64e06c809d2","name":"PostgreSQL-16","version":"16","minor_version":"16.16"},{"id":"3c16497e-8417-4f1a-88e4-a1e9d9b277b6","name":"PostgreSQL-17","version":"17","minor_version":"17.12"}],"endpoint":{"ip":"163.172.173.225","port":11945,"name":null,"id":"75f37024-c884-4453-b47e-49f7f1c987d6","load_balancer":{}},"tags":[],"settings":[{"name":"effective_cache_size","value":"1300"},{"name":"maintenance_work_mem","value":"150"},{"name":"max_connections","value":"100"},{"name":"max_parallel_workers","value":"0"},{"name":"max_parallel_workers_per_gather","value":"0"},{"name":"work_mem","value":"4"}],"backup_schedule":{"frequency":24,"retention":7,"disabled":false,"next_run_at":"2026-12-20T14:26:16.134279Z"},"is_ha_cluster":false,"read_replicas":[],"node_type":"db-dev-s","volume":{"type":"lssd","size":5000000000,"class":"lssd"},"init_settings":[],"endpoints":[{"ip":"163.172.173.225","port":11945,"name":null,"id":"75f37024-c884-4453-b47e-49f7f1c987d6","load_balancer":{}}],"logs_policy":{"max_age_retention":30,"total_disk_retention":null},"backup_same_region":false,"maintenances":[],"encryption":{"enabled":false,"kms_key_id":null},"created_at":"2026-12-19T14:26:16.134279Z","high_availability_mode":"disabled","region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1504"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:30:35 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 3be9e3c4-9f76-40d3-aa0b-9920044bfc99
+        status: 200 OK
+        code: 200
+        duration: 161.985978ms
+    - id: 25
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/4ab6ab02-edf4-4b99-8e5c-ae14747ec17b
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 129
+        body: '{"message":"resource is not found","resource":"instance","resource_id":"4ab6ab02-edf4-4b99-8e5c-ae14747ec17b","type":"not_found"}'
+        headers:
+            Content-Length:
+                - "129"
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:30:50 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 1747bbb8-5f71-4bc8-a761-096cdf3b554c
+        status: 404 Not Found
+        code: 404
+        duration: 76.25987ms
+    - id: 26
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/vpc/v2/regions/fr-par/private-networks/aed2fb1b-d926-4b32-96f6-b763bc433035
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Content-Type:
+                - application/json
+            Date:
+                - Sat, 19 Dec 2026 14:30:52 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - a98326ff-0105-48a3-a305-bc077cad1aa4
+        status: 204 No Content
+        code: 204
+        duration: 2.397399312s

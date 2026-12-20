@@ -1,7 +1,22 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                                    NAME      NODE TYPE  STATUS  ENGINE         REGION  TAGS  IS HA CLUSTER  BACKUP SCHEDULE  CREATED AT
-c71b4866-d96c-453e-919a-687f7cd1b350  cli-test  db-dev-s   ready   PostgreSQL-15  fr-par  []    false          Enabled          few seconds ago
+ID                                    NAME      NODE TYPE  STATUS    ENGINE         REGION  TAGS  IS HA CLUSTER  BACKUP SCHEDULE  CREATED AT
+ce37367a-c5e7-40c1-9bf1-a296c5fd5beb  cli-test  db-dev-s   deleting  PostgreSQL-17  fr-par  []    false          Enabled          few seconds ago
+c6d4ede4-2ebe-4db7-8773-4bf250609258  foobar    db-dev-m   ready     PostgreSQL-17  fr-par  []    false          Enabled          few seconds ago
+2c12cc6d-da29-4f00-afb2-4477327d1133  foobar    db-dev-m   ready     PostgreSQL-17  fr-par  []    false          Enabled          few seconds ago
+b5fb8a26-306a-4313-b2c0-47cc5560028d  foobar    db-dev-m   ready     PostgreSQL-17  fr-par  []    false          Enabled          few seconds ago
+86ea8541-facf-4d2a-b5cb-edd67583995b  foobar    db-dev-m   ready     PostgreSQL-17  fr-par  []    false          Enabled          few seconds ago
+a1315f5a-fed4-4726-9ef5-e14dd30a362f  foobar    db-dev-m   ready     PostgreSQL-17  fr-par  []    false          Enabled          few seconds ago
+ea5e4e4d-90cd-40c1-a2dc-b23c5bea76c5  foobar    db-dev-m   ready     PostgreSQL-17  fr-par  []    false          Enabled          few seconds ago
+81deacba-5492-4aad-a7d3-1cb18b21ea4a  foobar    db-dev-m   ready     PostgreSQL-17  fr-par  []    false          Enabled          few seconds ago
+b3a1c48b-0198-420c-9568-4b7df46b35aa  foobar    db-dev-m   ready     PostgreSQL-17  fr-par  []    false          Enabled          few seconds ago
+34af597a-6820-497c-827e-35d23f2ba5bc  cli-test  db-dev-s   ready     PostgreSQL-17  fr-par  []    false          Enabled          few seconds ago
+6df99f54-1e09-4ecd-b660-5062bcd3ea64  cli-test  db-dev-s   ready     PostgreSQL-17  fr-par  []    false          Enabled          few seconds ago
+30976c61-944f-41cf-aeaf-7d79ce7d462e  cli-test  db-dev-s   ready     PostgreSQL-17  fr-par  []    false          Enabled          few seconds ago
+32750dd3-ddf7-4888-b148-6a64c9abf9b1  cli-test  db-dev-s   ready     PostgreSQL-17  fr-par  []    false          Enabled          few seconds ago
+a025a5d7-015d-4200-877d-10dfacffb0db  cli-test  db-dev-s   ready     PostgreSQL-17  fr-par  []    false          Enabled          few seconds ago
+3f8cffbe-c51b-480b-854a-848876cd5b5c  foobar    db-dev-m   ready     PostgreSQL-17  fr-par  []    false          Enabled          few seconds ago
+9ed12c16-a3c9-4874-819c-c9e004cb5ec5  cli-test  db-dev-s   ready     PostgreSQL-17  fr-par  []    false          Enabled          few seconds ago
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 [
   {
@@ -12,17 +27,82 @@ c71b4866-d96c-453e-919a-687f7cd1b350  cli-test  db-dev-s   ready   PostgreSQL-15
       "class": "lssd"
     },
     "region": "fr-par",
-    "id": "c71b4866-d96c-453e-919a-687f7cd1b350",
+    "id": "ce37367a-c5e7-40c1-9bf1-a296c5fd5beb",
     "name": "cli-test",
     "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
     "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "status": "deleting",
+    "engine": "PostgreSQL-17",
+    "upgradable_version": [],
+    "tags": [],
+    "settings": [
+      {
+        "name": "effective_cache_size",
+        "value": "1300"
+      },
+      {
+        "name": "maintenance_work_mem",
+        "value": "150"
+      },
+      {
+        "name": "max_connections",
+        "value": "100"
+      },
+      {
+        "name": "max_parallel_workers",
+        "value": "0"
+      },
+      {
+        "name": "max_parallel_workers_per_gather",
+        "value": "0"
+      },
+      {
+        "name": "work_mem",
+        "value": "4"
+      }
+    ],
+    "backup_schedule": {
+      "frequency": 24,
+      "retention": 7,
+      "disabled": false,
+      "next_run_at": "1970-01-01T00:00:00.0Z"
+    },
+    "is_ha_cluster": false,
+    "high_availability_mode": "disabled",
+    "read_replicas": [],
+    "node_type": "db-dev-s",
+    "init_settings": [],
+    "endpoints": [],
+    "logs_policy": {
+      "max_age_retention": 30,
+      "total_disk_retention": null
+    },
+    "backup_same_region": false,
+    "maintenances": [],
+    "encryption": {
+      "enabled": false,
+      "kms_key_id": null
+    }
+  },
+  {
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "volume": {
+      "type": "lssd",
+      "size": 25000000000,
+      "class": "lssd"
+    },
+    "region": "fr-par",
+    "id": "c6d4ede4-2ebe-4db7-8773-4bf250609258",
+    "name": "foobar",
+    "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
     "status": "ready",
-    "engine": "PostgreSQL-15",
+    "engine": "PostgreSQL-17",
     "upgradable_version": [],
     "endpoint": {
-      "id": "56e0207e-7ed1-486a-a5ac-f3d23ce91bda",
-      "ip": "195.154.71.12",
-      "port": 21189,
+      "id": "4144d55b-de46-4d4a-92c1-87e1f836c212",
+      "ip": "195.154.72.109",
+      "port": 6327,
       "name": null
     },
     "tags": [],
@@ -59,15 +139,1107 @@ c71b4866-d96c-453e-919a-687f7cd1b350  cli-test  db-dev-s   ready   PostgreSQL-15
       "next_run_at": "1970-01-01T00:00:00.0Z"
     },
     "is_ha_cluster": false,
-    "high_availability_mode": "unknown_high_availability_mode",
+    "high_availability_mode": "disabled",
+    "read_replicas": [],
+    "node_type": "db-dev-m",
+    "init_settings": [],
+    "endpoints": [
+      {
+        "id": "4144d55b-de46-4d4a-92c1-87e1f836c212",
+        "ip": "195.154.72.109",
+        "port": 6327,
+        "name": null
+      }
+    ],
+    "logs_policy": {
+      "max_age_retention": 30,
+      "total_disk_retention": null
+    },
+    "backup_same_region": false,
+    "maintenances": [],
+    "encryption": {
+      "enabled": false,
+      "kms_key_id": null
+    }
+  },
+  {
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "volume": {
+      "type": "lssd",
+      "size": 25000000000,
+      "class": "lssd"
+    },
+    "region": "fr-par",
+    "id": "2c12cc6d-da29-4f00-afb2-4477327d1133",
+    "name": "foobar",
+    "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "status": "ready",
+    "engine": "PostgreSQL-17",
+    "upgradable_version": [],
+    "endpoint": {
+      "id": "8c5dfc48-27c0-4da2-a990-290176fbe10d",
+      "ip": "51.15.243.9",
+      "port": 21994,
+      "name": null
+    },
+    "tags": [],
+    "settings": [
+      {
+        "name": "effective_cache_size",
+        "value": "1300"
+      },
+      {
+        "name": "maintenance_work_mem",
+        "value": "150"
+      },
+      {
+        "name": "max_connections",
+        "value": "100"
+      },
+      {
+        "name": "max_parallel_workers",
+        "value": "0"
+      },
+      {
+        "name": "max_parallel_workers_per_gather",
+        "value": "0"
+      },
+      {
+        "name": "work_mem",
+        "value": "4"
+      }
+    ],
+    "backup_schedule": {
+      "frequency": 24,
+      "retention": 7,
+      "disabled": false,
+      "next_run_at": "1970-01-01T00:00:00.0Z"
+    },
+    "is_ha_cluster": false,
+    "high_availability_mode": "disabled",
+    "read_replicas": [],
+    "node_type": "db-dev-m",
+    "init_settings": [],
+    "endpoints": [
+      {
+        "id": "8c5dfc48-27c0-4da2-a990-290176fbe10d",
+        "ip": "51.15.243.9",
+        "port": 21994,
+        "name": null
+      }
+    ],
+    "logs_policy": {
+      "max_age_retention": 30,
+      "total_disk_retention": null
+    },
+    "backup_same_region": false,
+    "maintenances": [],
+    "encryption": {
+      "enabled": false,
+      "kms_key_id": null
+    }
+  },
+  {
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "volume": {
+      "type": "lssd",
+      "size": 25000000000,
+      "class": "lssd"
+    },
+    "region": "fr-par",
+    "id": "b5fb8a26-306a-4313-b2c0-47cc5560028d",
+    "name": "foobar",
+    "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "status": "ready",
+    "engine": "PostgreSQL-17",
+    "upgradable_version": [],
+    "endpoint": {
+      "id": "34ca160e-97a4-4dc6-a1ff-db92be53af99",
+      "ip": "51.159.75.230",
+      "port": 24907,
+      "name": null
+    },
+    "tags": [],
+    "settings": [
+      {
+        "name": "effective_cache_size",
+        "value": "1300"
+      },
+      {
+        "name": "maintenance_work_mem",
+        "value": "150"
+      },
+      {
+        "name": "max_connections",
+        "value": "100"
+      },
+      {
+        "name": "max_parallel_workers",
+        "value": "0"
+      },
+      {
+        "name": "max_parallel_workers_per_gather",
+        "value": "0"
+      },
+      {
+        "name": "work_mem",
+        "value": "4"
+      }
+    ],
+    "backup_schedule": {
+      "frequency": 24,
+      "retention": 7,
+      "disabled": false,
+      "next_run_at": "1970-01-01T00:00:00.0Z"
+    },
+    "is_ha_cluster": false,
+    "high_availability_mode": "disabled",
+    "read_replicas": [],
+    "node_type": "db-dev-m",
+    "init_settings": [],
+    "endpoints": [
+      {
+        "id": "34ca160e-97a4-4dc6-a1ff-db92be53af99",
+        "ip": "51.159.75.230",
+        "port": 24907,
+        "name": null
+      }
+    ],
+    "logs_policy": {
+      "max_age_retention": 30,
+      "total_disk_retention": null
+    },
+    "backup_same_region": false,
+    "maintenances": [],
+    "encryption": {
+      "enabled": false,
+      "kms_key_id": null
+    }
+  },
+  {
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "volume": {
+      "type": "lssd",
+      "size": 25000000000,
+      "class": "lssd"
+    },
+    "region": "fr-par",
+    "id": "86ea8541-facf-4d2a-b5cb-edd67583995b",
+    "name": "foobar",
+    "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "status": "ready",
+    "engine": "PostgreSQL-17",
+    "upgradable_version": [],
+    "endpoint": {
+      "id": "5bf196ca-d897-472d-9786-0bfcc1e6a373",
+      "ip": "195.154.69.75",
+      "port": 2998,
+      "name": null
+    },
+    "tags": [],
+    "settings": [
+      {
+        "name": "effective_cache_size",
+        "value": "1300"
+      },
+      {
+        "name": "maintenance_work_mem",
+        "value": "150"
+      },
+      {
+        "name": "max_connections",
+        "value": "100"
+      },
+      {
+        "name": "max_parallel_workers",
+        "value": "0"
+      },
+      {
+        "name": "max_parallel_workers_per_gather",
+        "value": "0"
+      },
+      {
+        "name": "work_mem",
+        "value": "4"
+      }
+    ],
+    "backup_schedule": {
+      "frequency": 24,
+      "retention": 7,
+      "disabled": false,
+      "next_run_at": "1970-01-01T00:00:00.0Z"
+    },
+    "is_ha_cluster": false,
+    "high_availability_mode": "disabled",
+    "read_replicas": [],
+    "node_type": "db-dev-m",
+    "init_settings": [],
+    "endpoints": [
+      {
+        "id": "5bf196ca-d897-472d-9786-0bfcc1e6a373",
+        "ip": "195.154.69.75",
+        "port": 2998,
+        "name": null
+      }
+    ],
+    "logs_policy": {
+      "max_age_retention": 30,
+      "total_disk_retention": null
+    },
+    "backup_same_region": false,
+    "maintenances": [],
+    "encryption": {
+      "enabled": false,
+      "kms_key_id": null
+    }
+  },
+  {
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "volume": {
+      "type": "lssd",
+      "size": 25000000000,
+      "class": "lssd"
+    },
+    "region": "fr-par",
+    "id": "a1315f5a-fed4-4726-9ef5-e14dd30a362f",
+    "name": "foobar",
+    "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "status": "ready",
+    "engine": "PostgreSQL-17",
+    "upgradable_version": [],
+    "endpoint": {
+      "id": "454b68bd-9f25-457c-b06f-73224932e437",
+      "ip": "51.158.56.32",
+      "port": 27101,
+      "name": null
+    },
+    "tags": [],
+    "settings": [
+      {
+        "name": "effective_cache_size",
+        "value": "1300"
+      },
+      {
+        "name": "maintenance_work_mem",
+        "value": "150"
+      },
+      {
+        "name": "max_connections",
+        "value": "100"
+      },
+      {
+        "name": "max_parallel_workers",
+        "value": "0"
+      },
+      {
+        "name": "max_parallel_workers_per_gather",
+        "value": "0"
+      },
+      {
+        "name": "work_mem",
+        "value": "4"
+      }
+    ],
+    "backup_schedule": {
+      "frequency": 24,
+      "retention": 7,
+      "disabled": false,
+      "next_run_at": "1970-01-01T00:00:00.0Z"
+    },
+    "is_ha_cluster": false,
+    "high_availability_mode": "disabled",
+    "read_replicas": [],
+    "node_type": "db-dev-m",
+    "init_settings": [],
+    "endpoints": [
+      {
+        "id": "454b68bd-9f25-457c-b06f-73224932e437",
+        "ip": "51.158.56.32",
+        "port": 27101,
+        "name": null
+      }
+    ],
+    "logs_policy": {
+      "max_age_retention": 30,
+      "total_disk_retention": null
+    },
+    "backup_same_region": false,
+    "maintenances": [],
+    "encryption": {
+      "enabled": false,
+      "kms_key_id": null
+    }
+  },
+  {
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "volume": {
+      "type": "lssd",
+      "size": 25000000000,
+      "class": "lssd"
+    },
+    "region": "fr-par",
+    "id": "ea5e4e4d-90cd-40c1-a2dc-b23c5bea76c5",
+    "name": "foobar",
+    "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "status": "ready",
+    "engine": "PostgreSQL-17",
+    "upgradable_version": [],
+    "endpoint": {
+      "id": "c43ce0bb-095e-447b-b753-c64ab22ca146",
+      "ip": "51.159.8.138",
+      "port": 5290,
+      "name": null
+    },
+    "tags": [],
+    "settings": [
+      {
+        "name": "effective_cache_size",
+        "value": "1300"
+      },
+      {
+        "name": "maintenance_work_mem",
+        "value": "150"
+      },
+      {
+        "name": "max_connections",
+        "value": "100"
+      },
+      {
+        "name": "max_parallel_workers",
+        "value": "0"
+      },
+      {
+        "name": "max_parallel_workers_per_gather",
+        "value": "0"
+      },
+      {
+        "name": "work_mem",
+        "value": "4"
+      }
+    ],
+    "backup_schedule": {
+      "frequency": 24,
+      "retention": 7,
+      "disabled": false,
+      "next_run_at": "1970-01-01T00:00:00.0Z"
+    },
+    "is_ha_cluster": false,
+    "high_availability_mode": "disabled",
+    "read_replicas": [],
+    "node_type": "db-dev-m",
+    "init_settings": [],
+    "endpoints": [
+      {
+        "id": "c43ce0bb-095e-447b-b753-c64ab22ca146",
+        "ip": "51.159.8.138",
+        "port": 5290,
+        "name": null
+      }
+    ],
+    "logs_policy": {
+      "max_age_retention": 30,
+      "total_disk_retention": null
+    },
+    "backup_same_region": false,
+    "maintenances": [],
+    "encryption": {
+      "enabled": false,
+      "kms_key_id": null
+    }
+  },
+  {
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "volume": {
+      "type": "lssd",
+      "size": 25000000000,
+      "class": "lssd"
+    },
+    "region": "fr-par",
+    "id": "81deacba-5492-4aad-a7d3-1cb18b21ea4a",
+    "name": "foobar",
+    "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "status": "ready",
+    "engine": "PostgreSQL-17",
+    "upgradable_version": [],
+    "endpoint": {
+      "id": "d7c14b08-ace4-4f29-b97e-8b13d271418d",
+      "ip": "51.159.206.182",
+      "port": 1449,
+      "name": null
+    },
+    "tags": [],
+    "settings": [
+      {
+        "name": "effective_cache_size",
+        "value": "1300"
+      },
+      {
+        "name": "maintenance_work_mem",
+        "value": "150"
+      },
+      {
+        "name": "max_connections",
+        "value": "100"
+      },
+      {
+        "name": "max_parallel_workers",
+        "value": "0"
+      },
+      {
+        "name": "max_parallel_workers_per_gather",
+        "value": "0"
+      },
+      {
+        "name": "work_mem",
+        "value": "4"
+      }
+    ],
+    "backup_schedule": {
+      "frequency": 24,
+      "retention": 7,
+      "disabled": false,
+      "next_run_at": "1970-01-01T00:00:00.0Z"
+    },
+    "is_ha_cluster": false,
+    "high_availability_mode": "disabled",
+    "read_replicas": [],
+    "node_type": "db-dev-m",
+    "init_settings": [],
+    "endpoints": [
+      {
+        "id": "d7c14b08-ace4-4f29-b97e-8b13d271418d",
+        "ip": "51.159.206.182",
+        "port": 1449,
+        "name": null
+      }
+    ],
+    "logs_policy": {
+      "max_age_retention": 30,
+      "total_disk_retention": null
+    },
+    "backup_same_region": false,
+    "maintenances": [],
+    "encryption": {
+      "enabled": false,
+      "kms_key_id": null
+    }
+  },
+  {
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "volume": {
+      "type": "lssd",
+      "size": 25000000000,
+      "class": "lssd"
+    },
+    "region": "fr-par",
+    "id": "b3a1c48b-0198-420c-9568-4b7df46b35aa",
+    "name": "foobar",
+    "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "status": "ready",
+    "engine": "PostgreSQL-17",
+    "upgradable_version": [],
+    "endpoint": {
+      "id": "b110e00a-4a26-40d1-820c-6be78e7dd923",
+      "ip": "51.15.129.19",
+      "port": 20920,
+      "name": null
+    },
+    "tags": [],
+    "settings": [
+      {
+        "name": "effective_cache_size",
+        "value": "1300"
+      },
+      {
+        "name": "maintenance_work_mem",
+        "value": "150"
+      },
+      {
+        "name": "max_connections",
+        "value": "100"
+      },
+      {
+        "name": "max_parallel_workers",
+        "value": "0"
+      },
+      {
+        "name": "max_parallel_workers_per_gather",
+        "value": "0"
+      },
+      {
+        "name": "work_mem",
+        "value": "4"
+      }
+    ],
+    "backup_schedule": {
+      "frequency": 24,
+      "retention": 7,
+      "disabled": false,
+      "next_run_at": "1970-01-01T00:00:00.0Z"
+    },
+    "is_ha_cluster": false,
+    "high_availability_mode": "disabled",
+    "read_replicas": [],
+    "node_type": "db-dev-m",
+    "init_settings": [],
+    "endpoints": [
+      {
+        "id": "b110e00a-4a26-40d1-820c-6be78e7dd923",
+        "ip": "51.15.129.19",
+        "port": 20920,
+        "name": null
+      }
+    ],
+    "logs_policy": {
+      "max_age_retention": 30,
+      "total_disk_retention": null
+    },
+    "backup_same_region": false,
+    "maintenances": [],
+    "encryption": {
+      "enabled": false,
+      "kms_key_id": null
+    }
+  },
+  {
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "volume": {
+      "type": "lssd",
+      "size": 5000000000,
+      "class": "lssd"
+    },
+    "region": "fr-par",
+    "id": "34af597a-6820-497c-827e-35d23f2ba5bc",
+    "name": "cli-test",
+    "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "status": "ready",
+    "engine": "PostgreSQL-17",
+    "upgradable_version": [],
+    "endpoint": {
+      "id": "01069abc-d31e-4937-9294-f0cc0c730883",
+      "ip": "51.158.126.218",
+      "port": 1975,
+      "name": null
+    },
+    "tags": [],
+    "settings": [
+      {
+        "name": "effective_cache_size",
+        "value": "1300"
+      },
+      {
+        "name": "maintenance_work_mem",
+        "value": "150"
+      },
+      {
+        "name": "max_connections",
+        "value": "100"
+      },
+      {
+        "name": "max_parallel_workers",
+        "value": "0"
+      },
+      {
+        "name": "max_parallel_workers_per_gather",
+        "value": "0"
+      },
+      {
+        "name": "work_mem",
+        "value": "4"
+      }
+    ],
+    "backup_schedule": {
+      "frequency": 24,
+      "retention": 7,
+      "disabled": false,
+      "next_run_at": "1970-01-01T00:00:00.0Z"
+    },
+    "is_ha_cluster": false,
+    "high_availability_mode": "disabled",
     "read_replicas": [],
     "node_type": "db-dev-s",
     "init_settings": [],
     "endpoints": [
       {
-        "id": "56e0207e-7ed1-486a-a5ac-f3d23ce91bda",
-        "ip": "195.154.71.12",
-        "port": 21189,
+        "id": "01069abc-d31e-4937-9294-f0cc0c730883",
+        "ip": "51.158.126.218",
+        "port": 1975,
+        "name": null
+      }
+    ],
+    "logs_policy": {
+      "max_age_retention": 30,
+      "total_disk_retention": null
+    },
+    "backup_same_region": false,
+    "maintenances": [],
+    "encryption": {
+      "enabled": false,
+      "kms_key_id": null
+    }
+  },
+  {
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "volume": {
+      "type": "lssd",
+      "size": 5000000000,
+      "class": "lssd"
+    },
+    "region": "fr-par",
+    "id": "6df99f54-1e09-4ecd-b660-5062bcd3ea64",
+    "name": "cli-test",
+    "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "status": "ready",
+    "engine": "PostgreSQL-17",
+    "upgradable_version": [],
+    "endpoint": {
+      "id": "0dd24a3a-324a-4198-8994-b315cf270113",
+      "ip": "51.15.207.124",
+      "port": 18001,
+      "name": null
+    },
+    "tags": [],
+    "settings": [
+      {
+        "name": "effective_cache_size",
+        "value": "1300"
+      },
+      {
+        "name": "maintenance_work_mem",
+        "value": "150"
+      },
+      {
+        "name": "max_connections",
+        "value": "100"
+      },
+      {
+        "name": "max_parallel_workers",
+        "value": "0"
+      },
+      {
+        "name": "max_parallel_workers_per_gather",
+        "value": "0"
+      },
+      {
+        "name": "work_mem",
+        "value": "4"
+      }
+    ],
+    "backup_schedule": {
+      "frequency": 24,
+      "retention": 7,
+      "disabled": false,
+      "next_run_at": "1970-01-01T00:00:00.0Z"
+    },
+    "is_ha_cluster": false,
+    "high_availability_mode": "disabled",
+    "read_replicas": [],
+    "node_type": "db-dev-s",
+    "init_settings": [],
+    "endpoints": [
+      {
+        "id": "0dd24a3a-324a-4198-8994-b315cf270113",
+        "ip": "51.15.207.124",
+        "port": 18001,
+        "name": null
+      }
+    ],
+    "logs_policy": {
+      "max_age_retention": 30,
+      "total_disk_retention": null
+    },
+    "backup_same_region": false,
+    "maintenances": [],
+    "encryption": {
+      "enabled": false,
+      "kms_key_id": null
+    }
+  },
+  {
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "volume": {
+      "type": "lssd",
+      "size": 5000000000,
+      "class": "lssd"
+    },
+    "region": "fr-par",
+    "id": "30976c61-944f-41cf-aeaf-7d79ce7d462e",
+    "name": "cli-test",
+    "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "status": "ready",
+    "engine": "PostgreSQL-17",
+    "upgradable_version": [],
+    "endpoint": {
+      "id": "b9c1e01d-5f71-4181-a8cf-0d48d908dd68",
+      "ip": "51.159.205.137",
+      "port": 23996,
+      "name": null
+    },
+    "tags": [],
+    "settings": [
+      {
+        "name": "effective_cache_size",
+        "value": "1300"
+      },
+      {
+        "name": "maintenance_work_mem",
+        "value": "150"
+      },
+      {
+        "name": "max_connections",
+        "value": "100"
+      },
+      {
+        "name": "max_parallel_workers",
+        "value": "0"
+      },
+      {
+        "name": "max_parallel_workers_per_gather",
+        "value": "0"
+      },
+      {
+        "name": "work_mem",
+        "value": "4"
+      }
+    ],
+    "backup_schedule": {
+      "frequency": 24,
+      "retention": 7,
+      "disabled": false,
+      "next_run_at": "1970-01-01T00:00:00.0Z"
+    },
+    "is_ha_cluster": false,
+    "high_availability_mode": "disabled",
+    "read_replicas": [],
+    "node_type": "db-dev-s",
+    "init_settings": [],
+    "endpoints": [
+      {
+        "id": "b9c1e01d-5f71-4181-a8cf-0d48d908dd68",
+        "ip": "51.159.205.137",
+        "port": 23996,
+        "name": null
+      }
+    ],
+    "logs_policy": {
+      "max_age_retention": 30,
+      "total_disk_retention": null
+    },
+    "backup_same_region": false,
+    "maintenances": [],
+    "encryption": {
+      "enabled": false,
+      "kms_key_id": null
+    }
+  },
+  {
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "volume": {
+      "type": "lssd",
+      "size": 5000000000,
+      "class": "lssd"
+    },
+    "region": "fr-par",
+    "id": "32750dd3-ddf7-4888-b148-6a64c9abf9b1",
+    "name": "cli-test",
+    "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "status": "ready",
+    "engine": "PostgreSQL-17",
+    "upgradable_version": [],
+    "endpoint": {
+      "id": "b38addda-552a-49a3-87af-351588821dd4",
+      "ip": "51.158.125.176",
+      "port": 14752,
+      "name": null
+    },
+    "tags": [],
+    "settings": [
+      {
+        "name": "effective_cache_size",
+        "value": "1300"
+      },
+      {
+        "name": "maintenance_work_mem",
+        "value": "150"
+      },
+      {
+        "name": "max_connections",
+        "value": "100"
+      },
+      {
+        "name": "max_parallel_workers",
+        "value": "0"
+      },
+      {
+        "name": "max_parallel_workers_per_gather",
+        "value": "0"
+      },
+      {
+        "name": "work_mem",
+        "value": "4"
+      }
+    ],
+    "backup_schedule": {
+      "frequency": 24,
+      "retention": 7,
+      "disabled": false,
+      "next_run_at": "1970-01-01T00:00:00.0Z"
+    },
+    "is_ha_cluster": false,
+    "high_availability_mode": "disabled",
+    "read_replicas": [],
+    "node_type": "db-dev-s",
+    "init_settings": [],
+    "endpoints": [
+      {
+        "id": "b38addda-552a-49a3-87af-351588821dd4",
+        "ip": "51.158.125.176",
+        "port": 14752,
+        "name": null
+      }
+    ],
+    "logs_policy": {
+      "max_age_retention": 30,
+      "total_disk_retention": null
+    },
+    "backup_same_region": false,
+    "maintenances": [],
+    "encryption": {
+      "enabled": false,
+      "kms_key_id": null
+    }
+  },
+  {
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "volume": {
+      "type": "lssd",
+      "size": 5000000000,
+      "class": "lssd"
+    },
+    "region": "fr-par",
+    "id": "a025a5d7-015d-4200-877d-10dfacffb0db",
+    "name": "cli-test",
+    "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "status": "ready",
+    "engine": "PostgreSQL-17",
+    "upgradable_version": [],
+    "endpoint": {
+      "id": "a1d04900-65a9-4527-977d-b3d60f57980a",
+      "ip": "51.15.133.253",
+      "port": 26802,
+      "name": null
+    },
+    "tags": [],
+    "settings": [
+      {
+        "name": "effective_cache_size",
+        "value": "1300"
+      },
+      {
+        "name": "maintenance_work_mem",
+        "value": "150"
+      },
+      {
+        "name": "max_connections",
+        "value": "100"
+      },
+      {
+        "name": "max_parallel_workers",
+        "value": "0"
+      },
+      {
+        "name": "max_parallel_workers_per_gather",
+        "value": "0"
+      },
+      {
+        "name": "work_mem",
+        "value": "4"
+      }
+    ],
+    "backup_schedule": {
+      "frequency": 24,
+      "retention": 7,
+      "disabled": false,
+      "next_run_at": "1970-01-01T00:00:00.0Z"
+    },
+    "is_ha_cluster": false,
+    "high_availability_mode": "disabled",
+    "read_replicas": [],
+    "node_type": "db-dev-s",
+    "init_settings": [],
+    "endpoints": [
+      {
+        "id": "a1d04900-65a9-4527-977d-b3d60f57980a",
+        "ip": "51.15.133.253",
+        "port": 26802,
+        "name": null
+      }
+    ],
+    "logs_policy": {
+      "max_age_retention": 30,
+      "total_disk_retention": null
+    },
+    "backup_same_region": false,
+    "maintenances": [],
+    "encryption": {
+      "enabled": false,
+      "kms_key_id": null
+    }
+  },
+  {
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "volume": {
+      "type": "lssd",
+      "size": 25000000000,
+      "class": "lssd"
+    },
+    "region": "fr-par",
+    "id": "3f8cffbe-c51b-480b-854a-848876cd5b5c",
+    "name": "foobar",
+    "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "status": "ready",
+    "engine": "PostgreSQL-17",
+    "upgradable_version": [],
+    "endpoint": {
+      "id": "ff4ca695-776a-4759-8d16-6f201a6ea889",
+      "ip": "51.15.226.212",
+      "port": 6747,
+      "name": null
+    },
+    "tags": [],
+    "settings": [
+      {
+        "name": "effective_cache_size",
+        "value": "1300"
+      },
+      {
+        "name": "maintenance_work_mem",
+        "value": "150"
+      },
+      {
+        "name": "max_connections",
+        "value": "100"
+      },
+      {
+        "name": "max_parallel_workers",
+        "value": "0"
+      },
+      {
+        "name": "max_parallel_workers_per_gather",
+        "value": "0"
+      },
+      {
+        "name": "work_mem",
+        "value": "4"
+      }
+    ],
+    "backup_schedule": {
+      "frequency": 24,
+      "retention": 7,
+      "disabled": false,
+      "next_run_at": "1970-01-01T00:00:00.0Z"
+    },
+    "is_ha_cluster": false,
+    "high_availability_mode": "disabled",
+    "read_replicas": [],
+    "node_type": "db-dev-m",
+    "init_settings": [],
+    "endpoints": [
+      {
+        "id": "ff4ca695-776a-4759-8d16-6f201a6ea889",
+        "ip": "51.15.226.212",
+        "port": 6747,
+        "name": null
+      }
+    ],
+    "logs_policy": {
+      "max_age_retention": 30,
+      "total_disk_retention": null
+    },
+    "backup_same_region": false,
+    "maintenances": [],
+    "encryption": {
+      "enabled": false,
+      "kms_key_id": null
+    }
+  },
+  {
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "volume": {
+      "type": "lssd",
+      "size": 5000000000,
+      "class": "lssd"
+    },
+    "region": "fr-par",
+    "id": "9ed12c16-a3c9-4874-819c-c9e004cb5ec5",
+    "name": "cli-test",
+    "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "status": "ready",
+    "engine": "PostgreSQL-17",
+    "upgradable_version": [],
+    "endpoint": {
+      "id": "a7c543be-d4bd-4129-b3ed-2410102a29c3",
+      "ip": "163.172.173.225",
+      "port": 11811,
+      "name": null
+    },
+    "tags": [],
+    "settings": [
+      {
+        "name": "effective_cache_size",
+        "value": "1300"
+      },
+      {
+        "name": "maintenance_work_mem",
+        "value": "150"
+      },
+      {
+        "name": "max_connections",
+        "value": "100"
+      },
+      {
+        "name": "max_parallel_workers",
+        "value": "0"
+      },
+      {
+        "name": "max_parallel_workers_per_gather",
+        "value": "0"
+      },
+      {
+        "name": "work_mem",
+        "value": "4"
+      }
+    ],
+    "backup_schedule": {
+      "frequency": 24,
+      "retention": 7,
+      "disabled": false,
+      "next_run_at": "1970-01-01T00:00:00.0Z"
+    },
+    "is_ha_cluster": false,
+    "high_availability_mode": "disabled",
+    "read_replicas": [],
+    "node_type": "db-dev-s",
+    "init_settings": [],
+    "endpoints": [
+      {
+        "id": "a7c543be-d4bd-4129-b3ed-2410102a29c3",
+        "ip": "163.172.173.225",
+        "port": 11811,
         "name": null
       }
     ],

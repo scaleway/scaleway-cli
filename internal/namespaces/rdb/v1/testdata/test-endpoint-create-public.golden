@@ -1,35 +1,35 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-✅ Endpoint 9f32c59c-cc84-4d57-9d23-0c1a639af825 successfully added.
+✅ Endpoint 9ce69372-7dc5-40c8-877a-24a3be321ca7 successfully added.
 
 Endpoints:
-ID                                    IP             PORT   NAME  HOSTNAME
-39afbfc4-7d05-4349-b248-0dc1c0465ed1  172.16.0.3     5432   -     -
-9f32c59c-cc84-4d57-9d23-0c1a639af825  195.154.69.50  28739  -     -
+ID                                    IP               PORT   NAME  HOSTNAME
+a10b6cf8-4922-4e14-ba68-95dc016966e3  172.16.0.3       5432   -     -
+9ce69372-7dc5-40c8-877a-24a3be321ca7  163.172.173.225  24606  -     -
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
   "Endpoints": [
     {
-      "id": "39afbfc4-7d05-4349-b248-0dc1c0465ed1",
+      "id": "a10b6cf8-4922-4e14-ba68-95dc016966e3",
       "ip": "172.16.0.3",
       "port": 5432,
       "name": null,
       "private_network": {
-        "private_network_id": "7edb4da5-96da-4916-8533-b29132ed172d",
+        "private_network_id": "e6bb37b9-3cec-467d-85f2-4c2a86f66bac",
         "service_ip": "172.16.0.3/22",
         "zone": "fr-par-1",
         "provisioning_mode": "static"
       }
     },
     {
-      "id": "9f32c59c-cc84-4d57-9d23-0c1a639af825",
-      "ip": "195.154.69.50",
-      "port": 28739,
+      "id": "9ce69372-7dc5-40c8-877a-24a3be321ca7",
+      "ip": "163.172.173.225",
+      "port": 24606,
       "name": null
     }
   ],
   "Success": {
-    "message": "Endpoint 9f32c59c-cc84-4d57-9d23-0c1a639af825 successfully added",
+    "message": "Endpoint 9ce69372-7dc5-40c8-877a-24a3be321ca7 successfully added",
     "details": ""
   }
 }

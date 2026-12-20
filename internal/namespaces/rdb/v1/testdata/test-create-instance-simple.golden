@@ -1,27 +1,35 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-CreatedAt                   few seconds ago
-Region                      fr-par
-ID                          19fe63d7-3a09-4c5b-87ba-0db8206ea38d
-Name                        cli-test
-OrganizationID              5ebc0159-7cb7-406c-9521-9347d1987fb2
-ProjectID                   5ebc0159-7cb7-406c-9521-9347d1987fb2
-Status                      ready
-Engine                      PostgreSQL-15
-IsHaCluster                 false
-HighAvailabilityMode        unknown_high_availability_mode
-NodeType                    db-dev-s
-Endpoints.0.ID              4e6e7f82-a155-43c6-a364-925b6413e7c3
-Endpoints.0.IP              195.154.71.12
-Endpoints.0.Port            6467
-LogsPolicy.MaxAgeRetention  30
-BackupSameRegion            false
-Encryption.Enabled          false
+CreatedAt                         few seconds ago
+Region                            fr-par
+ID                                578e8b23-3677-4d9f-9db0-0509a8e23884
+Name                              cli-test
+OrganizationID                    5ebc0159-7cb7-406c-9521-9347d1987fb2
+ProjectID                         5ebc0159-7cb7-406c-9521-9347d1987fb2
+Status                            ready
+Engine                            PostgreSQL-15
+UpgradableVersion.0.ID            3a4d4739-5487-4ae0-86b1-f64e06c809d2
+UpgradableVersion.0.Name          PostgreSQL-16
+UpgradableVersion.0.Version       16
+UpgradableVersion.0.MinorVersion  16.16
+UpgradableVersion.1.ID            3c16497e-8417-4f1a-88e4-a1e9d9b277b6
+UpgradableVersion.1.Name          PostgreSQL-17
+UpgradableVersion.1.Version       17
+UpgradableVersion.1.MinorVersion  17.12
+IsHaCluster                       false
+HighAvailabilityMode              disabled
+NodeType                          db-dev-s
+Endpoints.0.ID                    9d3f7d67-006a-420b-a699-17f060f2c8be
+Endpoints.0.IP                    212.47.252.118
+Endpoints.0.Port                  24899
+LogsPolicy.MaxAgeRetention        30
+BackupSameRegion                  false
+Encryption.Enabled                false
 
 Endpoint:
-ID    4e6e7f82-a155-43c6-a364-925b6413e7c3
-IP    195.154.71.12
-Port  6467
+ID    9d3f7d67-006a-420b-a699-17f060f2c8be
+IP    212.47.252.118
+Port  24899
 
 Volume:
 Type   lssd
@@ -54,17 +62,30 @@ Password:
     "class": "lssd"
   },
   "region": "fr-par",
-  "id": "19fe63d7-3a09-4c5b-87ba-0db8206ea38d",
+  "id": "578e8b23-3677-4d9f-9db0-0509a8e23884",
   "name": "cli-test",
   "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
   "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
   "status": "ready",
   "engine": "PostgreSQL-15",
-  "upgradable_version": [],
+  "upgradable_version": [
+    {
+      "id": "3a4d4739-5487-4ae0-86b1-f64e06c809d2",
+      "name": "PostgreSQL-16",
+      "version": "16",
+      "minor_version": "16.16"
+    },
+    {
+      "id": "3c16497e-8417-4f1a-88e4-a1e9d9b277b6",
+      "name": "PostgreSQL-17",
+      "version": "17",
+      "minor_version": "17.12"
+    }
+  ],
   "endpoint": {
-    "id": "4e6e7f82-a155-43c6-a364-925b6413e7c3",
-    "ip": "195.154.71.12",
-    "port": 6467,
+    "id": "9d3f7d67-006a-420b-a699-17f060f2c8be",
+    "ip": "212.47.252.118",
+    "port": 24899,
     "name": null
   },
   "tags": [],
@@ -95,15 +116,15 @@ Password:
     }
   ],
   "is_ha_cluster": false,
-  "high_availability_mode": "unknown_high_availability_mode",
+  "high_availability_mode": "disabled",
   "read_replicas": [],
   "node_type": "db-dev-s",
   "init_settings": [],
   "endpoints": [
     {
-      "id": "4e6e7f82-a155-43c6-a364-925b6413e7c3",
-      "ip": "195.154.71.12",
-      "port": 6467,
+      "id": "9d3f7d67-006a-420b-a699-17f060f2c8be",
+      "ip": "212.47.252.118",
+      "port": 24899,
       "name": null
     }
   ],

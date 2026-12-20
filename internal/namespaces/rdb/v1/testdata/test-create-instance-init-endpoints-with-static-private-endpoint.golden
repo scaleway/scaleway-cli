@@ -2,19 +2,27 @@
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
 CreatedAt                                    few seconds ago
 Region                                       fr-par
-ID                                           983f229a-3fa8-45b2-9835-97cae2c2d1cf
+ID                                           09da3ab0-8db8-4493-914b-a694a2805bec
 Name                                         cli-test
 OrganizationID                               5ebc0159-7cb7-406c-9521-9347d1987fb2
 ProjectID                                    5ebc0159-7cb7-406c-9521-9347d1987fb2
 Status                                       ready
 Engine                                       PostgreSQL-15
+UpgradableVersion.0.ID                       3a4d4739-5487-4ae0-86b1-f64e06c809d2
+UpgradableVersion.0.Name                     PostgreSQL-16
+UpgradableVersion.0.Version                  16
+UpgradableVersion.0.MinorVersion             16.16
+UpgradableVersion.1.ID                       3c16497e-8417-4f1a-88e4-a1e9d9b277b6
+UpgradableVersion.1.Name                     PostgreSQL-17
+UpgradableVersion.1.Version                  17
+UpgradableVersion.1.MinorVersion             17.12
 IsHaCluster                                  false
-HighAvailabilityMode                         unknown_high_availability_mode
+HighAvailabilityMode                         disabled
 NodeType                                     db-dev-s
-Endpoints.0.ID                               985255dc-9b99-487a-93d8-4847c892df7a
+Endpoints.0.ID                               c1cf5b5c-181d-4eca-a9da-39859c598c43
 Endpoints.0.IP                               172.16.0.3
 Endpoints.0.Port                             5432
-Endpoints.0.PrivateNetwork.PrivateNetworkID  53fbd31b-aa1e-4e17-b6bd-cd807f9ba171
+Endpoints.0.PrivateNetwork.PrivateNetworkID  8e26fe34-13f8-4e3b-bcd7-91f4b33cb0fd
 Endpoints.0.PrivateNetwork.ServiceIP         172.16.0.3/22
 Endpoints.0.PrivateNetwork.Zone              fr-par-1
 Endpoints.0.PrivateNetwork.ProvisioningMode  static
@@ -56,13 +64,26 @@ Password:
     "class": "lssd"
   },
   "region": "fr-par",
-  "id": "983f229a-3fa8-45b2-9835-97cae2c2d1cf",
+  "id": "09da3ab0-8db8-4493-914b-a694a2805bec",
   "name": "cli-test",
   "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
   "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
   "status": "ready",
   "engine": "PostgreSQL-15",
-  "upgradable_version": [],
+  "upgradable_version": [
+    {
+      "id": "3a4d4739-5487-4ae0-86b1-f64e06c809d2",
+      "name": "PostgreSQL-16",
+      "version": "16",
+      "minor_version": "16.16"
+    },
+    {
+      "id": "3c16497e-8417-4f1a-88e4-a1e9d9b277b6",
+      "name": "PostgreSQL-17",
+      "version": "17",
+      "minor_version": "17.12"
+    }
+  ],
   "tags": [],
   "settings": [
     {
@@ -91,18 +112,18 @@ Password:
     }
   ],
   "is_ha_cluster": false,
-  "high_availability_mode": "unknown_high_availability_mode",
+  "high_availability_mode": "disabled",
   "read_replicas": [],
   "node_type": "db-dev-s",
   "init_settings": [],
   "endpoints": [
     {
-      "id": "985255dc-9b99-487a-93d8-4847c892df7a",
+      "id": "c1cf5b5c-181d-4eca-a9da-39859c598c43",
       "ip": "172.16.0.3",
       "port": 5432,
       "name": null,
       "private_network": {
-        "private_network_id": "53fbd31b-aa1e-4e17-b6bd-cd807f9ba171",
+        "private_network_id": "8e26fe34-13f8-4e3b-bcd7-91f4b33cb0fd",
         "service_ip": "172.16.0.3/22",
         "zone": "fr-par-1",
         "provisioning_mode": "static"
