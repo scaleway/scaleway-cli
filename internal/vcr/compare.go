@@ -323,29 +323,41 @@ func extractGeneratedNamePrefix(name string) string {
 	return name
 }
 
+// extractGenericBucketNames returns the bucket names of a request and its
+// recorded counterpart, with their random suffix stripped. It handles both
+// virtual-hosted style (bucket in host) and path style (bucket in path) URLs.
 func extractGenericBucketNames(
 	request *http.Request,
 	cassette cassette.Request,
 ) (requestBucket, cassetteBucket string) {
 	cassetteURL, _ := url.Parse(cassette.URL)
-	requestURL := request.URL
-	requestS3Host := strings.Split(requestURL.Host, ".")
-	cassetteS3Host := strings.Split(cassetteURL.Host, ".")
 
-	if len(requestS3Host) >= 5 && len(cassetteS3Host) >= 5 {
-		// Host is bucket.s3.region.scw.cloud
-		// It could be a host without bucket name (ex: function upload)
-		requestBucket = requestS3Host[0]
-		cassetteBucket = cassetteS3Host[0]
-
-		// Remove random number at the end of the bucket name
-		if strings.Contains(requestBucket, "-") {
-			requestBucket = requestBucket[:strings.LastIndex(requestBucket, "-")]
-		}
-		if strings.Contains(cassetteBucket, "-") {
-			cassetteBucket = cassetteBucket[:strings.LastIndex(cassetteBucket, "-")]
-		}
-	}
+	requestBucket, _ = extractS3BucketAndPath(request.URL.Host, request.URL.Path)
+	cassetteBucket, _ = extractS3BucketAndPath(cassetteURL.Host, cassetteURL.Path)
 
 	return requestBucket, cassetteBucket
+}
+
+// extractS3BucketAndPath extracts the generic bucket name (random suffix
+// stripped) and the URL path stripped of the bucket name, from either a
+// virtual-hosted style URL (bucket in host, e.g. "bucket.s3.fr-par.scw.cloud/key")
+// or a path style URL (bucket in path, e.g. "s3.fr-par.scw.cloud/bucket/key").
+func extractS3BucketAndPath(host, path string) (genericBucket, remainingPath string) {
+	hostParts := strings.Split(host, ".")
+
+	if len(hostParts) > 4 {
+		// Virtual-hosted style: bucket is the first label of the host
+		genericBucket = hostParts[0]
+		remainingPath = path
+	} else {
+		// Path style: bucket is the first segment of the path
+		genericBucket, remainingPath, _ = strings.Cut(strings.TrimPrefix(path, "/"), "/")
+	}
+
+	// Remove the random number at the end of the bucket name
+	if strings.Contains(genericBucket, "-") {
+		genericBucket = genericBucket[:strings.LastIndex(genericBucket, "-")]
+	}
+
+	return genericBucket, remainingPath
 }

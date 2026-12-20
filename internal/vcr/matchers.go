@@ -78,7 +78,9 @@ func customS3BodyMatcher(r *http.Request, i cassette.Request) bool {
 	if requestBucket != cassetteBucket {
 		return false
 	}
-	bucketNameRegex := requestBucket + "-[0-9]+"
+	// QuoteMeta: the bucket name comes from a URL segment, it must never be
+	// interpreted as a regular expression.
+	bucketNameRegex := regexp.QuoteMeta(requestBucket) + "-[0-9]+"
 	requestBodyGeneric := regexp.MustCompile(bucketNameRegex).ReplaceAllString(
 		buffer.String(),
 		requestBucket,
@@ -202,14 +204,25 @@ func CassetteMatcher(request *http.Request, cassette cassette.Request) bool {
 			request.URL.Path,
 			"${1}SCWXXXXXXXXXXXXXXXXX${2}")
 
+	requestPath := requestURL.Path
+	cassettePath := cassetteURL.Path
+
 	// Specific handling of s3 URLs
 	// URL format is https://test-acc-scaleway-object-bucket-lifecycle-8445817190507446251.s3.fr-par.scw.cloud/?lifecycle=
+	// or path style https://s3.fr-par.scw.cloud/test-acc-scaleway-object-bucket-lifecycle-8445817190507446251?lifecycle=
+	// The bucket is stripped from the compared paths but the URLs are left
+	// untouched: the body matcher re-extracts the bucket from them.
 	if strings.HasSuffix(requestURL.Host, "scw.cloud") {
 		if !strings.HasSuffix(cassetteURL.Host, "scw.cloud") {
 			return false
 		}
 
-		requestBucket, cassetteBucket := extractGenericBucketNames(request, cassette)
+		// Extract the generic bucket names (random suffix stripped) and the paths
+		// stripped of the bucket name, handling both virtual-hosted style (bucket
+		// in host) and path style (bucket in path) addressing.
+		var requestBucket, cassetteBucket string
+		requestBucket, requestPath = extractS3BucketAndPath(requestURL.Host, requestURL.Path)
+		cassetteBucket, cassettePath = extractS3BucketAndPath(cassetteURL.Host, cassetteURL.Path)
 		if requestBucket != cassetteBucket {
 			return false
 		}
@@ -222,7 +235,7 @@ func CassetteMatcher(request *http.Request, cassette cassette.Request) bool {
 	}
 
 	return request.Method == cassette.Method &&
-		request.URL.Path == cassetteURL.Path &&
+		requestPath == cassettePath &&
 		requestURL.RawQuery == cassetteURL.RawQuery &&
 		cassetteBodyMatcher(request, cassette)
 }
