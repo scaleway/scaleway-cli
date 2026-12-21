@@ -7,8 +7,8 @@ import (
 
 	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	human "github.com/scaleway/scaleway-cli/v2/core/human"
-	instance "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
+	"github.com/scaleway/scaleway-cli/v2/core/human"
+	"github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 )
 
 // GetCommands returns instance commands.
@@ -240,6 +240,20 @@ func GetCommands() *core.Commands {
 		instance.ServerPrivateNetworkInterfaceStatusDeleteError:   {Color: color.FgRed},
 		instance.ServerPrivateNetworkInterfaceStatusUnknownStatus: {Color: color.Faint},
 	})
+	//human.RegisterMarshalerFunc(instanceSDK.Server{}, serverMarshalerFunc)
+	////human.RegisterMarshalerFunc(ServerWithWarningsResponse{}, serverWithWarningsMarshalerFunc)
+	//human.RegisterMarshalerFunc(
+	//	instanceSDK.ServerStatus(""),
+	//	human.EnumMarshalFunc(serverStatusMarshalSpecs),
+	//)
+	//human.RegisterMarshalerFunc(
+	//	instanceSDK.ServerPublicNetworkInterfaceStatus(""),
+	//	human.EnumMarshalFunc(serverPublicNetworkInterfaceStatusMarshalSpecs),
+	//)
+	//human.RegisterMarshalerFunc(
+	//	instanceSDK.ServerPrivateNetworkInterfaceStatus(""),
+	//	human.EnumMarshalFunc(serverPrivateNetworkInterfaceStatusMarshalSpecs),
+	//)
 
 	cmds.MustFind("instance").Groups = []string{"compute"}
 

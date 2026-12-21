@@ -13,6 +13,7 @@ import (
 	"github.com/scaleway/scaleway-cli/v2/internal/testhelpers"
 	blockSDK "github.com/scaleway/scaleway-sdk-go/api/block/v1"
 	instanceSDK "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
+	"github.com/scaleway/scaleway-sdk-go/api/ipam/v1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -35,7 +36,7 @@ func Test_Server_Create(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 
-				server := getServerFromMeta(ctx.Meta, "CmdResult")
+				server := ctx.Meta["CmdResult"].(*instance.CustomServer)
 
 				assert.Equal(t, "DEV1-S", server.ServerType)
 				assert.Equal(t, "cli-test-server-create", server.Name)
@@ -60,7 +61,7 @@ func Test_Server_Create(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 
-				server := getServerFromMeta(ctx.Meta, "CmdResult")
+				server := ctx.Meta["CmdResult"].(*instance.CustomServer)
 				expectedPGID := ctx.Meta.Render("{{ .PG.ID }}")
 
 				assert.Equal(t, "DEV1-S", server.ServerType)
@@ -85,7 +86,7 @@ func Test_Server_Create(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 
-				server := getServerFromMeta(ctx.Meta, "CmdResult")
+				server := ctx.Meta["CmdResult"].(*instance.CustomServer)
 				expectedSGID := ctx.Meta.Render("{{ .SG.ID }}")
 
 				assert.Equal(t, "DEV1-S", server.ServerType)
@@ -119,7 +120,7 @@ func Test_Server_Create(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 
-				server := getServerFromMeta(ctx.Meta, "CmdResult")
+				server := ctx.Meta["CmdResult"].(*instance.CustomServer)
 				expectedSSHKeyID := ctx.Meta.Render("{{ .SSHKey.ID }}")
 
 				assert.Equal(t, "POP2-2C-8G-WIN", server.ServerType)
@@ -133,14 +134,14 @@ func Test_Server_Create(t *testing.T) {
 
 				for {
 					var err error
-					server, err = api.GetServer(&instanceSDK.GetServerRequest{
+					res, err := api.GetServer(&instanceSDK.GetServerRequest{
 						Zone:     server.Zone,
 						ServerID: server.ID,
 					}, scw.WithContext(t.Context()))
 					require.NoError(t, err)
 
-					if server.WindowsRdpPassword != nil &&
-						server.WindowsRdpPassword.EncryptedPassword != "" {
+					if res.WindowsRdpPassword != nil &&
+						res.WindowsRdpPassword.EncryptedPassword != "" {
 						break
 					}
 
@@ -301,7 +302,7 @@ func Test_Server_Delete(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				api := instanceSDK.NewVolumeAPI(ctx.Client)
-				server := ctx.Meta["Server"].(*instance.ServerWithWarningsResponse).Server
+				server := ctx.Meta["Server"].(*instance.CustomServer)
 				_, err := api.GetVolume(&instanceSDK.VolumeAPIGetVolumeRequest{
 					VolumeID: server.Volumes[0].ID,
 				}, scw.WithContext(t.Context()))
@@ -349,30 +350,34 @@ func Test_Server_Delete(t *testing.T) {
 		),
 	}))
 
-	// t.Run("with multiple IPs", core.Test(&core.TestConfig{ // TODO: uncomment when ip is handled
-	//	Commands:   instance.GetCommands(),
-	//	BeforeFunc: core.ExecStoreBeforeCmd("Server", testServerCommand("ip=both")),
-	//	Cmd:        `scw instance server delete {{ .Server.ID }} delete-all-ips=true with-volumes=all`,
-	//	Check: core.TestCheckCombine(
-	//		core.TestCheckGolden(),
-	//		core.TestCheckExitCode(0),
-	//		func(t *testing.T, ctx *core.CheckFuncCtx) {
-	//			t.Helper()
-	//
-	//			require.NotNil(t, ctx.Meta["Server"])
-	//			server := ctx.Meta["Server"].(*instance.ServerWithWarningsResponse).Server
-	//			assert.Len(t, server.PublicNetworkInterface.IPs, 2)
-	//			api := ipam.NewAPI(ctx.Client)
-	//			for _, ip := range server.PublicNetworkInterface.IPs {
-	//				region, _ := server.Zone.Region()
-	//				_, err := api.GetIP(&ipam.GetIPRequest{
-	//					Region: region,
-	//					IPID:   ip.ID,
-	//				}, scw.WithContext(t.Context()))
-	//				assert.Error(t, err, "expected IP to be deleted")
-	//			}
-	//		},
-	//	),
-	//	DisableParallel: true,
-	// }))
+	t.Run("with multiple IPs", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		Commands: instance.GetCommands(),
+		BeforeFunc: core.BeforeFuncCombine(
+			core.ExecStoreBeforeCmd("Server", testServerCommand("ip=both root-volume=b:10G")),
+		),
+		Cmd: `scw instance server delete {{ .Server.ID }} delete-all-ips=true with-volumes=all`,
+		Check: core.TestCheckCombine(
+			core.TestCheckGolden(),
+			core.TestCheckExitCode(0),
+			func(t *testing.T, ctx *core.CheckFuncCtx) {
+				t.Helper()
+
+				// Fetch the IPs of the deleted server from the meta
+				require.NotNil(t, ctx.Meta["Server"])
+				server := ctx.Meta["Server"].(*instance.CustomServer)
+				api := ipam.NewAPI(ctx.Client)
+				for _, ip := range server.PublicNetworkInterface.IPs {
+					region, _ := server.Zone.Region()
+					_, err := api.GetIP(&ipam.GetIPRequest{
+						Region: region,
+						IPID:   ip.ID,
+					}, scw.WithContext(t.Context()))
+					assert.Error(t, err, "expected IP to be deleted")
+				}
+			},
+		),
+	}))
 }

@@ -1,8 +1,8 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                     f8b1d0b6-9923-46b9-a8c0-5f8409acce5d
-Srn                    srn://instance.scw.eu/zones/fr-par-1/security-groups/f8b1d0b6-9923-46b9-a8c0-5f8409acce5d
-Name                   cli-sg-sleepy-newton
+ID                     5d5ed950-4b2b-4154-9aa2-e6f18913be72
+Srn                    srn://instance.scw.eu/zones/fr-par-1/security-groups/5d5ed950-4b2b-4154-9aa2-e6f18913be72
+Name                   cli-sg-fervent-gould
 Description            -
 ProjectID              fa1e3217-dc80-42ac-85c3-3f034b78b552
 DisableDefaultRules    false
@@ -19,8 +19,8 @@ Tags:
 
 Rules:
 ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  DEST PORTS
-0e8320b9-71cf-4563-bcf9-9ab8876dacdb  any       inbound    accept  1.1.1.1/32       1-65535       -              1-65535
-9f7aba56-9494-4c40-8656-064eba2fe857  udp       outbound   drop    2.2.2.2/32       1-65535       -              1-65535
+1980376e-95c8-4521-9c9b-87fbd5deacc1  any       inbound    accept  1.1.1.1/32       1-65535       -              1-65535
+ecf83da0-9c91-445e-af2a-ea27e47775cd  udp       outbound   drop    2.2.2.2/32       1-65535       -              1-65535
 
 Default Rules:
 ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  DEST PORTS
@@ -32,9 +32,9 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
 11111111-2222-4333-8444-000000000006  tcp       outbound   drop    ::/0             1-65535       -              587
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "f8b1d0b6-9923-46b9-a8c0-5f8409acce5d",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/security-groups/f8b1d0b6-9923-46b9-a8c0-5f8409acce5d",
-  "name": "cli-sg-sleepy-newton",
+  "id": "5d5ed950-4b2b-4154-9aa2-e6f18913be72",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/security-groups/5d5ed950-4b2b-4154-9aa2-e6f18913be72",
+  "name": "cli-sg-fervent-gould",
   "description": "",
   "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
   "tags": [],
@@ -151,7 +151,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
   ],
   "rules": [
     {
-      "id": "0e8320b9-71cf-4563-bcf9-9ab8876dacdb",
+      "id": "1980376e-95c8-4521-9c9b-87fbd5deacc1",
       "protocol": "any",
       "direction": "inbound",
       "action": "accept",
@@ -168,7 +168,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "position": 1
     },
     {
-      "id": "9f7aba56-9494-4c40-8656-064eba2fe857",
+      "id": "ecf83da0-9c91-445e-af2a-ea27e47775cd",
       "protocol": "udp",
       "direction": "outbound",
       "action": "drop",

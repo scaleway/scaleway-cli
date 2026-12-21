@@ -285,29 +285,14 @@ func parseIP(
 			IpamIPID: ip,
 		}), nil
 	case net.ParseIP(*ip) != nil:
-		logger.Debugf("searching for IP address %q in IPAM IPs", *ip)
-
-		client := core.ExtractClient(ctx)
-		ipamIPs, err := ipam.NewAPI(client).ListIPs(&ipam.ListIPsRequest{
-			Zonal: new(zone.String()),
-		}, scw.WithAllPages(), scw.WithContext(ctx))
+		ipamID, err := getIPAMIPIDFromIP(ctx, *ip, zone)
 		if err != nil {
 			return nil, err
 		}
 
-		for _, ipamIP := range ipamIPs.IPs {
-			if ipamIP.Address.IP.String() == *ip {
-				return append(ipReq, &instance.CreateServerRequestServerIP{
-					IpamIPID: &ipamIP.ID,
-				}), nil
-			}
-		}
-
-		return nil, fmt.Errorf(
-			"could not find address %q among your IPAM IPs in zone %s",
-			*ip,
-			zone,
-		)
+		return append(ipReq, &instance.CreateServerRequestServerIP{
+			IpamIPID: &ipamID,
+		}), nil
 	case *ip == "dynamic":
 		return nil, errors.New("dynamic IPs are no longer supported")
 	case *ip == "none":
@@ -320,11 +305,35 @@ func parseIP(
 	}
 }
 
+func getIPAMIPIDFromIP(ctx context.Context, ip string, zone scw.Zone) (string, error) {
+	logger.Debugf("searching for IP address %q in IPAM IPs", ip)
+
+	client := core.ExtractClient(ctx)
+	ipamIPs, err := ipam.NewAPI(client).ListIPs(&ipam.ListIPsRequest{
+		Zonal: new(zone.String()),
+	}, scw.WithAllPages(), scw.WithContext(ctx))
+	if err != nil {
+		return "", err
+	}
+
+	for _, ipamIP := range ipamIPs.IPs {
+		if ipamIP.Address.IP.String() == ip {
+			return ipamIP.ID, nil
+		}
+	}
+
+	return "", fmt.Errorf(
+		"could not find address %q among IPAM IPs in zone %s",
+		ip,
+		zone,
+	)
+}
+
 //
 // Get server
 //
 
-type customServer struct {
+type CustomServer struct {
 	ID                 string                      `json:"id"`
 	Name               string                      `json:"name"`
 	ProjectID          string                      `json:"project_id"`
@@ -350,6 +359,8 @@ type customServer struct {
 	Filesystems              []*instance.ServerFilesystem              `json:"filesystems"`
 	Tags                     []string                                  `json:"tags"`
 	RuntimeInfo              *instance.ServerRuntimeInfo               `json:"runtime_info"`
+
+	Warnings []string `json:"warnings"`
 }
 
 // TODO: remove this comment later
@@ -358,8 +369,12 @@ type customServer struct {
 // Moved attributes
 // mac_address and security_group --> public_network_interface
 
-func customServerFromInstanceServer(server *instance.Server) *customServer {
-	cs := &customServer{
+func CustomServerFromInstanceServer(server *instance.Server, warnings ...string) *CustomServer {
+	if server == nil {
+		return &CustomServer{Warnings: warnings}
+	}
+
+	cs := &CustomServer{
 		ID:                 server.ID,
 		Name:               server.Name,
 		ProjectID:          server.ProjectID,
@@ -381,19 +396,21 @@ func customServerFromInstanceServer(server *instance.Server) *customServer {
 		PublicNetworkInterface:   server.PublicNetworkInterface,
 		PrivateNetworkInterfaces: server.PrivateNetworkInterfaces,
 		RuntimeInfo:              server.RuntimeInfo,
+
+		Warnings: warnings,
 	}
 
-	if server.PublicNetworkInterface != nil {
-		cs.PublicIPs = server.PublicNetworkInterface.IPs
-	}
-
-	if len(server.Filesystems) > 0 {
-		cs.Filesystems = server.Filesystems
-	}
-
-	if len(server.Tags) > 0 {
-		cs.Tags = server.Tags
-	}
+	//if server.PublicNetworkInterface != nil {
+	//	cs.PublicIPs = server.PublicNetworkInterface.IPs
+	//}
+	//
+	//if len(server.Filesystems) > 0 {
+	//	cs.Filesystems = server.Filesystems
+	//}
+	//
+	//if len(server.Tags) > 0 {
+	//	cs.Tags = server.Tags
+	//}
 
 	return cs
 }

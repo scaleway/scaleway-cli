@@ -139,7 +139,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instance.ServerWithWarningsResponse).Server
+				server := ctx.Result.(*instance.CustomServer)
 
 				assert.Len(t, server.Volumes, 2)
 				volume := server.Volumes[1]
@@ -164,7 +164,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instance.ServerWithWarningsResponse).Server
+				server := ctx.Result.(*instance.CustomServer)
 
 				assert.Len(t, server.Volumes, 2)
 				volume := server.Volumes[1]
@@ -213,7 +213,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instance.ServerWithWarningsResponse).Server
+				server := ctx.Result.(*instance.CustomServer)
 
 				assert.Len(t, server.Volumes, 1)
 				rootVolume := server.Volumes[0]
@@ -250,7 +250,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			t.Helper()
 
 			assert.NotNil(t, ctx.Result)
-			server := ctx.Result.(*instance.ServerWithWarningsResponse).Server
+			server := ctx.Result.(*instance.CustomServer)
 
 			assert.Len(t, server.Volumes, 2)
 
@@ -290,7 +290,7 @@ func Test_Server_AttachVolume(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instanceSDK.Server)
+				server := ctx.Result.(*instance.CustomServer)
 				volumeID := ctx.Meta.Render("{{ .Volume.ID }}")
 
 				assert.Len(t, server.Volumes, 2)

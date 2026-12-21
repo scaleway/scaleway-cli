@@ -75,7 +75,7 @@ func Test_PrivateNetworkInterface_Create(t *testing.T) {
 		),
 		AfterFunc: core.AfterFuncCombine(
 			deleteServer("Server"),
-			ipam.DeleteIP(),
+			ipam.DeleteIP("IPAMIP"),
 			testhelpers.DeletePN(),
 		),
 	}))

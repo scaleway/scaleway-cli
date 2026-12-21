@@ -7,10 +7,11 @@ import (
 	"github.com/scaleway/scaleway-cli/v2/internal/config"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v2alpha1"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/ipam/v1"
-	"github.com/scaleway/scaleway-cli/v2/internal/testhelpers"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
+
+const testZone = "fr-par-1"
 
 func Test_Server_Create_IPs(t *testing.T) {
 	cmds := instance.GetCommands()
@@ -25,10 +26,7 @@ func Test_Server_Create_IPs(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := testhelpers.Value[*instance.ServerWithWarningsResponse](
-					t,
-					ctx.Result,
-				).Server
+				server := ctx.Result.(*instance.CustomServer)
 				assert.NotNil(t, server.PublicNetworkInterface)
 				assert.Len(t, server.PublicNetworkInterface.IPs, 1)
 				assert.True(t, server.PublicNetworkInterface.IPs[0].Default)
@@ -48,16 +46,13 @@ func Test_Server_Create_IPs(t *testing.T) {
 			cmds,
 			ipam.GetCommands(),
 		),
-		BeforeFunc: createIPAMZonalIPv4("fr-par-1"),
+		BeforeFunc: createIPAMZonalIPv4("IPAMIP", testZone),
 		Cmd:        testServerCommand("ip={{ .IPAMIPAddress }}"),
 		Check: core.TestCheckCombine(
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := testhelpers.Value[*instance.ServerWithWarningsResponse](
-					t,
-					ctx.Result,
-				).Server
+				server := ctx.Result.(*instance.CustomServer)
 				ipamIPID := ctx.Meta.Render("{{ .IPAMIP.ID }}")
 				ipamIPAddr := ctx.Meta.Render("{{ .IPAMIP.Address }}")
 
@@ -85,16 +80,13 @@ func Test_Server_Create_IPs(t *testing.T) {
 			cmds,
 			ipam.GetCommands(),
 		),
-		BeforeFunc: createIPAMZonalIPv4("fr-par-1"),
+		BeforeFunc: createIPAMZonalIPv4("IPAMIP", testZone),
 		Cmd:        testServerCommand("ip={{ .IPAMIP.ID }}"),
 		Check: core.TestCheckCombine(
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := testhelpers.Value[*instance.ServerWithWarningsResponse](
-					t,
-					ctx.Result,
-				).Server
+				server := ctx.Result.(*instance.CustomServer)
 				ipamIPID := ctx.Meta.Render("{{ .IPAMIP.ID }}")
 
 				assert.NotNil(t, server.PublicNetworkInterface)
@@ -116,10 +108,7 @@ func Test_Server_Create_IPs(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				require.NotNil(t, ctx.Result)
-				server := testhelpers.Value[*instance.ServerWithWarningsResponse](
-					t,
-					ctx.Result,
-				).Server
+				server := ctx.Result.(*instance.CustomServer)
 				assert.NotNil(t, server.PublicNetworkInterface)
 				assert.Len(t, server.PublicNetworkInterface.IPs, 1)
 				assert.True(
@@ -143,10 +132,7 @@ func Test_Server_Create_IPs(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := testhelpers.Value[*instance.ServerWithWarningsResponse](
-					t,
-					ctx.Result,
-				).Server
+				server := ctx.Result.(*instance.CustomServer)
 
 				assert.NotNil(t, server.PublicNetworkInterface)
 				assert.Len(t, server.PublicNetworkInterface.IPs, 2)
@@ -163,5 +149,175 @@ func Test_Server_Create_IPs(t *testing.T) {
 			},
 		),
 		AfterFunc: deleteServer("CmdResult"),
+	}))
+}
+
+func Test_Server_AttachIP(t *testing.T) {
+	cmds := instance.GetCommands()
+
+	t.Run("By ID", core.Test(&core.TestConfig{
+		Commands: core.NewCommandsMerge(
+			cmds,
+			ipam.GetCommands(),
+		),
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		BeforeFunc: core.BeforeFuncCombine(
+			createIPAMZonalIPv4("IPAMIP", testZone),
+			core.ExecStoreBeforeCmd("Server", testServerCommand("")),
+		),
+		Cmd: "scw instance server attach-ip server-id={{ .Server.ID }} ip-id={{ .IPAMIP.ID }} default=true",
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(0),
+			func(t *testing.T, ctx *core.CheckFuncCtx) {
+				t.Helper()
+				assert.NotNil(t, ctx.Result)
+				server := ctx.Result.(*instance.CustomServer)
+				ipamIPID := ctx.Meta.Render("{{ .IPAMIP.ID }}")
+
+				assert.NotNil(t, server.PublicNetworkInterface)
+				assert.Len(t, server.PublicNetworkInterface.IPs, 2)
+				addedIP := server.PublicNetworkInterface.IPs[0] // attached as default IP so at index 0 instead of 1
+				assert.Equal(t, ipamIPID, addedIP.ID)
+			},
+		),
+		AfterFunc: core.AfterFuncCombine(
+			deleteServer("CmdResult"),
+		),
+	}))
+
+	t.Run("By IP", core.Test(&core.TestConfig{
+		Commands: core.NewCommandsMerge(
+			cmds,
+			ipam.GetCommands(),
+		),
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		BeforeFunc: core.BeforeFuncCombine(
+			createIPAMZonalIPv4("IPAMIP", testZone),
+			core.ExecStoreBeforeCmd("Server", testServerCommand("")),
+		),
+		Cmd: "scw instance server attach-ip server-id={{ .Server.ID }} ip={{ .IPAMIPAddress }}",
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(0),
+			func(t *testing.T, ctx *core.CheckFuncCtx) {
+				t.Helper()
+				assert.NotNil(t, ctx.Result)
+				server := ctx.Result.(*instance.CustomServer)
+
+				assert.NotNil(t, server.PublicNetworkInterface)
+				assert.Len(t, server.PublicNetworkInterface.IPs, 2)
+
+				addedIP := server.PublicNetworkInterface.IPs[1]
+				ipamIPID := ctx.Meta.Render("{{ .IPAMIP.ID }}")
+				ipamIPAddr := ctx.Meta.Render("{{ .IPAMIP.Address }}")
+				assert.Equal(t, ipamIPID, addedIP.ID)
+				assert.Equal(t, ipamIPAddr, addedIP.ProvisionedAddress.String())
+			},
+		),
+		AfterFunc: core.AfterFuncCombine(
+			deleteServer("CmdResult"),
+		),
+	}))
+}
+
+func Test_Server_DetachIP(t *testing.T) {
+	cmds := instance.GetCommands()
+
+	t.Run("By ID", core.Test(&core.TestConfig{
+		Commands: core.NewCommandsMerge(
+			cmds,
+			ipam.GetCommands(),
+		),
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		BeforeFunc: core.BeforeFuncCombine(
+			createIPAMZonalIPv4("IPAMIP1", testZone),
+			createIPAMZonalIPv4("IPAMIP2", testZone),
+			createIPAMZonalIPv4("IPAMIP3", testZone),
+			core.ExecStoreBeforeCmd(
+				"Server",
+				testServerCommand("public-network-interface.ips.0.ipam-ip-id={{ .IPAMIP1.ID }} "+
+					"public-network-interface.ips.1.ipam-ip-id={{ .IPAMIP2.ID }} "+
+					"public-network-interface.ips.2.ipam-ip-id={{ .IPAMIP3.ID }} --wait"),
+			),
+		),
+		Cmd: "scw instance server detach-ip server-id={{ .Server.ID }} ip={{ .IPAMIP2Address }}",
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(0),
+			func(t *testing.T, ctx *core.CheckFuncCtx) {
+				t.Helper()
+				assert.NotNil(t, ctx.Result)
+				server := ctx.Result.(*instance.CustomServer)
+
+				assert.NotNil(t, server.PublicNetworkInterface)
+				assert.Len(t, server.PublicNetworkInterface.IPs, 2)
+				assert.Equal(
+					t,
+					ctx.Meta.Render("{{ .IPAMIP1.ID }}"),
+					server.PublicNetworkInterface.IPs[0].ID,
+				)
+				assert.Equal(
+					t,
+					ctx.Meta.Render("{{ .IPAMIP3.ID }}"),
+					server.PublicNetworkInterface.IPs[1].ID,
+				)
+			},
+		),
+		AfterFunc: core.AfterFuncCombine(
+			ipam.DeleteIP("IPAMIP2"),
+			deleteServer("CmdResult"),
+		),
+	}))
+
+	t.Run("By IP", core.Test(&core.TestConfig{
+		Commands: core.NewCommandsMerge(
+			cmds,
+			ipam.GetCommands(),
+		),
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		BeforeFunc: core.BeforeFuncCombine(
+			createIPAMZonalIPv4("IPAMIP1", testZone),
+			createIPAMZonalIPv4("IPAMIP2", testZone),
+			createIPAMZonalIPv4("IPAMIP3", testZone),
+			core.ExecStoreBeforeCmd(
+				"Server",
+				testServerCommand("public-network-interface.ips.0.ipam-ip-id={{ .IPAMIP1.ID }} "+
+					"public-network-interface.ips.1.ipam-ip-id={{ .IPAMIP2.ID }} "+
+					"public-network-interface.ips.2.ipam-ip-id={{ .IPAMIP3.ID }} --wait"),
+			),
+		),
+		Cmd: "scw instance server detach-ip server-id={{ .Server.ID }} ip-id={{ (index .Server.PublicNetworkInterface.IPs 0).ID }}",
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(0),
+			func(t *testing.T, ctx *core.CheckFuncCtx) {
+				t.Helper()
+				assert.NotNil(t, ctx.Result)
+				server := ctx.Result.(*instance.CustomServer)
+
+				assert.NotNil(t, server.PublicNetworkInterface)
+				assert.Len(t, server.PublicNetworkInterface.IPs, 2)
+				assert.Equal(
+					t,
+					ctx.Meta.Render("{{ .IPAMIP2.ID }}"),
+					server.PublicNetworkInterface.IPs[0].ID,
+				)
+				assert.Equal(
+					t,
+					ctx.Meta.Render("{{ .IPAMIP3.ID }}"),
+					server.PublicNetworkInterface.IPs[1].ID,
+				)
+				assert.True(t, server.PublicNetworkInterface.IPs[0].Default)
+			},
+		),
+		AfterFunc: core.AfterFuncCombine(
+			ipam.DeleteIP("IPAMIP1"),
+			deleteServer("CmdResult"),
+		),
 	}))
 }

@@ -7,7 +7,6 @@ import (
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/config"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v2alpha1"
-	"github.com/scaleway/scaleway-cli/v2/internal/testhelpers"
 	instanceSDK "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 	"github.com/stretchr/testify/assert"
@@ -174,14 +173,10 @@ func assertUserDataContentAtKey(t *testing.T,
 	key, expected string,
 ) error {
 	t.Helper()
-	server := testhelpers.MapValue[*instance.ServerWithWarningsResponse](
-		t,
-		ctx.Meta,
-		"Server",
-	)
+	server := ctx.Meta["Server"].(*instance.CustomServer)
 
 	ud, err := instanceSDK.NewAPI(ctx.Client).GetUserData(&instanceSDK.GetUserDataRequest{
-		Zone:     "fr-par-1",
+		Zone:     testZone,
 		ServerID: server.ID,
 		Key:      key,
 	}, scw.WithContext(t.Context()))

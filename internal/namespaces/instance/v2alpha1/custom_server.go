@@ -54,13 +54,12 @@ func serverCreateBuilder(c *core.Command) *core.Command {
 		args := argsI.(*customCreateServerRequest)
 		req := args.CreateServerRequest
 
-		volumes, warnings, err := buildCreateServerVolumesRequest(ctx, args)
+		volumes, volWarnings, err := buildCreateServerVolumesRequest(ctx, args)
 		if err != nil {
 			return nil, err
 		}
 		req.Volumes = volumes
 
-		//publicNetworkInterface, ipWarning, err := buildPublicNetworkInterface(ctx, args)
 		ips, ipWarning, err := buildCreateServerIPsRequest(ctx, args)
 		if err != nil {
 			return nil, err
@@ -70,19 +69,14 @@ func serverCreateBuilder(c *core.Command) *core.Command {
 		}
 
 		if args.SecurityGroupID != nil {
-			//args.PublicNetworkInterface.SecurityGroupID = args.SecurityGroupID
-			//if req.PublicNetworkInterface == nil {
-			//	req.PublicNetworkInterface = &instance.CreateServerRequestPublicNetworkInterface{}
-			//}
 			req.PublicNetworkInterface.SecurityGroupID = args.SecurityGroupID
 		}
 
 		server, err := runner(ctx, req)
 
-		return &ServerWithWarningsResponse{
-			Server:   server.(*instance.Server),
-			Warnings: append(warnings, ipWarning),
-		}, err
+		return CustomServerFromInstanceServer(
+			server.(*instance.Server),
+			append(volWarnings, ipWarning)...), err
 	}
 
 	c.WaitFunc = serverWaitFunc
@@ -131,12 +125,12 @@ func serverListBuilder(c *core.Command) *core.Command {
 }
 
 type CustomGetServerResponse struct {
-	*customServer
+	*CustomServer
 	Image                    customImage `json:"image"`
 	Volumes                  []*customVolume
 	PublicNetworkInterface   *customPubNetworkInterface    `json:"public_network_interface"`
 	PrivateNetworkInterfaces []*customPrivNetworkInterface `json:"private_network_interfaces"`
-	Warnings                 []string                      `json:"warnings"`
+	// Warnings                 []string                      `json:"warnings"`
 }
 
 func serverGetBuilder(c *core.Command) *core.Command {
@@ -182,12 +176,12 @@ func serverGetBuilder(c *core.Command) *core.Command {
 		}
 
 		return &CustomGetServerResponse{
-			customServerFromInstanceServer(server),
+			CustomServerFromInstanceServer(server, warnings...),
 			image,
 			volumes,
 			pubNetwork,
 			pnis,
-			warnings,
+			// warnings,
 		}, nil
 	}
 
@@ -254,7 +248,6 @@ func serverDeleteBuilder(c *core.Command) *core.Command {
 	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
 		args := argsI.(*customDeleteServerRequest)
 		req := args.DeleteServerRequest
-		//instanceVolumesToDelete := []string(nil)
 		volumesToDelete := []string(nil)
 
 		// Set default behavior for volume deletion to all if no instruction was given
@@ -371,6 +364,12 @@ func serverAttachVolumeBuilder(c *core.Command) *core.Command {
 	c.ArgSpecs.GetByName("volume-type").Required = true
 	c.ArgSpecs.GetByName("volume-id").Required = true
 
+	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+		resp, err := runner(ctx, argsI)
+
+		return CustomServerFromInstanceServer(resp.(*instance.Server)), err
+	}
+
 	c.WaitFunc = serverWaitFunc
 
 	return c
@@ -380,6 +379,12 @@ func serverDetachVolumeBuilder(c *core.Command) *core.Command {
 	c.APIVersion = "v2alpha1"
 
 	c.ArgSpecs.GetByName("volume-id").Required = true
+
+	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+		resp, err := runner(ctx, argsI)
+
+		return CustomServerFromInstanceServer(resp.(*instance.Server)), err
+	}
 
 	c.WaitFunc = serverWaitFunc
 
@@ -391,6 +396,12 @@ func serverAttachFilesystemBuilder(c *core.Command) *core.Command {
 
 	c.ArgSpecs.GetByName("filesystem-id").Required = true
 
+	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+		resp, err := runner(ctx, argsI)
+
+		return CustomServerFromInstanceServer(resp.(*instance.Server)), err
+	}
+
 	c.WaitFunc = serverWaitFunc
 
 	return c
@@ -400,6 +411,12 @@ func serverDetachFilesystemBuilder(c *core.Command) *core.Command {
 	c.APIVersion = "v2alpha1"
 
 	c.ArgSpecs.GetByName("filesystem-id").Required = true
+
+	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+		resp, err := runner(ctx, argsI)
+
+		return CustomServerFromInstanceServer(resp.(*instance.Server)), err
+	}
 
 	c.WaitFunc = serverWaitFunc
 
@@ -413,11 +430,55 @@ func serverDetachFilesystemBuilder(c *core.Command) *core.Command {
 func serverAttachIPBuilder(c *core.Command) *core.Command {
 	c.APIVersion = "v2alpha1"
 
-	c.ArgSpecs.GetByName("server-id").Positional = true
-	c.ArgSpecs.GetPositionalArg().AutoCompleteFunc = autocompleteServerID
+	type customAttachIPRequest struct {
+		*instance.AttachServerIPRequest
+		IP *string
+	}
+
+	c.ArgSpecs.GetByName("ip-id").OneOfGroup = "IP"
+	c.ArgSpecs.AddBefore("ip-id", &core.ArgSpec{
+		Name:       "ip",
+		Short:      "UUID of the IPAM IP to attach, or the address",
+		OneOfGroup: "IP",
+	})
+
+	c.ArgsType = reflect.TypeFor[customAttachIPRequest]()
 
 	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
-		return runner(ctx, argsI)
+		args := argsI.(*customAttachIPRequest)
+		req := args.AttachServerIPRequest
+		warning := ""
+
+		if args.IP != nil {
+			if req.IPID != "" {
+				warning = "duplicate argument 'ip' and 'ip-id', ignoring 'ip'"
+			} else {
+				ipamID, err := getIPAMIPIDFromIP(ctx, *args.IP, args.Zone)
+				if err != nil {
+					return nil, err
+				}
+
+				args.IPID = ipamID
+			}
+		}
+
+		server, err := runner(ctx, req)
+		if err != nil {
+			return CustomServerFromInstanceServer(nil, warning), err
+		}
+
+		return CustomServerFromInstanceServer(server.(*instance.Server), warning), err
+	}
+
+	c.Examples = []*core.Example{
+		{
+			Short:    "Attach an IPAM IP to a server by its ID",
+			ArgsJSON: `{"server_id": "11111111-1111-1111-1111-111111111111","ip": "11111111-1111-1111-1111-111111111111"}`,
+		},
+		{
+			Short:    "Attach an IPAM IP to a server by its address",
+			ArgsJSON: `{"server_id": "11111111-1111-1111-1111-111111111111","ip": "1.2.3.4"}`,
+		},
 	}
 
 	return c
@@ -426,11 +487,52 @@ func serverAttachIPBuilder(c *core.Command) *core.Command {
 func serverDetachIPBuilder(c *core.Command) *core.Command {
 	c.APIVersion = "v2alpha1"
 
-	c.ArgSpecs.GetPositionalArg().AutoCompleteFunc = autocompleteServerID
+	type customDetachIPRequest struct {
+		*instance.DetachServerIPRequest
+		IP *string
+	}
 
-	// c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
-	//	return runner(ctx, argsI)
-	//}
+	c.ArgSpecs.GetByName("ip-id").OneOfGroup = "IP"
+	c.ArgSpecs.AddBefore("ip-id", &core.ArgSpec{
+		Name:       "ip",
+		Short:      "UUID of the IPAM IP to detach, or the address",
+		OneOfGroup: "IP",
+	})
+
+	c.ArgsType = reflect.TypeFor[customDetachIPRequest]()
+
+	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+		args := argsI.(*customDetachIPRequest)
+		req := args.DetachServerIPRequest
+		warning := ""
+
+		if args.IP != nil {
+			if req.IPID != "" {
+				warning = "duplicate argument 'ip' and 'ip-id', ignoring 'ip'"
+			} else {
+				ipamID, err := getIPAMIPIDFromIP(ctx, *args.IP, args.Zone)
+				if err != nil {
+					return nil, err
+				}
+
+				args.IPID = ipamID
+			}
+		}
+
+		server, err := runner(ctx, req)
+		if err != nil {
+			return CustomServerFromInstanceServer(nil, warning), err
+		}
+
+		return CustomServerFromInstanceServer(server.(*instance.Server), warning), err
+	}
+
+	c.Examples = []*core.Example{
+		{
+			Short:    "Detach IP from a given server",
+			ArgsJSON: `{"server_id": "11111111-1111-1111-1111-111111111111", "ip_id":"11111111-1111-1111-1111-111111111111"}`,
+		},
+	}
 
 	return c
 }
@@ -522,15 +624,22 @@ func serverWaitFunc(ctx context.Context, argsI, respI any) (any, error) {
 		}
 	}
 
-	server, ok := respI.(*instance.Server)
-	if !ok {
-		server = respI.(*ServerWithWarningsResponse).Server
+	var zone scw.Zone
+	var serverID string
+
+	switch resp := respI.(type) {
+	case *CustomServer:
+		zone = resp.Zone
+		serverID = resp.ID
+	case *instance.Server:
+		zone = resp.Zone
+		serverID = resp.ID
 	}
 
 	return waitForServer(
 		ctx,
-		server.ID,
-		server.Zone,
+		serverID,
+		zone,
 		timeout,
 		retryInterval,
 	)

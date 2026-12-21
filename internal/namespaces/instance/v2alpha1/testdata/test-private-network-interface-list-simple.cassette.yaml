@@ -6,9 +6,9 @@ interactions:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 156
+        content_length: 153
         host: api.scaleway.com
-        body: '{"name":"cli-pn-lucid-stonebraker","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","tags":null,"subnets":null,"default_route_propagation_enabled":false}'
+        body: '{"name":"cli-pn-peaceful-gates","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","tags":null,"subnets":null,"default_route_propagation_enabled":false}'
         headers:
             Content-Type:
                 - application/json
@@ -20,17 +20,17 @@ interactions:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 1413
-        body: '{"srn":"srn://vpc.scw.eu/regions/fr-par/private-networks/fdf770a4-df0e-4d87-9057-c19bc4885801","id":"fdf770a4-df0e-4d87-9057-c19bc4885801","name":"cli-pn-lucid-stonebraker","tags":[],"organization_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","created_at":"2026-12-07T23:34:11.307216Z","updated_at":"2026-12-07T23:34:11.307216Z","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","subnets":[{"srn":"srn://vpc.scw.eu/regions/fr-par/subnets/abe3d21f-cd4c-4982-821b-3f0f209ed6a5","id":"abe3d21f-cd4c-4982-821b-3f0f209ed6a5","created_at":"2026-12-07T23:34:11.307216Z","updated_at":"2026-12-07T23:34:11.307216Z","subnet":"172.16.168.0/22","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","private_network_id":"fdf770a4-df0e-4d87-9057-c19bc4885801","vpc_id":"1ec1ecb6-8f58-4f7c-92cc-53c2a5ae519c","region":"fr-par"},{"srn":"srn://vpc.scw.eu/regions/fr-par/subnets/0cd23fac-3798-4c76-a52f-bf4e33bcd498","id":"0cd23fac-3798-4c76-a52f-bf4e33bcd498","created_at":"2026-12-07T23:34:11.307216Z","updated_at":"2026-12-07T23:34:11.307216Z","subnet":"fd63:256c:45f7:6576::/64","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","private_network_id":"fdf770a4-df0e-4d87-9057-c19bc4885801","vpc_id":"1ec1ecb6-8f58-4f7c-92cc-53c2a5ae519c","region":"fr-par"}],"vpc_id":"1ec1ecb6-8f58-4f7c-92cc-53c2a5ae519c","dhcp_enabled":true,"default_route_propagation_enabled":false,"has_object_storage_private_access":false,"region":"fr-par"}'
+        content_length: 1439
+        body: '{"srn":"srn://vpc.scw.eu/regions/fr-par/private-networks/eb8c1120-c82a-4f59-a618-f8538ff9c177", "id":"eb8c1120-c82a-4f59-a618-f8538ff9c177", "name":"cli-pn-peaceful-gates", "tags":[], "organization_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "created_at":"2026-12-21T14:32:47.302035Z", "updated_at":"2026-12-21T14:32:47.302035Z", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "subnets":[{"srn":"srn://vpc.scw.eu/regions/fr-par/subnets/62d52cb4-9a23-4bf5-9f01-286d00f802ad", "id":"62d52cb4-9a23-4bf5-9f01-286d00f802ad", "created_at":"2026-12-21T14:32:47.302035Z", "updated_at":"2026-12-21T14:32:47.302035Z", "subnet":"172.16.92.0/22", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "private_network_id":"eb8c1120-c82a-4f59-a618-f8538ff9c177", "vpc_id":"1ec1ecb6-8f58-4f7c-92cc-53c2a5ae519c", "region":"fr-par"}, {"srn":"srn://vpc.scw.eu/regions/fr-par/subnets/5b638b39-5130-4e3a-a5c9-53aa158f56a1", "id":"5b638b39-5130-4e3a-a5c9-53aa158f56a1", "created_at":"2026-12-21T14:32:47.302035Z", "updated_at":"2026-12-21T14:32:47.302035Z", "subnet":"fd63:256c:45f7:f811::/64", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "private_network_id":"eb8c1120-c82a-4f59-a618-f8538ff9c177", "vpc_id":"1ec1ecb6-8f58-4f7c-92cc-53c2a5ae519c", "region":"fr-par"}], "vpc_id":"1ec1ecb6-8f58-4f7c-92cc-53c2a5ae519c", "dhcp_enabled":true, "default_route_propagation_enabled":false, "has_object_storage_private_access":false, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "1413"
+                - "1439"
             Content-Type:
                 - application/json
             Date:
-                - Mon, 07 Dec 2026 23:34:11 GMT
+                - Mon, 21 Dec 2026 14:32:48 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge02)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
@@ -38,10 +38,10 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - ec035d81-dd14-4adc-af31-1cf0258cc2e4
+                - b2e17c5b-984e-404a-9ba6-f65fa70e7992
         status: 200 OK
         code: 200
-        duration: 797.914578ms
+        duration: 1.214149578s
     - id: 1
       request:
         proto: HTTP/1.1
@@ -66,28 +66,28 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Mon, 07 Dec 2026 23:34:11 GMT
+                - Mon, 21 Dec 2026 14:32:48 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge02)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "47"
+                - "49"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 96ed8602-7d1d-4c9c-ad33-bb52422c6d2f
+                - 72dba051-c329-4d3f-852a-fb57ba775d09
         status: 200 OK
         code: 200
-        duration: 10.571541ms
+        duration: 18.806267ms
     - id: 2
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 246
+        content_length: 240
         host: api.scaleway.com
-        body: '{"project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-intelligent-pascal","tags":null,"server_type":"DEV1-S","volumes":null,"public_network_interface":{"security_group_id":null,"ips":[{"new_ip":{"type":"zonal_ipv4","tags":null}}]}}'
+        body: '{"project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-srv-kind-hawking","tags":null,"server_type":"DEV1-S","volumes":null,"public_network_interface":{"security_group_id":null,"ips":[{"new_ip":{"type":"zonal_ipv4","tags":null}}]}}'
         headers:
             Content-Type:
                 - application/json
@@ -99,28 +99,28 @@ interactions:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 998
-        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/servers/308aa321-c8ef-44e1-8b98-7b6e3864fb7d","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","id":"308aa321-c8ef-44e1-8b98-7b6e3864fb7d","name":"cli-srv-intelligent-pascal","tags":[],"server_type":"DEV1-S","status":"stopped","volumes":[],"filesystems":[],"architecture":"x86_64","created_at":"2026-12-07T23:34:12.079537Z","updated_at":"2026-12-07T23:34:12.079537Z","private_network_interfaces":[],"rescue_mode":false,"status_detail":"","public_network_interface":{"status":"available","mac_address":"de:00:00:18:f9:84","security_group_id":"da505169-540e-4c2b-b0da-c854139224e0","ips":[{"id":"8a8b97c7-315f-4efe-8326-e94f34cb6632","dynamic":false,"status":"attached","default":true,"provisioned_address":"51.15.222.204"}],"dns":"308aa321-c8ef-44e1-8b98-7b6e3864fb7d.pub.instances.scw.cloud"},"runtime_info":{"spot":false,"physical_host_id":""},"maintenance_info":{"description":"","planned_start_at":null},"cdrom_option":"default","zone":"fr-par-1"}'
+        content_length: 1021
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/servers/12e7fadf-1cba-4346-8daa-bf82ed428fb1", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "id":"12e7fadf-1cba-4346-8daa-bf82ed428fb1", "name":"cli-srv-kind-hawking", "tags":[], "server_type":"DEV1-S", "status":"stopped", "volumes":[], "filesystems":[], "architecture":"x86_64", "created_at":"2026-12-21T14:32:48.554458Z", "updated_at":"2026-12-21T14:32:48.554458Z", "private_network_interfaces":[], "rescue_mode":false, "status_detail":"", "public_network_interface":{"status":"available", "mac_address":"de:00:00:8a:dc:4e", "security_group_id":"ff73465e-bfd3-4e9f-816e-f8138809a870", "ips":[{"id":"475ad4e7-aacc-45ab-861e-f082f1db4fc6", "dynamic":false, "status":"attached", "default":true, "provisioned_address":"62.210.77.179"}], "dns":"12e7fadf-1cba-4346-8daa-bf82ed428fb1.pub.instances.scw.cloud"}, "runtime_info":{"spot":false, "physical_host_id":""}, "maintenance_info":{"description":"", "planned_start_at":null}, "cdrom_option":"default", "zone":"fr-par-1"}'
         headers:
             Content-Length:
-                - "998"
+                - "1021"
             Content-Type:
                 - application/json
             Date:
-                - Mon, 07 Dec 2026 23:34:12 GMT
+                - Mon, 21 Dec 2026 14:32:48 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge02)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "47"
+                - "49"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - f8eeb1e3-76d6-40cc-a5fa-9448f95812bd
+                - bdc01bef-1e98-492a-b4b2-36aa907e8da5
         status: 200 OK
         code: 200
-        duration: 392.043366ms
+        duration: 403.865077ms
     - id: 3
       request:
         proto: HTTP/1.1
@@ -128,7 +128,7 @@ interactions:
         proto_minor: 1
         content_length: 190
         host: api.scaleway.com
-        body: '{"private_network_id":"fdf770a4-df0e-4d87-9057-c19bc4885801","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","server_id":"308aa321-c8ef-44e1-8b98-7b6e3864fb7d","ip_ids":null,"tags":null}'
+        body: '{"private_network_id":"eb8c1120-c82a-4f59-a618-f8538ff9c177","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","server_id":"12e7fadf-1cba-4346-8daa-bf82ed428fb1","ip_ids":null,"tags":null}'
         headers:
             Content-Type:
                 - application/json
@@ -140,17 +140,17 @@ interactions:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 598
-        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/34b7da96-e050-4540-af81-a78576addbf0","id":"34b7da96-e050-4540-af81-a78576addbf0","private_network_id":"fdf770a4-df0e-4d87-9057-c19bc4885801","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","server_id":"308aa321-c8ef-44e1-8b98-7b6e3864fb7d","security_group_id":"","mac_address":"02:00:00:1f:fd:fa","status":"available","ip_ids":["410589e9-f8cc-4feb-ac22-a152a0abee10","3598b4b0-680e-447a-b16a-ebfe570a01ff"],"tags":[],"created_at":"2026-12-07T23:34:12.428237Z","updated_at":"2026-12-07T23:34:12.428237Z","zone":"fr-par-1"}'
+        content_length: 611
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/6dd5793d-ca7b-4769-b5e4-97b7e2269269", "id":"6dd5793d-ca7b-4769-b5e4-97b7e2269269", "private_network_id":"eb8c1120-c82a-4f59-a618-f8538ff9c177", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"12e7fadf-1cba-4346-8daa-bf82ed428fb1", "security_group_id":"", "mac_address":"02:00:00:11:78:42", "status":"available", "ip_ids":["bfcc2b25-22c0-4d7f-bb26-336fc440a82a", "6dc4e66c-9d17-485c-90cc-006edef40206"], "tags":[], "created_at":"2026-12-21T14:32:48.929364Z", "updated_at":"2026-12-21T14:32:48.929364Z", "zone":"fr-par-1"}'
         headers:
             Content-Length:
-                - "598"
+                - "611"
             Content-Type:
                 - application/json
             Date:
-                - Mon, 07 Dec 2026 23:34:13 GMT
+                - Mon, 21 Dec 2026 14:32:49 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge02)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
@@ -158,10 +158,10 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - d8af8e63-da7d-4bd2-a090-22f01331757c
+                - 88dba9f3-0ce4-4147-9757-a0286ba75a55
         status: 200 OK
         code: 200
-        duration: 701.864934ms
+        duration: 566.348653ms
     - id: 4
       request:
         proto: HTTP/1.1
@@ -183,28 +183,28 @@ interactions:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 8530
-        body: '{"private_network_interfaces":[{"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/34b7da96-e050-4540-af81-a78576addbf0","id":"34b7da96-e050-4540-af81-a78576addbf0","private_network_id":"fdf770a4-df0e-4d87-9057-c19bc4885801","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","server_id":"308aa321-c8ef-44e1-8b98-7b6e3864fb7d","security_group_id":"","mac_address":"02:00:00:1f:fd:fa","status":"available","ip_ids":["410589e9-f8cc-4feb-ac22-a152a0abee10","3598b4b0-680e-447a-b16a-ebfe570a01ff"],"tags":[],"created_at":"2026-12-07T23:34:12.428237Z","updated_at":"2026-12-07T23:34:12.428237Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/4dee0611-acfe-49c4-88d8-03139001d7e6","id":"4dee0611-acfe-49c4-88d8-03139001d7e6","private_network_id":"d64c25c4-9c5a-4c1f-9119-47cd37a6c6cd","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","server_id":"","security_group_id":"","mac_address":"02:00:00:1d:c2:1d","status":"available","ip_ids":["5fe86198-7eeb-40ba-a508-f422f4d58914","f069cab2-05aa-4c18-b9b8-c8ead57c77ec"],"tags":[],"created_at":"2026-12-07T23:33:50.979432Z","updated_at":"2026-12-07T23:33:50.979432Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/ba558a34-afb4-4d82-9254-0f4e19884ccc","id":"ba558a34-afb4-4d82-9254-0f4e19884ccc","private_network_id":"f23d48e2-b64f-47c8-8c42-671c36ae3000","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","server_id":"","security_group_id":"","mac_address":"02:00:00:1c:31:81","status":"available","ip_ids":["d666525f-fe37-4ff0-8007-3f059763c13f","4c9d563a-2ac2-4487-aaa3-d9c6d79f0df9"],"tags":[],"created_at":"2026-12-07T23:29:42.880366Z","updated_at":"2026-12-07T23:29:42.880366Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/b7955e91-8912-4516-a5b4-b16847f9206c","id":"b7955e91-8912-4516-a5b4-b16847f9206c","private_network_id":"83ce0f92-62e9-43b0-840e-6c0d1be55c8b","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","server_id":"","security_group_id":"","mac_address":"02:00:00:14:4b:8d","status":"available","ip_ids":["45425ff3-da35-474e-82c3-2cc918941625","b1b0978d-6e41-4afb-9f36-43bbf7042435"],"tags":[],"created_at":"2026-12-07T23:20:21.366463Z","updated_at":"2026-12-07T23:20:21.366463Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/650c862a-1059-4c1c-bbd5-1b3f6925fe6b","id":"650c862a-1059-4c1c-bbd5-1b3f6925fe6b","private_network_id":"8fe3b329-9ccd-4d60-ba42-095187178faa","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","server_id":"","security_group_id":"","mac_address":"02:00:00:12:bc:39","status":"available","ip_ids":["7a1e411c-a0a0-40ad-bb9e-3289e30983f6","6ca4d7a0-11bd-40d2-9ed5-8df7e9da44fa"],"tags":[],"created_at":"2026-10-29T12:48:49.556618Z","updated_at":"2026-10-29T12:48:49.556618Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/7f71d1b2-38e5-4fa3-b7bd-b00405e9bdfe","id":"7f71d1b2-38e5-4fa3-b7bd-b00405e9bdfe","private_network_id":"6d8fef37-a3e3-418d-b3b5-4461c4cd745f","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","server_id":"","security_group_id":"","mac_address":"02:00:00:18:ba:ee","status":"available","ip_ids":["ebaf5597-e52d-48c0-b862-45999598c7bf","f4d1f8f4-d4a7-4a8c-a580-81c9968b6db8"],"tags":[],"created_at":"2026-10-27T15:08:31.986944Z","updated_at":"2026-10-27T15:08:31.986944Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/1d701961-943c-443e-a8e7-7e213748c75e","id":"1d701961-943c-443e-a8e7-7e213748c75e","private_network_id":"b0036d3e-1ead-4c49-94a1-f42f1be794d3","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","server_id":"","security_group_id":"","mac_address":"02:00:00:1b:a1:dc","status":"available","ip_ids":["98e9117c-6177-4b08-8e6a-6954bb99880b","4e60b59b-872d-46bd-ae49-1617f28ee3cb"],"tags":[],"created_at":"2026-10-22T13:17:13.170573Z","updated_at":"2026-10-22T13:17:13.170573Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/e794a8e5-7a0e-4e59-bfb6-e117efb9980b","id":"e794a8e5-7a0e-4e59-bfb6-e117efb9980b","private_network_id":"ae87b752-8e51-4bb3-8687-24da04cec24f","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","server_id":"","security_group_id":"","mac_address":"02:00:00:1b:69:43","status":"available","ip_ids":["12736f55-8931-47a8-80df-7ed3aa361ee3","2ea12706-f7fb-4c4e-b227-dc1dc506ee7e"],"tags":[],"created_at":"2026-10-20T14:47:56.552872Z","updated_at":"2026-10-20T14:47:56.552872Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/b0eebdb7-de09-47f7-8dbe-b4d4a0e0b7f5","id":"b0eebdb7-de09-47f7-8dbe-b4d4a0e0b7f5","private_network_id":"2e94ecc7-ee15-4730-b803-5ed6a64684bb","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","server_id":"","security_group_id":"","mac_address":"02:00:00:1e:a6:0f","status":"available","ip_ids":["c7b192a4-9b0c-4a1e-8321-a9cdc6991065","9f1b951c-342b-429b-bdcd-f03f20ce8807"],"tags":[],"created_at":"2026-10-20T14:47:18.778153Z","updated_at":"2026-10-20T14:47:18.778153Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/f9add125-b540-4cf9-96ac-f4c645487ec1","id":"f9add125-b540-4cf9-96ac-f4c645487ec1","private_network_id":"4f372e4d-52f0-4a44-bb24-00a370ef40c5","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","server_id":"","security_group_id":"","mac_address":"02:00:00:10:ba:7c","status":"available","ip_ids":["7a5c995a-9a10-4829-8b83-461bc43e1a6d","96efecd5-7873-4774-941e-50bdead0a630"],"tags":[],"created_at":"2026-10-20T14:40:44.026404Z","updated_at":"2026-10-20T14:40:44.026404Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/ab99e797-976b-49fc-bc5e-e0a2539345f6","id":"ab99e797-976b-49fc-bc5e-e0a2539345f6","private_network_id":"c81ea3d9-27ca-4d86-8986-c041b3f40243","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","server_id":"","security_group_id":"","mac_address":"02:00:00:10:55:5c","status":"available","ip_ids":["db8e1d2f-33df-48b9-bc1f-34a6488bdb90","40b1255d-0585-4eda-a506-85251ebd0bc7"],"tags":[],"created_at":"2026-10-20T14:40:02.495314Z","updated_at":"2026-10-20T14:40:02.495314Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/9097a297-3068-4e6d-ab34-d4c73af59ea1","id":"9097a297-3068-4e6d-ab34-d4c73af59ea1","private_network_id":"6121bd62-1136-4836-9129-f85120b831c4","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","server_id":"","security_group_id":"","mac_address":"02:00:00:1f:cf:15","status":"available","ip_ids":["857e72a2-b60e-4e10-b89c-6ca0809a6f4c","29782613-77fb-4f32-83bd-c416fdc78e8c"],"tags":[],"created_at":"2026-10-02T13:57:53.373788Z","updated_at":"2026-10-02T13:57:53.373788Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/de55672f-4c0b-4908-873e-dd0e355eab37","id":"de55672f-4c0b-4908-873e-dd0e355eab37","private_network_id":"7fcb5484-aaf8-4507-af0b-fdf527446b30","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","server_id":"","security_group_id":"","mac_address":"02:00:00:1e:21:b8","status":"available","ip_ids":["7e57569e-1c23-4ef3-885b-4a4a60e2203e","93147160-d13c-452a-bcab-c5c516e3c1da"],"tags":[],"created_at":"2026-09-08T14:46:55.011346Z","updated_at":"2026-09-08T14:46:55.011346Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/2834fe64-e1c9-4d9a-8be6-66488526684a","id":"2834fe64-e1c9-4d9a-8be6-66488526684a","private_network_id":"aa0b0c39-d1ff-4471-9e6b-66f15d1b50ba","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","server_id":"","security_group_id":"","mac_address":"02:00:00:1d:bb:05","status":"available","ip_ids":["58689ca4-9e7b-45dd-83a3-b19c5a3be7f4","7629db96-c331-49fa-8b85-a5b17236865b"],"tags":[],"created_at":"2026-09-08T14:46:16.274257Z","updated_at":"2026-09-08T14:46:16.274257Z","zone":"fr-par-1"},{"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/e8392a2e-ef29-4a4a-a048-8ea4c72df435","id":"e8392a2e-ef29-4a4a-a048-8ea4c72df435","private_network_id":"97653e67-5bcf-4bdf-aabd-fcfa2fe10713","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","server_id":"","security_group_id":"","mac_address":"02:00:00:1e:33:54","status":"available","ip_ids":["d9e97cec-297b-4355-a6fa-c178dcc2b925","6050619f-5956-4b99-8984-164572b64339"],"tags":[],"created_at":"2026-09-07T13:13:25.491980Z","updated_at":"2026-09-07T13:13:25.491980Z","zone":"fr-par-1"}],"total_count":15}'
+        content_length: 17395
+        body: '{"private_network_interfaces":[{"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/6dd5793d-ca7b-4769-b5e4-97b7e2269269", "id":"6dd5793d-ca7b-4769-b5e4-97b7e2269269", "private_network_id":"eb8c1120-c82a-4f59-a618-f8538ff9c177", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"12e7fadf-1cba-4346-8daa-bf82ed428fb1", "security_group_id":"", "mac_address":"02:00:00:11:78:42", "status":"available", "ip_ids":["bfcc2b25-22c0-4d7f-bb26-336fc440a82a", "6dc4e66c-9d17-485c-90cc-006edef40206"], "tags":[], "created_at":"2026-12-21T14:32:48.929364Z", "updated_at":"2026-12-21T14:32:48.929364Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/967fa0fb-e662-4f39-be9f-7e54a2a98725", "id":"967fa0fb-e662-4f39-be9f-7e54a2a98725", "private_network_id":"b63c9ef9-0c57-422c-ab85-f0c40688826d", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:1b:7f:14", "status":"available", "ip_ids":["8c07c8b9-10d2-4162-82d9-6c124960859d", "f82a8d38-6274-4768-9292-c60f8f990c63"], "tags":[], "created_at":"2026-12-21T14:32:36.922020Z", "updated_at":"2026-12-21T14:32:36.922020Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/811d710e-22bf-4cef-818a-5b1e16365935", "id":"811d710e-22bf-4cef-818a-5b1e16365935", "private_network_id":"85e18600-f670-4692-9c9c-6b60d4f11a24", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:19:bb:eb", "status":"available", "ip_ids":["0925d380-55ba-4862-b419-ddc298ee0791", "bd3e2566-a6d5-4703-bf52-2f2682bde26e"], "tags":[], "created_at":"2026-12-18T17:47:20.758851Z", "updated_at":"2026-12-18T17:49:03.969693Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/d44b92a4-142f-4b20-9c8c-ea4fdcf82dcf", "id":"d44b92a4-142f-4b20-9c8c-ea4fdcf82dcf", "private_network_id":"2d2069a8-f9f8-4c7b-bf0e-e22202415d19", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:1c:a9:96", "status":"available", "ip_ids":["5bf1ae8f-8cc4-4ea6-b102-79b2b9694ec9", "81f8f121-a303-4969-a50b-daf842efa84b"], "tags":[], "created_at":"2026-12-18T17:42:13.252014Z", "updated_at":"2026-12-18T17:44:18.530132Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/3010eeca-b249-467a-837c-fc3c8dc89dcf", "id":"3010eeca-b249-467a-837c-fc3c8dc89dcf", "private_network_id":"58f4d837-aba5-4df9-ac17-a28a5ab65a0f", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:1d:af:d5", "status":"available", "ip_ids":["022ec9a5-3ab8-4a14-9edb-ef51026b31bf", "15dbf451-858a-483f-b352-b20ba04096bb"], "tags":[], "created_at":"2026-12-18T17:17:56.197852Z", "updated_at":"2026-12-18T17:19:30.183525Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/aa7c0995-080e-4765-9e1e-2ccc6b3c9711", "id":"aa7c0995-080e-4765-9e1e-2ccc6b3c9711", "private_network_id":"b41ad6ad-c0f4-42e8-af9a-e42877143696", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:17:96:bd", "status":"available", "ip_ids":["03afaa0d-3380-446a-b708-ff4752d7eb46", "d5237b41-7112-4adc-98ab-e971bee95b85"], "tags":[], "created_at":"2026-12-18T17:10:04.031372Z", "updated_at":"2026-12-18T17:10:07.807158Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/3b3746b1-35d8-452c-a875-00f987665ad4", "id":"3b3746b1-35d8-452c-a875-00f987665ad4", "private_network_id":"5836ca61-ef06-4710-9ea1-94b1bc270dd2", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:16:d8:f1", "status":"available", "ip_ids":["f2e44b43-3e45-40cb-9ed0-47bc013273b9", "ec6bd266-885e-4e68-8e4a-3ea27c545ab6"], "tags":[], "created_at":"2026-12-18T16:08:14.054518Z", "updated_at":"2026-12-18T16:09:02.289824Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/8921c40b-827c-45f3-b965-da6be8b6cf0d", "id":"8921c40b-827c-45f3-b965-da6be8b6cf0d", "private_network_id":"649fec5b-6d3d-4415-ac88-af0d0e0a32b6", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:1e:86:9d", "status":"available", "ip_ids":["c35b4aa3-be4f-4e01-9379-bd7b32dff798", "9194231a-6cd3-47c5-9850-8f9acad9cf15"], "tags":[], "created_at":"2026-12-18T15:46:05.463361Z", "updated_at":"2026-12-18T15:46:58.619990Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/4a0b9bfc-e62c-4346-be51-16f5edbfee79", "id":"4a0b9bfc-e62c-4346-be51-16f5edbfee79", "private_network_id":"ed329d4d-4499-4854-8bbc-783c786a1b45", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:10:b7:66", "status":"available", "ip_ids":["992d422a-6f25-439d-b599-7b8efbae62b8", "95125b85-1293-460a-907b-7497a39f8f6d"], "tags":[], "created_at":"2026-12-18T15:19:08.308777Z", "updated_at":"2026-12-18T15:19:12.953401Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/f4ffa64e-b680-46ac-ac5f-5e6392274523", "id":"f4ffa64e-b680-46ac-ac5f-5e6392274523", "private_network_id":"0a247694-0225-448e-9a84-da833165d5cf", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:1e:88:2f", "status":"available", "ip_ids":["0f3a2c3a-a29f-45c4-8d59-743db126a0a4", "999b4166-6676-4613-96d3-e1016ac52246"], "tags":[], "created_at":"2026-12-18T15:10:59.558659Z", "updated_at":"2026-12-18T15:11:03.358424Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/6325aba1-3d3b-4e4f-a99c-a4032dcc425f", "id":"6325aba1-3d3b-4e4f-a99c-a4032dcc425f", "private_network_id":"3496e3e7-d27b-469a-bc3f-bcf0172c3e1d", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:15:9d:fc", "status":"available", "ip_ids":["8d800abc-7d8f-4f77-826f-58f22bc9524d", "d4de6eaa-6920-4b56-a0c9-93921c4e9fd4"], "tags":[], "created_at":"2026-12-18T15:04:42.124009Z", "updated_at":"2026-12-18T15:07:54.221273Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/a3bde805-ac48-4165-8573-9c5e3fb2e739", "id":"a3bde805-ac48-4165-8573-9c5e3fb2e739", "private_network_id":"38776acf-19a2-4f45-a1c6-1236b1996ad2", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:10:26:13", "status":"available", "ip_ids":["be5a4339-2add-4b06-99d3-ebc5e1880eb4", "b7578efb-c04f-48e2-a9ca-3ea66ee416fe"], "tags":[], "created_at":"2026-12-18T14:57:55.303658Z", "updated_at":"2026-12-18T14:58:10.060811Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/1cefc5e9-607c-40ff-9825-394958045cb2", "id":"1cefc5e9-607c-40ff-9825-394958045cb2", "private_network_id":"8aa634df-3340-435a-a6ce-ae3051f24373", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:12:85:02", "status":"available", "ip_ids":["e4af3425-1163-4ca9-b617-e3ae5584c489", "bf162f1d-79bc-4c13-8d2e-1f7da04e777f"], "tags":[], "created_at":"2026-12-18T14:50:59.330845Z", "updated_at":"2026-12-18T14:51:03.772561Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/93f0b37d-c83d-4c22-8922-6e98fcbe4d10", "id":"93f0b37d-c83d-4c22-8922-6e98fcbe4d10", "private_network_id":"c612606a-0b36-4e60-b7a6-a98a8fe80b82", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:11:37:74", "status":"available", "ip_ids":["c586ff74-f4cc-4c9b-a719-456991861007", "7dacf818-375a-4674-a7e0-681ab120ecf0"], "tags":[], "created_at":"2026-12-18T14:39:02.538961Z", "updated_at":"2026-12-18T14:39:06.932796Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/7c30d5fe-d9da-49c5-8c31-78f2bdd39e6c", "id":"7c30d5fe-d9da-49c5-8c31-78f2bdd39e6c", "private_network_id":"7e4b9a9c-0c33-4cd6-83b9-ab8f49977e10", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:11:3c:c9", "status":"available", "ip_ids":["5c8a8d44-c6db-4f08-afda-52aa1d69a61f", "98cab7c9-129e-444e-af7f-3c3623611df2"], "tags":[], "created_at":"2026-12-18T14:33:57.799081Z", "updated_at":"2026-12-18T14:34:02.406336Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/9b91b35a-c33e-49aa-9180-fde344c812b0", "id":"9b91b35a-c33e-49aa-9180-fde344c812b0", "private_network_id":"e27b6b73-1e4d-41da-b4b4-fb75b4cce165", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:19:32:e4", "status":"available", "ip_ids":["8af6357d-d127-4228-8ccd-ff0958352553", "151f1d58-bd9f-4458-a5d2-859c482dfaf2"], "tags":[], "created_at":"2026-12-18T14:22:46.509114Z", "updated_at":"2026-12-18T14:23:02.302029Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/4dee0611-acfe-49c4-88d8-03139001d7e6", "id":"4dee0611-acfe-49c4-88d8-03139001d7e6", "private_network_id":"d64c25c4-9c5a-4c1f-9119-47cd37a6c6cd", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:1d:c2:1d", "status":"available", "ip_ids":["5fe86198-7eeb-40ba-a508-f422f4d58914", "f069cab2-05aa-4c18-b9b8-c8ead57c77ec"], "tags":[], "created_at":"2026-12-07T23:33:50.979432Z", "updated_at":"2026-12-07T23:33:50.979432Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/ba558a34-afb4-4d82-9254-0f4e19884ccc", "id":"ba558a34-afb4-4d82-9254-0f4e19884ccc", "private_network_id":"f23d48e2-b64f-47c8-8c42-671c36ae3000", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:1c:31:81", "status":"available", "ip_ids":["d666525f-fe37-4ff0-8007-3f059763c13f", "4c9d563a-2ac2-4487-aaa3-d9c6d79f0df9"], "tags":[], "created_at":"2026-12-07T23:29:42.880366Z", "updated_at":"2026-12-07T23:29:42.880366Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/b7955e91-8912-4516-a5b4-b16847f9206c", "id":"b7955e91-8912-4516-a5b4-b16847f9206c", "private_network_id":"83ce0f92-62e9-43b0-840e-6c0d1be55c8b", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:14:4b:8d", "status":"available", "ip_ids":["45425ff3-da35-474e-82c3-2cc918941625", "b1b0978d-6e41-4afb-9f36-43bbf7042435"], "tags":[], "created_at":"2026-12-07T23:20:21.366463Z", "updated_at":"2026-12-07T23:20:21.366463Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/650c862a-1059-4c1c-bbd5-1b3f6925fe6b", "id":"650c862a-1059-4c1c-bbd5-1b3f6925fe6b", "private_network_id":"8fe3b329-9ccd-4d60-ba42-095187178faa", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:12:bc:39", "status":"available", "ip_ids":["7a1e411c-a0a0-40ad-bb9e-3289e30983f6", "6ca4d7a0-11bd-40d2-9ed5-8df7e9da44fa"], "tags":[], "created_at":"2026-10-29T12:48:49.556618Z", "updated_at":"2026-10-29T12:48:49.556618Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/7f71d1b2-38e5-4fa3-b7bd-b00405e9bdfe", "id":"7f71d1b2-38e5-4fa3-b7bd-b00405e9bdfe", "private_network_id":"6d8fef37-a3e3-418d-b3b5-4461c4cd745f", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:18:ba:ee", "status":"available", "ip_ids":["ebaf5597-e52d-48c0-b862-45999598c7bf", "f4d1f8f4-d4a7-4a8c-a580-81c9968b6db8"], "tags":[], "created_at":"2026-10-27T15:08:31.986944Z", "updated_at":"2026-10-27T15:08:31.986944Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/1d701961-943c-443e-a8e7-7e213748c75e", "id":"1d701961-943c-443e-a8e7-7e213748c75e", "private_network_id":"b0036d3e-1ead-4c49-94a1-f42f1be794d3", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:1b:a1:dc", "status":"available", "ip_ids":["98e9117c-6177-4b08-8e6a-6954bb99880b", "4e60b59b-872d-46bd-ae49-1617f28ee3cb"], "tags":[], "created_at":"2026-10-22T13:17:13.170573Z", "updated_at":"2026-10-22T13:17:13.170573Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/e794a8e5-7a0e-4e59-bfb6-e117efb9980b", "id":"e794a8e5-7a0e-4e59-bfb6-e117efb9980b", "private_network_id":"ae87b752-8e51-4bb3-8687-24da04cec24f", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:1b:69:43", "status":"available", "ip_ids":["12736f55-8931-47a8-80df-7ed3aa361ee3", "2ea12706-f7fb-4c4e-b227-dc1dc506ee7e"], "tags":[], "created_at":"2026-10-20T14:47:56.552872Z", "updated_at":"2026-10-20T14:47:56.552872Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/b0eebdb7-de09-47f7-8dbe-b4d4a0e0b7f5", "id":"b0eebdb7-de09-47f7-8dbe-b4d4a0e0b7f5", "private_network_id":"2e94ecc7-ee15-4730-b803-5ed6a64684bb", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:1e:a6:0f", "status":"available", "ip_ids":["c7b192a4-9b0c-4a1e-8321-a9cdc6991065", "9f1b951c-342b-429b-bdcd-f03f20ce8807"], "tags":[], "created_at":"2026-10-20T14:47:18.778153Z", "updated_at":"2026-10-20T14:47:18.778153Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/f9add125-b540-4cf9-96ac-f4c645487ec1", "id":"f9add125-b540-4cf9-96ac-f4c645487ec1", "private_network_id":"4f372e4d-52f0-4a44-bb24-00a370ef40c5", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:10:ba:7c", "status":"available", "ip_ids":["7a5c995a-9a10-4829-8b83-461bc43e1a6d", "96efecd5-7873-4774-941e-50bdead0a630"], "tags":[], "created_at":"2026-10-20T14:40:44.026404Z", "updated_at":"2026-10-20T14:40:44.026404Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/ab99e797-976b-49fc-bc5e-e0a2539345f6", "id":"ab99e797-976b-49fc-bc5e-e0a2539345f6", "private_network_id":"c81ea3d9-27ca-4d86-8986-c041b3f40243", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:10:55:5c", "status":"available", "ip_ids":["db8e1d2f-33df-48b9-bc1f-34a6488bdb90", "40b1255d-0585-4eda-a506-85251ebd0bc7"], "tags":[], "created_at":"2026-10-20T14:40:02.495314Z", "updated_at":"2026-10-20T14:40:02.495314Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/9097a297-3068-4e6d-ab34-d4c73af59ea1", "id":"9097a297-3068-4e6d-ab34-d4c73af59ea1", "private_network_id":"6121bd62-1136-4836-9129-f85120b831c4", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:1f:cf:15", "status":"available", "ip_ids":["857e72a2-b60e-4e10-b89c-6ca0809a6f4c", "29782613-77fb-4f32-83bd-c416fdc78e8c"], "tags":[], "created_at":"2026-10-02T13:57:53.373788Z", "updated_at":"2026-10-02T13:57:53.373788Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/de55672f-4c0b-4908-873e-dd0e355eab37", "id":"de55672f-4c0b-4908-873e-dd0e355eab37", "private_network_id":"7fcb5484-aaf8-4507-af0b-fdf527446b30", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:1e:21:b8", "status":"available", "ip_ids":["7e57569e-1c23-4ef3-885b-4a4a60e2203e", "93147160-d13c-452a-bcab-c5c516e3c1da"], "tags":[], "created_at":"2026-09-08T14:46:55.011346Z", "updated_at":"2026-09-08T14:46:55.011346Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/2834fe64-e1c9-4d9a-8be6-66488526684a", "id":"2834fe64-e1c9-4d9a-8be6-66488526684a", "private_network_id":"aa0b0c39-d1ff-4471-9e6b-66f15d1b50ba", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:1d:bb:05", "status":"available", "ip_ids":["58689ca4-9e7b-45dd-83a3-b19c5a3be7f4", "7629db96-c331-49fa-8b85-a5b17236865b"], "tags":[], "created_at":"2026-09-08T14:46:16.274257Z", "updated_at":"2026-09-08T14:46:16.274257Z", "zone":"fr-par-1"}, {"srn":"srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/e8392a2e-ef29-4a4a-a048-8ea4c72df435", "id":"e8392a2e-ef29-4a4a-a048-8ea4c72df435", "private_network_id":"97653e67-5bcf-4bdf-aabd-fcfa2fe10713", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "server_id":"", "security_group_id":"", "mac_address":"02:00:00:1e:33:54", "status":"available", "ip_ids":["d9e97cec-297b-4355-a6fa-c178dcc2b925", "6050619f-5956-4b99-8984-164572b64339"], "tags":[], "created_at":"2026-09-07T13:13:25.491980Z", "updated_at":"2026-09-07T13:13:25.491980Z", "zone":"fr-par-1"}], "total_count":30}'
         headers:
             Content-Length:
-                - "8530"
+                - "17395"
             Content-Type:
                 - application/json
             Date:
-                - Mon, 07 Dec 2026 23:34:13 GMT
+                - Mon, 21 Dec 2026 14:32:49 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge02)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "49"
+                - "47"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 617eb4c1-68b2-4ebd-b499-eda646a3d804
+                - af62158a-f9e8-4416-bc9d-89ea3a7bf4cf
         status: 200 OK
         code: 200
-        duration: 115.825067ms
+        duration: 98.300349ms
     - id: 5
       request:
         proto: HTTP/1.1
@@ -215,34 +215,34 @@ interactions:
         headers:
             User-Agent:
                 - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/servers/308aa321-c8ef-44e1-8b98-7b6e3864fb7d
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/servers/12e7fadf-1cba-4346-8daa-bf82ed428fb1
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 1270
-        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/servers/308aa321-c8ef-44e1-8b98-7b6e3864fb7d","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","id":"308aa321-c8ef-44e1-8b98-7b6e3864fb7d","name":"cli-srv-intelligent-pascal","tags":[],"server_type":"DEV1-S","status":"stopped","volumes":[],"filesystems":[],"architecture":"x86_64","created_at":"2026-12-07T23:34:12.079537Z","updated_at":"2026-12-07T23:34:12.079537Z","private_network_interfaces":[{"id":"34b7da96-e050-4540-af81-a78576addbf0","private_network_id":"fdf770a4-df0e-4d87-9057-c19bc4885801","mac_address":"02:00:00:1f:fd:fa","status":"available","ip_ids":["410589e9-f8cc-4feb-ac22-a152a0abee10","3598b4b0-680e-447a-b16a-ebfe570a01ff"],"security_group_id":""}],"rescue_mode":false,"status_detail":"","public_network_interface":{"status":"available","mac_address":"de:00:00:18:f9:84","security_group_id":"da505169-540e-4c2b-b0da-c854139224e0","ips":[{"id":"8a8b97c7-315f-4efe-8326-e94f34cb6632","dynamic":false,"status":"attached","default":true,"provisioned_address":"51.15.222.204"}],"dns":"308aa321-c8ef-44e1-8b98-7b6e3864fb7d.pub.instances.scw.cloud"},"runtime_info":{"spot":false,"physical_host_id":""},"maintenance_info":{"description":"","planned_start_at":null},"cdrom_option":"default","zone":"fr-par-1"}'
+        content_length: 1299
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/servers/12e7fadf-1cba-4346-8daa-bf82ed428fb1", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "id":"12e7fadf-1cba-4346-8daa-bf82ed428fb1", "name":"cli-srv-kind-hawking", "tags":[], "server_type":"DEV1-S", "status":"stopped", "volumes":[], "filesystems":[], "architecture":"x86_64", "created_at":"2026-12-21T14:32:48.554458Z", "updated_at":"2026-12-21T14:32:48.554458Z", "private_network_interfaces":[{"id":"6dd5793d-ca7b-4769-b5e4-97b7e2269269", "private_network_id":"eb8c1120-c82a-4f59-a618-f8538ff9c177", "mac_address":"02:00:00:11:78:42", "status":"available", "ip_ids":["bfcc2b25-22c0-4d7f-bb26-336fc440a82a", "6dc4e66c-9d17-485c-90cc-006edef40206"], "security_group_id":""}], "rescue_mode":false, "status_detail":"", "public_network_interface":{"status":"available", "mac_address":"de:00:00:8a:dc:4e", "security_group_id":"ff73465e-bfd3-4e9f-816e-f8138809a870", "ips":[{"id":"475ad4e7-aacc-45ab-861e-f082f1db4fc6", "dynamic":false, "status":"attached", "default":true, "provisioned_address":"62.210.77.179"}], "dns":"12e7fadf-1cba-4346-8daa-bf82ed428fb1.pub.instances.scw.cloud"}, "runtime_info":{"spot":false, "physical_host_id":""}, "maintenance_info":{"description":"", "planned_start_at":null}, "cdrom_option":"default", "zone":"fr-par-1"}'
         headers:
             Content-Length:
-                - "1270"
+                - "1299"
             Content-Type:
                 - application/json
             Date:
-                - Mon, 07 Dec 2026 23:34:13 GMT
+                - Mon, 21 Dec 2026 14:32:49 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge02)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "49"
+                - "47"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 3454525c-5d22-4b9f-af51-e552b1ce64d7
+                - 7a32de7d-c1df-4f80-947f-321c9bc082f3
         status: 200 OK
         code: 200
-        duration: 76.006306ms
+        duration: 104.316462ms
     - id: 6
       request:
         proto: HTTP/1.1
@@ -260,7 +260,7 @@ interactions:
         headers:
             User-Agent:
                 - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/servers/308aa321-c8ef-44e1-8b98-7b6e3864fb7d?delete_all_ips=true&delete_all_volumes=true&keep_all_private_nics=false
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/servers/12e7fadf-1cba-4346-8daa-bf82ed428fb1?delete_all_ips=true&delete_all_volumes=true&keep_all_private_nics=false
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -272,20 +272,20 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Mon, 07 Dec 2026 23:34:13 GMT
+                - Mon, 21 Dec 2026 14:32:50 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge02)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "48"
+                - "46"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - b72c47c3-6ff0-49eb-83ee-db429f36683d
+                - e16a5b30-f48c-41da-afbd-fbef54cf3160
         status: 204 No Content
         code: 204
-        duration: 454.151076ms
+        duration: 457.278623ms
     - id: 7
       request:
         proto: HTTP/1.1
@@ -296,7 +296,7 @@ interactions:
         headers:
             User-Agent:
                 - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/vpc/v2/regions/fr-par/private-networks/fdf770a4-df0e-4d87-9057-c19bc4885801
+        url: https://api.scaleway.com/vpc/v2/regions/fr-par/private-networks/eb8c1120-c82a-4f59-a618-f8538ff9c177
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -308,9 +308,9 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Mon, 07 Dec 2026 23:34:16 GMT
+                - Mon, 21 Dec 2026 14:32:52 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge02)
+                - Scaleway API Gateway (fr-par-1;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
@@ -318,7 +318,7 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 6f10703c-8e6a-412b-bafc-03435787a74b
+                - fae272a2-bcf3-4014-acac-a71323db446d
         status: 204 No Content
         code: 204
-        duration: 2.423490851s
+        duration: 2.216872255s

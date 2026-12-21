@@ -47,22 +47,22 @@ func testServerCommand(params string) string {
 	return baseCommand + params
 }
 
-func getServerFromMeta(meta core.TestMetadata, metaKey string) *instanceSDK.Server {
-	switch resp := meta[metaKey].(type) {
-	case *instanceSDK.Server:
-		return resp
-	case *instance.ServerWithWarningsResponse:
-		return resp.Server
-	default:
-		return nil
-	}
-}
+//func getServerFromMeta(meta core.TestMetadata, metaKey string) *instanceSDK.Server {
+//	switch resp := meta[metaKey].(type) {
+//	case *instanceSDK.Server:
+//		return resp
+//	case *instance.ServerWithWarningsResponse:
+//		return resp.Server
+//	default:
+//		return nil
+//	}
+//}
 
 // deleteServer deletes a server and all its attached resources (IPs, volumes, private-network-interfaces)
 // previously registered in the context Meta at metaKey.
 func deleteServer(metaKey string) core.AfterFunc {
 	return func(ctx *core.AfterFuncCtx) error {
-		server := getServerFromMeta(ctx.Meta, metaKey)
+		server := ctx.Meta[metaKey].(*instance.CustomServer)
 
 		cmd := "scw instance server "
 		if server.Status == instanceSDK.ServerStatusStarted ||
@@ -86,7 +86,7 @@ func testServerLocalVolumesSize(index int, expectedSize scw.Size) core.TestCheck
 		t.Helper()
 
 		assert.NotNil(t, ctx.Result)
-		server := ctx.Result.(*instance.ServerWithWarningsResponse).Server
+		server := ctx.Result.(*instance.CustomServer)
 
 		if index >= len(server.Volumes) {
 			t.Errorf("no volume was found at index %d", index)
@@ -115,7 +115,7 @@ func testServerBlockVolumesSize(index int, expectedSize scw.Size) core.TestCheck
 		t.Helper()
 
 		assert.NotNil(t, ctx.Result)
-		server := ctx.Result.(*instance.ServerWithWarningsResponse).Server
+		server := ctx.Result.(*instance.CustomServer)
 
 		if index >= len(server.Volumes) {
 			t.Errorf("no volume was found at index %d", index)
@@ -144,6 +144,25 @@ func testServerBlockVolumesSize(index int, expectedSize scw.Size) core.TestCheck
 
 // Server IPs
 
+// createIPAMZonalIPv4 creates a public IPAM IPv4 address and stores it at metaKey.
+// It also stores the IP address (without the mask) at "$metaKeyAddress".
+func createIPAMZonalIPv4(metaKey string, zone string) core.BeforeFunc {
+	return func(ctx *core.BeforeFuncCtx) error {
+		err := core.ExecStoreBeforeCmd(
+			metaKey,
+			"scw ipam ip create source.zonal="+zone,
+		)(ctx)
+		if err != nil {
+			return err
+		}
+
+		address := ctx.Meta.Render(fmt.Sprintf("{{ .%s.Address }}", metaKey))
+		ctx.Meta[metaKey+"Address"] = strings.TrimSuffix(address, "/32")
+
+		return nil
+	}
+}
+
 func isIPAMIPv6(ctx *core.CheckFuncCtx, t *testing.T, ipID string, zone scw.Zone) bool {
 	region, _ := zone.Region()
 	ipamIP, err := ipamSDK.NewAPI(ctx.Client).GetIP(&ipamSDK.GetIPRequest{
@@ -155,23 +174,6 @@ func isIPAMIPv6(ctx *core.CheckFuncCtx, t *testing.T, ipID string, zone scw.Zone
 	}
 
 	return ipamIP.IsIPv6
-}
-
-func createIPAMZonalIPv4(zone string) core.BeforeFunc {
-	return func(ctx *core.BeforeFuncCtx) error {
-		err := core.ExecStoreBeforeCmd(
-			"IPAMIP",
-			"scw ipam ip create source.zonal="+zone,
-		)(ctx)
-		if err != nil {
-			return err
-		}
-
-		address := ctx.Meta.Render("{{ .IPAMIP.Address }}")
-		ctx.Meta["IPAMIPAddress"] = strings.TrimSuffix(address, "/32")
-
-		return nil
-	}
 }
 
 //
@@ -336,9 +338,9 @@ func createNonEmptyLocalVolume(metaKey string, sizeInGB int) core.BeforeFunc {
 			testImageLabelLatest,
 		)
 		server := ctx.ExecuteCmd(strings.Split(cmd, " "))
-		createServerResponse := server.(*instance.ServerWithWarningsResponse)
-		serverID := createServerResponse.Server.ID
-		volume := createServerResponse.Server.Volumes[0]
+		createServerResponse := server.(*instance.CustomServer)
+		serverID := createServerResponse.ID
+		volume := createServerResponse.Volumes[0]
 
 		ctx.Meta[metaKey] = volume
 
