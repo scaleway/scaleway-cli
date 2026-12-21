@@ -2234,14 +2234,14 @@ func k8sPoolUpdate() *core.Command {
 			},
 			{
 				Name:       "upgrade-policy.max-unavailable",
-				Short:      `New maximum number of nodes that can be ` + "`" + `upgrading` + "`" + ` at the same time`,
+				Short:      `The maximum number of nodes that can be ` + "`" + `upgrading` + "`" + ` at the same time`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
 			},
 			{
 				Name:       "upgrade-policy.max-surge",
-				Short:      `New maximum number of nodes to be created during the upgrade`,
+				Short:      `The maximum number of nodes to be created during the upgrade, e.g. the pool will scale up to reach ` + "`" + `size` + "`" + `+` + "`" + `max_surge` + "`" + ` before downscaling to ` + "`" + `size` + "`" + ` after node upgrades`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
