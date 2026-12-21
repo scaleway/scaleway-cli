@@ -9,15 +9,11 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"os"
 	"path/filepath"
 	"reflect"
 	"time"
 
-	pack "github.com/buildpacks/pack/pkg/client"
-	"github.com/buildpacks/pack/pkg/logging"
 	"github.com/containerd/platforms"
-	"github.com/fatih/color"
 	"github.com/moby/go-archive"
 	"github.com/moby/moby/api/types/jsonstream"
 	dockerregistry "github.com/moby/moby/api/types/registry"
@@ -26,8 +22,6 @@ import (
 	ocispec "github.com/opencontainers/image-spec/specs-go/v1"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/container/v1/getorcreate"
-	"github.com/scaleway/scaleway-cli/v2/internal/tasks"
-	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
 	"github.com/scaleway/scaleway-sdk-go/api/container/v1"
 	"github.com/scaleway/scaleway-sdk-go/api/registry/v1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
@@ -38,11 +32,7 @@ type containerDeployRequest struct {
 
 	Name string
 
-	Builder      string
-	RunImage     string
-	Dockerfile   string
-	ForceBuilder bool
-
+	Dockerfile  string
 	BuildSource string
 	Cache       bool
 	BuildArgs   map[string]*string
@@ -66,23 +56,9 @@ func containerDeployCommand() *core.Command {
 				Short: "Name of the application (defaults to build-source's directory name)",
 			},
 			{
-				Name:    "builder",
-				Short:   "Builder image to use",
-				Default: core.DefaultValueSetter("paketobuildpacks/builder-jammy-base:latest"),
-			},
-			{
-				Name:  "run-image",
-				Short: "Run image to use in place of the builder's default image",
-			},
-			{
 				Name:    "dockerfile",
 				Short:   "Path to the Dockerfile",
 				Default: core.DefaultValueSetter("Dockerfile"),
-			},
-			{
-				Name:    "force-builder",
-				Short:   "Force the use of the builder image (even if a Dockerfile is present)",
-				Default: core.DefaultValueSetter("false"),
 			},
 			{
 				Name:    "build-source",
@@ -142,55 +118,187 @@ func containerDeployRun(ctx context.Context, argsI any) (i any, e error) {
 		args.Name = "app-" + args.Name
 	}
 
+	logger := core.ExtractLogger(ctx)
+	httpClient := core.ExtractHTTPClient(ctx)
 	client := core.ExtractClient(ctx)
-	api := container.NewAPI(client)
+	containerAPI := container.NewAPI(client)
+	registryAPI := registry.NewAPI(client)
 
-	actions := tasks.Begin()
-
+	var namespace *container.Namespace
 	if args.NamespaceID != nil {
-		tasks.Add(actions, "Fetching namespace", DeployStepFetchNamespace)
+		logger.Info("Fetching namespace")
+
+		namespace, err = containerAPI.GetNamespace(&container.GetNamespaceRequest{
+			Region:      args.Region,
+			NamespaceID: *args.NamespaceID,
+		}, scw.WithContext(ctx))
 	} else {
-		tasks.Add(actions, "Creating namespace", DeployStepCreateNamespace)
+		logger.Info("Creating or fetching namespace")
+
+		namespace, err = getorcreate.Namespace(ctx, containerAPI, args.Region, args.Name)
+		if err != nil {
+			return nil, err
+		}
+	}
+	if err != nil {
+		return nil, fmt.Errorf("could not fetch namespace: %w", err)
 	}
 
-	tasks.Add(actions, "Create image registry", DeployStepCreateRegistry)
+	logger.Info("Creating or fetching image registry")
 
-	hasDockerfile := false
-	if _, err := os.Stat(filepath.Join(args.BuildSource, args.Dockerfile)); err == nil {
-		hasDockerfile = true
+	registryNamespace, err := getorcreate.Registry(ctx, registryAPI, args.Region, namespace.Name)
+	if err != nil {
+		return nil, err
+	}
+	tag := registryNamespace.Endpoint + "/" + args.Name + ":latest"
+
+	logger.Info("Packing image")
+
+	tar, err := archive.TarWithOptions(args.BuildSource, &archive.TarOptions{})
+	if err != nil {
+		return nil, fmt.Errorf("could not create tar: %w", err)
 	}
 
-	if hasDockerfile && !args.ForceBuilder {
-		tasks.Add(actions, "Packing image", DeployStepDockerPackImage)
-		tasks.Add(actions, "Building image", DeployStepDockerBuildImage)
-	} else {
-		tasks.Add(actions, "Building image", DeployStepBuildpackBuildImage)
+	logger.Info("Building image")
+
+	dockerClient, err := docker.New(docker.FromEnv, docker.WithHTTPClient(httpClient))
+	if err != nil {
+		return nil, fmt.Errorf("could not connect to Docker: %w", err)
 	}
+	defer dockerClient.Close()
 
-	tasks.Add(actions, "Pushing image", DeployStepPushImage)
-	tasks.Add(actions, "Creating container", DeployStepCreateContainer)
-
-	result, err := actions.Execute(ctx, &DeployStepData{
-		Client: client,
-		API:    api,
-		Args:   args,
+	imageBuildResponse, err := dockerClient.ImageBuild(ctx, tar, docker.ImageBuildOptions{
+		Dockerfile: args.Dockerfile,
+		Tags:       []string{tag},
+		NoCache:    !args.Cache,
+		BuildArgs:  args.BuildArgs,
+		Platforms:  ParsePlatforms(args.Platform),
 	})
+	if err != nil {
+		return nil, fmt.Errorf("could not build image: %w", errors.Unwrap(err))
+	}
+	defer imageBuildResponse.Body.Close()
+
+	err = processDockerStream(ctx, imageBuildResponse.Body, "build")
 	if err != nil {
 		return nil, err
 	}
 
-	c := result.(*DeployStepCreateContainerResponse).Container
+	accessKey, _ := client.GetAccessKey()
+	secretKey, _ := client.GetSecretKey()
+	authConfig := dockerregistry.AuthConfig{
+		ServerAddress: registryNamespace.Endpoint,
+		Username:      accessKey,
+		Password:      secretKey,
+	}
 
-	return fmt.Sprintln(
-		terminal.Style("Your application is now available at", color.FgGreen),
-		terminal.Style(c.PublicEndpoint, color.FgGreen, color.Bold),
-	), nil
+	encodedJSON, err := json.Marshal(authConfig)
+	if err != nil {
+		return nil, fmt.Errorf("could not marshal auth config: %w", err)
+	}
+
+	authStr := base64.URLEncoding.EncodeToString(encodedJSON)
+
+	logger.Info("Pushing image")
+
+	imagePushResponse, err := dockerClient.ImagePush(
+		ctx,
+		tag,
+		docker.ImagePushOptions{RegistryAuth: authStr},
+	)
+	if err != nil {
+		return nil, fmt.Errorf("could not push image: %w", err)
+	}
+	defer imagePushResponse.Close()
+
+	err = processDockerStream(ctx, imagePushResponse, "push")
+	if err != nil {
+		return nil, err
+	}
+
+	logger.Info("Creating or fetching container")
+
+	targetContainer, err := getorcreate.Container(
+		ctx,
+		containerAPI,
+		args.Region,
+		namespace.ID,
+		args.Name,
+		tag,
+		args.Port,
+	)
+	if err != nil {
+		return nil, fmt.Errorf("could not get or create container: %w", err)
+	}
+
+	logger.Info("Waiting for container to be available")
+
+	targetContainer, err = containerAPI.WaitForContainer(&container.WaitForContainerRequest{
+		Region:        args.Region,
+		ContainerID:   targetContainer.ID,
+		Timeout:       new(12*time.Minute + 30*time.Second),
+		RetryInterval: core.DefaultRetryInterval,
+	}, scw.WithContext(ctx))
+	if err != nil {
+		return nil, fmt.Errorf("failed to deploy container: %w", err)
+	}
+
+	logger.Info("Done")
+
+	return targetContainer, nil
 }
 
-type DeployStepData struct {
-	Client *scw.Client
-	API    *container.API
-	Args   *containerDeployRequest
+func processDockerStream(ctx context.Context, stream io.Reader, operation string) error {
+	logger := core.ExtractLogger(ctx)
+
+	err := jsonmessage.DisplayStream(
+		stream,
+		io.Discard,
+		jsonmessage.WithMessagePrinter(func(message jsonstream.Message, _ io.Writer) error {
+			if message.Error != nil {
+				return message.Error
+			}
+
+			if message.Stream != "" {
+				logger.Debugf("%s", message.Stream)
+
+				return nil
+			}
+
+			// Skip progress updates to keep debug logs readable.
+			if message.Progress != nil {
+				return nil
+			}
+
+			if message.Status != "" {
+				if message.ID != "" {
+					logger.Debugf("%s: %s\n", message.ID, message.Status)
+				} else {
+					logger.Debugf("%s\n", message.Status)
+				}
+			}
+
+			return nil
+		}),
+	)
+	if err != nil {
+		if jerr, ok := errors.AsType[*jsonstream.Error](err); ok {
+			// If no error code is set, default to 1
+			if jerr.Code == 0 {
+				jerr.Code = 1
+			}
+
+			return fmt.Errorf(
+				"docker %s failed with error code %d: %s",
+				operation,
+				jerr.Code,
+				jerr.Message,
+			)
+		}
+		return err
+	}
+
+	return nil
 }
 
 // ParsePlatforms parses a platform string (e.g. "linux/amd64", "linux/arm64/v8")
@@ -206,317 +314,4 @@ func ParsePlatforms(platform string) []ocispec.Platform {
 	}
 
 	return []ocispec.Platform{p}
-}
-
-type DeployStepCreateNamespaceResponse struct {
-	*DeployStepData
-	Namespace *container.Namespace
-}
-
-func DeployStepFetchNamespace(
-	ctx context.Context,
-	_ *tasks.Task,
-	data *DeployStepData,
-) (*DeployStepCreateNamespaceResponse, error) {
-	namespace, err := data.API.GetNamespace(&container.GetNamespaceRequest{
-		Region:      data.Args.Region,
-		NamespaceID: *data.Args.NamespaceID,
-	}, scw.WithContext(ctx))
-	if err != nil {
-		return nil, fmt.Errorf("could not fetch namespace: %w", err)
-	}
-
-	return &DeployStepCreateNamespaceResponse{
-		DeployStepData: data,
-		Namespace:      namespace,
-	}, nil
-}
-
-func DeployStepCreateNamespace(
-	ctx context.Context,
-	_ *tasks.Task,
-	data *DeployStepData,
-) (*DeployStepCreateNamespaceResponse, error) {
-	namespace, err := getorcreate.Namespace(ctx, data.API, data.Args.Region, data.Args.Name)
-	if err != nil {
-		return nil, err
-	}
-
-	return &DeployStepCreateNamespaceResponse{
-		DeployStepData: data,
-		Namespace:      namespace,
-	}, nil
-}
-
-type DeployStepFetchOrCreateResponse struct {
-	*DeployStepData
-	Namespace        *container.Namespace
-	RegistryEndpoint string
-}
-
-func DeployStepCreateRegistry(
-	ctx context.Context,
-	_ *tasks.Task,
-	data *DeployStepCreateNamespaceResponse,
-) (*DeployStepFetchOrCreateResponse, error) {
-	registryAPI := registry.NewAPI(data.Client)
-	registryNamespace, err := getorcreate.Registry(
-		ctx,
-		registryAPI,
-		data.Args.Region,
-		data.Namespace.Name,
-	)
-	if err != nil {
-		return nil, err
-	}
-
-	return &DeployStepFetchOrCreateResponse{
-		DeployStepData:   data.DeployStepData,
-		Namespace:        data.Namespace,
-		RegistryEndpoint: registryNamespace.Endpoint,
-	}, nil
-}
-
-type DeployStepPackImageResponse struct {
-	*DeployStepData
-	Namespace        *container.Namespace
-	RegistryEndpoint string
-	Tar              io.Reader
-}
-
-func DeployStepDockerPackImage(
-	_ context.Context,
-	_ *tasks.Task,
-	data *DeployStepFetchOrCreateResponse,
-) (*DeployStepPackImageResponse, error) {
-	tar, err := archive.TarWithOptions(data.Args.BuildSource, &archive.TarOptions{})
-	if err != nil {
-		return nil, fmt.Errorf("could not create tar: %w", err)
-	}
-
-	return &DeployStepPackImageResponse{
-		DeployStepData:   data.DeployStepData,
-		Namespace:        data.Namespace,
-		RegistryEndpoint: data.RegistryEndpoint,
-		Tar:              tar,
-	}, nil
-}
-
-type DeployStepBuildImageResponse struct {
-	*DeployStepData
-	Namespace        *container.Namespace
-	RegistryEndpoint string
-	Tag              string
-	PackDockerClient PackDockerClient
-}
-
-func DeployStepDockerBuildImage(
-	ctx context.Context,
-	t *tasks.Task,
-	data *DeployStepPackImageResponse,
-) (*DeployStepBuildImageResponse, error) {
-	tag := data.RegistryEndpoint + "/" + data.Args.Name + ":latest"
-
-	httpClient := core.ExtractHTTPClient(ctx)
-	dockerClient, err := docker.New(
-		docker.FromEnv,
-		docker.WithHTTPClient(httpClient),
-	)
-	if err != nil {
-		return nil, fmt.Errorf("could not connect to Docker: %w", err)
-	}
-	defer dockerClient.Close()
-
-	imageBuildResponse, err := dockerClient.ImageBuild(
-		ctx,
-		data.Tar,
-		docker.ImageBuildOptions{
-			Dockerfile: data.Args.Dockerfile,
-			Tags:       []string{tag},
-			NoCache:    !data.Args.Cache,
-			BuildArgs:  data.Args.BuildArgs,
-			Platforms:  ParsePlatforms(data.Args.Platform),
-		},
-	)
-	if err != nil {
-		return nil, fmt.Errorf("could not build image: %w", errors.Unwrap(err))
-	}
-	defer imageBuildResponse.Body.Close()
-
-	err = jsonmessage.DisplayJSONMessagesStream(
-		imageBuildResponse.Body,
-		t.Logs,
-		t.Logs.Fd(),
-		true,
-		nil,
-	)
-	if err != nil {
-		if jerr, ok := errors.AsType[*jsonstream.Error](err); ok {
-			// If no error code is set, default to 1
-			if jerr.Code == 0 {
-				jerr.Code = 1
-			}
-
-			return nil, fmt.Errorf(
-				"docker build failed with error code %d: %s",
-				jerr.Code,
-				jerr.Message,
-			)
-		}
-
-		return nil, err
-	}
-
-	return &DeployStepBuildImageResponse{
-		DeployStepData:   data.DeployStepData,
-		Namespace:        data.Namespace,
-		RegistryEndpoint: data.RegistryEndpoint,
-		Tag:              tag,
-		PackDockerClient: dockerClient,
-	}, nil
-}
-
-func DeployStepBuildpackBuildImage(
-	ctx context.Context,
-	t *tasks.Task,
-	data *DeployStepFetchOrCreateResponse,
-) (*DeployStepBuildImageResponse, error) {
-	tag := data.RegistryEndpoint + "/" + data.Args.Name + ":latest"
-
-	httpClient := core.ExtractHTTPClient(ctx)
-	dockerClient, err := NewCustomDockerClient(httpClient)
-	if err != nil {
-		return nil, err
-	}
-	defer dockerClient.Close()
-
-	packClient, err := pack.NewClient(
-		pack.WithDockerClient(dockerClient),
-		pack.WithLogger(logging.NewLogWithWriters(t.Logs, t.Logs)),
-	)
-	if err != nil {
-		return nil, fmt.Errorf("could not create pack client: %w", err)
-	}
-
-	err = packClient.Build(ctx, pack.BuildOptions{
-		AppPath:      data.Args.BuildSource,
-		Builder:      data.Args.Builder,
-		Image:        tag,
-		RunImage:     data.Args.RunImage,
-		ClearCache:   !data.Args.Cache,
-		TrustBuilder: func(string) bool { return true },
-		Platform:     data.Args.Platform,
-	})
-	if err != nil {
-		return nil, fmt.Errorf("could not build: %w", err)
-	}
-
-	return &DeployStepBuildImageResponse{
-		DeployStepData:   data.DeployStepData,
-		Namespace:        data.Namespace,
-		Tag:              tag,
-		PackDockerClient: dockerClient,
-	}, nil
-}
-
-type DeployStepPushImageResponse struct {
-	*DeployStepData
-	Namespace *container.Namespace
-	Tag       string
-}
-
-func DeployStepPushImage(
-	ctx context.Context,
-	t *tasks.Task,
-	data *DeployStepBuildImageResponse,
-) (*DeployStepPushImageResponse, error) {
-	accessKey, _ := data.Client.GetAccessKey()
-	secretKey, _ := data.Client.GetSecretKey()
-	authConfig := dockerregistry.AuthConfig{
-		ServerAddress: data.RegistryEndpoint,
-		Username:      accessKey,
-		Password:      secretKey,
-	}
-
-	encodedJSON, err := json.Marshal(authConfig)
-	if err != nil {
-		return nil, fmt.Errorf("could not marshal auth config: %w", err)
-	}
-
-	authStr := base64.URLEncoding.EncodeToString(encodedJSON)
-
-	imagePushResponse, err := data.PackDockerClient.ImagePush(
-		ctx,
-		data.Tag,
-		docker.ImagePushOptions{
-			RegistryAuth: authStr,
-		},
-	)
-	if err != nil {
-		return nil, fmt.Errorf("could not push image: %w", err)
-	}
-	defer imagePushResponse.Close()
-
-	err = jsonmessage.DisplayJSONMessagesStream(imagePushResponse, t.Logs, t.Logs.Fd(), true, nil)
-	if err != nil {
-		if jerr, ok := errors.AsType[*jsonstream.Error](err); ok {
-			// If no error code is set, default to 1
-			if jerr.Code == 0 {
-				jerr.Code = 1
-			}
-
-			return nil, fmt.Errorf(
-				"docker build failed with error code %d: %s",
-				jerr.Code,
-				jerr.Message,
-			)
-		}
-
-		return nil, err
-	}
-
-	return &DeployStepPushImageResponse{
-		DeployStepData: data.DeployStepData,
-		Namespace:      data.Namespace,
-		Tag:            data.Tag,
-	}, nil
-}
-
-type DeployStepCreateContainerResponse struct {
-	*DeployStepData
-	Container *container.Container
-}
-
-func DeployStepCreateContainer(
-	ctx context.Context,
-	_ *tasks.Task,
-	data *DeployStepPushImageResponse,
-) (*DeployStepCreateContainerResponse, error) {
-	targetContainer, err := getorcreate.Container(
-		ctx,
-		data.API,
-		data.Args.Region,
-		data.Namespace.ID,
-		data.Args.Name,
-		data.Tag,
-		data.Args.Port,
-	)
-	if err != nil {
-		return nil, fmt.Errorf("could not get or create container: %w", err)
-	}
-
-	targetContainer, err = data.API.WaitForContainer(&container.WaitForContainerRequest{
-		Region:        data.Args.Region,
-		ContainerID:   targetContainer.ID,
-		Timeout:       new(12*time.Minute + 30*time.Second),
-		RetryInterval: core.DefaultRetryInterval,
-	}, scw.WithContext(ctx))
-	if err != nil {
-		return nil, fmt.Errorf("failed to deploy container: %w", err)
-	}
-
-	return &DeployStepCreateContainerResponse{
-		DeployStepData: data.DeployStepData,
-		Container:      targetContainer,
-	}, nil
 }

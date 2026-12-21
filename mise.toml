@@ -356,7 +356,7 @@ flag "--binary <binary>" {
 }
 flag "--limit <limit>" {
   help "maximum allowed size in bytes"
-  default "61000000"
+  default "40000000"
 }
 '''
 run = '''
