@@ -36,6 +36,7 @@ func GetGeneratedCommands() *core.Commands {
 		lbLBUpdate(),
 		lbLBDelete(),
 		lbLBMigrate(),
+		lbLBAttachIP(),
 		lbIPList(),
 		lbIPCreate(),
 		lbIPGet(),
@@ -106,8 +107,8 @@ func lbLB() *core.Command {
 
 func lbIP() *core.Command {
 	return &core.Command{
-		Short:     `IP management commands`,
-		Long:      `IP management commands.`,
+		Short:     `IP management commands (legacy)`,
+		Long:      `IP management commands (legacy).`,
 		Namespace: "lb",
 		Resource:  "ip",
 	}
@@ -327,6 +328,13 @@ func lbLBCreate() *core.Command {
 			{
 				Name:       "ip-ids.{index}",
 				Short:      `List of IP IDs to attach to the Load Balancer`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+			},
+			{
+				Name:       "ipam-ip-ids.{index}",
+				Short:      `List of IPAM IP IDs to attach to the Load Balancer`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
@@ -588,6 +596,52 @@ func lbLBMigrate() *core.Command {
 			api := lb.NewZonedAPI(client)
 
 			return api.MigrateLB(request, scw.WithContext(ctx))
+		},
+	}
+}
+
+func lbLBAttachIP() *core.Command {
+	return &core.Command{
+		Short:      `Attach a public IPAM IP address to a Load Balancer`,
+		Long:       `Attach one or several public IPAM IP addresses to a given Load Balancer, specified by its Load Balancer ID. The attached IPAM IP addresses are used for the public traffic of the Load Balancer. Note that you can attach the same regional IP to several LBs (max. 1 per zone) for cross-zone fail-over.`,
+		Namespace:  "lb",
+		Resource:   "lb",
+		Verb:       "attach-ip",
+		Deprecated: false,
+		ArgsType:   reflect.TypeFor[lb.ZonedAPIAttachIpamIPRequest](),
+		ArgSpecs: core.ArgSpecs{
+			{
+				Name:       "lb-id",
+				Short:      `Load Balancer ID`,
+				Required:   true,
+				Deprecated: false,
+				Positional: true,
+			},
+			{
+				Name:       "ipam-ip-ids.{index}",
+				Short:      `ID of an IPAM IP address to attach to the Load Balancer`,
+				Required:   true,
+				Deprecated: false,
+				Positional: false,
+			},
+			core.ZoneArgSpec(
+				scw.ZoneFrPar1,
+				scw.ZoneFrPar2,
+				scw.ZoneNlAms1,
+				scw.ZoneNlAms2,
+				scw.ZoneNlAms3,
+				scw.ZonePlWaw1,
+				scw.ZonePlWaw2,
+				scw.ZonePlWaw3,
+			),
+		},
+		Run: func(ctx context.Context, args any) (i any, e error) {
+			request := args.(*lb.ZonedAPIAttachIpamIPRequest)
+
+			client := core.ExtractClient(ctx)
+			api := lb.NewZonedAPI(client)
+
+			return api.AttachIpamIP(request, scw.WithContext(ctx))
 		},
 	}
 }
