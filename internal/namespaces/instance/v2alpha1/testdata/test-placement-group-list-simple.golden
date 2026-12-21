@@ -1,15 +1,15 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                                    NAME                    POLICY TYPE       ZONE      TAGS  PROJECT ID                            CREATED AT       UPDATED AT
-712e1014-0347-4b67-a76f-404f77012c9a  cli-pg-admiring-borg    low_latency       fr-par-1  []    5ebc0159-7cb7-406c-9521-9347d1987fb2  few seconds ago  few seconds ago
-7dbbac47-88f1-4127-a740-0981e14a44d6  cli-pg-angry-chaplygin  max_availability  fr-par-1  []    5ebc0159-7cb7-406c-9521-9347d1987fb2  few seconds ago  few seconds ago
+ID                                    NAME                             POLICY TYPE       ZONE      TAGS  PROJECT ID                            CREATED AT       UPDATED AT
+7bf66920-cebf-4f20-8976-b878e105f9c9  cli-pg-xenodochial-varahamihira  low_latency       fr-par-1  []    5ebc0159-7cb7-406c-9521-9347d1987fb2  few seconds ago  few seconds ago
+953e4757-dc4f-448c-9384-726509036aeb  cli-pg-gallant-moser             max_availability  fr-par-1  []    5ebc0159-7cb7-406c-9521-9347d1987fb2  few seconds ago  few seconds ago
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 [
   {
-    "id": "712e1014-0347-4b67-a76f-404f77012c9a",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/placement-groups/712e1014-0347-4b67-a76f-404f77012c9a",
+    "id": "7bf66920-cebf-4f20-8976-b878e105f9c9",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/placement-groups/7bf66920-cebf-4f20-8976-b878e105f9c9",
     "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
-    "name": "cli-pg-admiring-borg",
+    "name": "cli-pg-xenodochial-varahamihira",
     "policy_type": "low_latency",
     "policy_respected": true,
     "tags": [],
@@ -18,10 +18,10 @@ ID                                    NAME                    POLICY TYPE       
     "zone": "fr-par-1"
   },
   {
-    "id": "7dbbac47-88f1-4127-a740-0981e14a44d6",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/placement-groups/7dbbac47-88f1-4127-a740-0981e14a44d6",
+    "id": "953e4757-dc4f-448c-9384-726509036aeb",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/placement-groups/953e4757-dc4f-448c-9384-726509036aeb",
     "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
-    "name": "cli-pg-angry-chaplygin",
+    "name": "cli-pg-gallant-moser",
     "policy_type": "max_availability",
     "policy_respected": true,
     "tags": [],

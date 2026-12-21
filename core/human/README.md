@@ -44,9 +44,11 @@ shape:
 ### Block: one resolved section
 
 `Section.Resolve` turns a section into a `Block`: table (header + rows), keyed
-list rows, or single cell, plus `Title` and `Footer`. `Block.Draw` turns it
-into text with `NoHeaders` and the terminal width applied. An empty block draws
-nothing; `Render` joins the non-empty blocks with a blank line.
+list rows, or single cell, plus `Title` and `Footer`. `Render` draws the
+blocks: table blocks are first projected onto the columns that fit the
+terminal width (`FitColumns` with the chrome derived from the table styling
+via `CurrentTableChrome`; `NoShrinking` disables it), then rendered. An empty
+block draws nothing; `Render` joins the non-empty blocks with a blank line.
 
 ### Section: one logical part of the data
 

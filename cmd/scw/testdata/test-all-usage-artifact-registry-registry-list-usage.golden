@@ -1,0 +1,32 @@
+🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
+🟩🟩🟩 STDOUT️ 🟩🟩🟩️
+List all registries for an organization.
+
+USAGE:
+  scw artifact-registry registry list [arg=value ...]
+
+EXAMPLES:
+  List all registries of your default region
+    scw artifact-registry registry list
+
+  List the registries that match the given name on fr-par ('reg1' will return 'reg100' and 'reg1' but not 'reg')
+    scw artifact-registry registry list region=fr-par name=reg1
+
+ARGS:
+  [order-by]          Sort order of returned registries, defaults to `created_at_asc` (created_at_asc | created_at_desc | name_asc | name_desc)
+  [name]              Name on which to filter the returned registries (partial match)
+  [project-id]        Project ID to use. If none is passed the default project ID will be used
+  [organization-id]   Organization ID to use. If none is passed the default organization ID will be used
+  [region=fr-par]     Region to target. If none is passed will use default region from the config (it-mil | all)
+
+FLAGS:
+  -h, --help[=true|false]                help for list
+      --list-sub-commands[=true|false]   List all subcommands
+
+GLOBAL FLAGS:
+  -B, --beta[=true|false]         Enable beta mode
+  -c, --config string             The path to the config file
+  -D, --debug[=true|false]        Enable debug mode
+  -H, --no-headers[=true|false]   Skip headers in human output
+  -o, --output string             Output format: json or human, see 'scw help output' for more info (default "human")
+  -p, --profile string            The config profile to use

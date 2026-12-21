@@ -1,18 +1,18 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
 NAME                 HOURLY PRICE   SUPPORTED STORAGE  CPU  GPU  RAM      ARCH   BANDWIDTH  AVAILABILITY  SPOT AVAILABILITY  MAX FILE SYSTEMS  LOCAL VOLUME MAX SIZE
-BASIC3-X2C-4G        € 0.039449     Block              2    0    4.0 GiB  x64    350 MB     low_stock     unavailable        1                 0 B
-BASIC3-X2C-8G        € 0.059225     Block              2    0    8.0 GiB  x64    350 MB     low_stock     unavailable        1                 0 B
-BASIC3-X4C-8G        € 0.079001     Block              4    0    8.0 GiB  x64    700 MB     low_stock     unavailable        1                 0 B
-BASIC3-X4C-16G       € 0.11845      Block              4    0    16 GiB   x64    700 MB     low_stock     unavailable        2                 0 B
-BASIC3-X6C-12G       € 0.1356       Block              6    0    12 GiB   x64    1.1 GB     low_stock     unavailable        2                 0 B
-BASIC3-X6C-24G       € 0.1553       Block              6    0    24 GiB   x64    1.1 GB     low_stock     unavailable        2                 0 B
-BASIC3-X8C-16G       € 0.177675     Block              8    0    16 GiB   x64    1.5 GB     low_stock     unavailable        2                 0 B
-BASIC3-X8C-32G       € 0.236797     Block              8    0    32 GiB   x64    1.5 GB     low_stock     unavailable        4                 0 B
-BASIC3-X12C-24G      € 0.2711       Block              12   0    24 GiB   x64    2.3 GB     out_of_stock  unavailable        4                 0 B
-BASIC3-X12C-48G      € 0.3104       Block              12   0    48 GiB   x64    2.3 GB     out_of_stock  unavailable        4                 0 B
-BASIC3-X16C-32G      € 0.355247     Block              16   0    32 GiB   x64    3.0 GB     out_of_stock  unavailable        4                 0 B
-BASIC3-X16C-64G      € 0.473285     Block              16   0    64 GiB   x64    3.0 GB     out_of_stock  unavailable        8                 0 B
+BASIC3-X2C-4G        € 0.039449     Block              2    0    4.0 GiB  x64    350 MB     available     unavailable        1                 0 B
+BASIC3-X2C-8G        € 0.059225     Block              2    0    8.0 GiB  x64    350 MB     available     unavailable        1                 0 B
+BASIC3-X4C-8G        € 0.079001     Block              4    0    8.0 GiB  x64    700 MB     available     unavailable        1                 0 B
+BASIC3-X4C-16G       € 0.11845      Block              4    0    16 GiB   x64    700 MB     available     unavailable        2                 0 B
+BASIC3-X6C-12G       € 0.1356       Block              6    0    12 GiB   x64    1.1 GB     available     unavailable        2                 0 B
+BASIC3-X6C-24G       € 0.1553       Block              6    0    24 GiB   x64    1.1 GB     available     unavailable        2                 0 B
+BASIC3-X8C-16G       € 0.177675     Block              8    0    16 GiB   x64    1.5 GB     available     unavailable        2                 0 B
+BASIC3-X8C-32G       € 0.236797     Block              8    0    32 GiB   x64    1.5 GB     available     unavailable        4                 0 B
+BASIC3-X12C-24G      € 0.2711       Block              12   0    24 GiB   x64    2.3 GB     available     unavailable        4                 0 B
+BASIC3-X12C-48G      € 0.3104       Block              12   0    48 GiB   x64    2.3 GB     available     unavailable        4                 0 B
+BASIC3-X16C-32G      € 0.355247     Block              16   0    32 GiB   x64    3.0 GB     available     unavailable        4                 0 B
+BASIC3-X16C-64G      € 0.473285     Block              16   0    64 GiB   x64    3.0 GB     available     unavailable        8                 0 B
 STANDARD3-X2C-8G     € 0.0809       Block, Scratch     2    0    8.0 GiB  x64    500 MB     low_stock     unavailable        1                 0 B
 STANDARD3-X4C-16G    € 0.1617       Block, Scratch     4    0    16 GiB   x64    1.0 GB     low_stock     unavailable        2                 0 B
 STANDARD3-X6C-24G    € 0.2345       Block, Scratch     6    0    24 GiB   x64    1.5 GB     low_stock     unavailable        3                 0 B
@@ -23,16 +23,16 @@ STANDARD3-X24C-96G   € 0.9411       Block, Scratch     24   0    96 GiB   x64 
 STANDARD3-X32C-128G  € 1.298        Block, Scratch     32   0    128 GiB  x64    8.0 GB     out_of_stock  unavailable        8                 0 B
 STANDARD3-X48C-192G  € 1.947        Block, Scratch     48   0    192 GiB  x64    16 GB      out_of_stock  unavailable        8                 0 B
 STANDARD3-X64C-256G  € 2.585        Block, Scratch     64   0    256 GiB  x64    16 GB      out_of_stock  unavailable        8                 0 B
-POP2-2C-8G           € 0.0735       Block              2    0    8.0 GiB  x64    400 MB     low_stock     unavailable        1                 0 B
-POP2-4C-16G          € 0.147        Block              4    0    16 GiB   x64    800 MB     low_stock     unavailable        1                 0 B
+POP2-2C-8G           € 0.0735       Block              2    0    8.0 GiB  x64    400 MB     available     unavailable        1                 0 B
+POP2-4C-16G          € 0.147        Block              4    0    16 GiB   x64    800 MB     available     unavailable        1                 0 B
 POP2-6C-24G          € 0.2205       Block              6    0    24 GiB   x64    1.2 GB     low_stock     unavailable        1                 0 B
 POP2-8C-32G          € 0.29         Block              8    0    32 GiB   x64    1.6 GB     low_stock     unavailable        2                 0 B
 POP2-12C-48G         € 0.435        Block              12   0    48 GiB   x64    2.4 GB     low_stock     unavailable        3                 0 B
 POP2-16C-64G         € 0.59         Block              16   0    64 GiB   x64    3.2 GB     low_stock     unavailable        4                 0 B
-POP2-24C-96G         € 0.885        Block              24   0    96 GiB   x64    4.8 GB     out_of_stock  unavailable        6                 0 B
-POP2-32C-128G        € 1.18         Block              32   0    128 GiB  x64    6.4 GB     out_of_stock  unavailable        8                 0 B
-POP2-48C-192G        € 1.77         Block              48   0    192 GiB  x64    9.6 GB     out_of_stock  unavailable        12                0 B
-POP2-64C-256G        € 2.35         Block              64   0    256 GiB  x64    13 GB      out_of_stock  unavailable        16                0 B
+POP2-24C-96G         € 0.885        Block              24   0    96 GiB   x64    4.8 GB     low_stock     unavailable        6                 0 B
+POP2-32C-128G        € 1.18         Block              32   0    128 GiB  x64    6.4 GB     low_stock     unavailable        8                 0 B
+POP2-48C-192G        € 1.77         Block              48   0    192 GiB  x64    9.6 GB     low_stock     unavailable        12                0 B
+POP2-64C-256G        € 2.35         Block              64   0    256 GiB  x64    13 GB      low_stock     unavailable        16                0 B
 BASIC2-A2C-4G        € 0.023        Block              2    0    4.0 GiB  arm64  200 MB     available     unavailable        0                 0 B
 BASIC2-A2C-8G        € 0.0345       Block              2    0    8.0 GiB  arm64  200 MB     available     unavailable        0                 0 B
 BASIC2-A4C-8G        € 0.0517       Block              4    0    8.0 GiB  arm64  400 MB     available     unavailable        0                 0 B
@@ -77,46 +77,46 @@ DEV1-S               € 0.008976     Local, Block       2    0    2.0 GiB  x64 
 DEV1-M               € 0.020196     Local, Block       3    0    4.0 GiB  x64    300 MB     available     unavailable        0                 40 GB
 DEV1-L               € 0.04284      Local, Block       4    0    8.0 GiB  x64    400 MB     available     unavailable        0                 80 GB
 DEV1-XL              € 0.065075999  Local, Block       4    0    12 GiB   x64    500 MB     available     unavailable        0                 120 GB
-MEMORY3-X2C-16G      € 0.1133       Block, Scratch     2    0    16 GiB   x64    500 MB     low_stock     unavailable        1                 0 B
-MEMORY3-X4C-32G      € 0.2266       Block, Scratch     4    0    32 GiB   x64    1.0 GB     low_stock     unavailable        2                 0 B
-MEMORY3-X6C-48G      € 0.3399       Block, Scratch     6    0    48 GiB   x64    1.5 GB     low_stock     unavailable        3                 0 B
-MEMORY3-X8C-64G      € 0.4532       Block, Scratch     8    0    64 GiB   x64    2.0 GB     out_of_stock  unavailable        4                 0 B
+MEMORY3-X2C-16G      € 0.1133       Block, Scratch     2    0    16 GiB   x64    500 MB     available     unavailable        1                 0 B
+MEMORY3-X4C-32G      € 0.2266       Block, Scratch     4    0    32 GiB   x64    1.0 GB     available     unavailable        2                 0 B
+MEMORY3-X6C-48G      € 0.3399       Block, Scratch     6    0    48 GiB   x64    1.5 GB     available     unavailable        3                 0 B
+MEMORY3-X8C-64G      € 0.4532       Block, Scratch     8    0    64 GiB   x64    2.0 GB     low_stock     unavailable        4                 0 B
 MEMORY3-X12C-96G     € 0.6798       Block, Scratch     12   0    96 GiB   x64    4.0 GB     low_stock     unavailable        4                 0 B
-MEMORY3-X16C-128G    € 0.9064       Block, Scratch     16   0    128 GiB  x64    4.0 GB     out_of_stock  unavailable        4                 0 B
+MEMORY3-X16C-128G    € 0.9064       Block, Scratch     16   0    128 GiB  x64    4.0 GB     low_stock     unavailable        4                 0 B
 MEMORY3-X24C-192G    € 1.3596       Block, Scratch     24   0    192 GiB  x64    6.0 GB     out_of_stock  unavailable        6                 0 B
 MEMORY3-X32C-256G    € 1.8128       Block, Scratch     32   0    256 GiB  x64    8.0 GB     out_of_stock  unavailable        8                 0 B
 MEMORY3-X48C-384G    € 2.717        Block, Scratch     48   0    384 GiB  x64    16 GB      out_of_stock  unavailable        8                 0 B
-POP2-HM-2C-16G       € 0.103        Block              2    0    16 GiB   x64    400 MB     low_stock     unavailable        2                 0 B
-POP2-HM-4C-32G       € 0.206        Block              4    0    32 GiB   x64    800 MB     low_stock     unavailable        1                 0 B
-POP2-HM-6C-48G       € 0.309        Block              6    0    48 GiB   x64    1.2 GB     low_stock     unavailable        1                 0 B
+POP2-HM-2C-16G       € 0.103        Block              2    0    16 GiB   x64    400 MB     available     unavailable        2                 0 B
+POP2-HM-4C-32G       € 0.206        Block              4    0    32 GiB   x64    800 MB     available     unavailable        1                 0 B
+POP2-HM-6C-48G       € 0.309        Block              6    0    48 GiB   x64    1.2 GB     available     unavailable        1                 0 B
 POP2-HM-8C-64G       € 0.412        Block              8    0    64 GiB   x64    1.6 GB     low_stock     unavailable        2                 0 B
 POP2-HM-12C-96G      € 0.618        Block              12   0    96 GiB   x64    2.4 GB     low_stock     unavailable        3                 0 B
 POP2-HM-16C-128G     € 0.824        Block              16   0    128 GiB  x64    3.2 GB     low_stock     unavailable        4                 0 B
-POP2-HM-24C-192G     € 1.236        Block              24   0    192 GiB  x64    4.8 GB     out_of_stock  unavailable        6                 0 B
-POP2-HM-32C-256G     € 1.648        Block              32   0    256 GiB  x64    6.4 GB     out_of_stock  unavailable        8                 0 B
-POP2-HM-48C-384G     € 2.47         Block              48   0    384 GiB  x64    9.6 GB     out_of_stock  unavailable        12                0 B
-POP2-HM-64C-512G     € 3.296        Block              64   0    512 GiB  x64    13 GB      out_of_stock  unavailable        16                0 B
+POP2-HM-24C-192G     € 1.236        Block              24   0    192 GiB  x64    4.8 GB     low_stock     unavailable        6                 0 B
+POP2-HM-32C-256G     € 1.648        Block              32   0    256 GiB  x64    6.4 GB     low_stock     unavailable        8                 0 B
+POP2-HM-48C-384G     € 2.47         Block              48   0    384 GiB  x64    9.6 GB     low_stock     unavailable        12                0 B
+POP2-HM-64C-512G     € 3.296        Block              64   0    512 GiB  x64    13 GB      low_stock     unavailable        16                0 B
 COMPUTE3-X2C-4G      € 0.0585       Block, Scratch     2    0    4.0 GiB  x64    500 MB     low_stock     unavailable        1                 0 B
 COMPUTE3-X4C-8G      € 0.117        Block, Scratch     4    0    8.0 GiB  x64    1.0 GB     low_stock     unavailable        2                 0 B
 COMPUTE3-X6C-12G     € 0.1756       Block, Scratch     6    0    12 GiB   x64    1.5 GB     low_stock     unavailable        3                 0 B
 COMPUTE3-X8C-16G     € 0.2341       Block, Scratch     8    0    16 GiB   x64    2.0 GB     low_stock     unavailable        4                 0 B
 COMPUTE3-X12C-24G    € 0.3511       Block, Scratch     12   0    24 GiB   x64    4.0 GB     low_stock     unavailable        4                 0 B
-COMPUTE3-X16C-32G    € 0.4682       Block, Scratch     16   0    32 GiB   x64    4.0 GB     low_stock     unavailable        4                 0 B
-COMPUTE3-X24C-48G    € 0.7022       Block, Scratch     24   0    48 GiB   x64    6.0 GB     low_stock     unavailable        4                 0 B
+COMPUTE3-X16C-32G    € 0.4682       Block, Scratch     16   0    32 GiB   x64    4.0 GB     out_of_stock  unavailable        4                 0 B
+COMPUTE3-X24C-48G    € 0.7022       Block, Scratch     24   0    48 GiB   x64    6.0 GB     out_of_stock  unavailable        4                 0 B
 COMPUTE3-X32C-64G    € 0.9363       Block, Scratch     32   0    64 GiB   x64    8.0 GB     out_of_stock  unavailable        8                 0 B
 COMPUTE3-X48C-96G    € 1.397        Block, Scratch     48   0    96 GiB   x64    16 GB      out_of_stock  unavailable        8                 0 B
 COMPUTE3-X64C-128G   € 1.8726       Block, Scratch     64   0    128 GiB  x64    16 GB      out_of_stock  unavailable        8                 0 B
 COMPUTE3-X96C-192G   € 2.794        Block, Scratch     96   0    192 GiB  x64    16 GB      out_of_stock  unavailable        8                 0 B
-POP2-HC-2C-4G        € 0.0532       Block              2    0    4.0 GiB  x64    400 MB     low_stock     unavailable        1                 0 B
-POP2-HC-4C-8G        € 0.1064       Block              4    0    8.0 GiB  x64    800 MB     low_stock     unavailable        1                 0 B
+POP2-HC-2C-4G        € 0.0532       Block              2    0    4.0 GiB  x64    400 MB     available     unavailable        1                 0 B
+POP2-HC-4C-8G        € 0.1064       Block              4    0    8.0 GiB  x64    800 MB     available     unavailable        1                 0 B
 POP2-HC-6C-12G       € 0.1596       Block              6    0    12 GiB   x64    1.2 GB     low_stock     unavailable        1                 0 B
 POP2-HC-8C-16G       € 0.2128       Block              8    0    16 GiB   x64    1.6 GB     low_stock     unavailable        2                 0 B
 POP2-HC-12C-24G      € 0.3192       Block              12   0    24 GiB   x64    2.4 GB     low_stock     unavailable        3                 0 B
 POP2-HC-16C-32G      € 0.4256       Block              16   0    32 GiB   x64    3.2 GB     low_stock     unavailable        4                 0 B
-POP2-HC-24C-48G      € 0.6384       Block              24   0    48 GiB   x64    4.8 GB     out_of_stock  unavailable        6                 0 B
-POP2-HC-32C-64G      € 0.8512       Block              32   0    64 GiB   x64    6.4 GB     out_of_stock  unavailable        8                 0 B
-POP2-HC-48C-96G      € 1.27         Block              48   0    96 GiB   x64    9.6 GB     out_of_stock  unavailable        12                0 B
-POP2-HC-64C-128G     € 1.7024       Block              64   0    128 GiB  x64    13 GB      out_of_stock  unavailable        16                0 B
+POP2-HC-24C-48G      € 0.6384       Block              24   0    48 GiB   x64    4.8 GB     low_stock     unavailable        6                 0 B
+POP2-HC-32C-64G      € 0.8512       Block              32   0    64 GiB   x64    6.4 GB     low_stock     unavailable        8                 0 B
+POP2-HC-48C-96G      € 1.27         Block              48   0    96 GiB   x64    9.6 GB     low_stock     unavailable        12                0 B
+POP2-HC-64C-128G     € 1.7024       Block              64   0    128 GiB  x64    13 GB      low_stock     unavailable        16                0 B
 POP2-HN-3            € 0.2554       Block              2    0    4.0 GiB  x64    3.0 GB     available     unavailable        1                 0 B
 POP2-HN-5            € 0.4524       Block              4    0    8.0 GiB  x64    5.0 GB     available     unavailable        1                 0 B
 POP2-HN-10           € 0.7264       Block              4    0    8.0 GiB  x64    10 GB      available     unavailable        1                 0 B
@@ -133,6 +133,9 @@ L40S-8-48G           € 11.75928     Block, Scratch     64   8    768 GiB  x64 
 L40S-4-48G           € 5.87964      Block, Scratch     32   4    384 GiB  x64    10 GB      out_of_stock  unavailable        8                 0 B
 L40S-2-48G           € 2.93982      Block, Scratch     16   2    192 GiB  x64    5.0 GB     out_of_stock  unavailable        4                 0 B
 L40S-1-48G           € 1.46988      Block, Scratch     8    1    96 GiB   x64    2.5 GB     out_of_stock  unavailable        2                 0 B
+RTX4500B-4-32G       € 5.64         Block              48   4    336 GiB  x64    20 GB      out_of_stock  unavailable        8                 0 B
+RTX4500B-2-32G       € 2.82         Block              24   2    168 GiB  x64    20 GB      available     unavailable        4                 0 B
+RTX4500B-1-32G       € 1.41         Block              12   1    84 GiB   x64    20 GB      available     unavailable        2                 0 B
 L4-8-24G             € 6.30         Block              64   8    384 GiB  x64    20 GB      out_of_stock  unavailable        16                0 B
 L4-4-24G             € 3.15         Block              32   4    192 GiB  x64    10 GB      out_of_stock  unavailable        8                 0 B
 L4-2-24G             € 1.575        Block              16   2    96 GiB   x64    5.0 GB     out_of_stock  unavailable        4                 0 B
@@ -153,7 +156,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 4294967296,
     "arch": "x64",
     "bandwidth": 350000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 1,
     "local_volume_max_size": 0
@@ -171,7 +174,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 8589934592,
     "arch": "x64",
     "bandwidth": 350000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 1,
     "local_volume_max_size": 0
@@ -189,7 +192,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 8589934592,
     "arch": "x64",
     "bandwidth": 700000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 1,
     "local_volume_max_size": 0
@@ -207,7 +210,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 17179869184,
     "arch": "x64",
     "bandwidth": 700000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 2,
     "local_volume_max_size": 0
@@ -225,7 +228,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 12884901888,
     "arch": "x64",
     "bandwidth": 1050000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 2,
     "local_volume_max_size": 0
@@ -243,7 +246,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 25769803776,
     "arch": "x64",
     "bandwidth": 1050000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 2,
     "local_volume_max_size": 0
@@ -261,7 +264,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 17179869184,
     "arch": "x64",
     "bandwidth": 1500000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 2,
     "local_volume_max_size": 0
@@ -279,7 +282,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 34359738368,
     "arch": "x64",
     "bandwidth": 1500000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 4,
     "local_volume_max_size": 0
@@ -297,7 +300,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 25769803776,
     "arch": "x64",
     "bandwidth": 2250000000,
-    "availability": "out_of_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 4,
     "local_volume_max_size": 0
@@ -315,7 +318,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 51539607552,
     "arch": "x64",
     "bandwidth": 2250000000,
-    "availability": "out_of_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 4,
     "local_volume_max_size": 0
@@ -333,7 +336,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 34359738368,
     "arch": "x64",
     "bandwidth": 3000000000,
-    "availability": "out_of_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 4,
     "local_volume_max_size": 0
@@ -351,7 +354,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 68719476736,
     "arch": "x64",
     "bandwidth": 3000000000,
-    "availability": "out_of_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 8,
     "local_volume_max_size": 0
@@ -549,7 +552,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 8589934592,
     "arch": "x64",
     "bandwidth": 400000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 1,
     "local_volume_max_size": 0
@@ -567,7 +570,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 17179869184,
     "arch": "x64",
     "bandwidth": 800000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 1,
     "local_volume_max_size": 0
@@ -657,7 +660,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 103079215104,
     "arch": "x64",
     "bandwidth": 4800000000,
-    "availability": "out_of_stock",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 6,
     "local_volume_max_size": 0
@@ -675,7 +678,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 137438953472,
     "arch": "x64",
     "bandwidth": 6400000000,
-    "availability": "out_of_stock",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 8,
     "local_volume_max_size": 0
@@ -693,7 +696,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 206158430208,
     "arch": "x64",
     "bandwidth": 9600000000,
-    "availability": "out_of_stock",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 12,
     "local_volume_max_size": 0
@@ -711,7 +714,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 274877906944,
     "arch": "x64",
     "bandwidth": 12800000000,
-    "availability": "out_of_stock",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 16,
     "local_volume_max_size": 0
@@ -1521,7 +1524,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 17179869184,
     "arch": "x64",
     "bandwidth": 500000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 1,
     "local_volume_max_size": 0
@@ -1539,7 +1542,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 34359738368,
     "arch": "x64",
     "bandwidth": 1000000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 2,
     "local_volume_max_size": 0
@@ -1557,7 +1560,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 51539607552,
     "arch": "x64",
     "bandwidth": 1500000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 3,
     "local_volume_max_size": 0
@@ -1575,7 +1578,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 68719476736,
     "arch": "x64",
     "bandwidth": 2000000000,
-    "availability": "out_of_stock",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 4,
     "local_volume_max_size": 0
@@ -1611,7 +1614,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 137438953472,
     "arch": "x64",
     "bandwidth": 4000000000,
-    "availability": "out_of_stock",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 4,
     "local_volume_max_size": 0
@@ -1683,7 +1686,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 17179869184,
     "arch": "x64",
     "bandwidth": 400000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 2,
     "local_volume_max_size": 0
@@ -1701,7 +1704,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 34359738368,
     "arch": "x64",
     "bandwidth": 800000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 1,
     "local_volume_max_size": 0
@@ -1719,7 +1722,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 51539607552,
     "arch": "x64",
     "bandwidth": 1200000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 1,
     "local_volume_max_size": 0
@@ -1791,7 +1794,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 206158430208,
     "arch": "x64",
     "bandwidth": 4800000000,
-    "availability": "out_of_stock",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 6,
     "local_volume_max_size": 0
@@ -1809,7 +1812,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 274877906944,
     "arch": "x64",
     "bandwidth": 6400000000,
-    "availability": "out_of_stock",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 8,
     "local_volume_max_size": 0
@@ -1827,7 +1830,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 412316860416,
     "arch": "x64",
     "bandwidth": 9600000000,
-    "availability": "out_of_stock",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 12,
     "local_volume_max_size": 0
@@ -1845,7 +1848,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 549755813888,
     "arch": "x64",
     "bandwidth": 12800000000,
-    "availability": "out_of_stock",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 16,
     "local_volume_max_size": 0
@@ -1953,7 +1956,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 34359738368,
     "arch": "x64",
     "bandwidth": 4000000000,
-    "availability": "low_stock",
+    "availability": "out_of_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 4,
     "local_volume_max_size": 0
@@ -1971,7 +1974,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 51539607552,
     "arch": "x64",
     "bandwidth": 6000000000,
-    "availability": "low_stock",
+    "availability": "out_of_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 4,
     "local_volume_max_size": 0
@@ -2061,7 +2064,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 4294967296,
     "arch": "x64",
     "bandwidth": 400000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 1,
     "local_volume_max_size": 0
@@ -2079,7 +2082,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 8589934592,
     "arch": "x64",
     "bandwidth": 800000000,
-    "availability": "low_stock",
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 1,
     "local_volume_max_size": 0
@@ -2169,7 +2172,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 51539607552,
     "arch": "x64",
     "bandwidth": 4800000000,
-    "availability": "out_of_stock",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 6,
     "local_volume_max_size": 0
@@ -2187,7 +2190,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 68719476736,
     "arch": "x64",
     "bandwidth": 6400000000,
-    "availability": "out_of_stock",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 8,
     "local_volume_max_size": 0
@@ -2205,7 +2208,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 103079215104,
     "arch": "x64",
     "bandwidth": 9600000000,
-    "availability": "out_of_stock",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 12,
     "local_volume_max_size": 0
@@ -2223,7 +2226,7 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "ram": 137438953472,
     "arch": "x64",
     "bandwidth": 12800000000,
-    "availability": "out_of_stock",
+    "availability": "low_stock",
     "spot_availability": "unavailable",
     "max_file_systems": 16,
     "local_volume_max_size": 0
@@ -2512,6 +2515,60 @@ RENDER-S             € 1.221        Local, Block       10   1    42 GiB   x64 
     "arch": "x64",
     "bandwidth": 2500000000,
     "availability": "out_of_stock",
+    "spot_availability": "unavailable",
+    "max_file_systems": 2,
+    "local_volume_max_size": 0
+  },
+  {
+    "name": "RTX4500B-4-32G",
+    "hourly_price": {
+      "currency_code": "EUR",
+      "units": 5,
+      "nanos": 640000000
+    },
+    "supported_storage": "Block",
+    "cpu": 48,
+    "gpu": 4,
+    "ram": 360777252864,
+    "arch": "x64",
+    "bandwidth": 20000000000,
+    "availability": "out_of_stock",
+    "spot_availability": "unavailable",
+    "max_file_systems": 8,
+    "local_volume_max_size": 0
+  },
+  {
+    "name": "RTX4500B-2-32G",
+    "hourly_price": {
+      "currency_code": "EUR",
+      "units": 2,
+      "nanos": 820000000
+    },
+    "supported_storage": "Block",
+    "cpu": 24,
+    "gpu": 2,
+    "ram": 180388626432,
+    "arch": "x64",
+    "bandwidth": 20000000000,
+    "availability": "available",
+    "spot_availability": "unavailable",
+    "max_file_systems": 4,
+    "local_volume_max_size": 0
+  },
+  {
+    "name": "RTX4500B-1-32G",
+    "hourly_price": {
+      "currency_code": "EUR",
+      "units": 1,
+      "nanos": 410000000
+    },
+    "supported_storage": "Block",
+    "cpu": 12,
+    "gpu": 1,
+    "ram": 90194313216,
+    "arch": "x64",
+    "bandwidth": 20000000000,
+    "availability": "available",
     "spot_availability": "unavailable",
     "max_file_systems": 2,
     "local_volume_max_size": 0

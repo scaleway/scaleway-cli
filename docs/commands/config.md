@@ -12,19 +12,19 @@ In this CLI, environment variables have priority over the configuration file.
 
 The following environment variables are supported:
 
-| Environment Variable        | Description                                                                                         |
-|-----------------------------|-----------------------------------------------------------------------------------------------------|
-| SCW_ACCESS_KEY              | The access key of a token (create a token at https://console.scaleway.com/iam/api-keys)             |
-| SCW_SECRET_KEY              | The secret key of a token (create a token at https://console.scaleway.com/iam/api-keys)             |
-| SCW_DEFAULT_ORGANIZATION_ID | The default organization ID (get your organization ID at https://console.scaleway.com/iam/api-keys) |
-| SCW_DEFAULT_PROJECT_ID      | The default project ID (get your project ID at https://console.scaleway.com/iam/api-keys)           |
-| SCW_DEFAULT_REGION          | The default region                                                                                  |
-| SCW_DEFAULT_ZONE            | The default availability zone                                                                       |
-| SCW_API_URL                 | URL of the API                                                                                      |
-| SCW_S3_ENDPOINT             | URL of the S3 API                                                                                   |
-| SCW_S3_USE_PATH_STYLE       | Whether to use path-style addressing for S3 API                                                     |
-| SCW_INSECURE                | Set this to true to enable the insecure mode                                                        |
-| SCW_PROFILE                 | Set the config profile to use                                                                       |
+|Environment Variable       |Description                                                                                        |
+|---------------------------|---------------------------------------------------------------------------------------------------|
+|SCW_ACCESS_KEY             |The access key of a token (create a token at https://console.scaleway.com/iam/api-keys)            |
+|SCW_SECRET_KEY             |The secret key of a token (create a token at https://console.scaleway.com/iam/api-keys)            |
+|SCW_DEFAULT_ORGANIZATION_ID|The default organization ID (get your organization ID at https://console.scaleway.com/iam/api-keys)|
+|SCW_DEFAULT_PROJECT_ID     |The default project ID (get your project ID at https://console.scaleway.com/iam/api-keys)          |
+|SCW_DEFAULT_REGION         |The default region                                                                                 |
+|SCW_DEFAULT_ZONE           |The default availability zone                                                                      |
+|SCW_API_URL                |URL of the API                                                                                     |
+|SCW_S3_ENDPOINT            |URL of the S3 API                                                                                  |
+|SCW_S3_USE_PATH_STYLE      |Whether to use path-style addressing for S3 API                                                    |
+|SCW_INSECURE               |Set this to true to enable the insecure mode                                                       |
+|SCW_PROFILE                |Set the config profile to use                                                                      |
 
 Read more about the config management engine at https://github.com/scaleway/scaleway-sdk-go/tree/main/scw#scaleway-config
 
@@ -136,8 +136,15 @@ scw config import <file ...> [arg=value ...]
 **Usage:**
 
 ```shell
-scw config info
+scw config info [arg=value ...]
 ```
+
+
+**Arguments:**
+
+| Name        | Description           | Argument Specifications |
+|-------------|-----------------------|-------------------------|
+| show-secret | Reveal the secret key | Default: `false`        |
 
 
 **Examples:**

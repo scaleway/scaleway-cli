@@ -89,7 +89,7 @@ func serverCreateCommand() *core.Command {
 			},
 			{
 				Name:    "ip",
-				Short:   `Either an IP, an IP ID, ('new', 'ipv4', 'ipv6' or 'both') to create new IPs, 'dynamic' to use a dynamic IP or 'none' for no public IP (new | ipv4 | ipv6 | both | dynamic | none | <id> | <address>)`,
+				Short:   "Either an IP, an IP ID, ('new', 'ipv4', 'ipv6' or 'both') to create new IPs, 'dynamic' to use a dynamic IP or 'none' for no public IP (new | ipv4 | ipv6 | both | dynamic | none | `<id>` | `<address>`)",
 				Default: core.DefaultValueSetter("new"),
 			},
 			{
@@ -200,7 +200,7 @@ scw instance server create image=ubuntu_focal ip=$ip`,
 func instanceWaitServerCreateRun() core.WaitFunc {
 	return func(ctx context.Context, argsI, respI any) (any, error) {
 		resp := respI.(*ServerWithWarningsResponse)
-		serverID := resp.Server.ID
+		serverID := resp.ID
 
 		waitServer, err := instance.NewAPI(core.ExtractClient(ctx)).
 			WaitForServer(&instance.WaitForServerRequest{
@@ -309,10 +309,10 @@ func instanceServerCreateRun(ctx context.Context, argsI any) (i any, e error) {
 	logger.Debugf("server created %s", server.ID)
 
 	// Post server creation setup
-	/// Setup SBS volumes IOPS
+	/// Wait for SBS volumes to be settled and setup their IOPS
 	err = postCreationSetup(ctx, server)
 	if err != nil {
-		logger.Warningf("error while setting up server after creation: %s", err.Error())
+		return nil, fmt.Errorf("cannot set up server %s after creation: %w", server.ID, err)
 	}
 
 	//

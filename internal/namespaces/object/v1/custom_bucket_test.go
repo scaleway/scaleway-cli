@@ -1,13 +1,19 @@
 package object_test
 
 import (
+	"bytes"
+	"context"
 	"crypto/rand"
 	"fmt"
 	"math"
 	"math/big"
+	"net/url"
 	"testing"
 
+	"github.com/aws/aws-sdk-go-v2/aws"
+	"github.com/aws/aws-sdk-go-v2/service/s3"
 	"github.com/aws/aws-sdk-go-v2/service/s3/types"
+	"github.com/hashicorp/go-version"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/object/v1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
@@ -35,7 +41,7 @@ func Test_BucketCreate(t *testing.T) {
 				assert.Equal(t, []types.Tag(nil), bucket.Tags)
 				checkACL(t, "private", bucket.ACL, bucket.Owner)
 			},
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 		),
 		AfterFunc: deleteBucket(bucketName1),
@@ -46,11 +52,12 @@ func Test_BucketCreate(t *testing.T) {
 	t.Run("With tags", core.Test(&core.TestConfig{
 		Commands: object.GetCommands(),
 		Cmd: fmt.Sprintf(
-			"scw object bucket create %s tags.0=\"key1=value1\" tags.1=\"key2=value2\"",
+			"scw object bucket create %s "+
+				"tags.0=\"key1=value1\" tags.1=\"key2=value2\" tags.2=\"alonekey=\" tags.3=\"multi=equal=signs=\"",
 			bucketName2,
 		),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -66,6 +73,14 @@ func Test_BucketCreate(t *testing.T) {
 						Key:   new("key2"),
 						Value: new("value2"),
 					},
+					{
+						Key:   new("alonekey="),
+						Value: new("alonekey="),
+					},
+					{
+						Key:   new("multi"),
+						Value: new("equal=signs="),
+					},
 				}, bucket.Tags)
 				checkACL(t, "private", bucket.ACL, bucket.Owner)
 			},
@@ -79,7 +94,7 @@ func Test_BucketCreate(t *testing.T) {
 		Commands: object.GetCommands(),
 		Cmd:      fmt.Sprintf("scw object bucket create %s enable-versioning=true", bucketName3),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -99,7 +114,7 @@ func Test_BucketCreate(t *testing.T) {
 		Commands: object.GetCommands(),
 		Cmd:      fmt.Sprintf("scw object bucket create %s acl=authenticated-read", bucketName4),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -122,7 +137,7 @@ func Test_BucketCreate(t *testing.T) {
 			bucketName5,
 		),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -150,7 +165,7 @@ func Test_BucketCreate(t *testing.T) {
 			bucketName6,
 		),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -178,7 +193,7 @@ func Test_BucketDelete(t *testing.T) {
 		BeforeFunc: createBucket(bucketName),
 		Cmd:        "scw object bucket delete " + bucketName,
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 		),
 	}))
@@ -192,7 +207,7 @@ func Test_BucketGet(t *testing.T) {
 		BeforeFunc: createBucket(bucketName1),
 		Cmd:        "scw object bucket get " + bucketName1,
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -213,7 +228,7 @@ func Test_BucketGet(t *testing.T) {
 		BeforeFunc: createBucket(bucketName2),
 		Cmd:        fmt.Sprintf("scw object bucket get %s with-size=true", bucketName2),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -240,7 +255,7 @@ func Test_BucketGet(t *testing.T) {
 			bucketName3,
 		),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -258,6 +273,30 @@ func Test_BucketGet(t *testing.T) {
 		),
 		AfterFunc: deleteBucket(bucketName3),
 	}))
+
+	bucketName4 := randomNameWithPrefix(core.TestBucketNamePrefix + testBucketNameActionGet)
+
+	t.Run("With size and many objects", core.Test(&core.TestConfig{
+		Commands:   object.GetCommands(),
+		BeforeFunc: createBucketWithManyObjects(bucketName4, 3000),
+		Cmd:        fmt.Sprintf("scw object bucket get %s with-size=true", bucketName4),
+		Check: core.TestCheckCombine(
+			core.TestCheckGolden(),
+			core.TestCheckExitCode(0),
+			func(t *testing.T, ctx *core.CheckFuncCtx) {
+				t.Helper()
+				bucket := ctx.Result.(object.BucketGetResult)
+				assert.Equal(t, bucketName4, bucket.ID)
+				assert.False(t, bucket.EnableVersioning)
+				assert.Equal(t, []types.Tag(nil), bucket.Tags)
+				checkACL(t, "private", bucket.ACL, bucket.Owner)
+				assert.Equal(t, int64(3000), *bucket.NbObjects)
+				assert.Equal(t, int64(0), *bucket.NbParts)
+				assert.Equal(t, scw.Size(3000).String(), bucket.Size.String())
+			},
+		),
+		AfterFunc: deleteBucketWithObjects(bucketName4),
+	}))
 }
 
 func Test_BucketList(t *testing.T) {
@@ -272,7 +311,7 @@ func Test_BucketList(t *testing.T) {
 		),
 		Cmd: "scw object bucket list",
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 		),
 		AfterFunc: core.AfterFuncCombine(
@@ -290,7 +329,7 @@ func Test_BucketUpdate(t *testing.T) {
 		BeforeFunc: createBucket(bucketName1),
 		Cmd:        fmt.Sprintf("scw object bucket update %s tags.0=\"key1=value1\"", bucketName1),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -319,7 +358,7 @@ func Test_BucketUpdate(t *testing.T) {
 			bucketName2,
 		),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -352,7 +391,7 @@ func Test_BucketUpdate(t *testing.T) {
 			bucketName3,
 		),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -383,15 +422,121 @@ func randomNameWithPrefix(prefix string) string {
 		return ""
 	}
 
-	return fmt.Sprintf("%s-%d", prefix, randomInt)
+	return fmt.Sprintf("%s-%020d", prefix, randomInt)
 }
 
 func createBucket(name string) core.BeforeFunc {
 	return core.ExecStoreBeforeCmd("Bucket", "scw object bucket create "+name)
 }
 
+func createBucketWithManyObjects(name string, count int) core.BeforeFunc {
+	return core.BeforeFuncCombine(
+		createBucket(name),
+		core.BeforeFuncWhenUpdatingCassette(uploadManyObjects(name, count)),
+	)
+}
+
+// uploadManyObjects uploads <count> objects to <bucketName>, by uploading one
+// initial object and duplicating it to reduice cassette size.
+func uploadManyObjects(bucketName string, count int) core.BeforeFunc {
+	return func(ctx *core.BeforeFuncCtx) error {
+		client, err := newTestS3Client(ctx.T.Context(), ctx.Client)
+		if err != nil {
+			return err
+		}
+
+		// Upload one new object
+		initKey := fmt.Sprintf("object-%05d", 0)
+		_, err = client.PutObject(ctx.T.Context(), &s3.PutObjectInput{
+			Bucket: aws.String(bucketName),
+			Key:    aws.String(initKey),
+			Body:   bytes.NewReader([]byte("x")),
+		})
+		if err != nil {
+			return fmt.Errorf("could not upload %s: %w", initKey, err)
+		}
+
+		// Copy it <count-1> times
+		for i := 1; i < count; i++ {
+			copySource := url.PathEscape(fmt.Sprintf("%s/%s", bucketName, initKey))
+			key := fmt.Sprintf("object-%05d", i)
+			_, err := client.CopyObject(ctx.T.Context(), &s3.CopyObjectInput{
+				Bucket:     aws.String(bucketName),
+				CopySource: aws.String(copySource),
+				Key:        aws.String(key),
+			})
+			if err != nil {
+				return fmt.Errorf("could not copy %s: %w", key, err)
+			}
+		}
+
+		return nil
+	}
+}
+
+func newTestS3Client(ctx context.Context, scwClient *scw.Client) (*s3.Client, error) {
+	ctx = core.InjectMeta(ctx, &core.Meta{
+		Client:    scwClient,
+		BuildInfo: &core.BuildInfo{Version: version.Must(version.NewSemver("0.0.0"))},
+	})
+
+	return object.S3Args{Region: scw.RegionFrPar}.NewS3Client(ctx)
+}
+
 func deleteBucket(name string) core.AfterFunc {
 	return core.ExecAfterCmd("scw object bucket delete " + name)
+}
+
+func deleteBucketWithObjects(name string) core.AfterFunc {
+	return core.AfterFuncCombine(
+		core.AfterFuncWhenUpdatingCassette(deleteBucketObjects(name)),
+		deleteBucket(name),
+	)
+}
+
+func deleteBucketObjects(name string) core.AfterFunc {
+	return func(ctx *core.AfterFuncCtx) error {
+		client, err := newTestS3Client(ctx.T.Context(), ctx.Client)
+		if err != nil {
+			return err
+		}
+
+		paginator := s3.NewListObjectsV2Paginator(client, &s3.ListObjectsV2Input{
+			Bucket: aws.String(name),
+		})
+
+		for paginator.HasMorePages() {
+			page, err := paginator.NextPage(ctx.T.Context())
+			if err != nil {
+				return fmt.Errorf("list objects: %w", err)
+			}
+			if len(page.Contents) == 0 {
+				continue
+			}
+
+			objects := make([]types.ObjectIdentifier, len(page.Contents))
+			for i, obj := range page.Contents {
+				objects[i] = types.ObjectIdentifier{Key: obj.Key}
+			}
+
+			out, err := client.DeleteObjects(ctx.T.Context(), &s3.DeleteObjectsInput{
+				Bucket: aws.String(name),
+				Delete: &types.Delete{
+					Objects: objects,
+					Quiet:   aws.Bool(true),
+				},
+			})
+			if err != nil {
+				return fmt.Errorf("delete objects batch: %w", err)
+			}
+			if len(out.Errors) > 0 {
+				return fmt.Errorf("failed to delete %d objects (e.g. %s: %s)",
+					len(out.Errors), *out.Errors[0].Key, *out.Errors[0].Message)
+			}
+		}
+
+		return nil
+	}
 }
 
 func checkACL(t *testing.T, expected string, actual []object.CustomS3ACLGrant, owner string) {

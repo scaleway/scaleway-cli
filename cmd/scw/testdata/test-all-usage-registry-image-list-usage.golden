@@ -6,12 +6,14 @@ USAGE:
   scw registry image list [arg=value ...]
 
 ARGS:
-  [order-by]          Criteria to use when ordering image listings. Possible values are `created_at_asc`, `created_at_desc`, `name_asc`, `name_desc`, `region`, `status_asc` and `status_desc`. The default value is `created_at_asc`. (created_at_asc | created_at_desc | name_asc | name_desc)
-  [namespace-id]      Filter by the namespace ID
-  [name]              Filter by the image name (exact match)
-  [project-id]        Filter by Project ID
+  [order-by]        Criteria to use when ordering image listings. Possible values are `created_at_asc`, `created_at_desc`, `name_asc`, `name_desc`, `region`, `status_asc` and `status_desc`. The default value is `created_at_asc`. (created_at_asc | created_at_desc | name_asc | name_desc)
+  [namespace-id]    Filter by the namespace ID
+  [name]            Filter by the image name (exact match)
+  [project-id]      Filter by Project ID
+  [region=fr-par]   Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw | it-mil | all)
+
+DEPRECATED ARGS:
   [organization-id]   Filter by Organization ID
-  [region=fr-par]     Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw | it-mil | all)
 
 FLAGS:
   -h, --help[=true|false]                help for list

@@ -1,7 +1,6 @@
 package human
 
 import (
-	"bytes"
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
@@ -16,7 +15,6 @@ import (
 	"github.com/dustin/go-humanize"
 	"github.com/fatih/color"
 	version "github.com/hashicorp/go-version"
-	"github.com/scaleway/scaleway-cli/v2/internal/tabwriter"
 	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
@@ -168,32 +166,38 @@ func FormatCell(v any) (string, error) {
 
 	switch value.Kind() {
 	case reflect.Map:
-		buffer := bytes.Buffer{}
-		w := tabwriter.NewWriter(&buffer, 5, 1, 2, ' ', tabwriter.ANSIGraphicsRendition)
+		t := newTable()
+
 		mapKeys := value.MapKeys()
 		sort.Slice(mapKeys, func(i, j int) bool {
 			return mapKeys[i].String() < mapKeys[j].String()
 		})
+
 		for _, mapKey := range mapKeys {
 			mapValue := value.MapIndex(mapKey)
+
 			if mapValue.Kind() == reflect.Slice || mapValue.Kind() == reflect.Array {
 				values := make([]string, mapValue.Len())
 				for i := range mapValue.Len() {
-					values[i] = fmt.Sprint(mapValue.Index(i).Interface())
+					v, err := Format(mapValue.Index(i).Interface())
+					if err != nil {
+						return "", err
+					}
+					values[i] = v
 				}
 				sort.Strings(values)
-				fmt.Fprintf(w, "%s\t%s\n", mapKey.String(), strings.Join(values, " "))
+				t.Row(mapKey.String(), strings.Join(values, " "))
 			} else {
 				content, err := Format(mapValue.Interface())
 				if err != nil {
 					return "", err
 				}
-				fmt.Fprintf(w, "%s\t%s\n", mapKey.String(), content)
+				t.Row(mapKey.String(), content)
 			}
 		}
-		w.Flush()
 
-		return strings.TrimSpace(buffer.String()), nil
+		return trimTrailingSpaces(t.Render()), nil
+
 	case reflect.Slice, reflect.Array:
 		itemType := value.Type().Elem()
 		for itemType.Kind() == reflect.Pointer {
@@ -205,6 +209,7 @@ func FormatCell(v any) (string, error) {
 		}
 
 		return fmt.Sprint(value.Interface()), nil
+
 	default:
 		return Format(v)
 	}

@@ -281,7 +281,7 @@ scw webhosting database-user change-password [arg=value ...]
 |------------|-----------------------------------------------------------------------------|-------------------------------------------------------------|
 | hosting-id | UUID of the hosting plan                                                    | Required                                                    |
 | username   | Name of the user to update                                                  | Required                                                    |
-| password   | New password                                                                |                                                             |
+| password   | New password. Leave empty to generate a password.                           |                                                             |
 | region     | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw` |
 
 
@@ -303,7 +303,7 @@ scw webhosting database-user create [arg=value ...]
 |------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------|
 | hosting-id | UUID of the hosting plan                                                                                                                                                                                                        | Required                                                    |
 | username   | Name of the user to create. If it is not already prefixed with the hosting's cPanel username followed by an underscore (e.g. `cpe1234_`), this prefix is automatically added. The resulting name must not exceed 32 characters. |                                                             |
-| password   | Password of the user to create                                                                                                                                                                                                  |                                                             |
+| password   | Password of the user to create. Leave empty to generate a password.                                                                                                                                                             |                                                             |
 | region     | Region to target. If none is passed will use default region from the config                                                                                                                                                     | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw` |
 
 
@@ -600,7 +600,7 @@ scw webhosting ftp-account create [arg=value ...]
 | hosting-id | UUID of the hosting plan                                                    | Required                                                    |
 | username   | Username for the new FTP account                                            |                                                             |
 | path       | Path for the new FTP account                                                |                                                             |
-| password   | Password for the new FTP account                                            |                                                             |
+| password   | Password for the new FTP account. Leave empty to generate a password.       |                                                             |
 | region     | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw` |
 
 
@@ -874,7 +874,7 @@ scw webhosting mail-account change-password [arg=value ...]
 | hosting-id | UUID of the hosting plan                                                    | Required                                                    |
 | domain     | Domain part of the mail account address                                     |                                                             |
 | username   | Username part of the mail account address                                   |                                                             |
-| password   | New password for the mail account                                           |                                                             |
+| password   | New password for the mail account. Leave empty to generate a password.      |                                                             |
 | region     | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw` |
 
 
@@ -897,7 +897,7 @@ scw webhosting mail-account create [arg=value ...]
 | hosting-id | UUID of the hosting plan                                                    | Required                                                    |
 | domain     | Domain part of the mail account address                                     |                                                             |
 | username   | Username part address of the mail account address                           |                                                             |
-| password   | Password for the new mail account                                           |                                                             |
+| password   | Password for the new mail account. Leave empty to generate a password.      |                                                             |
 | region     | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw` |
 
 

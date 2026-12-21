@@ -173,10 +173,15 @@ func Test_Deploy(t *testing.T) {
 				testDataBuildpackNodePackageLockJSON,
 			),
 		),
+		// Lightweight builder (~230MB vs ~1.6GB for the default paketobuildpacks one)
+		// so the nightly build stays within the runner's 8Gi memory budget.
+		// Digest-pinned for reproducible nightly runs; when bumping, re-record the
+		// cassette: mise run test:cli --cassettes --run Test_Deploy/Buildpack ./internal/namespaces/container/v1
 		Cmd: fmt.Sprintf(
-			"scw container deploy name=%s build-source=%s port=3000",
+			"scw container deploy name=%s build-source=%s port=3000 builder=%s",
 			appName+"-bp",
 			buildpackPath,
+			"gcr.io/buildpacks/builder@sha256:91468932b4f00597b8d32cdd9f64fd668ccd64d71d339a0acb836c3c4b7c8d45",
 		),
 		Check: core.TestCheckCombine(
 			core.TestCheckGolden(),

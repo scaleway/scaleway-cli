@@ -1,7 +1,7 @@
 🎲🎲🎲 EXIT CODE: 1 🎲🎲🎲
 🟥🟥🟥 STDERR️️ 🟥🟥🟥️
-could not create bucket lifecycle configuration: operation error S3: PutBucketLifecycleConfiguration, https response error StatusCode: 400, RequestID: txg99575c4047e640979641-006accd2cd, HostID: txg99575c4047e640979641-006accd2cd, api error MalformedXML: Lifecycle configuration cannot be empty
+could not create bucket lifecycle configuration: operation error S3: PutBucketLifecycleConfiguration, https response error StatusCode: 400, RequestID: txgf015d30dc67641db9f69-006b240b1e, HostID: txgf015d30dc67641db9f69-006b240b1e, api error MalformedXML: Lifecycle configuration cannot be empty
 🟥🟥🟥 JSON STDERR 🟥🟥🟥
 {
-  "error": "could not create bucket lifecycle configuration: operation error S3: PutBucketLifecycleConfiguration, https response error StatusCode: 400, RequestID: txg99575c4047e640979641-006accd2cd, HostID: txg99575c4047e640979641-006accd2cd, api error MalformedXML: Lifecycle configuration cannot be empty"
+  "error": "could not create bucket lifecycle configuration: operation error S3: PutBucketLifecycleConfiguration, https response error StatusCode: 400, RequestID: txgf015d30dc67641db9f69-006b240b1e, HostID: txgf015d30dc67641db9f69-006b240b1e, api error MalformedXML: Lifecycle configuration cannot be empty"
 }

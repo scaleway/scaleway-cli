@@ -82,7 +82,7 @@ func (sb *ServerBuilder) AddProjectID(projectID *string) *ServerBuilder {
 }
 
 func (sb *ServerBuilder) AddEnableIPv6(enableIPv6 *bool) *ServerBuilder {
-	sb.createReq.EnableIPv6 = enableIPv6 //nolint: staticcheck
+	sb.createReq.EnableIPv6 = enableIPv6
 
 	return sb
 }
@@ -97,7 +97,7 @@ func (sb *ServerBuilder) AddTags(tags []string) *ServerBuilder {
 
 func (sb *ServerBuilder) AddRoutedIPEnabled(routedIPEnabled *bool) *ServerBuilder {
 	if routedIPEnabled != nil {
-		sb.createReq.RoutedIPEnabled = routedIPEnabled //nolint: staticcheck // Field is deprecated but still supported
+		sb.createReq.RoutedIPEnabled = routedIPEnabled
 	}
 
 	return sb
@@ -481,23 +481,56 @@ func (sb *ServerBuilder) BuildPostCreationSetup() PostServerCreationSetupFunc {
 	volumes := sb.volumes
 
 	return func(ctx context.Context, server *instance.Server) error {
+		if err := sb.waitForSBSVolumes(ctx, server); err != nil {
+			return err
+		}
 		if rootVolume != nil {
 			serverRootVolume, hasRootVolume := server.Volumes["0"]
 			if !hasRootVolume {
 				return errors.New("root volume not found")
 			}
-			rootVolume.ExecutePostCreationSetup(ctx, sb.apiBlock, serverRootVolume.ID)
+			err := rootVolume.ExecutePostCreationSetup(ctx, sb.apiBlock, serverRootVolume.ID)
+			if err != nil {
+				return err
+			}
 		}
 		for i, volume := range volumes {
 			serverVolume, serverHasVolume := server.Volumes[strconv.Itoa(i+1)]
 			if !serverHasVolume {
 				return fmt.Errorf("volume %d not found in server", i+1)
 			}
-			volume.ExecutePostCreationSetup(ctx, sb.apiBlock, serverVolume.ID)
+			err := volume.ExecutePostCreationSetup(ctx, sb.apiBlock, serverVolume.ID)
+			if err != nil {
+				return err
+			}
 		}
 
 		return nil
 	}
+}
+
+// waitForSBSVolumes waits for all the SBS volumes of a server to be provisioned and attached.
+//
+// The block API provisions and attaches SBS volumes asynchronously after a server creation, and
+// rejects with a transient state error any operation on a volume that is not settled yet (e.g.
+// updating its IOPS or creating a snapshot from it).
+func (sb *ServerBuilder) waitForSBSVolumes(ctx context.Context, server *instance.Server) error {
+	for _, volume := range server.Volumes {
+		if volume.VolumeType != instance.VolumeServerVolumeTypeSbsVolume {
+			continue
+		}
+
+		_, err := sb.apiBlock.WaitForVolumeAndReferences(&block.WaitForVolumeAndReferencesRequest{
+			VolumeID:      volume.ID,
+			Zone:          volume.Zone,
+			RetryInterval: core.DefaultRetryInterval,
+		}, scw.WithContext(ctx))
+		if err != nil {
+			return fmt.Errorf("waiting for volume %s to be ready: %w", volume.ID, err)
+		}
+	}
+
+	return nil
 }
 
 func (sb *ServerBuilder) addIPID(ipID string) *ServerBuilder {
@@ -628,7 +661,7 @@ func (vb *VolumeBuilder) ExecutePostCreationSetup(
 	ctx context.Context,
 	apiBlock *block.API,
 	volumeID string,
-) {
+) error {
 	if vb.IOPS != nil {
 		_, err := apiBlock.UpdateVolume(&block.UpdateVolumeRequest{
 			VolumeID: volumeID,
@@ -638,10 +671,11 @@ func (vb *VolumeBuilder) ExecutePostCreationSetup(
 			scw.WithContext(ctx),
 		)
 		if err != nil {
-			core.ExtractLogger(ctx).
-				Warning(fmt.Sprintf("Failed to update volume %s IOPS: %s", volumeID, err.Error()))
+			return fmt.Errorf("failed to update volume %s IOPS: %w", volumeID, err)
 		}
 	}
+
+	return nil
 }
 
 // buildImportedVolume builds the requested volume template to import an existing volume

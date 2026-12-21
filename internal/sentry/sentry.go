@@ -7,6 +7,7 @@ import (
 
 	"github.com/getsentry/sentry-go"
 	"github.com/scaleway/scaleway-sdk-go/logger"
+	"github.com/scaleway/scaleway-sdk-go/scw"
 )
 
 const (
@@ -17,6 +18,16 @@ const ErrorBanner = `-----------------------------------------------------------
 An error occurred, we are sorry, please consider opening a ticket on github using: 'scw feedback bug'
 Give us as many details as possible so we can reproduce the error and fix it.
 ---------------------------------------------------------------------------------------`
+
+// IsTelemetryEnabled reports whether the user's Scaleway config explicitly enables telemetry.
+func IsTelemetryEnabled() bool {
+	cfg, err := scw.LoadConfig()
+	if err != nil || cfg.SendTelemetry == nil {
+		return false
+	}
+
+	return *cfg.SendTelemetry
+}
 
 // RecoverPanicAndSendReport is to be called after recover.
 // It expects tags returned by core.BuildInfo and the recovered error

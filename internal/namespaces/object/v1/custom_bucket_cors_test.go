@@ -40,7 +40,7 @@ func Test_BucketCorsCreate(t *testing.T) {
 			testCorsPath,
 		),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -67,7 +67,7 @@ func Test_BucketCorsDelete(t *testing.T) {
 		),
 		Cmd: "scw object bucket-cors delete " + bucketName,
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 		),
 		AfterFunc: core.AfterFuncCombine(
@@ -89,7 +89,7 @@ func Test_BucketCorsGet(t *testing.T) {
 		),
 		Cmd: "scw object bucket-cors get " + bucketName,
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 		),
 		AfterFunc: core.AfterFuncCombine(

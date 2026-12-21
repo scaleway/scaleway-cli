@@ -494,6 +494,13 @@ func workflowsDefinitionStart() *core.Command {
 				Deprecated: false,
 				Positional: false,
 			},
+			{
+				Name:       "verbose",
+				Short:      `Defines whether to start the workflow run in verbose mode, exposing the input of every task run`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+			},
 			core.RegionArgSpec(scw.RegionFrPar),
 		},
 		Run: func(ctx context.Context, args any) (i any, e error) {

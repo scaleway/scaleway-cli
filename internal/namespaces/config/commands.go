@@ -1,7 +1,6 @@
 package config
 
 import (
-	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -10,11 +9,12 @@ import (
 	"sort"
 	"strings"
 
+	"charm.land/lipgloss/v2"
+	"charm.land/lipgloss/v2/table"
 	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/editor"
 	"github.com/scaleway/scaleway-cli/v2/internal/interactive"
-	"github.com/scaleway/scaleway-cli/v2/internal/tabwriter"
 	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 	"github.com/scaleway/scaleway-sdk-go/strcase"
@@ -43,34 +43,37 @@ func GetCommands() *core.Commands {
 
 func configRoot() *core.Command {
 	configPath := scw.GetConfigPath()
-	envVarTable := bytes.Buffer{}
-	w := tabwriter.NewWriter(&envVarTable, 5, 1, 2, ' ', tabwriter.ANSIGraphicsRendition)
-	for _, envVar := range [][5]string{
-		{"|", "Environment Variable", "|", "Description", "|"},
-		{"|", "--", "|", "--", "|"},
-		{"|", scw.ScwAccessKeyEnv, "|", "The access key of a token (create a token at https://console.scaleway.com/iam/api-keys)", "|"},
-		{"|", scw.ScwSecretKeyEnv, "|", "The secret key of a token (create a token at https://console.scaleway.com/iam/api-keys)", "|"},
-		{"|", scw.ScwDefaultOrganizationIDEnv, "|", "The default organization ID (get your organization ID at https://console.scaleway.com/iam/api-keys)", "|"},
-		{"|", scw.ScwDefaultProjectIDEnv, "|", "The default project ID (get your project ID at https://console.scaleway.com/iam/api-keys)", "|"},
-		{"|", scw.ScwDefaultRegionEnv, "|", "The default region", "|"},
-		{"|", scw.ScwDefaultZoneEnv, "|", "The default availability zone", "|"},
-		{"|", scw.ScwAPIURLEnv, "|", "URL of the API", "|"},
-		{"|", scw.ScwS3EndpointEnv, "|", "URL of the S3 API", "|"},
-		{"|", scw.ScwS3UsePathStyleEnv, "|", "Whether to use path-style addressing for S3 API", "|"},
-		{"|", scw.ScwInsecureEnv, "|", "Set this to true to enable the insecure mode", "|"},
-		{"|", scw.ScwActiveProfileEnv, "|", "Set the config profile to use", "|"},
-	} {
-		fmt.Fprintf(
-			w,
-			"  %s%s%s%s%s\n",
-			envVar[0],
-			terminal.Style(envVar[1], color.Bold, color.FgBlue),
-			envVar[2],
-			envVar[3],
-			envVar[4],
-		)
-	}
-	w.Flush()
+
+	envVarTable := table.New()
+	envVarTable.Border(lipgloss.MarkdownBorder())
+	envVarTable.BorderBottom(false)
+	envVarTable.BorderTop(false)
+	envVarTable.Headers("Environment Variable", "Description")
+	envVarTable.Rows([][]string{
+		{
+			scw.ScwAccessKeyEnv,
+			"The access key of a token (create a token at https://console.scaleway.com/iam/api-keys)",
+		},
+		{
+			scw.ScwSecretKeyEnv,
+			"The secret key of a token (create a token at https://console.scaleway.com/iam/api-keys)",
+		},
+		{
+			scw.ScwDefaultOrganizationIDEnv,
+			"The default organization ID (get your organization ID at https://console.scaleway.com/iam/api-keys)",
+		},
+		{
+			scw.ScwDefaultProjectIDEnv,
+			"The default project ID (get your project ID at https://console.scaleway.com/iam/api-keys)",
+		},
+		{scw.ScwDefaultRegionEnv, "The default region"},
+		{scw.ScwDefaultZoneEnv, "The default availability zone"},
+		{scw.ScwAPIURLEnv, "URL of the API"},
+		{scw.ScwS3EndpointEnv, "URL of the S3 API"},
+		{scw.ScwS3UsePathStyleEnv, "Whether to use path-style addressing for S3 API"},
+		{scw.ScwInsecureEnv, "Set this to true to enable the insecure mode"},
+		{scw.ScwActiveProfileEnv, "Set the config profile to use"},
+	}...)
 
 	return &core.Command{
 		Groups: []string{"config"},
@@ -88,7 +91,8 @@ func configRoot() *core.Command {
 
 			The following environment variables are supported:
 
-			` + envVarTable.String() + `
+			` + envVarTable.Render() + `
+
 			Read more about the config management engine at https://github.com/scaleway/scaleway-sdk-go/tree/main/scw#scaleway-config
 		`),
 		Namespace: "config",
@@ -207,8 +211,9 @@ The only allowed attributes are access_key, secret_key, default_organization_id,
 				},
 			},
 			{
-				Name:  "secret-key",
-				Short: "A Scaleway secret key",
+				Name:      "secret-key",
+				Short:     "A Scaleway secret key",
+				Sensitive: true,
 				ValidateFunc: func(_ *core.ArgSpec, value any) error {
 					if !reflect.ValueOf(value).IsNil() &&
 						!validation.IsSecretKey(*value.(*string)) {
@@ -631,7 +636,9 @@ func configDestroyCommand() *core.Command {
 
 // configInfoCommand values from the scaleway config for the current profile
 func configInfoCommand() *core.Command {
-	type configInfoArgs struct{}
+	type configInfoArgs struct {
+		ShowSecret bool
+	}
 
 	return &core.Command{
 		Groups:               []string{"config"},
@@ -640,7 +647,14 @@ func configInfoCommand() *core.Command {
 		Resource:             "info",
 		AllowAnonymousClient: true,
 		ArgsType:             reflect.TypeFor[configInfoArgs](),
-		ArgSpecs:             core.ArgSpecs{},
+		ArgSpecs: core.ArgSpecs{
+			{
+				Name:     "show-secret",
+				Short:    `Reveal the secret key`,
+				Required: false,
+				Default:  core.DefaultValueSetter("false"),
+			},
+		},
 		Examples: []*core.Example{
 			{
 				Short: "Get the default config values",
@@ -657,7 +671,9 @@ func configInfoCommand() *core.Command {
 				Command: "scw config",
 			},
 		},
-		Run: func(ctx context.Context, _ any) (i any, e error) {
+		Run: func(ctx context.Context, argsI any) (i any, e error) {
+			args := argsI.(*configInfoArgs)
+
 			config, err := scw.LoadConfigFromPath(core.ExtractConfigPath(ctx))
 			if err != nil {
 				return nil, err
@@ -700,6 +716,12 @@ func configInfoCommand() *core.Command {
 				fmt.Println(terminal.Style(msg, color.FgRed))
 			}
 
+			if !args.ShowSecret {
+				if secretKey, ok := values["secret-key"].(*string); ok && secretKey != nil {
+					values["secret-key"] = new(redactSecretKey(*secretKey))
+				}
+			}
+
 			return struct {
 				ConfigPath  string
 				ProfileName string
@@ -710,6 +732,18 @@ func configInfoCommand() *core.Command {
 				Profile:     values,
 			}, nil
 		},
+	}
+}
+
+// redactSecretKey by replacing the end of the string with the 'x' character.
+func redactSecretKey(k string) string {
+	switch {
+	case len(k) == 0:
+		return ""
+	case len(k) > 8:
+		return k[0:8] + "-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+	default:
+		return "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 	}
 }
 

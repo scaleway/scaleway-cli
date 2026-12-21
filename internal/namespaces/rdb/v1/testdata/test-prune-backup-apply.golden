@@ -1,0 +1,21 @@
+🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
+🟩🟩🟩 STDOUT️ 🟩🟩🟩️
+Deleted 1 backup(s), 1 remaining
+Deleted:
+  79639ddc-300c-42d1-b8d7-4f49b481bc37  prune-old  2026-12-17T10:01:25Z
+🟩🟩🟩 JSON STDOUT 🟩🟩🟩
+{
+  "deleted_ids": [
+    "79639ddc-300c-42d1-b8d7-4f49b481bc37"
+  ],
+  "deleted": 1,
+  "remaining": 1,
+  "dry_run": false,
+  "backups": [
+    {
+      "id": "79639ddc-300c-42d1-b8d7-4f49b481bc37",
+      "name": "prune-old",
+      "created_at": "1970-01-01T00:00:00.0Z"
+    }
+  ]
+}

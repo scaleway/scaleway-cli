@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
+	"github.com/scaleway/scaleway-cli/v2/internal/testhelpers"
 	instanceSDK "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 	"github.com/stretchr/testify/assert"
 )
@@ -54,7 +55,20 @@ func Test_Snapshot(t *testing.T) {
 				assert.NotNil(t, ctx.Result)
 
 				snapshots := ctx.Result.([]*instanceSDK.Snapshot)
-				assert.Len(t, snapshots, 3)
+				ids := make([]string, len(snapshots))
+				for i, snapshot := range snapshots {
+					ids[i] = snapshot.ID
+				}
+
+				// The list command is project-scoped, so it's going to return more than
+				// the 3 snapshots above on nightly recording runs because of the other
+				// tests running in parallel that might create snapshots, so we just check
+				// that the returned list has our IDs and nothing more.
+				assert.Subset(t, ids, []string{
+					testhelpers.Value[*instanceSDK.Snapshot](t, ctx.Meta["Snap1"]).ID,
+					testhelpers.Value[*instanceSDK.Snapshot](t, ctx.Meta["Snap2"]).ID,
+					testhelpers.Value[*instanceSDK.Snapshot](t, ctx.Meta["Snap3"]).ID,
+				})
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(

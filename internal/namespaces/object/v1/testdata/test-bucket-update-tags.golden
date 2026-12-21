@@ -3,12 +3,12 @@
 ✅ Success.
 
 Bucket:
-ID                cli-test-bucket-update-
+ID                cli-test-bucket-update-01234567890123456789
 Region            fr-par
 APIEndpoint       https://s3.fr-par.scw.cloud
-BucketEndpoint    https://cli-test-bucket-update-.s3.fr-par.scw.cloud
+BucketEndpoint    https://cli-test-bucket-update-01234567890123456789.s3.fr-par.scw.cloud
 EnableVersioning  false
-Owner             4d333544-41be-4b0b-8907-0b9036859747
+Owner             5ebc0159-7cb7-406c-9521-9347d1987fb2
 
 Tags:
 KEY   VALUE
@@ -16,7 +16,7 @@ key1  value1
 
 Acl:
 GRANTEE                               PERMISSION
-4d333544-41be-4b0b-8907-0b9036859747  FULL_CONTROL
+5ebc0159-7cb7-406c-9521-9347d1987fb2  FULL_CONTROL
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
   "SuccessResult": {
@@ -24,10 +24,10 @@ GRANTEE                               PERMISSION
     "details": ""
   },
   "BucketInfo": {
-    "ID": "cli-test-bucket-update-",
+    "ID": "cli-test-bucket-update-01234567890123456789",
     "Region": "fr-par",
     "APIEndpoint": "https://s3.fr-par.scw.cloud",
-    "BucketEndpoint": "https://cli-test-bucket-update-.s3.fr-par.scw.cloud",
+    "BucketEndpoint": "https://cli-test-bucket-update-01234567890123456789.s3.fr-par.scw.cloud",
     "EnableVersioning": false,
     "Tags": [
       {
@@ -37,10 +37,10 @@ GRANTEE                               PERMISSION
     ],
     "ACL": [
       {
-        "Grantee": "4d333544-41be-4b0b-8907-0b9036859747",
+        "Grantee": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
         "Permission": "FULL_CONTROL"
       }
     ],
-    "Owner": "4d333544-41be-4b0b-8907-0b9036859747"
+    "Owner": "5ebc0159-7cb7-406c-9521-9347d1987fb2"
   }
 }

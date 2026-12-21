@@ -15,9 +15,8 @@ func Test_PoolSetTaint(t *testing.T) {
 			core.ExecStoreBeforeCmd(
 				clusterMetaKey,
 				fmt.Sprintf(
-					"scw k8s cluster create name=cli-test-%s version=%s cni=cilium pools.0.node-type=DEV1-M pools.0.size=1 pools.0.name=default --wait=true",
+					"scw k8s cluster create name=cli-test-%s pools.0.node-type=DEV1-M pools.0.size=1 pools.0.name=default --wait=true",
 					t.Name(),
-					kapsuleVersion,
 				),
 			),
 			fetchPoolMetadata(clusterMetaKey, poolMetaKey, "default"),
@@ -38,9 +37,8 @@ func Test_PoolRemoveTaint(t *testing.T) {
 			core.ExecStoreBeforeCmd(
 				clusterMetaKey,
 				fmt.Sprintf(
-					"scw k8s cluster create name=cli-test-%s version=%s cni=cilium pools.0.node-type=DEV1-M pools.0.size=1 pools.0.name=default pools.0.taints.0.key=foo pools.0.taints.0.value=bar pools.0.taints.0.effect=NoSchedule --wait=true",
+					"scw k8s cluster create name=cli-test-%s pools.0.node-type=DEV1-M pools.0.size=1 pools.0.name=default pools.0.taints.0.key=foo pools.0.taints.0.value=bar pools.0.taints.0.effect=NoSchedule --wait=true",
 					t.Name(),
-					kapsuleVersion,
 				),
 			),
 			fetchPoolMetadata(clusterMetaKey, poolMetaKey, "default"),
@@ -61,9 +59,8 @@ func Test_PoolSetStartupTaint(t *testing.T) {
 			core.ExecStoreBeforeCmd(
 				clusterMetaKey,
 				fmt.Sprintf(
-					"scw k8s cluster create name=cli-test-%s version=%s cni=cilium pools.0.node-type=DEV1-M pools.0.size=1 pools.0.name=default --wait=true",
+					"scw k8s cluster create name=cli-test-%s pools.0.node-type=DEV1-M pools.0.size=1 pools.0.name=default --wait=true",
 					t.Name(),
-					kapsuleVersion,
 				),
 			),
 			fetchPoolMetadata(clusterMetaKey, poolMetaKey, "default"),
@@ -84,9 +81,8 @@ func Test_PoolRemoveStartupTaint(t *testing.T) {
 			core.ExecStoreBeforeCmd(
 				clusterMetaKey,
 				fmt.Sprintf(
-					"scw k8s cluster create name=cli-test-%s version=%s cni=cilium pools.0.node-type=DEV1-M pools.0.size=1 pools.0.name=default pools.0.taints.0.key=foo pools.0.taints.0.value=bar pools.0.taints.0.effect=NoSchedule --wait=true",
+					"scw k8s cluster create name=cli-test-%s pools.0.node-type=DEV1-M pools.0.size=1 pools.0.name=default pools.0.taints.0.key=foo pools.0.taints.0.value=bar pools.0.taints.0.effect=NoSchedule --wait=true",
 					t.Name(),
-					kapsuleVersion,
 				),
 			),
 			fetchPoolMetadata(clusterMetaKey, poolMetaKey, "default"),

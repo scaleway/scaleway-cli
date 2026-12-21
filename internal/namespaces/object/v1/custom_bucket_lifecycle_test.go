@@ -66,7 +66,7 @@ func Test_BucketLifecycleCreate(t *testing.T) {
 			testLifecyclePathEmpty,
 		),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(1),
 			core.TestCheckStderrContains("missing required field"),
 		),
@@ -95,7 +95,7 @@ func Test_BucketLifecycleCreate(t *testing.T) {
 			testLifecyclePathEmptyRules,
 		),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(1),
 			core.TestCheckStderrContains("Lifecycle configuration cannot be empty"),
 		),
@@ -119,7 +119,7 @@ func Test_BucketLifecycleCreate(t *testing.T) {
 			testLifecyclePath,
 		),
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
@@ -146,7 +146,7 @@ func Test_BucketLifecycleDelete(t *testing.T) {
 		),
 		Cmd: "scw object bucket-lifecycle delete " + bucketName,
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 		),
 		AfterFunc: core.AfterFuncCombine(
@@ -168,7 +168,7 @@ func Test_BucketLifecycleGet(t *testing.T) {
 		),
 		Cmd: "scw object bucket-lifecycle get " + bucketName,
 		Check: core.TestCheckCombine(
-			core.TestCheckS3Golden(),
+			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 		),
 		AfterFunc: core.AfterFuncCombine(

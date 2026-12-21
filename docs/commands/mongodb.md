@@ -122,7 +122,7 @@ scw mongodb instance create [arg=value ...]
 | node-amount                                          | Number of node to use for the Database Instance                             | Required<br />Default: `1`                                         |
 | node-type                                            | Type of node to use for the Database Instance                               | Required                                                           |
 | user-name                                            | Username created when the Database Instance is created                      | Required                                                           |
-| password                                             | Password of the initial user                                                | Required                                                           |
+| password                                             | Password of the initial user. Leave empty to generate a password.           |                                                                    |
 | volume.type                                          | Type of volume where data is stored                                         | Default: `sbs_5k`<br />One of: `unknown_type`, `sbs_5k`, `sbs_15k` |
 | volume.size-bytes                                    | Volume size                                                                 | Default: `5GB`                                                     |
 | endpoints.{index}.public-network                     | Expose the Database Instance publicly (empty object)                        |                                                                    |
@@ -548,7 +548,7 @@ scw mongodb user create [arg=value ...]
 |-------------|-----------------------------------------------------------------------------|-----------------------------------------|
 | instance-id | UUID of the Database Instance the user belongs to                           | Required                                |
 | name        | Name of the database user                                                   |                                         |
-| password    | Password of the database user                                               |                                         |
+| password    | Password of the database user. Leave empty to generate a password.          |                                         |
 | region      | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par` |
 
 

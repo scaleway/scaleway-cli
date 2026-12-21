@@ -49,7 +49,7 @@ func cleanup(buildInfo *core.BuildInfo) {
 		fmt.Println("stacktrace from panic: \n" + string(debug.Stack()))
 
 		// This will send an anonymous report on Scaleway's sentry.
-		if buildInfo.IsRelease() {
+		if buildInfo.IsRelease() && sentry.IsTelemetryEnabled() {
 			sentry.RecoverPanicAndSendReport(buildInfo.Tags(), buildInfo.Version.String(), err)
 		}
 	}
@@ -127,7 +127,7 @@ func mainNoExit() int {
 	betaMode := BetaMode
 	preFlags := pflag.NewFlagSet("scw", pflag.ContinueOnError)
 	preFlags.BoolVarP(&betaMode, "beta", "B", betaMode, "Enable beta mode")
-	preFlags.ParseErrorsWhitelist.UnknownFlags = true
+	preFlags.ParseErrorsAllowlist.UnknownFlags = true
 	preFlags.Usage = func() {}
 	_ = preFlags.Parse(os.Args[1:])
 

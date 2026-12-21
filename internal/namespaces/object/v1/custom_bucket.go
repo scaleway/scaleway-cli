@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"reflect"
 	"strings"
+	"time"
 
 	"github.com/aws/aws-sdk-go-v2/service/s3"
 	"github.com/aws/aws-sdk-go-v2/service/s3/types"
@@ -16,7 +17,7 @@ import (
 
 // bucketAutoCompleteArgs exposes the fields needed by autocompleteBucketName
 type bucketAutoCompleteArgs interface {
-	newS3Client(ctx context.Context) (client *s3.Client, err error)
+	NewS3Client(ctx context.Context) (client *s3.Client, err error)
 }
 
 func s3EndpointArgSpec() *core.ArgSpec {
@@ -61,7 +62,7 @@ func bucketCreateCommand() *core.Command {
 				Name:       "tags.{index}",
 				Positional: false,
 				Required:   false,
-				Short:      "List of tags to set on the bucket",
+				Short:      "List of tags to set on the bucket, can use a key=value format",
 			},
 			{
 				Name:       "enable-versioning",
@@ -86,7 +87,7 @@ func bucketCreateCommand() *core.Command {
 		Run: func(ctx context.Context, argsI any) (any, error) {
 			args := argsI.(*bucketConfigArgs)
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}
@@ -105,6 +106,12 @@ func bucketCreateCommand() *core.Command {
 			})
 			if err != nil {
 				return nil, fmt.Errorf("could not create bucket: %w", err)
+			}
+
+			err = s3.NewBucketExistsWaiter(client).
+				Wait(ctx, &s3.HeadBucketInput{Bucket: &args.Name}, 1*time.Minute)
+			if err != nil {
+				return nil, fmt.Errorf("waiting for bucket to exist: %w", err)
 			}
 
 			err = putBucketVersioning(ctx, client, args.Name, args.EnableVersioning)
@@ -166,7 +173,7 @@ func bucketDeleteCommand() *core.Command {
 		Run: func(ctx context.Context, argsI any) (any, error) {
 			args := argsI.(*bucketDeleteArgs)
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}
@@ -217,7 +224,7 @@ func bucketGetCommand() *core.Command {
 		Run: func(ctx context.Context, argsI any) (any, error) {
 			args := argsI.(*bucketGetArgs)
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}
@@ -277,7 +284,7 @@ func bucketListCommand() *core.Command {
 		Run: func(ctx context.Context, argsI any) (any, error) {
 			args := argsI.(*bucketListArgs)
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}
@@ -337,7 +344,7 @@ func bucketUpdateCommand() *core.Command {
 		Run: func(ctx context.Context, argsI any) (any, error) {
 			args := argsI.(*bucketConfigArgs)
 
-			client, err := args.newS3Client(ctx)
+			client, err := args.NewS3Client(ctx)
 			if err != nil {
 				return nil, err
 			}
@@ -386,15 +393,18 @@ func countBucketObjects(
 	var size int64
 
 	// count full objects
-	objectsList, err := client.ListObjectsV2(ctx, &s3.ListObjectsV2Input{
+	paginator := s3.NewListObjectsV2Paginator(client, &s3.ListObjectsV2Input{
 		Bucket: &name,
 	})
-	if err != nil {
-		return nbObjects, nbParts, totalSize, fmt.Errorf("could not list objects: %w", err)
-	}
-	for _, object := range objectsList.Contents {
-		nbObjects++
-		size += *object.Size
+	for paginator.HasMorePages() {
+		page, err := paginator.NextPage(ctx)
+		if err != nil {
+			return 0, nbParts, totalSize, fmt.Errorf("could not list objects: %w", err)
+		}
+		for _, object := range page.Contents {
+			nbObjects++
+			size += *object.Size
+		}
 	}
 
 	// count parts
@@ -454,10 +464,19 @@ func putBucketTagging(ctx context.Context, client *s3.Client, name string, tags 
 	for _, tag := range tags {
 		trim := strings.Trim(tag, "\"")
 		split := strings.Split(trim, "=")
-		newTags = append(newTags, types.Tag{
-			Key:   &split[0],
-			Value: &split[1],
-		})
+		if len(split) > 1 && split[1] != "" {
+			part1 := split[0]
+			part2 := strings.Join(split[1:], "=")
+			newTags = append(newTags, types.Tag{
+				Key:   &part1,
+				Value: &part2,
+			})
+		} else {
+			newTags = append(newTags, types.Tag{
+				Key:   &trim,
+				Value: &trim,
+			})
+		}
 	}
 	_, err := client.PutBucketTagging(ctx, &s3.PutBucketTaggingInput{
 		Bucket:  &name,
@@ -496,7 +515,7 @@ func autocompleteBucketName(
 	}
 
 	suggestions := core.AutocompleteSuggestions{}
-	client, err := args.newS3Client(ctx)
+	client, err := args.NewS3Client(ctx)
 	if err != nil {
 		return nil
 	}
