@@ -167,6 +167,9 @@ type TestConfig struct {
 	// If set to true the client will be initialize to use a e2e token.
 	UseE2EClient bool
 
+	// LiveOnly runs only with --cassettes and bypasses recording for sensitive data.
+	LiveOnly bool
+
 	// DefaultRegion to use with scw client (default: scw.RegionFrPar)
 	DefaultRegion scw.Region
 
@@ -265,9 +268,10 @@ func createTestClient(
 		}),
 	}
 
-	// If client is NOT an E2E client we init http recorder and load configuration.
 	if !testConfig.UseE2EClient {
-		clientOpts = append(clientOpts, scw.WithHTTPClient(httpClient))
+		if httpClient != nil {
+			clientOpts = append(clientOpts, scw.WithHTTPClient(httpClient))
+		}
 
 		if *UpdateCassettes {
 			clientOpts = append(clientOpts, scw.WithEnv())
@@ -370,6 +374,9 @@ func folderUsesVCRv4(path string) bool {
 func Test(config *TestConfig) func(t *testing.T) {
 	return func(t *testing.T) {
 		t.Helper()
+		if config.LiveOnly && !*UpdateCassettes {
+			t.Skip("requires live API access (--cassettes), no interactions are saved")
+		}
 		if !config.DisableParallel {
 			t.Parallel()
 		}
@@ -408,25 +415,20 @@ func Test(config *TestConfig) func(t *testing.T) {
 			ctx = interactive.InjectMockResponseToContext(ctx, config.PromptResponseMocks)
 		}
 
-		folder, err := os.Getwd()
-		if err != nil {
-			t.Fatalf("cannot detect working directory for testing")
+		// Without a recorder, both the SDK and Bootstrap use their live HTTP clients.
+		var httpClient *http.Client
+		if !config.LiveOnly {
+			folder, err := os.Getwd()
+			require.NoError(t, err)
+			var cleanup func()
+			if folderUsesVCRv4(folder) {
+				httpClient, cleanup, err = newHTTPRecorder(t, folder, *UpdateCassettes)
+			} else {
+				httpClient, cleanup, err = getHTTPRecoder(t, *UpdateCassettes)
+			}
+			require.NoError(t, err)
+			defer cleanup()
 		}
-
-		// Create an HTTP client with recording capabilities
-		var (
-			httpClient *http.Client
-			cleanup    func()
-		)
-
-		if folderUsesVCRv4(folder) {
-			httpClient, cleanup, err = newHTTPRecorder(t, folder, *UpdateCassettes)
-		} else {
-			httpClient, cleanup, err = getHTTPRecoder(t, *UpdateCassettes)
-		}
-
-		require.NoError(t, err)
-		defer cleanup()
 
 		// We try to use the client provided in the config
 		// if no client is provided in the config we create a test client
@@ -542,6 +544,7 @@ func Test(config *TestConfig) func(t *testing.T) {
 		// Run config.Cmd
 		var result any
 		var exitCode int
+		var err error
 		renderedArgs := []string(nil)
 		rawArgs := config.Args
 		if config.Cmd != "" {
@@ -560,6 +563,10 @@ func Test(config *TestConfig) func(t *testing.T) {
 		cmdLogger := &Logger{
 			writer: io.MultiWriter(cmdLoggerBuffer, os.Stderr),
 			level:  testLogger.level,
+		}
+		if config.LiveOnly {
+			// Let the test check sensitive output before anything reaches the test log.
+			cmdLogger.writer = cmdLoggerBuffer
 		}
 		if len(renderedArgs) > 0 {
 			stdout := &bytes.Buffer{}

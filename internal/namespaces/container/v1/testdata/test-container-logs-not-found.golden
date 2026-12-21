@@ -1,0 +1,11 @@
+🎲🎲🎲 EXIT CODE: 1 🎲🎲🎲
+🟥🟥🟥 STDERR️️ 🟥🟥🟥️
+Cannot find resource 'container' with ID '11111111-1111-1111-1111-111111111111'
+🟥🟥🟥 JSON STDERR 🟥🟥🟥
+{
+  "message": "cannot find resource 'container' with ID '11111111-1111-1111-1111-111111111111'",
+  "error": {
+    "resource": "container",
+    "resource_id": "11111111-1111-1111-1111-111111111111"
+  }
+}
