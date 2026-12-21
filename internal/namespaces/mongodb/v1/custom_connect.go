@@ -186,8 +186,9 @@ Available variables:
 				Short: `Name of the user to connect with (defaults to the first db_admin, else the first user)`,
 			},
 			{
-				Name:  "password",
-				Short: `Password for ConnURL. If omitted, the default template lets mongosh prompt for it`,
+				Name:      "password",
+				Short:     `Password for ConnURL. If omitted, the default template lets mongosh prompt for it`,
+				Sensitive: true,
 			},
 			&core.ArgSpec{
 				Name:    "template",

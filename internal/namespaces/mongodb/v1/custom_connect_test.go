@@ -206,7 +206,7 @@ func Test_InstanceConnect(t *testing.T) {
 	t.Run("template", core.Test(&core.TestConfig{
 		Commands: mongodb.GetCommands(),
 		// No API: username/password set and template only uses {{.Username}}.
-		Cmd: "scw mongodb instance connect " + connectNoAPIInstanceID +
+		Cmd: "scw --debug mongodb instance connect " + connectNoAPIInstanceID +
 			` username=` + mongodbTestUser + ` password=` + mongodbTestPass +
 			` template="echo {{"{{"}}.Username{{"}}"}}"`,
 		OverrideExec: func(_ *core.ExecFuncCtx, cmd *exec.Cmd) (int, error) {
@@ -219,6 +219,11 @@ func Test_InstanceConnect(t *testing.T) {
 		},
 		Check: core.TestCheckCombine(
 			core.TestCheckExitCode(0),
+			func(t *testing.T, ctx *core.CheckFuncCtx) {
+				t.Helper()
+				assert.Contains(t, ctx.LogBuffer, "password=REDACTED")
+				assert.NotContains(t, ctx.LogBuffer, mongodbTestPass)
+			},
 		),
 	}))
 }
