@@ -1,5 +1,51 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
+Step 1/6 : FROM nginx:alpine
+ ---> 5e7abcdd2021
+Step 2/6 : RUN apk add --no-cache curl git bash
+ ---> Using cache
+ ---> bdf1ef9cfce3
+Step 3/6 : COPY ./index.html /usr/share/nginx/html/index.html
+ ---> Using cache
+ ---> 2526015042db
+Step 4/6 : ARG TEST
+ ---> Using cache
+ ---> e4f2effb95da
+Step 5/6 : RUN test -n "$TEST"
+ ---> Using cache
+ ---> 45f1195dde6e
+Step 6/6 : EXPOSE 80
+ ---> Using cache
+ ---> 61385df9a23f
+Successfully built 61385df9a23f
+Successfully tagged rg.fr-par.scw.cloud/cli-t-ctnr-deploy-ba/cli-t-ctnr-deploy-ba:latest
+The push refers to repository [rg.fr-par.scw.cloud/cli-t-ctnr-deploy-ba/cli-t-ctnr-deploy-ba]
+205429c26d8c: Preparing
+db5c9fbe944f: Preparing
+e9a26559275d: Preparing
+1704c5a3d8da: Preparing
+dc45ec6c902b: Preparing
+3e4655a38876: Preparing
+abbef7f88314: Preparing
+ed6be5e2fd33: Preparing
+1967fccdbe5e: Preparing
+256f393e029f: Preparing
+3e4655a38876: Waiting
+256f393e029f: Waiting
+1967fccdbe5e: Waiting
+abbef7f88314: Waiting
+ed6be5e2fd33: Waiting
+205429c26d8c: Pushed
+dc45ec6c902b: Pushed
+3e4655a38876: Pushed
+1704c5a3d8da: Pushed
+db5c9fbe944f: Pushed
+abbef7f88314: Pushed
+1967fccdbe5e: Pushed
+e9a26559275d: Pushed
+256f393e029f: Pushed
+ed6be5e2fd33: Pushed
+latest: digest: sha256:72642f530ac10cbfd52b6ed5458c127098fe66b373477671e95eaa039ca30a14 size: 2407
 Your application is now available at https://clitctnrdeployba7f3dcd0d-cli-t-ctnr-deploy-ba.functions.fnc.fr-par.scw.cloud
 
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩

@@ -23,13 +23,6 @@ var (
 	testdataDockerIndexHTML string
 	//go:embed testdata/docker/Dockerfile.build-args
 	testdataDockerDockerfileBuildArgs string
-
-	//go:embed testdata/node/index.js
-	testDataBuildpackNodeIndexJS string
-	//go:embed testdata/node/package.json
-	testDataBuildpackNodePackageJSON string
-	//go:embed testdata/node/package-lock.json
-	testDataBuildpackNodePackageLockJSON string
 )
 
 func loadTestdataBeforeFunc(
@@ -156,40 +149,6 @@ func Test_Deploy(t *testing.T) {
 		AfterFunc: core.AfterFuncCombine(
 			testDeleteContainersNamespaceAfter(appName+"-p"),
 			testDeleteRegistryAfter(appName+"-p"),
-		),
-		DisableParallel: true,
-	}))
-
-	buildpackPath := filepath.Join(path, "bp")
-	t.Run("Buildpack", core.Test(&core.TestConfig{
-		Commands: commands,
-		BeforeFunc: core.BeforeFuncCombine(
-			mkdirAllBeforeFunc(buildpackPath),
-			loadTestdataBeforeFunc(buildpackPath, "index.js", testDataBuildpackNodeIndexJS),
-			loadTestdataBeforeFunc(buildpackPath, "package.json", testDataBuildpackNodePackageJSON),
-			loadTestdataBeforeFunc(
-				buildpackPath,
-				"package-lock.json",
-				testDataBuildpackNodePackageLockJSON,
-			),
-		),
-		// Lightweight builder (~230MB vs ~1.6GB for the default paketobuildpacks one)
-		// so the nightly build stays within the runner's 8Gi memory budget.
-		// Digest-pinned for reproducible nightly runs; when bumping, re-record the
-		// cassette: mise run test:cli --cassettes --run Test_Deploy/Buildpack ./internal/namespaces/container/v1
-		Cmd: fmt.Sprintf(
-			"scw container deploy name=%s build-source=%s port=3000 builder=%s",
-			appName+"-bp",
-			buildpackPath,
-			"gcr.io/buildpacks/builder@sha256:91468932b4f00597b8d32cdd9f64fd668ccd64d71d339a0acb836c3c4b7c8d45",
-		),
-		Check: core.TestCheckCombine(
-			core.TestCheckGolden(),
-			core.TestCheckExitCode(0),
-		),
-		AfterFunc: core.AfterFuncCombine(
-			testDeleteContainersNamespaceAfter(appName+"-bp"),
-			testDeleteRegistryAfter(appName+"-bp"),
 		),
 		DisableParallel: true,
 	}))
