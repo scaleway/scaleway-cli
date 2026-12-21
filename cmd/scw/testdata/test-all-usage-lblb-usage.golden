@@ -6,6 +6,7 @@ USAGE:
   scw lb lb <command>
 
 AVAILABLE COMMANDS:
+  attach-ip   Attach a public IPAM IP address to a Load Balancer
   cockpit     Open the Cockpit Grafana dashboard for this load-balancer
   create      Create a Load Balancer
   delete      Delete a Load Balancer
