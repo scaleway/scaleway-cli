@@ -717,9 +717,9 @@ scw lb frontend update <frontend-id ...> [arg=value ...]
 
 
 
-## IP management commands
+## IP management commands (legacy)
 
-IP management commands.
+IP management commands (legacy).
 
 
 ### Create an IP address
@@ -838,6 +838,27 @@ scw lb ip update <ip-id ...> [arg=value ...]
 Load balancer management commands.
 
 
+### Attach a public IPAM IP address to a Load Balancer
+
+Attach one or several public IPAM IP addresses to a given Load Balancer, specified by its Load Balancer ID. The attached IPAM IP addresses are used for the public traffic of the Load Balancer. Note that you can attach the same regional IP to several LBs (max. 1 per zone) for cross-zone fail-over.
+
+**Usage:**
+
+```shell
+scw lb lb attach-ip <lb-id ...> [arg=value ...]
+```
+
+
+**Arguments:**
+
+| Name                | Description                                                             | Argument Specifications                                                                                                         |
+|---------------------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
+| lb-id               | Load Balancer ID                                                        | Required                                                                                                                        |
+| ipam-ip-ids.{index} | ID of an IPAM IP address to attach to the Load Balancer                 | Required                                                                                                                        |
+| zone                | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3` |
+
+
+
 ### Open the Cockpit Grafana dashboard for this load-balancer
 
 
@@ -880,6 +901,7 @@ scw lb lb create [arg=value ...]
 | assign-flexible-ip      | Defines whether to automatically assign a flexible public IP to the Load Balancer. Default value is `true` (assign).                                                                                                                                                                                                                                                                                                                                                                     | Default: `true`                                                                                                                                    |
 | assign-flexible-ipv6    | Defines whether to automatically assign a flexible public IPv6 to the Load Balancer. Default value is `false` (do not assign).                                                                                                                                                                                                                                                                                                                                                           | Default: `false`                                                                                                                                   |
 | ip-ids.{index}          | List of IP IDs to attach to the Load Balancer                                                                                                                                                                                                                                                                                                                                                                                                                                            |                                                                                                                                                    |
+| ipam-ip-ids.{index}     | List of IPAM IP IDs to attach to the Load Balancer                                                                                                                                                                                                                                                                                                                                                                                                                                       |                                                                                                                                                    |
 | tags.{index}            | List of tags for the Load Balancer                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                                                                                                                                                    |
 | type                    | Load Balancer commercial offer type. Use the Load Balancer types endpoint to retrieve a list of available offer types                                                                                                                                                                                                                                                                                                                                                                    | Default: `LB-S`<br />One of: `LB-S`, `LB-GP-M`, `LB-GP-L`                                                                                          |
 | ssl-compatibility-level | Determines the minimal SSL version which needs to be supported on the client side, in an SSL/TLS offloading context. Intermediate is suitable for general-purpose servers with a variety of clients, recommended for almost all systems (>= TLS1.2). Modern is suitable for services with clients that support TLS 1.3 and do not need backward compatibility (= TLS1.3). Old is compatible with a small number of very old clients and should be used only as a last resort (>= TLS1.0) | One of: `ssl_compatibility_level_unknown`, `ssl_compatibility_level_intermediate`, `ssl_compatibility_level_modern`, `ssl_compatibility_level_old` |
