@@ -10,6 +10,7 @@ import (
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/args"
+	"github.com/scaleway/scaleway-cli/v2/internal/testhelpers"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -20,6 +21,15 @@ type testType struct {
 
 type testStreamArgs struct {
 	Stream bool
+}
+
+type testStreamRow struct {
+	ID      string `json:"id"`
+	Message string `json:"message"`
+}
+
+func (r testStreamRow) HumanTable() any {
+	return []testStreamRow{r}
 }
 
 type testDate struct {
@@ -43,14 +53,19 @@ func testGetCommands() *core.Commands {
 				return "run", nil
 			},
 			StreamFunc: func(_ context.Context, _ any, emit func(any) error) error {
-				for _, batch := range []string{"first", "second"} {
-					err := emit(batch)
+				// The colored ID occupies four terminal cells. The next row must stay aligned.
+				for _, row := range []testStreamRow{
+					{ID: "\x1b[31m東京\x1b[0m", Message: "first\ncontinued"},
+					{ID: "b", Message: "second message"},
+					{ID: "c", Message: "third"},
+				} {
+					err := emit(row)
 					if err != nil {
 						return err
 					}
 				}
 
-				return context.Canceled
+				return nil
 			},
 		},
 		&core.Command{
@@ -214,20 +229,58 @@ func Test_NoArgsType(t *testing.T) {
 }
 
 func Test_Stream(t *testing.T) {
+	// Bootstrap replaces the process-wide logger and interactive output on each run.
 	t.Run("WithoutArg", core.Test(&core.TestConfig{
-		Commands: testGetCommands(),
-		Cmd:      "scw test stream",
+		DisableParallel: true,
+		Commands:        testGetCommands(),
+		Cmd:             "scw test stream",
 		Check: core.TestCheckCombine(
 			core.TestCheckExitCode(0),
 			core.TestCheckStdout("run\n"),
 		),
 	}))
+	commands := testGetCommands()
+	testhelpers.LimitStream(commands.MustFind("test", "stream"), 2)
 	t.Run("PrintsEachBatchAndExitsCleanly", core.Test(&core.TestConfig{
-		Commands: testGetCommands(),
-		Cmd:      "scw test stream stream=true",
+		DisableParallel: true,
+		Commands:        commands.Copy(),
+		Cmd:             "scw test stream stream=true",
 		Check: core.TestCheckCombine(
 			core.TestCheckExitCode(0),
-			core.TestCheckStdout("first\nsecond\n"),
+			core.TestCheckStdout(
+				"ID    MESSAGE\n\x1b[31m東京\x1b[0m  first\n      continued\nb     second message\n",
+			),
+		),
+	}))
+	t.Run("NoHeaders", core.Test(&core.TestConfig{
+		DisableParallel: true,
+		Commands:        commands.Copy(),
+		Cmd:             "scw test stream stream=true --no-headers -o wide=Message",
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(0),
+			core.TestCheckStdout("first\ncontinued\nsecond message\n"),
+		),
+	}))
+	t.Run("JSONLines", core.Test(&core.TestConfig{
+		DisableParallel: true,
+		Commands:        commands.Copy(),
+		Cmd:             "scw test stream stream=true -o json",
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(0),
+			core.TestCheckStdout(`{"id":"\u001b[31m東京\u001b[0m","message":"first\ncontinued"}`+"\n"+
+				`{"id":"b","message":"second message"}`+"\n"),
+		),
+	}))
+	t.Run("YAMLDocuments", core.Test(&core.TestConfig{
+		DisableParallel: true,
+		Commands:        commands.Copy(),
+		Cmd:             "scw test stream stream=true -o yaml",
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(0),
+			core.TestCheckStdout(
+				"---\nid: \"\\e[31m東京\\e[0m\"\nmessage: |-\n  first\n  continued\n"+
+					"---\nid: b\nmessage: second message\n",
+			),
 		),
 	}))
 }

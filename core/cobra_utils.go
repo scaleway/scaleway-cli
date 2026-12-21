@@ -8,7 +8,6 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-cli/v2/internal/args"
 	"github.com/scaleway/scaleway-cli/v2/internal/sentry"
 	"github.com/scaleway/scaleway-sdk-go/logger"
@@ -273,24 +272,7 @@ func runStream(ctx context.Context, cmd *Command, argsI any) (any, error) {
 	defer stop()
 
 	printer := ExtractMeta(ctx).printer
-	var table human.StreamTable
-	err := cmd.StreamFunc(ctx, argsI, func(data any) error {
-		if rows, ok := data.(HumanTable); ok &&
-			(printer.printerType == PrinterTypeHuman || printer.printerType == PrinterTypeWide) {
-			layout := cmd.getHumanLayout()
-			if layout == nil {
-				layout = &human.Layout{}
-			}
-			if len(printer.humanFields) > 0 {
-				printer.selectHumanFields(layout)
-			}
-			layout.NoHeaders = printer.noHeaders
-
-			return table.Write(printer.stdout, rows.HumanTable(), *layout)
-		}
-
-		return printer.Print(data, cmd.getHumanLayout())
-	})
+	err := cmd.StreamFunc(ctx, argsI, printer.stream(cmd.getHumanLayout()))
 	if err != nil && !errors.Is(err, context.Canceled) {
 		return nil, err
 	}

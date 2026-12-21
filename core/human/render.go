@@ -73,17 +73,6 @@ func Render(data any, layouts ...Layout) (string, error) {
 			b.WriteString("\n\n")
 		}
 
-		// Headers are ALL-CAPS as a draw concern, so labels are written in
-		// any case (see deriveLabel: spacing derives from the path). Uppercase
-		// before projecting so the measurement matches what is drawn.
-		if len(block.Header) > 0 {
-			headers := make([]string, len(block.Header))
-			for i, h := range block.Header {
-				headers[i] = strings.ToUpper(h)
-			}
-			block.Header = headers
-		}
-
 		// Project the table onto the columns that fit the width. The header
 		// counts toward the measurement even when it is not drawn.
 		if len(block.Header) > 0 {
@@ -102,12 +91,7 @@ func Render(data any, layouts ...Layout) (string, error) {
 			b.WriteString(block.Title)
 			b.WriteString(":\n")
 		}
-		t := newTable()
-		if !block.NoHeaders {
-			t.Headers(block.Header...)
-		}
-		t.Rows(block.Rows...)
-		b.WriteString(trimTrailingSpaces(t.Render()))
+		b.WriteString(block.RenderTable(nil))
 		if len(block.Footer) != 0 {
 			b.WriteString("\n")
 			b.WriteString(block.Footer)
@@ -116,6 +100,31 @@ func Render(data any, layouts ...Layout) (string, error) {
 	}
 
 	return b.String(), nil
+}
+
+// RenderTable draws the header and rows using fixed display widths where supplied.
+// Zero or omitted widths let Lip Gloss size the column to its content.
+func (b Block) RenderTable(widths []int) string {
+	t := newTable()
+	if len(widths) > 0 {
+		t.StyleFunc(func(_, col int) lipgloss.Style {
+			if col < len(widths) && widths[col] > 0 {
+				return lipgloss.NewStyle().Width(widths[col])
+			}
+
+			return lipgloss.NewStyle()
+		})
+	}
+	if !b.NoHeaders {
+		headers := make([]string, len(b.Header))
+		for i, h := range b.Header {
+			headers[i] = strings.ToUpper(h)
+		}
+		t.Headers(headers...)
+	}
+	t.Rows(b.Rows...)
+
+	return trimTrailingSpaces(t.Render())
 }
 
 func newTable() *table.Table {
@@ -217,6 +226,27 @@ func CurrentTableChrome() TableChrome {
 	return TableChrome{First: first, Next: next}
 }
 
+// ColumnWidths measures each column in terminal cells, including the uppercase header.
+func (b Block) ColumnWidths() []int {
+	cols := len(b.Header)
+	for _, row := range b.Rows {
+		cols = max(cols, len(row))
+	}
+	colWidths := make([]int, cols)
+	for j, h := range b.Header {
+		colWidths[j] = lipgloss.Width(strings.ToUpper(h))
+	}
+	for _, row := range b.Rows {
+		for j, cell := range row {
+			if w := lipgloss.Width(cell); w > colWidths[j] {
+				colWidths[j] = w
+			}
+		}
+	}
+
+	return colWidths
+}
+
 // FitColumns identifies the number of columns that can fit in the given
 // terminal width. It uses lipgloss's width function (handles ANSI chars and
 // other edge-cases).
@@ -225,19 +255,7 @@ func FitColumns(header []string, rows [][]string, width int, chrome TableChrome)
 		return len(header)
 	}
 
-	// Widest cell display width per column, header row included.
-	colWidths := make([]int, len(header))
-	for j, h := range header {
-		colWidths[j] = lipgloss.Width(h)
-	}
-	for _, row := range rows {
-		for j, cell := range row {
-			if w := lipgloss.Width(cell); w > colWidths[j] {
-				colWidths[j] = w
-			}
-		}
-	}
-
+	colWidths := Block{Header: header, Rows: rows}.ColumnWidths()
 	// Longest prefix whose natural rendered width fits.
 	fit := 0
 	total := 0
