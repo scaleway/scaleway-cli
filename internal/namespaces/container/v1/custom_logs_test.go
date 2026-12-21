@@ -21,7 +21,7 @@ func Test_ContainerLogs(t *testing.T) {
 	t.Run("NotFound", core.Test(&core.TestConfig{
 		DisableParallel: true,
 		Commands:        container.GetCommands(),
-		Cmd:             "scw container container logs 11111111-1111-1111-1111-111111111111 region=fr-par stream=true",
+		Cmd:             "scw container container logs ec41deb3-5024-4f27-8588-721ec26b6faa region=fr-par stream=true",
 		Check:           core.TestCheckCombine(core.TestCheckExitCode(1), core.TestCheckGolden()),
 	}))
 

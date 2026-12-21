@@ -17,7 +17,7 @@ func Test_InstanceLogs(t *testing.T) {
 	t.Run("NotFound", core.Test(&core.TestConfig{
 		DisableParallel: true,
 		Commands:        rdb.GetCommands(),
-		Cmd:             "scw rdb instance logs 11111111-1111-4111-8111-111111111111 region=fr-par",
+		Cmd:             "scw rdb instance logs a213a5eb-ef09-4ab9-829b-33e436141a8d region=fr-par",
 		Check:           core.TestCheckCombine(core.TestCheckExitCode(1), core.TestCheckGolden()),
 	}))
 
