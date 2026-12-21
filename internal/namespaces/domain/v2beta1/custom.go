@@ -1,7 +1,6 @@
 package domain
 
 import (
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	domain "github.com/scaleway/scaleway-sdk-go/api/domain/v2beta1"
@@ -51,17 +50,17 @@ func GetCommands() *core.Commands {
 	cmds.MustFind("dns", "zone", "import").ArgSpecs.GetByName("bind-source.content").CanLoadFile = true
 
 	human.RegisterEnumFormat(human.EnumFormats[domain.DNSZoneStatus]{
-		domain.DNSZoneStatusActive:  {Color: color.FgGreen},
-		domain.DNSZoneStatusError:   {Color: color.FgRed},
-		domain.DNSZoneStatusLocked:  {Color: color.FgRed},
-		domain.DNSZoneStatusPending: {Color: color.FgBlue},
+		domain.DNSZoneStatusActive:  {Color: human.ValidColor},
+		domain.DNSZoneStatusError:   {Color: human.InvalidColor},
+		domain.DNSZoneStatusLocked:  {Color: human.InvalidColor},
+		domain.DNSZoneStatusPending: {Color: human.TransitionColor},
 	})
 	human.RegisterEnumFormat(human.EnumFormats[domain.SSLCertificateStatus]{
-		domain.SSLCertificateStatusError:   {Color: color.FgRed},
-		domain.SSLCertificateStatusNew:     {Color: color.FgBlue},
-		domain.SSLCertificateStatusPending: {Color: color.FgBlue},
-		domain.SSLCertificateStatusSuccess: {Color: color.FgGreen},
-		domain.SSLCertificateStatusUnknown: {Color: color.Faint},
+		domain.SSLCertificateStatusError:   {Color: human.InvalidColor},
+		domain.SSLCertificateStatusNew:     {Color: human.TransitionColor},
+		domain.SSLCertificateStatusPending: {Color: human.TransitionColor},
+		domain.SSLCertificateStatusSuccess: {Color: human.ValidColor},
+		domain.SSLCertificateStatusUnknown: {Color: human.UnknownColor},
 	})
 
 	return cmds

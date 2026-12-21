@@ -5,7 +5,6 @@ import (
 	"reflect"
 	"strconv"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	instance "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
@@ -114,11 +113,11 @@ func GetCommands() *core.Commands {
 		Override(privateNetworkInterfaceDeleteBuilder)
 
 	human.RegisterEnumFormat(human.EnumFormats[instance.PrivateNetworkInterfaceStatus]{
-		instance.PrivateNetworkInterfaceStatusAttaching:     {Color: color.FgBlue},
-		instance.PrivateNetworkInterfaceStatusAvailable:     {Color: color.FgGreen},
-		instance.PrivateNetworkInterfaceStatusDetaching:     {Color: color.FgBlue},
-		instance.PrivateNetworkInterfaceStatusSyncing:       {Color: color.FgBlue},
-		instance.PrivateNetworkInterfaceStatusUnknownStatus: {Color: color.Faint},
+		instance.PrivateNetworkInterfaceStatusAttaching:     {Color: human.TransitionColor},
+		instance.PrivateNetworkInterfaceStatusAvailable:     {Color: human.ValidColor},
+		instance.PrivateNetworkInterfaceStatusDetaching:     {Color: human.TransitionColor},
+		instance.PrivateNetworkInterfaceStatusSyncing:       {Color: human.TransitionColor},
+		instance.PrivateNetworkInterfaceStatusUnknownStatus: {Color: human.UnknownColor},
 	})
 
 	//
@@ -139,13 +138,13 @@ func GetCommands() *core.Commands {
 	))
 
 	human.RegisterEnumFormat(human.EnumFormats[instance.SecurityGroupAction]{
-		instance.SecurityGroupActionDrop:   {Color: color.FgRed},
-		instance.SecurityGroupActionAccept: {Color: color.FgGreen},
+		instance.SecurityGroupActionDrop:   {Color: human.InvalidColor},
+		instance.SecurityGroupActionAccept: {Color: human.ValidColor},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[instance.SecurityGroupRuleAction]{
-		instance.SecurityGroupRuleActionDrop:   {Color: color.FgRed},
-		instance.SecurityGroupRuleActionAccept: {Color: color.FgGreen},
+		instance.SecurityGroupRuleActionDrop:   {Color: human.InvalidColor},
+		instance.SecurityGroupRuleActionAccept: {Color: human.ValidColor},
 	})
 
 	securityGroupRuleFields := []human.Field{
@@ -197,32 +196,32 @@ func GetCommands() *core.Commands {
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[instance.ServerStatus]{
-		instance.ServerStatusStarted:       {Color: color.FgGreen},
-		instance.ServerStatusStarting:      {Color: color.FgBlue},
-		instance.ServerStatusStopping:      {Color: color.FgBlue},
-		instance.ServerStatusPausing:       {Color: color.FgBlue},
-		instance.ServerStatusRebooting:     {Color: color.FgBlue},
-		instance.ServerStatusLocked:        {Color: color.FgRed},
-		instance.ServerStatusStopped:       {Color: color.Faint},
-		instance.ServerStatusPaused:        {Color: color.Faint},
-		instance.ServerStatusUnknownStatus: {Color: color.Faint},
+		instance.ServerStatusStarted:       {Color: human.ValidColor},
+		instance.ServerStatusStarting:      {Color: human.TransitionColor},
+		instance.ServerStatusStopping:      {Color: human.TransitionColor},
+		instance.ServerStatusPausing:       {Color: human.TransitionColor},
+		instance.ServerStatusRebooting:     {Color: human.TransitionColor},
+		instance.ServerStatusLocked:        {Color: human.InvalidColor},
+		instance.ServerStatusStopped:       {Color: human.UnknownColor},
+		instance.ServerStatusPaused:        {Color: human.UnknownColor},
+		instance.ServerStatusUnknownStatus: {Color: human.UnknownColor},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[instance.ServerPublicNetworkInterfaceStatus]{
-		instance.ServerPublicNetworkInterfaceStatusAvailable:     {Color: color.FgGreen},
-		instance.ServerPublicNetworkInterfaceStatusSyncing:       {Color: color.FgBlue},
-		instance.ServerPublicNetworkInterfaceStatusUnknownStatus: {Color: color.Faint},
+		instance.ServerPublicNetworkInterfaceStatusAvailable:     {Color: human.ValidColor},
+		instance.ServerPublicNetworkInterfaceStatusSyncing:       {Color: human.TransitionColor},
+		instance.ServerPublicNetworkInterfaceStatusUnknownStatus: {Color: human.UnknownColor},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[instance.ServerPrivateNetworkInterfaceStatus]{
-		instance.ServerPrivateNetworkInterfaceStatusAvailable:     {Color: color.FgGreen},
-		instance.ServerPrivateNetworkInterfaceStatusAttaching:     {Color: color.FgBlue},
-		instance.ServerPrivateNetworkInterfaceStatusDetaching:     {Color: color.FgBlue},
-		instance.ServerPrivateNetworkInterfaceStatusSyncing:       {Color: color.FgBlue},
-		instance.ServerPrivateNetworkInterfaceStatusDeleting:      {Color: color.FgBlue},
-		instance.ServerPrivateNetworkInterfaceStatusDetachError:   {Color: color.FgRed},
-		instance.ServerPrivateNetworkInterfaceStatusDeleteError:   {Color: color.FgRed},
-		instance.ServerPrivateNetworkInterfaceStatusUnknownStatus: {Color: color.Faint},
+		instance.ServerPrivateNetworkInterfaceStatusAvailable:     {Color: human.ValidColor},
+		instance.ServerPrivateNetworkInterfaceStatusAttaching:     {Color: human.TransitionColor},
+		instance.ServerPrivateNetworkInterfaceStatusDetaching:     {Color: human.TransitionColor},
+		instance.ServerPrivateNetworkInterfaceStatusSyncing:       {Color: human.TransitionColor},
+		instance.ServerPrivateNetworkInterfaceStatusDeleting:      {Color: human.TransitionColor},
+		instance.ServerPrivateNetworkInterfaceStatusDetachError:   {Color: human.InvalidColor},
+		instance.ServerPrivateNetworkInterfaceStatusDeleteError:   {Color: human.InvalidColor},
+		instance.ServerPrivateNetworkInterfaceStatusUnknownStatus: {Color: human.UnknownColor},
 	})
 
 	cmds.MustFind("instance", "server", "start").Override(serverStartBuilder)
@@ -241,11 +240,11 @@ func GetCommands() *core.Commands {
 	//
 
 	human.RegisterEnumFormat(human.EnumFormats[instance.ServerTypeAvailability]{
-		instance.ServerTypeAvailabilityAvailable:           {Color: color.FgGreen},
-		instance.ServerTypeAvailabilityLowStock:            {Color: color.FgYellow},
-		instance.ServerTypeAvailabilityOutOfStock:          {Color: color.FgRed},
-		instance.ServerTypeAvailabilityUnavailable:         {Color: color.FgRed},
-		instance.ServerTypeAvailabilityUnknownAvailability: {Color: color.Faint},
+		instance.ServerTypeAvailabilityAvailable:           {Color: human.ValidColor},
+		instance.ServerTypeAvailabilityLowStock:            {Color: human.LowColor},
+		instance.ServerTypeAvailabilityOutOfStock:          {Color: human.InvalidColor},
+		instance.ServerTypeAvailabilityUnavailable:         {Color: human.InvalidColor},
+		instance.ServerTypeAvailabilityUnknownAvailability: {Color: human.UnknownColor},
 	})
 
 	cmds.MustFind("instance", "server-type", "list").Override(serverTypeListBuilder)
@@ -326,14 +325,14 @@ func GetCommands() *core.Commands {
 	//
 
 	human.RegisterEnumFormat(human.EnumFormats[instance.VolumeStatus]{
-		instance.VolumeStatusAvailable:     {Color: color.FgGreen},
-		instance.VolumeStatusSnapshotting:  {Color: color.FgBlue},
-		instance.VolumeStatusAttaching:     {Color: color.FgBlue},
-		instance.VolumeStatusDetaching:     {Color: color.FgBlue},
-		instance.VolumeStatusCreating:      {Color: color.FgBlue},
-		instance.VolumeStatusMigrating:     {Color: color.FgBlue},
-		instance.VolumeStatusError:         {Color: color.FgRed},
-		instance.VolumeStatusUnknownStatus: {Color: color.Faint},
+		instance.VolumeStatusAvailable:     {Color: human.ValidColor},
+		instance.VolumeStatusSnapshotting:  {Color: human.TransitionColor},
+		instance.VolumeStatusAttaching:     {Color: human.TransitionColor},
+		instance.VolumeStatusDetaching:     {Color: human.TransitionColor},
+		instance.VolumeStatusCreating:      {Color: human.TransitionColor},
+		instance.VolumeStatusMigrating:     {Color: human.TransitionColor},
+		instance.VolumeStatusError:         {Color: human.InvalidColor},
+		instance.VolumeStatusUnknownStatus: {Color: human.UnknownColor},
 	})
 
 	cmds.MustFind("instance", "volume", "create").Override(volumeCreateBuilder)

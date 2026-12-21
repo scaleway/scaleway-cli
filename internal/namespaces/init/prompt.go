@@ -7,6 +7,7 @@ import (
 
 	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
+	"github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-cli/v2/internal/interactive"
 	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
 	"github.com/scaleway/scaleway-sdk-go/api/account/v3"
@@ -148,7 +149,7 @@ func promptSecretKey(ctx context.Context) (string, error) {
 		PromptFunc: func(value string) string {
 			secretKey := "secret-key"
 			if validation.IsUUID(value) {
-				secretKey = terminal.Style(secretKey, color.FgBlue)
+				secretKey = terminal.Style(secretKey, human.TransitionColor)
 			}
 
 			return terminal.Style(fmt.Sprintf("Enter a valid %s: ", secretKey), color.Bold)
@@ -181,7 +182,7 @@ func promptAccessKey(ctx context.Context) (string, error) {
 		PromptFunc: func(value string) string {
 			accessKey := "access-key"
 			if validation.IsAccessKey(value) {
-				accessKey = terminal.Style(accessKey, color.FgBlue)
+				accessKey = terminal.Style(accessKey, human.TransitionColor)
 			}
 
 			return terminal.Style(fmt.Sprintf("Enter a valid %s: ", accessKey), color.Bold)
@@ -250,7 +251,7 @@ func promptProfileOverride(
 	if !config.IsEmpty() && profileExists {
 		_, _ = interactive.PrintlnWithoutIndent(`
 					Current config is located at ` + configPath + `
-					` + terminal.Style(fmt.Sprint(profile), color.Faint) + `
+					` + terminal.Style(fmt.Sprint(profile), human.UnknownColor) + `
 				`)
 		overrideConfig, err := interactive.PromptBool(ctx, fmt.Sprintf(
 			"Do you want to override the current profile (%s) ?",

@@ -1,7 +1,6 @@
 package webhosting
 
 import (
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-sdk-go/api/webhosting/v1"
@@ -13,26 +12,26 @@ func GetCommands() *core.Commands {
 	cmds.MustFind("webhosting").Groups = []string{"Domain & WebHosting"}
 
 	human.RegisterEnumFormat(human.EnumFormats[webhosting.HostingStatus]{
-		webhosting.HostingStatusDeleting:   {Color: color.FgBlue},
-		webhosting.HostingStatusDelivering: {Color: color.FgBlue},
-		webhosting.HostingStatusError:      {Color: color.FgRed},
-		webhosting.HostingStatusLocked:     {Color: color.FgRed},
-		webhosting.HostingStatusReady:      {Color: color.FgGreen},
+		webhosting.HostingStatusDeleting:   {Color: human.TransitionColor},
+		webhosting.HostingStatusDelivering: {Color: human.TransitionColor},
+		webhosting.HostingStatusError:      {Color: human.InvalidColor},
+		webhosting.HostingStatusLocked:     {Color: human.InvalidColor},
+		webhosting.HostingStatusReady:      {Color: human.ValidColor},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[webhosting.DNSRecordStatus]{
-		webhosting.DNSRecordStatusValid:   {Color: color.FgGreen},
-		webhosting.DNSRecordStatusInvalid: {Color: color.FgRed},
+		webhosting.DNSRecordStatusValid:   {Color: human.ValidColor},
+		webhosting.DNSRecordStatusInvalid: {Color: human.InvalidColor},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[webhosting.DNSRecordsStatus]{
-		webhosting.DNSRecordsStatusValid:   {Color: color.FgGreen},
-		webhosting.DNSRecordsStatusInvalid: {Color: color.FgRed},
+		webhosting.DNSRecordsStatusValid:   {Color: human.ValidColor},
+		webhosting.DNSRecordsStatusInvalid: {Color: human.InvalidColor},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[webhosting.NameserverStatus]{
-		webhosting.NameserverStatusValid:   {Color: color.FgGreen},
-		webhosting.NameserverStatusInvalid: {Color: color.FgRed},
+		webhosting.NameserverStatusValid:   {Color: human.ValidColor},
+		webhosting.NameserverStatusInvalid: {Color: human.InvalidColor},
 	})
 
 	cmds.MustFind("webhosting", "database-user", "create").Override(databaseUserCreateBuilder)

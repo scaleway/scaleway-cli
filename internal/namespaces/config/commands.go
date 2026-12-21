@@ -13,6 +13,7 @@ import (
 	"charm.land/lipgloss/v2/table"
 	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
+	"github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-cli/v2/internal/editor"
 	"github.com/scaleway/scaleway-cli/v2/internal/interactive"
 	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
@@ -713,7 +714,7 @@ func configInfoCommand() *core.Command {
 					overriddenVariables,
 					", ",
 				)
-				fmt.Println(terminal.Style(msg, color.FgRed))
+				fmt.Println(terminal.Style(msg, human.InvalidColor))
 			}
 
 			if !args.ShowSecret {

@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
+	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-cli/v2/internal/interactive"
 	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
 	billing "github.com/scaleway/scaleway-sdk-go/api/billing/v2beta1"
@@ -123,7 +123,7 @@ func invoiceDownloadBuilder(command *core.Command) *core.Command {
 
 		if askPrompt {
 			_, _ = interactive.PrintlnWithoutIndent(`
-					Current file exist is located at ` + terminal.Style(args.FilePath, color.Faint))
+					Current file exist is located at ` + terminal.Style(args.FilePath, human.UnknownColor))
 			overrideFile, err := interactive.PromptBoolWithConfig(
 				ctx,
 				&interactive.PromptBoolConfig{
