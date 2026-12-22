@@ -13,7 +13,7 @@ import (
 // skips the test when the node type is out of stock, so that cassette recording
 // run don't fail for stock reasons.
 func skipIfNodeTypeOutOfStock(nodeTypeName string) core.BeforeFunc {
-	return core.BeforeFuncWhenUpdatingCassette(func(ctx *core.BeforeFuncCtx) error {
+	return core.BeforeFunc(func(ctx *core.BeforeFuncCtx) error {
 		api := inferencesdk.NewAPI(ctx.Client)
 		resp, err := api.ListNodeTypes(&inferencesdk.ListNodeTypesRequest{
 			Region: scw.RegionFrPar,
