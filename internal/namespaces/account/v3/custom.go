@@ -11,6 +11,7 @@ func GetCommands() *core.Commands {
 
 	commands.MergeAll(core.NewCommands(
 		listResources(),
+		prune(),
 	))
 
 	return commands

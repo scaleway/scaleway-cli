@@ -46,104 +46,100 @@ type ListRequest struct {
 
 var registerOnce sync.Once
 
-func registerFetchers() {
+// registerProducts registers the fetcher and deleter of every product covered by
+// list-resources and prune.
+func registerProducts() {
 	registerOnce.Do(func() {
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Zone] { return &baremetal.FetchServers{} })
-		fetch.RegisterFetcher(
-			func() fetch.Fetcher[scw.Zone] { return &applesilicon.FetchServers{} },
-		)
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Zone] { return &instance.FetchServers{} })
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Zone] { return &instance.FetchIPs{} })
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Zone] { return &instance.FetchVolumes{} })
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Zone] { return &instance.FetchSnapshots{} })
-		fetch.RegisterFetcher(
-			func() fetch.Fetcher[scw.Zone] { return &instance.FetchSecurityGroups{} },
-		)
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Region] { return &ipam.FetchIPs{} })
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Zone] { return &block.FetchVolumes{} })
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Zone] { return &block.FetchSnapshots{} })
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Region] { return &object.FetchBuckets{} })
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Region] { return &rdb.FetchInstances{} })
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Zone] { return &redis.FetchClusters{} })
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Region] { return &lb.FetchLoadBalancers{} })
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Region] { return &k8s.FetchClusters{} })
-		fetch.RegisterFetcher(
-			func() fetch.Fetcher[scw.Region] { return &container.FetchNamespaces{} },
-		)
-		fetch.RegisterFetcher(
-			func() fetch.Fetcher[scw.Region] { return &function.FetchNamespaces{} },
-		)
-		fetch.RegisterFetcher(
-			func() fetch.Fetcher[scw.Zone] { return &flexibleip.FetchFlexibleIPs{} },
-		)
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Region] { return &secret.FetchSecrets{} })
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Region] { return &vpc.FetchVPCs{} })
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Region] { return &file.FetchFileSystems{} })
-		fetch.RegisterFetcher(
-			func() fetch.Fetcher[scw.Region] { return &webhosting.FetchHostings{} },
-		)
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Zone] { return &vpcgw.FetchGateways{} })
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Zone] { return &vpcgw.FetchIPs{} })
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Region] { return &mongodb.FetchInstances{} })
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Region] { return &mongodb.FetchSnapshots{} })
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Region] { return &key_manager.FetchKeys{} })
-		fetch.RegisterFetcher(
-			func() fetch.Fetcher[scw.Region] { return &inference.FetchDeployments{} },
-		)
-		fetch.RegisterFetcher(func() fetch.Fetcher[scw.Region] { return &cockpit.FetchTokens{} })
-		fetch.RegisterFetcher(
-			func() fetch.Fetcher[scw.Region] { return &cockpit.FetchDataSources{} },
-		)
-		fetch.RegisterFetcher(
-			func() fetch.Fetcher[scw.Region] { return &registry.FetchNamespaces{} },
-		)
-		fetch.RegisterFetcher(
-			func() fetch.Fetcher[scw.Region] { return &searchdb.FetchDeployments{} },
-		)
-		fetch.RegisterFetcher(
-			func() fetch.Fetcher[scw.Region] { return &s2s_vpn.FetchVpnGateways{} },
-		)
+		zone := func(d fetch.Deleter[scw.Zone]) {
+			fetch.RegisterDeleter(func() fetch.Deleter[scw.Zone] { return d })
+		}
+		region := func(d fetch.Deleter[scw.Region]) {
+			fetch.RegisterDeleter(func() fetch.Deleter[scw.Region] { return d })
+		}
+
+		zone(&applesilicon.DeleteServers{})
+		zone(&baremetal.DeleteServers{})
+		zone(&block.DeleteSnapshots{})
+		zone(&block.DeleteVolumes{})
+		zone(&flexibleip.DeleteFlexibleIPs{})
+		zone(&instance.DeleteIPs{})
+		zone(&instance.DeleteSecurityGroups{})
+		zone(&instance.DeleteServers{})
+		zone(&instance.DeleteSnapshots{})
+		zone(&instance.DeleteVolumes{})
+		zone(&redis.DeleteClusters{})
+		zone(&vpcgw.DeleteGateways{})
+		zone(&vpcgw.DeleteIPs{})
+		region(&cockpit.DeleteDataSources{})
+		region(&cockpit.DeleteTokens{})
+		region(&container.DeleteNamespaces{})
+		region(&file.DeleteFileSystems{})
+		region(&function.DeleteNamespaces{})
+		region(&inference.DeleteDeployments{})
+		region(&ipam.DeleteIPs{})
+		region(&k8s.DeleteClusters{})
+		region(&key_manager.DeleteKeys{})
+		region(&lb.DeleteLoadBalancers{})
+		region(&mongodb.DeleteInstances{})
+		region(&mongodb.DeleteSnapshots{})
+		region(&object.DeleteBuckets{})
+		region(&rdb.DeleteBackups{})
+		region(&rdb.DeleteInstances{})
+		region(&rdb.DeleteSnapshots{})
+		region(&registry.DeleteNamespaces{})
+		region(&s2s_vpn.DeleteVpnGateways{})
+		region(&searchdb.DeleteDeployments{})
+		region(&secret.DeleteSecrets{})
+		region(&vpc.DeletePrivateNetworks{})
+		region(&vpc.DeleteVPCs{})
+		region(&webhosting.DeleteHostings{})
 	})
 }
 
-func listResources() *core.Command {
-	registerFetchers()
+// resourceFilterArgSpecs returns the project-id, zones and products arguments
+// shared by list-resources and prune.
+func resourceFilterArgSpecs(projectIDShort string) core.ArgSpecs {
+	registerProducts()
 
+	return core.ArgSpecs{
+		{
+			Name:         "project-id",
+			Short:        projectIDShort,
+			Positional:   true,
+			ValidateFunc: core.ValidateProjectID(),
+			Default: func(ctx context.Context) (value string, doc string) {
+				client := core.ExtractClient(ctx)
+				projectID, _ := client.GetDefaultProjectID()
+
+				return projectID, projectID
+			},
+		},
+		{
+			Name:  "zones.{index}",
+			Short: `Filter by zones (comma-separated, e.g. fr-par-1,nl-ams-1). If empty, all zones are queried`,
+		},
+		{
+			Name: "products.{index}",
+			Short: "Filter by products (comma-separated, e.g. " + strings.Join(
+				fetch.AllProductKeys(),
+				",",
+			) + "). If empty, all products are queried",
+			EnumValues: fetch.AllProductKeys(),
+		},
+	}
+}
+
+func listResources() *core.Command {
 	return &core.Command{
 		Short:     `List all resources across all zones`,
 		Long:      `List all resources across all zones and products. Results are grouped by locality and product. Errors are aggregated and not fail-fast.`,
 		Namespace: "account",
 		Resource:  "project",
 		Verb:      "list-resources",
-		ArgsType:  reflect.TypeOf(ListRequest{}),
-		ArgSpecs: core.ArgSpecs{
-			{
-				Name:         "project-id",
-				Short:        `Filter by project ID. If none is passed the default project ID will be used`,
-				Required:     false,
-				Deprecated:   false,
-				Positional:   true,
-				ValidateFunc: core.ValidateProjectID(),
-				Default: func(ctx context.Context) (value string, doc string) {
-					client := core.ExtractClient(ctx)
-					projectID, _ := client.GetDefaultProjectID()
-
-					return projectID, projectID
-				},
-			},
-			{
-				Name:  "zones.{index}",
-				Short: `Filter by zones (comma-separated, e.g. fr-par-1,nl-ams-1). If empty, all zones are queried`,
-			},
-			{
-				Name: "products.{index}",
-				Short: "Filter by products (comma-separated, e.g. " + strings.Join(
-					fetch.AllProductKeys(),
-					",",
-				) + "). If empty, all products are queried",
-				EnumValues: fetch.AllProductKeys(),
-			},
-		},
+		ArgsType:  reflect.TypeFor[ListRequest](),
+		ArgSpecs: resourceFilterArgSpecs(
+			`Filter by project ID. If none is passed the default project ID will be used`,
+		),
 		Run: runListResources,
 		View: &core.View{
 			Fields: []*core.ViewField{
@@ -180,6 +176,17 @@ func runListResources(ctx context.Context, argsI any) (any, error) {
 		return []fetch.ResourceResult{}, nil
 	}
 
+	return FetchAllResources(ctx, zones, products, *request.ProjectID), nil
+}
+
+// FetchAllResources lists all resources of a Project across the given zones and
+// products. Errors are aggregated and logged as warnings, not fail-fast.
+func FetchAllResources(
+	ctx context.Context,
+	zones []scw.Zone,
+	products []string,
+	projectID string,
+) []fetch.ResourceResult {
 	var allResults []fetch.ResourceResult
 	var resultsMu sync.Mutex
 
@@ -218,7 +225,7 @@ func runListResources(ctx context.Context, argsI any) (any, error) {
 				queried[queryKey] = true
 				mu.Unlock()
 
-				resources, err := fetcher.FetchAny(ctx, zone, *request.ProjectID)
+				resources, err := fetcher.FetchAny(ctx, zone, projectID)
 				if err != nil {
 					errorsMu.Lock()
 					fetchErrors = append(fetchErrors,
@@ -255,7 +262,7 @@ func runListResources(ctx context.Context, argsI any) (any, error) {
 
 	SortResults(allResults)
 
-	return allResults, nil
+	return allResults
 }
 
 // SortResults sorts results by locality, product, resource and ID.
@@ -305,7 +312,7 @@ func ResolveZones(requested []string) []scw.Zone {
 }
 
 func ResolveProducts(requested []string) []string {
-	registerFetchers()
+	registerProducts()
 
 	if len(requested) > 0 {
 		return requested

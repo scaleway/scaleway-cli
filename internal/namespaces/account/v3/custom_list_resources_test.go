@@ -246,6 +246,9 @@ func computeExpectedProductsFromCommands() map[string]struct{} {
 		"vpc-gw-ip",
 		"cockpit-data-source",
 		"mongodb-snapshot",
+		"rdb-backup",
+		"rdb-snapshot",
+		"vpc-private-network",
 	}
 	for _, p := range extraProducts {
 		expectedProducts[p] = struct{}{}

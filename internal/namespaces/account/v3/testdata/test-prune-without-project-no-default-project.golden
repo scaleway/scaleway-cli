@@ -1,0 +1,12 @@
+🎲🎲🎲 EXIT CODE: 1 🎲🎲🎲
+🟥🟥🟥 STDERR️️ 🟥🟥🟥️
+A project ID is required to prune a Project
+
+Hint:
+Pass a non-empty project-id or configure a default project ID with `scw init`.
+🟥🟥🟥 JSON STDERR 🟥🟥🟥
+{
+  "message": "a project ID is required to prune a Project",
+  "error": {},
+  "hint": "Pass a non-empty project-id or configure a default project ID with `scw init`."
+}

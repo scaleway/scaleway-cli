@@ -1,0 +1,132 @@
+🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
+🟩🟩🟩 STDOUT️ 🟩🟩🟩️
+LOCALITY  PRODUCT   RESOURCE         ID                                    NAME                                       STATUS   ERROR
+fr-par    ipam      ip               332dde45-2115-4467-8117-b2a3adc9e81d  172.16.12.3/22                             deleted  -
+fr-par    ipam      ip               4f520573-1f5d-444d-9497-aefa620ecbc3  172.16.12.2/22                             deleted  -
+fr-par    ipam      ip               583d9990-d578-472e-8cb8-03af5f4296eb  62.210.248.175/32                          deleted  -
+fr-par    ipam      ip               9db0e65b-51ed-4d47-aeec-bac723e6f636  fdcd:658e:d58:a944:4b7c:f9d1:b9a0:c55b/64  deleted  -
+fr-par    lb        lb               7b843b62-4a79-42ec-a069-4f0c26aac88b  cli-test-prune                             deleted  -
+fr-par    rdb       backup           3828c6f0-ed13-4028-9b97-6bddcd374751  cli-test-prune                             deleted  -
+fr-par    rdb       instance         5d103af7-fc84-4d1f-be37-0e175151fa31  cli-test-prune                             deleted  -
+fr-par    rdb       snapshot         8016cea9-7169-42e9-ac41-f40164472237  cli-test-prune                             deleted  -
+fr-par    vpc       private-network  f37f00b9-ddbc-4f66-9a16-dffe154d2760  cli-test-prune                             deleted  -
+fr-par    vpc       vpc              df6aa56b-622b-4eba-b24b-e286cce14a42  cli-test-prune                             deleted  -
+fr-par-1  block     volume           ca5966e4-6c75-4ccb-9499-7f29139262c2  Ubuntu 24.04 Noble Numbat_sbs_volume_0     deleted  -
+fr-par-1  instance  ip               583d9990-d578-472e-8cb8-03af5f4296eb  62.210.248.175                             deleted  -
+fr-par-1  instance  security-group   28885973-cf32-4377-9715-0f76b709e45c  Default security group                     deleted  -
+fr-par-1  instance  server           f45dca75-d9e7-4823-a03e-ba3f917bfd76  cli-test-prune                             deleted  -
+🟩🟩🟩 JSON STDOUT 🟩🟩🟩
+[
+  {
+    "locality": "fr-par",
+    "product": "ipam",
+    "resource": "ip",
+    "id": "332dde45-2115-4467-8117-b2a3adc9e81d",
+    "name": "172.16.12.3/22",
+    "status": "deleted"
+  },
+  {
+    "locality": "fr-par",
+    "product": "ipam",
+    "resource": "ip",
+    "id": "4f520573-1f5d-444d-9497-aefa620ecbc3",
+    "name": "172.16.12.2/22",
+    "status": "deleted"
+  },
+  {
+    "locality": "fr-par",
+    "product": "ipam",
+    "resource": "ip",
+    "id": "583d9990-d578-472e-8cb8-03af5f4296eb",
+    "name": "62.210.248.175/32",
+    "status": "deleted"
+  },
+  {
+    "locality": "fr-par",
+    "product": "ipam",
+    "resource": "ip",
+    "id": "9db0e65b-51ed-4d47-aeec-bac723e6f636",
+    "name": "fdcd:658e:d58:a944:4b7c:f9d1:b9a0:c55b/64",
+    "status": "deleted"
+  },
+  {
+    "locality": "fr-par",
+    "product": "lb",
+    "resource": "lb",
+    "id": "7b843b62-4a79-42ec-a069-4f0c26aac88b",
+    "name": "cli-test-prune",
+    "status": "deleted"
+  },
+  {
+    "locality": "fr-par",
+    "product": "rdb",
+    "resource": "backup",
+    "id": "3828c6f0-ed13-4028-9b97-6bddcd374751",
+    "name": "cli-test-prune",
+    "status": "deleted"
+  },
+  {
+    "locality": "fr-par",
+    "product": "rdb",
+    "resource": "instance",
+    "id": "5d103af7-fc84-4d1f-be37-0e175151fa31",
+    "name": "cli-test-prune",
+    "status": "deleted"
+  },
+  {
+    "locality": "fr-par",
+    "product": "rdb",
+    "resource": "snapshot",
+    "id": "8016cea9-7169-42e9-ac41-f40164472237",
+    "name": "cli-test-prune",
+    "status": "deleted"
+  },
+  {
+    "locality": "fr-par",
+    "product": "vpc",
+    "resource": "private-network",
+    "id": "f37f00b9-ddbc-4f66-9a16-dffe154d2760",
+    "name": "cli-test-prune",
+    "status": "deleted"
+  },
+  {
+    "locality": "fr-par",
+    "product": "vpc",
+    "resource": "vpc",
+    "id": "df6aa56b-622b-4eba-b24b-e286cce14a42",
+    "name": "cli-test-prune",
+    "status": "deleted"
+  },
+  {
+    "locality": "fr-par-1",
+    "product": "block",
+    "resource": "volume",
+    "id": "ca5966e4-6c75-4ccb-9499-7f29139262c2",
+    "name": "Ubuntu 24.04 Noble Numbat_sbs_volume_0",
+    "status": "deleted"
+  },
+  {
+    "locality": "fr-par-1",
+    "product": "instance",
+    "resource": "ip",
+    "id": "583d9990-d578-472e-8cb8-03af5f4296eb",
+    "name": "62.210.248.175",
+    "status": "deleted"
+  },
+  {
+    "locality": "fr-par-1",
+    "product": "instance",
+    "resource": "security-group",
+    "id": "28885973-cf32-4377-9715-0f76b709e45c",
+    "name": "Default security group",
+    "status": "deleted"
+  },
+  {
+    "locality": "fr-par-1",
+    "product": "instance",
+    "resource": "server",
+    "id": "f45dca75-d9e7-4823-a03e-ba3f917bfd76",
+    "name": "cli-test-prune",
+    "status": "deleted"
+  }
+]

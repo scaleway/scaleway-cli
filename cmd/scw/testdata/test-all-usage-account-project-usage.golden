@@ -14,6 +14,9 @@ AVAILABLE COMMANDS:
   list-resources        List all resources across all zones
   update                Update Project
 
+WORKFLOW COMMANDS:
+  prune                 Delete all resources in a Project
+
 FLAGS:
   -h, --help[=true|false]                help for project
       --list-sub-commands[=true|false]   List all subcommands

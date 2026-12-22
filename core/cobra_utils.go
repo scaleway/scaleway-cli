@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"reflect"
+	"slices"
 	"strings"
 
 	"github.com/scaleway/scaleway-cli/v2/internal/args"
@@ -61,10 +62,18 @@ func cobraRun(cmd *Command) func(*cobra.Command, []string) error {
 			return nil
 		}
 
-		// Apply default values on missing args.
-		rawArgs = ApplyDefaultValues(ctx, cmd.ArgSpecs, rawArgs)
-
 		positionalArgSpec := cmd.ArgSpecs.GetPositionalArg()
+
+		// Apply default values on missing args. A positional value counts as
+		// provided: the default value of the positional arg must not override it.
+		defaultArgSpecs := cmd.ArgSpecs
+		if positionalArgSpec != nil && len(rawArgs.GetPositionalArgs()) > 0 {
+			defaultArgSpecs = slices.DeleteFunc(
+				slices.Clone(cmd.ArgSpecs),
+				func(argSpec *ArgSpec) bool { return argSpec == positionalArgSpec },
+			)
+		}
+		rawArgs = ApplyDefaultValues(ctx, defaultArgSpecs, rawArgs)
 
 		// If this command has no positional argument or the positional arg is already passed, we execute the run
 		if positionalArgSpec == nil || rawArgs.Has(positionalArgSpec.Name) {

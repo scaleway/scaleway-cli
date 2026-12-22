@@ -316,6 +316,7 @@ var foldersUsingVCRv4 = []string{
 	"cmd/scw",
 	"core",
 	"internal/e2e",
+	"internal/namespaces/account/v3",
 	"internal/namespaces/alias",
 	"internal/namespaces/applesilicon/v1alpha1",
 	"internal/namespaces/autoscaling/v1alpha2",

@@ -1,0 +1,15 @@
+🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
+🟩🟩🟩 STDOUT️ 🟩🟩🟩️
+LOCALITY  PRODUCT  RESOURCE  ID                                          NAME                                        STATUS   ERROR
+fr-par    object   bucket    cli-test-bucket-prune-01234567890123456789  cli-test-bucket-prune-01234567890123456789  deleted  -
+🟩🟩🟩 JSON STDOUT 🟩🟩🟩
+[
+  {
+    "locality": "fr-par",
+    "product": "object",
+    "resource": "bucket",
+    "id": "cli-test-bucket-prune-01234567890123456789",
+    "name": "cli-test-bucket-prune-01234567890123456789",
+    "status": "deleted"
+  }
+]

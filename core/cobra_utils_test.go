@@ -62,6 +62,22 @@ func testGetCommands() *core.Commands {
 		},
 		&core.Command{
 			Namespace: "test",
+			Resource:  "positional-default",
+			ArgSpecs: core.ArgSpecs{
+				{
+					Name:       "name-id",
+					Positional: true,
+					Default:    core.DefaultValueSetter("default"),
+				},
+			},
+			AllowAnonymousClient: true,
+			ArgsType:             reflect.TypeFor[testType](),
+			Run: func(_ context.Context, argsI any) (i any, e error) {
+				return argsI.(*testType).NameID, nil
+			},
+		},
+		&core.Command{
+			Namespace: "test",
 			Resource:  "multi-positional",
 			ArgSpecs: core.ArgSpecs{
 				{
@@ -215,6 +231,24 @@ func Test_PositionalArg(t *testing.T) {
 			),
 		}))
 	})
+
+	t.Run("positional value overrides default", core.Test(&core.TestConfig{
+		Commands: testGetCommands(),
+		Cmd:      "scw test positional-default plop",
+		Check: func(t *testing.T, ctx *core.CheckFuncCtx) {
+			t.Helper()
+			assert.Equal(t, "plop", ctx.Result)
+		},
+	}))
+
+	t.Run("default used without positional value", core.Test(&core.TestConfig{
+		Commands: testGetCommands(),
+		Cmd:      "scw test positional-default",
+		Check: func(t *testing.T, ctx *core.CheckFuncCtx) {
+			t.Helper()
+			assert.Equal(t, "default", ctx.Result)
+		},
+	}))
 
 	t.Run("simple", core.Test(&core.TestConfig{
 		Commands: testGetCommands(),

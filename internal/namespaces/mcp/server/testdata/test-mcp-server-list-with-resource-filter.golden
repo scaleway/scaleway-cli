@@ -7,6 +7,7 @@ account    project   delete-with-resources  account_project_delete-with-resource
 account    project   get                    account_project_get                    Get an existing Project
 account    project   list                   account_project_list                   List all Projects of an Organization
 account    project   list-resources         account_project_list-resources         List all resources across all zones
+account    project   prune                  account_project_prune                  Delete all resources in a Project
 account    project   update                 account_project_update                 Update Project
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 [
@@ -51,6 +52,13 @@ account    project   update                 account_project_update              
     "verb": "list-resources",
     "tool_name": "account_project_list-resources",
     "short": "List all resources across all zones"
+  },
+  {
+    "namespace": "account",
+    "resource": "project",
+    "verb": "prune",
+    "tool_name": "account_project_prune",
+    "short": "Delete all resources in a Project"
   },
   {
     "namespace": "account",
