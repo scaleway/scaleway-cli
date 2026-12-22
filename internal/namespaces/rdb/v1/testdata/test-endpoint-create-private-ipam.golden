@@ -1,35 +1,35 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-✅ Endpoint b15296de-3c6a-4f83-afcc-11b624ec5ffd successfully added.
+✅ Endpoint 5f0dacc8-53da-40a3-9920-2ca749871607 successfully added.
 
 Endpoints:
-ID                                    IP              PORT   NAME  HOSTNAME
-424247b7-0231-43c5-89e5-9f8f1abc9447  51.159.114.202  23524  -     -
-b15296de-3c6a-4f83-afcc-11b624ec5ffd  172.16.0.2      5432   -     -
+ID                                    IP             PORT  NAME  HOSTNAME
+0cb6767f-f1b6-4214-90c0-89c3faf3c3ee  62.210.39.141  3072  -     -
+5f0dacc8-53da-40a3-9920-2ca749871607  172.16.24.2    5432  -     -
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
   "Endpoints": [
     {
-      "id": "424247b7-0231-43c5-89e5-9f8f1abc9447",
-      "ip": "51.159.114.202",
-      "port": 23524,
+      "id": "0cb6767f-f1b6-4214-90c0-89c3faf3c3ee",
+      "ip": "62.210.39.141",
+      "port": 3072,
       "name": null
     },
     {
-      "id": "b15296de-3c6a-4f83-afcc-11b624ec5ffd",
-      "ip": "172.16.0.2",
+      "id": "5f0dacc8-53da-40a3-9920-2ca749871607",
+      "ip": "172.16.24.2",
       "port": 5432,
       "name": null,
       "private_network": {
-        "private_network_id": "ca76b144-f58c-4312-9345-e6e5619177f5",
-        "service_ip": "172.16.0.2/22",
+        "private_network_id": "ef49a8ba-2358-498d-b1a3-bed5aa46bb7e",
+        "service_ip": "172.16.24.2/22",
         "zone": "fr-par-1",
         "provisioning_mode": "ipam"
       }
     }
   ],
   "Success": {
-    "message": "Endpoint b15296de-3c6a-4f83-afcc-11b624ec5ffd successfully added",
+    "message": "Endpoint 5f0dacc8-53da-40a3-9920-2ca749871607 successfully added",
     "details": ""
   }
 }

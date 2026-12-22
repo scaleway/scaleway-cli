@@ -4,10 +4,10 @@
 
 Rules:
 IP              PROTOCOL  DIRECTION  ACTION  DESCRIPTION              PORT
-0.0.0.0/0       tcp       inbound    allow   Allow All                18112
-1.2.3.4/32      tcp       inbound    allow   some-unique-description  18112
-10.10.10.10/32  tcp       inbound    allow   some-unique-description  18112
-192.168.1.0/30  tcp       inbound    allow   some-unique-description  18112
+0.0.0.0/0       tcp       inbound    allow   Allow All                24630
+1.2.3.4/32      tcp       inbound    allow   some-unique-description  24630
+10.10.10.10/32  tcp       inbound    allow   some-unique-description  24630
+192.168.1.0/30  tcp       inbound    allow   some-unique-description  24630
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
   "Rules": [
@@ -17,7 +17,7 @@ IP              PROTOCOL  DIRECTION  ACTION  DESCRIPTION              PORT
       "direction": "inbound",
       "action": "allow",
       "description": "Allow All",
-      "port": 18112
+      "port": 24630
     },
     {
       "ip": "1.2.3.4/32",
@@ -25,7 +25,7 @@ IP              PROTOCOL  DIRECTION  ACTION  DESCRIPTION              PORT
       "direction": "inbound",
       "action": "allow",
       "description": "some-unique-description",
-      "port": 18112
+      "port": 24630
     },
     {
       "ip": "10.10.10.10/32",
@@ -33,7 +33,7 @@ IP              PROTOCOL  DIRECTION  ACTION  DESCRIPTION              PORT
       "direction": "inbound",
       "action": "allow",
       "description": "some-unique-description",
-      "port": 18112
+      "port": 24630
     },
     {
       "ip": "192.168.1.0/30",
@@ -41,7 +41,7 @@ IP              PROTOCOL  DIRECTION  ACTION  DESCRIPTION              PORT
       "direction": "inbound",
       "action": "allow",
       "description": "some-unique-description",
-      "port": 18112
+      "port": 24630
     }
   ],
   "Success": {

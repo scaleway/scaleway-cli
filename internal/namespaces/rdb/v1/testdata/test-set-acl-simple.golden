@@ -4,7 +4,7 @@
 
 Rules:
 IP          PROTOCOL  DIRECTION  ACTION  DESCRIPTION  PORT
-1.2.3.4/32  tcp       inbound    allow   something    8174
+1.2.3.4/32  tcp       inbound    allow   something    6684
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
   "Rules": [
@@ -14,7 +14,7 @@ IP          PROTOCOL  DIRECTION  ACTION  DESCRIPTION  PORT
       "direction": "inbound",
       "action": "allow",
       "description": "something",
-      "port": 8174
+      "port": 6684
     }
   ],
   "Success": {

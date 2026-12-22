@@ -2,26 +2,26 @@
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
 CreatedAt                   few seconds ago
 Region                      fr-par
-ID                          a5659442-e0eb-429a-9524-ae3594e6da49
+ID                          721eb21e-ffd7-4c9e-af08-749f8e3e9824
 Name                        foo2
 OrganizationID              5ebc0159-7cb7-406c-9521-9347d1987fb2
 ProjectID                   5ebc0159-7cb7-406c-9521-9347d1987fb2
 Status                      ready
-Engine                      PostgreSQL-15
+Engine                      PostgreSQL-17
 IsHaCluster                 false
-HighAvailabilityMode        unknown_high_availability_mode
+HighAvailabilityMode        disabled
 NodeType                    db-dev-s
-Endpoints.0.ID              e1e87bb7-3e2f-4d36-ab2f-5d74a0e8672d
-Endpoints.0.IP              195.154.69.220
-Endpoints.0.Port            12333
+Endpoints.0.ID              0614f2dc-27a9-467d-b1d4-48b75e632ce5
+Endpoints.0.IP              51.159.205.168
+Endpoints.0.Port            24197
 LogsPolicy.MaxAgeRetention  30
 BackupSameRegion            false
 Encryption.Enabled          false
 
 Endpoint:
-ID    e1e87bb7-3e2f-4d36-ab2f-5d74a0e8672d
-IP    195.154.69.220
-Port  12333
+ID    0614f2dc-27a9-467d-b1d4-48b75e632ce5
+IP    51.159.205.168
+Port  24197
 
 Volume:
 Type   lssd
@@ -51,17 +51,17 @@ work_mem                         16
     "class": "lssd"
   },
   "region": "fr-par",
-  "id": "a5659442-e0eb-429a-9524-ae3594e6da49",
+  "id": "721eb21e-ffd7-4c9e-af08-749f8e3e9824",
   "name": "foo2",
   "organization_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
   "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
   "status": "ready",
-  "engine": "PostgreSQL-15",
+  "engine": "PostgreSQL-17",
   "upgradable_version": [],
   "endpoint": {
-    "id": "e1e87bb7-3e2f-4d36-ab2f-5d74a0e8672d",
-    "ip": "195.154.69.220",
-    "port": 12333,
+    "id": "0614f2dc-27a9-467d-b1d4-48b75e632ce5",
+    "ip": "51.159.205.168",
+    "port": 24197,
     "name": null
   },
   "tags": [],
@@ -92,15 +92,15 @@ work_mem                         16
     }
   ],
   "is_ha_cluster": false,
-  "high_availability_mode": "unknown_high_availability_mode",
+  "high_availability_mode": "disabled",
   "read_replicas": [],
   "node_type": "db-dev-s",
   "init_settings": [],
   "endpoints": [
     {
-      "id": "e1e87bb7-3e2f-4d36-ab2f-5d74a0e8672d",
-      "ip": "195.154.69.220",
-      "port": 12333,
+      "id": "0614f2dc-27a9-467d-b1d4-48b75e632ce5",
+      "ip": "51.159.205.168",
+      "port": 24197,
       "name": null
     }
   ],
