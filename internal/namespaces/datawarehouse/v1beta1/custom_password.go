@@ -3,12 +3,15 @@ package datawarehouse
 import (
 	"context"
 	"errors"
+	"time"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/passwordgenerator"
 	datawarehouse "github.com/scaleway/scaleway-sdk-go/api/datawarehouse/v1beta1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
+
+const deploymentActionTimeout = 20 * time.Minute
 
 type CreateDeploymentResult struct {
 	*datawarehouse.Deployment
@@ -45,6 +48,23 @@ func deploymentCreateBuilder(c *core.Command) *core.Command {
 		}
 
 		return result, nil
+	}
+
+	c.WaitFunc = func(ctx context.Context, _, respI any) (any, error) {
+		prev := respI.(CreateDeploymentResult)
+		api := datawarehouse.NewAPI(core.ExtractClient(ctx))
+
+		deployment, err := api.WaitForDeployment(&datawarehouse.WaitForDeploymentRequest{
+			DeploymentID:  prev.ID,
+			Region:        prev.Region,
+			Timeout:       new(deploymentActionTimeout),
+			RetryInterval: core.DefaultRetryInterval,
+		})
+		if err != nil {
+			return nil, err
+		}
+
+		return CreateDeploymentResult{Deployment: deployment, Password: prev.Password}, nil
 	}
 
 	return c
