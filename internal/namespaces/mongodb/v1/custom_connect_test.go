@@ -5,6 +5,7 @@ import (
 	"net/url"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"slices"
 	"testing"
 
@@ -71,6 +72,12 @@ func Test_InstanceConnect(t *testing.T) {
 	}))
 
 	t.Run("simple", func(t *testing.T) {
+		// Exercise Windows-style backslashes and spaces on Unix runners too.
+		tempDir := filepath.Join(t.TempDir(), `MongoDB\TLS Files`)
+		require.NoError(t, os.MkdirAll(tempDir, 0o700))
+		t.Setenv("TMPDIR", tempDir)
+		t.Setenv("TMP", tempDir)
+
 		var certPath string
 
 		core.Test(&core.TestConfig{

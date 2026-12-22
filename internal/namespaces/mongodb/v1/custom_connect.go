@@ -16,9 +16,7 @@ import (
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
 
-// defaultConnectTemplate renders the default mongosh invocation.
-// ConnURL has no password (mongosh prompts when --username is set without one).
-// CertPath is quoted so paths with spaces survive shlex splitting.
+// defaultConnectTemplate describes the built-in mongosh invocation in CLI help.
 const defaultConnectTemplate = `mongosh {{.ConnURL}} --username {{.Username}} --tlsCAFile "{{.CertPath}}"`
 
 type instanceConnectArgs struct {
@@ -160,6 +158,24 @@ func (d *instanceConnectTemplateData) downloadCertificate() (string, error) {
 	return certPath, nil
 }
 
+func (d *instanceConnectTemplateData) commandArgs(tmpl string) ([]string, error) {
+	if tmpl != defaultConnectTemplate {
+		return connect.RenderCommand(tmpl, d)
+	}
+
+	// Pass the certificate path directly because shlex consumes Windows backslashes.
+	connURL, err := d.ConnURL()
+	if err != nil {
+		return nil, err
+	}
+	certPath, err := d.CertPath()
+	if err != nil {
+		return nil, err
+	}
+
+	return []string{"mongosh", connURL, "--username", d.Username, "--tlsCAFile", certPath}, nil
+}
+
 func instanceConnectCommand() *core.Command {
 	return &core.Command{
 		Namespace: "mongodb",
@@ -234,7 +250,7 @@ Available variables:
 				}
 			}()
 
-			cmdArgs, err := connect.RenderCommand(args.Template, templateData)
+			cmdArgs, err := templateData.commandArgs(args.Template)
 			if err != nil {
 				return nil, err
 			}
