@@ -320,6 +320,7 @@ var foldersUsingVCRv4 = []string{
 	"internal/namespaces/applesilicon/v1alpha1",
 	"internal/namespaces/autoscaling/v1alpha2",
 	"internal/namespaces/baremetal/v1",
+	"internal/namespaces/billing/v2beta1",
 	"internal/namespaces/block/v1",
 	"internal/namespaces/config",
 	"internal/namespaces/container/v1",
