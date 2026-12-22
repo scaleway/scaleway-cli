@@ -11,7 +11,7 @@ import (
 
 type rdbConfigGetRequest struct {
 	InstanceID     string
-	Type           rdbConfigType
+	Type           ConfigType
 	User           string
 	Db             string //nolint: stylecheck
 	PrivateNetwork bool
@@ -60,12 +60,12 @@ where suggested in the snippet.`,
 				Short:    "Configuration template type",
 				Required: true,
 				EnumValues: []string{
-					string(rdbConfigTypePHP),
-					string(rdbConfigTypeNode),
-					string(rdbConfigTypeTypeScript),
-					string(rdbConfigTypePython),
-					string(rdbConfigTypeGo),
-					string(rdbConfigTypeRust),
+					string(ConfigTypePHP),
+					string(ConfigTypeNode),
+					string(ConfigTypeTypeScript),
+					string(ConfigTypePython),
+					string(ConfigTypeGo),
+					string(ConfigTypeRust),
 				},
 			},
 			{

@@ -16,13 +16,13 @@ var configTemplatesFS embed.FS
 var configTemplates = template.Must(template.ParseFS(configTemplatesFS, "templates/*.tmpl"))
 
 func init() {
-	for _, configType := range []rdbConfigType{
-		rdbConfigTypePHP,
-		rdbConfigTypeNode,
-		rdbConfigTypeTypeScript,
-		rdbConfigTypePython,
-		rdbConfigTypeGo,
-		rdbConfigTypeRust,
+	for _, configType := range []ConfigType{
+		ConfigTypePHP,
+		ConfigTypeNode,
+		ConfigTypeTypeScript,
+		ConfigTypePython,
+		ConfigTypeGo,
+		ConfigTypeRust,
 	} {
 		for _, engineSuffix := range []string{"postgresql", "mysql"} {
 			name := configTemplateName(configType, engineSuffix)
@@ -33,7 +33,7 @@ func init() {
 	}
 }
 
-func configTemplateName(configType rdbConfigType, engineSuffix string) string {
+func configTemplateName(configType ConfigType, engineSuffix string) string {
 	return fmt.Sprintf("%s-%s.tmpl", configType, engineSuffix)
 }
 
@@ -100,7 +100,7 @@ func engineTemplateSuffix(family engineFamily) (string, error) {
 	}
 }
 
-func renderConfigTemplate(configType rdbConfigType, info *ConnectionInfo) (core.RawResult, error) {
+func RenderConfigTemplate(configType ConfigType, info *ConnectionInfo) (core.RawResult, error) {
 	engineSuffix, err := engineTemplateSuffix(info.EngineFamily)
 	if err != nil {
 		return core.RawResult(""), err
