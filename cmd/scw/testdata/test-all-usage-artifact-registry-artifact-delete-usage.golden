@@ -10,8 +10,8 @@ EXAMPLES:
     scw artifact-registry artifact delete artifact-id.0=11111111-1111-1111-1111-111111111111
 
 ARGS:
-  [artifact-id.{index}]   
-  [region=fr-par]         Region to target. If none is passed will use default region from the config (it-mil)
+  [artifact-ids.{index}]   
+  [region=fr-par]          Region to target. If none is passed will use default region from the config (it-mil)
 
 FLAGS:
   -h, --help[=true|false]                help for delete
