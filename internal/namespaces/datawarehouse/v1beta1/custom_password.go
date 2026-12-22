@@ -2,6 +2,7 @@ package datawarehouse
 
 import (
 	"context"
+	"errors"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/passwordgenerator"
@@ -80,16 +81,17 @@ func userCreateBuilder(c *core.Command) *core.Command {
 }
 
 func userUpdateBuilder(c *core.Command) *core.Command {
-	c.ArgSpecs.GetByName("password").Short += ". Leave empty to keep the current password."
-
-	run := c.Run
-	c.Run = func(ctx context.Context, args any) (any, error) {
-		req := args.(*datawarehouse.UpdateUserRequest)
-		if req.Password != nil && *req.Password == "" {
-			req.Password = nil
+	password := c.ArgSpecs.GetByName("password")
+	password.Short += ". Leave unset to keep the current password."
+	password.ValidateFunc = func(argSpec *core.ArgSpec, value any) error {
+		if ptr, ok := value.(*string); ok && ptr != nil && *ptr == "" {
+			return &core.CliError{
+				Err:  errors.New("password cannot be empty"),
+				Hint: "Unset the password argument to keep the current password.",
+			}
 		}
 
-		return run(ctx, req)
+		return core.DefaultArgSpecValidateFunc()(argSpec, value)
 	}
 
 	return c
