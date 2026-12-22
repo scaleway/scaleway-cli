@@ -22,8 +22,8 @@ import (
 // (e.g. a TLS certificate path) rendered through a template loses its
 // separators. A caller that must pass such a path on its default command
 // should build the argv slice directly instead of going through a template
-// (see the mongodb connect command). Redis's default template still renders
-// its cert path through shlex and shares this latent limitation.
+// (see the mongodb and redis connect commands); only user-supplied custom
+// templates go through shlex here.
 func RenderCommand(tmpl string, data any) ([]string, error) {
 	if strings.TrimSpace(tmpl) == "" {
 		return nil, errors.New("empty connect template")

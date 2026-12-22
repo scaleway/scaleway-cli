@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"strconv"
 	"sync"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
@@ -155,6 +156,41 @@ func (d *clusterConnectTemplateData) downloadCertificate() (string, error) {
 	return certPath, nil
 }
 
+// commandArgs builds the argv for the connect command. For the default
+// template it builds the argv directly, bypassing connect.RenderCommand, so a
+// Windows certificate path is not mangled by shlex's backslash handling. Any
+// other template is rendered through connect.RenderCommand.
+func (d *clusterConnectTemplateData) commandArgs(tmpl string) ([]string, error) {
+	if tmpl != defaultConnectTemplate {
+		return connect.RenderCommand(tmpl, d)
+	}
+
+	endpoint, err := d.Endpoint()
+	if err != nil {
+		return nil, err
+	}
+	cluster, err := d.Cluster()
+	if err != nil {
+		return nil, err
+	}
+
+	args := []string{
+		"redis-cli",
+		"-h", endpoint.Host,
+		"-p", strconv.FormatUint(uint64(endpoint.Port), 10),
+	}
+	if cluster.TLSEnabled {
+		certPath, err := d.CACert()
+		if err != nil {
+			return nil, err
+		}
+		args = append(args, "--tls", "--cacert", certPath)
+	}
+	args = append(args, "--user", cluster.UserName)
+
+	return args, nil
+}
+
 func clusterConnectCommand() *core.Command {
 	return &core.Command{
 		Namespace: "redis",
@@ -239,7 +275,7 @@ Available variables:
 				}
 			}()
 
-			cmdArgs, err := connect.RenderCommand(args.Template, templateData)
+			cmdArgs, err := templateData.commandArgs(args.Template)
 			if err != nil {
 				return nil, err
 			}
