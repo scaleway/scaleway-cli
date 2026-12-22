@@ -938,7 +938,7 @@ func artifactRegistryArtifactDelete() *core.Command {
 		ArgsType:   reflect.TypeFor[artifactregistry.DeleteArtifactsRequest](),
 		ArgSpecs: core.ArgSpecs{
 			{
-				Name:       "artifact-id.{index}",
+				Name:       "artifact-ids.{index}",
 				Required:   false,
 				Deprecated: false,
 				Positional: false,

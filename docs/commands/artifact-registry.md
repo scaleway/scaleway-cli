@@ -51,10 +51,10 @@ scw artifact-registry artifact delete [arg=value ...]
 
 **Arguments:**
 
-| Name                | Description                                                                 | Argument Specifications                 |
-|---------------------|-----------------------------------------------------------------------------|-----------------------------------------|
-| artifact-id.{index} |                                                                             |                                         |
-| region              | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `it-mil` |
+| Name                 | Description                                                                 | Argument Specifications                 |
+|----------------------|-----------------------------------------------------------------------------|-----------------------------------------|
+| artifact-ids.{index} |                                                                             |                                         |
+| region               | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `it-mil` |
 
 
 **Examples:**
