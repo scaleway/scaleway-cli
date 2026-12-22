@@ -214,11 +214,10 @@ Available variables:
 		Run: func(ctx context.Context, argsI any) (any, error) {
 			args := argsI.(*instanceConnectArgs)
 			client := core.ExtractClient(ctx)
-			api := mongodb.NewAPI(client)
 
 			username := args.Username
 			if username == "" {
-				users, err := api.ListUsers(&mongodb.ListUsersRequest{
+				users, err := mongodb.NewAPI(client).ListUsers(&mongodb.ListUsersRequest{
 					Region:     args.Region,
 					InstanceID: args.InstanceID,
 				}, scw.WithAllPages())
