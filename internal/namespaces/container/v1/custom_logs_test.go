@@ -94,7 +94,6 @@ func Test_ContainerLogs(t *testing.T) {
 	}))
 }
 
-// Register cleanup before waiting so a failed deployment cannot bypass it.
 func waitForLogsNamespace(ctx *core.BeforeFuncCtx) error {
 	ns := ctx.Meta["Namespace"].(*containerSDK.Namespace)
 	api := containerSDK.NewAPI(ctx.Client)

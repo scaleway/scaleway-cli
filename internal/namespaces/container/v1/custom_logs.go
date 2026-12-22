@@ -21,8 +21,6 @@ type containerLogsRequest struct {
 	PollInterval time.Duration
 }
 
-// resource resolves the container's project (container -> namespace -> project) so the Cockpit
-// data source lookup is scoped to the right project, not just the default one.
 func (r *containerLogsRequest) resource(ctx context.Context) (cockpit.Resource, error) {
 	api := container.NewAPI(core.ExtractClient(ctx))
 

@@ -167,7 +167,7 @@ type TestConfig struct {
 	// If set to true the client will be initialize to use a e2e token.
 	UseE2EClient bool
 
-	// LiveOnly runs only with --cassettes and bypasses recording for sensitive data.
+	// LiveOnly requires --cassettes but never records HTTP interactions.
 	LiveOnly bool
 
 	// DefaultRegion to use with scw client (default: scw.RegionFrPar)
@@ -415,7 +415,6 @@ func Test(config *TestConfig) func(t *testing.T) {
 			ctx = interactive.InjectMockResponseToContext(ctx, config.PromptResponseMocks)
 		}
 
-		// Without a recorder, both the SDK and Bootstrap use their live HTTP clients.
 		var httpClient *http.Client
 		if !config.LiveOnly {
 			folder, err := os.Getwd()

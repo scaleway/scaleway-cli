@@ -252,7 +252,6 @@ func run(
 	return data, nil
 }
 
-// streamRequested is true when args expose Stream=true (see StreamArgSpec).
 func streamRequested(argsI any) bool {
 	v := reflect.ValueOf(argsI)
 	if v.Kind() == reflect.Pointer {
@@ -266,7 +265,6 @@ func streamRequested(argsI any) bool {
 	return f.IsValid() && f.Kind() == reflect.Bool && f.Bool()
 }
 
-// runStream prints each batch emitted by cmd.StreamFunc as soon as it is received.
 func runStream(ctx context.Context, cmd *Command, argsI any) (any, error) {
 	ctx, stop := signal.NotifyContext(ctx, followStopSignals...)
 	defer stop()
@@ -277,7 +275,7 @@ func runStream(ctx context.Context, cmd *Command, argsI any) (any, error) {
 		return nil, err
 	}
 
-	// Everything was already printed.
+	// Prevent Bootstrap from printing a final result after the stream ends.
 	return RawResult(nil), nil
 }
 

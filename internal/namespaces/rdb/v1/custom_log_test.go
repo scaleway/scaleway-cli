@@ -53,7 +53,6 @@ func Test_InstanceLogs(t *testing.T) {
 	}))
 }
 
-// Register cleanup before waiting so a failed deployment cannot bypass it.
 func cleanupLogsInstance(ctx *core.BeforeFuncCtx) error {
 	instance := ctx.Meta["Instance"].(rdb.CreateInstanceResult)
 	api := rdbSDK.NewAPI(ctx.Client)

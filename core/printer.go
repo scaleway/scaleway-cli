@@ -209,7 +209,7 @@ func (p *Printer) Print(data any, opt *human.Layout) error {
 	return nil
 }
 
-// stream returns an emitter whose column widths and header belong to one command.
+// stream keeps column widths and header state local to one command.
 func (p *Printer) stream(layout *human.Layout) func(any) error {
 	var widths []int
 
@@ -243,7 +243,7 @@ func (p *Printer) stream(layout *human.Layout) func(any) error {
 			block.NoHeaders = p.noHeaders || widths != nil
 			if widths == nil {
 				widths = block.ColumnWidths()
-				// Only the columns before the last one need a fixed width.
+				// The last column can grow without shifting any other column.
 				widths[len(widths)-1] = 0
 			}
 			if _, err := fmt.Fprintln(p.stdout, block.RenderTable(widths)); err != nil {
@@ -265,7 +265,7 @@ func (p *Printer) printHuman(data any, opt *human.Layout) error {
 
 	if table, ok := data.(HumanTable); ok {
 		data = table.HumanTable()
-		opt.NoShrinking = true // The last column contains the log message.
+		opt.NoShrinking = true
 	}
 
 	if !isError {
@@ -422,7 +422,6 @@ func (p *Printer) printYAML(data any, stream bool) error {
 		return err
 	}
 	if stream && !isError {
-		// Each emission is a separate YAML document, even for multiline messages.
 		if _, err := io.WriteString(writer, "---\n"); err != nil {
 			return err
 		}

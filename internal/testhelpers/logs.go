@@ -11,8 +11,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// LimitStream stops the real stream after count successful emissions, regardless
-// of how many lines the printer writes for headers or multiline messages.
+// LimitStream stops after count entries, regardless of headers or line wrapping.
 func LimitStream(cmd *core.Command, count int) {
 	stream := cmd.StreamFunc
 	cmd.StreamFunc = func(ctx context.Context, args any, emit func(any) error) error {

@@ -16,7 +16,7 @@ import (
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
 
-// DefaultPollInterval is how often the CLI requests Cockpit for new lines when streaming.
+// DefaultPollInterval is how often the CLI polls Cockpit for new logs.
 const DefaultPollInterval = 2 * time.Second
 
 // Resource identifies the logs of a Scaleway resource in Cockpit.
@@ -24,7 +24,7 @@ type Resource struct {
 	// Type is the Loki resource_type label (e.g. serverless_container, rdb_instance_postgresql).
 	Type string
 	ID   string
-	// ProjectID scopes the Cockpit data source lookup; required for resources outside the default project.
+	// ProjectID selects the resource's data source even outside the default project.
 	ProjectID string
 	Region    scw.Region
 }
@@ -61,7 +61,7 @@ func (l Lines) HumanTable() any {
 	return rows
 }
 
-// Recent returns the newest logs of r over the last span, at most entryCount if set.
+// Recent returns logs newest first, limited to entryCount when set.
 func Recent(ctx context.Context, r Resource, span time.Duration, entryCount *int) (Lines, error) {
 	s, err := openLogs(ctx, r)
 	if err != nil {
@@ -90,11 +90,7 @@ func Recent(ctx context.Context, r Resource, span time.Duration, entryCount *int
 	return Lines(entries), nil
 }
 
-// Stream emits the newest logs of r over the last span, then every new line until ctx is done,
-// polling Cockpit every pollInterval.
-// Each entry is emitted alone so -o json produces one object per line.
-// ponytail: polls query_range from the last seen timestamp, lines ingested late with an older
-// timestamp are skipped; switch to Loki's /tail websocket if that matters.
+// Stream emits recent logs one entry at a time, oldest first, then polls for new entries.
 func Stream(
 	ctx context.Context,
 	r Resource,
@@ -114,7 +110,6 @@ func Stream(
 	defer ticker.Stop()
 
 	start := time.Now().Add(-span)
-	// The first query goes backward to get the newest lines of the window, then we read forward.
 	forward := false
 
 	for {
@@ -124,11 +119,13 @@ func Stream(
 		}
 
 		if !forward {
+			// The initial query fetches the newest entries first.
 			slices.Reverse(entries)
 			forward = true
 		}
 
 		if len(entries) > 0 {
+			// Resuming after the last timestamp skips late arrivals at or before it.
 			start = entries[len(entries)-1].Timestamp.Add(time.Nanosecond)
 
 			for _, entry := range entries {
@@ -154,7 +151,6 @@ type session struct {
 	selector   string
 }
 
-// openLogs finds the Scaleway logs data source and authenticates with the IAM secret key.
 func openLogs(ctx context.Context, r Resource) (*session, error) {
 	client := core.ExtractClient(ctx)
 	api := cockpit.NewRegionalAPI(client)
@@ -195,8 +191,6 @@ type lokiResponse struct {
 	} `json:"data"`
 }
 
-// query returns the lines of every stream between start and end, oldest first when forward,
-// newest first otherwise.
 func (s *session) query(ctx context.Context, start, end time.Time, forward bool) ([]Entry, error) {
 	values := url.Values{}
 	values.Set("query", s.selector)

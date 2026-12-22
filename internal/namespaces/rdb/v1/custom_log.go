@@ -76,7 +76,6 @@ type instanceLogsArgs struct {
 	PollInterval time.Duration
 }
 
-// resource returns the Cockpit logs of the instance, labelled per engine (e.g. rdb_instance_postgresql).
 func (a *instanceLogsArgs) resource(ctx context.Context) (cockpit.Resource, error) {
 	instance, err := rdb.NewAPI(core.ExtractClient(ctx)).GetInstance(&rdb.GetInstanceRequest{
 		InstanceID: a.InstanceID,
