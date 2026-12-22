@@ -14,16 +14,31 @@ import (
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
 
+// CommandArgs builds the argv for a connect command. A user-supplied custom
+// template (tmpl != defaultTmpl) is rendered through RenderCommand. The default
+// template is never rendered: buildDefault constructs the argv directly, so a
+// Windows filesystem path (e.g. a TLS certificate) is not mangled by shlex's
+// backslash handling. New connect commands should use this rather than calling
+// RenderCommand directly.
+func CommandArgs(
+	tmpl, defaultTmpl string,
+	data any,
+	buildDefault func() ([]string, error),
+) ([]string, error) {
+	if tmpl != defaultTmpl {
+		return RenderCommand(tmpl, data)
+	}
+
+	return buildDefault()
+}
+
 // RenderCommand renders a Go text/template into a command line using the
 // given data. The rendered output is split with shlex (quotes honored) and
 // executed directly, without any shell.
 //
-// Note: shlex treats backslashes as escapes, so a Windows filesystem path
-// (e.g. a TLS certificate path) rendered through a template loses its
-// separators. A caller that must pass such a path on its default command
-// should build the argv slice directly instead of going through a template
-// (see the mongodb and redis connect commands); only user-supplied custom
-// templates go through shlex here.
+// shlex treats backslashes as escapes, so a Windows filesystem path rendered
+// through a template loses its separators; CommandArgs builds the default
+// command's argv directly to avoid that.
 func RenderCommand(tmpl string, data any) ([]string, error) {
 	if strings.TrimSpace(tmpl) == "" {
 		return nil, errors.New("empty connect template")

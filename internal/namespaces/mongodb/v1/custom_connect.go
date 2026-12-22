@@ -158,12 +158,10 @@ func (d *instanceConnectTemplateData) downloadCertificate() (string, error) {
 	return certPath, nil
 }
 
-func (d *instanceConnectTemplateData) commandArgs(tmpl string) ([]string, error) {
-	if tmpl != defaultConnectTemplate {
-		return connect.RenderCommand(tmpl, d)
-	}
-
-	// Pass the certificate path directly because shlex consumes Windows backslashes.
+// buildDefaultArgs builds the argv for the default mongosh invocation. The
+// certificate path is placed directly in the argv, not rendered through a
+// template, so shlex does not consume its Windows backslashes.
+func (d *instanceConnectTemplateData) buildDefaultArgs() ([]string, error) {
 	connURL, err := d.ConnURL()
 	if err != nil {
 		return nil, err
@@ -250,7 +248,12 @@ Available variables:
 				}
 			}()
 
-			cmdArgs, err := templateData.commandArgs(args.Template)
+			cmdArgs, err := connect.CommandArgs(
+				args.Template,
+				defaultConnectTemplate,
+				templateData,
+				templateData.buildDefaultArgs,
+			)
 			if err != nil {
 				return nil, err
 			}

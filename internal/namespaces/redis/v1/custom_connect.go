@@ -156,15 +156,10 @@ func (d *clusterConnectTemplateData) downloadCertificate() (string, error) {
 	return certPath, nil
 }
 
-// commandArgs builds the argv for the connect command. For the default
-// template it builds the argv directly, bypassing connect.RenderCommand, so a
-// Windows certificate path is not mangled by shlex's backslash handling. Any
-// other template is rendered through connect.RenderCommand.
-func (d *clusterConnectTemplateData) commandArgs(tmpl string) ([]string, error) {
-	if tmpl != defaultConnectTemplate {
-		return connect.RenderCommand(tmpl, d)
-	}
-
+// buildDefaultArgs builds the argv for the default redis-cli invocation. The
+// certificate path is placed directly in the argv, not rendered through a
+// template, so shlex does not consume its Windows backslashes.
+func (d *clusterConnectTemplateData) buildDefaultArgs() ([]string, error) {
 	endpoint, err := d.Endpoint()
 	if err != nil {
 		return nil, err
@@ -275,7 +270,12 @@ Available variables:
 				}
 			}()
 
-			cmdArgs, err := templateData.commandArgs(args.Template)
+			cmdArgs, err := connect.CommandArgs(
+				args.Template,
+				defaultConnectTemplate,
+				templateData,
+				templateData.buildDefaultArgs,
+			)
 			if err != nil {
 				return nil, err
 			}
