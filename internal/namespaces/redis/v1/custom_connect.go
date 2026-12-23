@@ -169,7 +169,9 @@ The password is not on the command line, where it would be visible in the proces
 
 Use template to connect with a different tool instead. Its value (default: the redis-cli command below) is rendered as a Go text/template and the result is executed as the connect command.
 Available variables:
-{{.ClusterID}}, {{.Cluster}} (the cluster object, e.g. {{.Cluster.Name}}), {{.Endpoint}} (the resolved connect address: {{.Endpoint.Host}}, {{.Endpoint.Port}}), {{.Zone}}, {{.Password}}, {{.CACert}} (path to the temporary certificate), {{.Organization}} and {{.Project}}.`,
+{{.ClusterID}}, {{.Cluster}} (the cluster object, e.g. {{.Cluster.Name}}), {{.Endpoint}} (the resolved connect address: {{.Endpoint.Host}}, {{.Endpoint.Port}}), {{.Zone}}, {{.Password}}, {{.CACert}} (path to the temporary certificate), {{.Organization}} and {{.Project}}.
+API-returned values are not quoted automatically: wrap them with the shellquote
+function (e.g. {{shellquote .Cluster.Name}}) to keep each one a single argument.`,
 		ArgsType: reflect.TypeFor[clusterConnectArgs](),
 		ArgSpecs: core.ArgSpecs{
 			{
@@ -269,7 +271,7 @@ Available variables:
 			},
 			{
 				Short: "Connect to a Redis cluster with a custom command",
-				Raw:   `scw redis cluster connect 11111111-1111-1111-1111-111111111111 template="my-redis-tool --host {{.Endpoint.Host}}"`,
+				Raw:   `scw redis cluster connect 11111111-1111-1111-1111-111111111111 template="my-redis-tool --host {{shellquote .Endpoint.Host}}"`,
 			},
 		},
 		ExcludeFromMCP: true,
