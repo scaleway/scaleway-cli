@@ -184,24 +184,5 @@ eval "$(scw autocomplete script shell=bash)"
 		})
 	}
 
-	t.Run(darwin, func(t *testing.T) {
-		if runtime.GOOS != darwin {
-			t.SkipNow()
-		}
-		runAllShells(t)
-	})
-
-	t.Run(linux, func(t *testing.T) {
-		if runtime.GOOS != linux {
-			t.SkipNow()
-		}
-		runAllShells(t)
-	})
-
-	t.Run(windows, func(t *testing.T) {
-		if runtime.GOOS != windows {
-			t.SkipNow()
-		}
-		runAllShells(t)
-	})
+	runAllShells(t)
 }
