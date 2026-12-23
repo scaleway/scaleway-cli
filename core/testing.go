@@ -340,6 +340,7 @@ var foldersUsingVCRv4 = []string{
 	"internal/namespaces/marketplace/v2",
 	"internal/namespaces/mcp/server",
 	"internal/namespaces/mnq/v1beta1",
+	"internal/namespaces/mongodb/v1",
 	"internal/namespaces/object/v1",
 	"internal/namespaces/rdb/v1",
 	"internal/namespaces/redis/v1",
