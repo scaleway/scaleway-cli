@@ -88,7 +88,10 @@ func Test_SSHKey(t *testing.T) {
 	t.Run("Remove key", core.Test(&core.TestConfig{
 		Commands: instance.GetCommands(),
 		BeforeFunc: core.BeforeFuncCombine(
-			createServer("Server"),
+			core.ExecStoreBeforeCmd(
+				"Server",
+				testServerCommand("stopped=true image=ubuntu-jammy tags.0=prod"),
+			),
 			addSSHKey("Server", sshKey),
 			addSSHKey("Server", sshKey2),
 		),
@@ -111,7 +114,11 @@ func Test_SSHKey(t *testing.T) {
 					ServerID: server.ID,
 				})
 				require.NoError(t, err)
-				assert.Len(t, resp.Server.Tags, 1)
+				assert.ElementsMatch(
+					t,
+					[]string{"prod", instance.FormatSSHKeyToTag(sshKey)},
+					resp.Server.Tags,
+				)
 			},
 		),
 		AfterFunc: deleteServer("Server"),
