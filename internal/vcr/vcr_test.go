@@ -1,4 +1,4 @@
-package vcr
+package vcr //nolint:testpackage // tests unexported cassetteRequestFilter
 
 import (
 	"net/http"
