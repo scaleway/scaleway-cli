@@ -591,13 +591,14 @@ func configResetCommand() *core.Command {
 		Resource:             "reset",
 		AllowAnonymousClient: true,
 		ArgsType:             reflect.TypeFor[configResetArgs](),
-		Run: func(_ context.Context, _ any) (i any, e error) {
-			_, err := scw.LoadConfig()
+		Run: func(ctx context.Context, _ any) (i any, e error) {
+			configPath := core.ExtractConfigPath(ctx)
+			_, err := scw.LoadConfigFromPath(configPath)
 			if err != nil {
 				return nil, err
 			}
 			config := &scw.Config{}
-			err = config.Save()
+			err = config.SaveTo(configPath)
 			if err != nil {
 				return nil, err
 			}
