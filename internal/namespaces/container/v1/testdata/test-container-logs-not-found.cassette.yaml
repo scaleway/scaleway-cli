@@ -1,0 +1,41 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.1; darwin; arm64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 130
+        body: '{"message":"resource is not found","resource":"container","resource_id":"ec41deb3-5024-4f27-8588-721ec26b6faa","type":"not_found"}'
+        headers:
+            Content-Length:
+                - "130"
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 21 Dec 2026 14:07:20 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge02)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 81676825-5a44-444b-97a5-a4e122a74a2a
+        status: 404 Not Found
+        code: 404
+        duration: 421.829166ms

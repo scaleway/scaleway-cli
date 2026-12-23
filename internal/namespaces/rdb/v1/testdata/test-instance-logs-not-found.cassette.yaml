@@ -1,0 +1,42 @@
+---
+version: 1
+interactions:
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.1; darwin; arm64)
+        cli-e2e-test
+    url: https://api.scaleway.com/rdb/v1/regions/fr-par/instances/a213a5eb-ef09-4ab9-829b-33e436141a8d
+    method: GET
+  response:
+    body: '{"message":"resource is not found","resource":"instance","resource_id":"a213a5eb-ef09-4ab9-829b-33e436141a8d","type":"not_found"}'
+    headers:
+      Content-Length:
+      - "129"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Mon, 21 Dec 2026 14:07:23 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge02)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - 83516075-68e6-40af-94e9-38070cd8193a
+    status: 404 Not Found
+    code: 404
+    duration: ""

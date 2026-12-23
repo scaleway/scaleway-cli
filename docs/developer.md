@@ -30,6 +30,30 @@ Having cassette ensure that we can replay interactions without actually doing th
 Warning, if you choose to record a new cassette, you will create real resources on your organization and will be billed accordingly.
 Be sure to check out the resource you create in each test and remember to delete them once you need them anymore.
 
+### Testing Cockpit logs
+
+The Container and RDB log tests replay API errors from cassettes and check command output against goldens.
+To run those tests and the streaming printer checks locally, use
+
+```shell
+mise run test:cli --run '^Test_Stream$' ./core
+mise run test:cli --run '^Test_ContainerLogs$' ./internal/namespaces/container/v1
+mise run test:cli --run '^Test_InstanceLogs$' ./internal/namespaces/rdb/v1
+```
+
+Successful log queries can contain private application data. Their tests use `core.TestConfig.LiveOnly`,
+which skips them during replay and bypasses the recorder during a live run. The tests check stdout,
+stderr and the CLI debug log for the IAM secret key before checking the output.
+
+The following commands **create billable resources in your configured project**. The first uses a
+private nginx container and the second needs quota for one PostgreSQL instance. Each test registers
+cleanup before waiting for deployment and checks that its resource has been deleted.
+
+```shell
+mise run test:cli --cassettes --timeout 20m --run '^Test_ContainerLogs$/^Stream$' ./internal/namespaces/container/v1
+mise run test:cli --cassettes --timeout 35m --run '^Test_InstanceLogs$/^Stream$' ./internal/namespaces/rdb/v1
+```
+
 ## Metadata
 
 When running a test, you might need information such as ID that you cannot know in advance (such as ID of resources).

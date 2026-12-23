@@ -77,6 +77,10 @@ type Command struct {
 	// WaitFunc will be called if non-nil when the -w (--wait) flag is passed.
 	WaitFunc WaitFunc
 
+	// StreamFunc replaces Run when stream=true. Register StreamArgSpec() and
+	// add a Stream bool field to the command's argument type.
+	StreamFunc StreamFunc
+
 	// WebURL will be used as url to open when the --web flag is passed
 	// Can contain template of values in request, ex: "url/{{ .Zone }}/{{ .ResourceID }}"
 	WebURL string
@@ -114,6 +118,9 @@ type CommandRunner func(ctx context.Context, argsI any) (any, error)
 
 // WaitFunc returns the updated response (respI if unchanged) or an error.
 type WaitFunc func(ctx context.Context, argsI, respI any) (any, error)
+
+// StreamFunc calls emit for each result until the context is canceled or emit returns an error.
+type StreamFunc func(ctx context.Context, argsI any, emit func(any) error) error
 
 const indexCommandSeparator = "."
 

@@ -51,6 +51,11 @@ type PrinterConfig struct {
 	NoHeaders bool
 }
 
+// HumanTable supplies display rows while keeping the original result for structured output.
+type HumanTable interface {
+	HumanTable() any
+}
+
 type Printer struct {
 	printerType PrinterType
 	stdout      io.Writer
@@ -187,7 +192,7 @@ func (p *Printer) Print(data any, opt *human.Layout) error {
 	case PrinterTypeJSON:
 		err = p.printJSON(data)
 	case PrinterTypeYAML:
-		err = p.printYAML(data)
+		err = p.printYAML(data, false)
 	case PrinterTypeTemplate:
 		err = p.printTemplate(data)
 	default:
@@ -204,6 +209,52 @@ func (p *Printer) Print(data any, opt *human.Layout) error {
 	return nil
 }
 
+// stream keeps column widths and header state local to one command.
+func (p *Printer) stream(layout *human.Layout) func(any) error {
+	var widths []int
+
+	return func(data any) error {
+		if p.printerType == PrinterTypeYAML {
+			return p.printYAML(data, true)
+		}
+
+		table, ok := data.(HumanTable)
+		if !ok || (p.printerType != PrinterTypeHuman && p.printerType != PrinterTypeWide) {
+			return p.Print(data, layout)
+		}
+
+		if layout == nil {
+			layout = &human.Layout{}
+		}
+		if widths == nil && len(p.humanFields) > 0 {
+			p.selectHumanFields(layout)
+		}
+		blocks, err := layout.Resolve(table.HumanTable())
+		if err != nil {
+			return err
+		}
+		for _, block := range blocks {
+			if len(block.Rows) == 0 {
+				continue
+			}
+			if len(block.Header) == 0 || (widths != nil && len(widths) != len(block.Header)) {
+				return errors.New("expected a stream of table rows with the same columns")
+			}
+			block.NoHeaders = p.noHeaders || widths != nil
+			if widths == nil {
+				widths = block.ColumnWidths()
+				// The last column can grow without shifting any other column.
+				widths[len(widths)-1] = 0
+			}
+			if _, err := fmt.Fprintln(p.stdout, block.RenderTable(widths)); err != nil {
+				return err
+			}
+		}
+
+		return nil
+	}
+}
+
 func (p *Printer) printHuman(data any, opt *human.Layout) error {
 	_, isError := data.(error)
 
@@ -211,6 +262,11 @@ func (p *Printer) printHuman(data any, opt *human.Layout) error {
 		opt = &human.Layout{}
 	}
 	opt.NoHeaders = p.noHeaders
+
+	if table, ok := data.(HumanTable); ok {
+		data = table.HumanTable()
+		opt.NoShrinking = true
+	}
 
 	if !isError {
 		if len(p.humanFields) > 0 && reflect.TypeOf(data).Kind() != reflect.Slice {
@@ -223,17 +279,7 @@ func (p *Printer) printHuman(data any, opt *human.Layout) error {
 		}
 
 		if len(p.humanFields) > 0 {
-			fields := make([]human.Field, 0, len(p.humanFields))
-			for _, field := range p.humanFields {
-				fields = append(fields, human.Field{Path: field})
-			}
-			sections := []human.Section{{Path: "", Fields: fields, Main: true}}
-			for _, s := range opt.Sections {
-				if !s.Main {
-					sections = append(sections, s)
-				}
-			}
-			opt.Sections = sections
+			p.selectHumanFields(opt)
 		}
 	}
 
@@ -261,6 +307,20 @@ func (p *Printer) printHuman(data any, opt *human.Layout) error {
 	}
 
 	return err
+}
+
+func (p *Printer) selectHumanFields(opt *human.Layout) {
+	fields := make([]human.Field, 0, len(p.humanFields))
+	for _, field := range p.humanFields {
+		fields = append(fields, human.Field{Path: field})
+	}
+	sections := []human.Section{{Path: "", Fields: fields, Main: true}}
+	for _, s := range opt.Sections {
+		if !s.Main {
+			sections = append(sections, s)
+		}
+	}
+	opt.Sections = sections
 }
 
 func (p *Printer) printWide(data any, opt *human.Layout) error {
@@ -344,7 +404,7 @@ func noExportedFields(v any) bool {
 	return true
 }
 
-func (p *Printer) printYAML(data any) error {
+func (p *Printer) printYAML(data any, stream bool) error {
 	err, isError := data.(error)
 
 	if isError {
@@ -360,6 +420,11 @@ func (p *Printer) printYAML(data any) error {
 	bytes, err := yaml.Marshal(data)
 	if err != nil {
 		return err
+	}
+	if stream && !isError {
+		if _, err := io.WriteString(writer, "---\n"); err != nil {
+			return err
+		}
 	}
 	_, err = writer.Write(bytes)
 	if err != nil {
