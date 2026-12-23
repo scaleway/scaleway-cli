@@ -22,7 +22,7 @@ import (
 // user. The password is not on the command line, where it would be visible
 // in the process list: redis-cli picks it up from the REDISCLI_AUTH
 // environment variable the connect command exports.
-const defaultConnectTemplate = `redis-cli -h {{.Endpoint.Host}} -p {{.Endpoint.Port}}{{if .Cluster.TLSEnabled}} --tls --cacert {{.CACert}}{{end}} --user {{.Cluster.UserName}}`
+const defaultConnectTemplate = `redis-cli -h {{shellquote .Endpoint.Host}} -p {{.Endpoint.Port}}{{if .Cluster.TLSEnabled}} --tls --cacert {{shellquote .CACert}}{{end}} --user {{shellquote .Cluster.UserName}}`
 
 type clusterConnectArgs struct {
 	ClusterID      string
