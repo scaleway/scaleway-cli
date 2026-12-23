@@ -345,12 +345,7 @@ func autocompleteCompleteBashCommand() *core.Command {
 				}
 			}
 
-			values := make([]string, 0, len(res.Suggestions))
-			for _, suggestion := range res.Suggestions {
-				values = append(values, suggestion.Value)
-			}
-
-			return strings.Join(values, " "), nil
+			return bashSuggestions(res), nil
 		},
 	}
 }
@@ -404,17 +399,33 @@ func ZshSuggestions(res *core.AutocompleteResponse) string {
 	return strings.Join(suggestionLines(res, ":", true), "\n")
 }
 
+// bashSuggestions formats an autocomplete response for the bash completion script:
+// values joined by spaces, without values that would split into multiple entries.
+func bashSuggestions(res *core.AutocompleteResponse) string {
+	values := make([]string, 0, len(res.Suggestions))
+	for _, suggestion := range res.Suggestions {
+		if !core.HasUnsafeSuggestionChars(suggestion.Value) {
+			values = append(values, suggestion.Value)
+		}
+	}
+
+	return strings.Join(values, " ")
+}
+
 func suggestionLines(res *core.AutocompleteResponse, separator string, escapeValue bool) []string {
-	descReplacer := strings.NewReplacer("\n", " ", "\t", " ")
 	valueReplacer := strings.NewReplacer(`\`, `\\`, ":", `\:`)
 	lines := make([]string, 0, len(res.Suggestions))
 	for _, suggestion := range res.Suggestions {
+		if core.HasControlChars(suggestion.Value) {
+			continue
+		}
 		value := suggestion.Value
 		if escapeValue {
 			value = valueReplacer.Replace(value)
 		}
-		if suggestion.Description != "" {
-			lines = append(lines, value+separator+descReplacer.Replace(suggestion.Description))
+		description := core.SanitizeSuggestionDescription(suggestion.Description)
+		if description != "" {
+			lines = append(lines, value+separator+description)
 
 			continue
 		}

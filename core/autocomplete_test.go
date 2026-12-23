@@ -644,7 +644,7 @@ func TestAutocompleteArgs(t *testing.T) {
 				},
 				{
 					ID:   "id2",
-					Name: "flower2",
+					Name: "flower\x1b2",
 				},
 				{
 					ID:   "id 3",
@@ -699,7 +699,7 @@ func TestAutocompleteArgs(t *testing.T) {
 			&testCase{
 				Suggestions: core.AutocompleteSuggestions{
 					{Value: "id1", Description: "flower1"},
-					{Value: "id2", Description: "flower2"},
+					{Value: "id2", Description: "flower 2"},
 					{Value: "material-name="},
 				},
 			},
@@ -722,7 +722,7 @@ func TestAutocompleteArgs(t *testing.T) {
 			&testCase{
 				Suggestions: core.AutocompleteSuggestions{
 					{Value: "id1", Description: "flower1"},
-					{Value: "id2", Description: "flower2"},
+					{Value: "id2", Description: "flower 2"},
 				},
 			},
 		),
@@ -731,6 +731,37 @@ func TestAutocompleteArgs(t *testing.T) {
 		"scw test flower create name=",
 		run(&testCase{Suggestions: core.AutocompleteSuggestions(nil)}),
 	)
+}
+
+func TestAutocompleteSanitizesSharedSuggestions(t *testing.T) {
+	commands := core.NewCommands(&core.Command{
+		Namespace: "test",
+		Resource:  "flower",
+		Verb:      "create",
+		ArgsType:  reflect.TypeOf(struct{ Name string }{}),
+		ArgSpecs: core.ArgSpecs{
+			{
+				Name: "name",
+				AutoCompleteFunc: func(_ context.Context, _ string, _ any) core.AutocompleteSuggestions {
+					return core.AutocompleteSuggestions{
+						{Value: "safe", Description: "ok"},
+						{Value: "injected\x1b[31m", Description: "bad"},
+						{Value: "with space", Description: "desc\x1b[31m"},
+					}
+				},
+			},
+		},
+	})
+	ctx := core.InjectMeta(t.Context(), &core.Meta{
+		Commands: commands,
+		BetaMode: true,
+	})
+
+	result := core.AutoComplete(ctx, []string{"scw", "test", "flower", "create"}, "name=", nil)
+	assert.Equal(t, core.AutocompleteSuggestions{
+		{Value: "name=safe", Description: "ok"},
+		{Value: "name=with space", Description: "desc [31m"},
+	}, result.Suggestions)
 }
 
 func TestAutocompleteRequiredListArgs(t *testing.T) {

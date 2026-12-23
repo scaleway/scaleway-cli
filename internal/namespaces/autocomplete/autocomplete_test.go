@@ -58,6 +58,26 @@ func TestSuggestions(t *testing.T) {
 			Fish: "id:1\tflower1",
 			Zsh:  `id\:1:flower1`,
 		},
+		"sanitized control characters": {
+			Response: &core.AutocompleteResponse{
+				Suggestions: core.AutocompleteSuggestions{
+					{Value: "id1", Description: "flower\x1b[31m1\r"},
+				},
+			},
+			Fish: "id1\tflower [31m1 ",
+			Zsh:  "id1:flower [31m1 ",
+		},
+		"space kept and control value rejected": {
+			Response: &core.AutocompleteResponse{
+				Suggestions: core.AutocompleteSuggestions{
+					{Value: "species=virginia bluebell", Description: "spaced"},
+					{Value: "id\x1b[31m2"},
+					{Value: "id3", Description: "safe"},
+				},
+			},
+			Fish: "species=virginia bluebell\tspaced\nid3\tsafe",
+			Zsh:  "species=virginia bluebell:spaced\nid3:safe",
+		},
 	}
 
 	for name, tc := range tests {
