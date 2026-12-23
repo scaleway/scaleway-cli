@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/hashicorp/go-version"
 	"github.com/scaleway/scaleway-cli/v2/commands"
 	"github.com/scaleway/scaleway-cli/v2/core"
 )
@@ -49,6 +50,20 @@ func Test_AllUsage(t *testing.T) {
 				}),
 			),
 		}))
+	}
+}
+
+func Test_CleanupPanicExitCode(t *testing.T) {
+	buildInfo := &core.BuildInfo{
+		Version: version.Must(version.NewSemver("v0.0.0+test")),
+	}
+	exitCode := 0
+	func() {
+		defer cleanup(buildInfo, &exitCode)
+		panic("boom")
+	}()
+	if exitCode == 0 {
+		t.Fatal("expected non-zero exit code after recovered panic")
 	}
 }
 
