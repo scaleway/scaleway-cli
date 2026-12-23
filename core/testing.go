@@ -330,6 +330,7 @@ var foldersUsingVCRv4 = []string{
 	"internal/namespaces/function/v1beta1",
 	"internal/namespaces/flexibleip/v1alpha1",
 	"internal/namespaces/iam/v1alpha1",
+	"internal/namespaces/inference/v1",
 	"internal/namespaces/info",
 	"internal/namespaces/instance/v1",
 	"internal/namespaces/instance/v2alpha1",
