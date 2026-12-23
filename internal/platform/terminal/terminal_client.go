@@ -155,7 +155,9 @@ func validateClient(client *scw.Client) error {
 
 	if !validation.IsSecretKey(secretKey) {
 		return &platform.ClientError{
-			Err: errors.New("invalid secret key format, expected a UUID: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+			Err: errors.New(
+				"invalid secret key format, expected a UUID: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+			),
 		}
 	}
 
