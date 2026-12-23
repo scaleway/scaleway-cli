@@ -899,9 +899,7 @@ interactions:
                 - '{resource_type="serverless_container", resource_id="ec41deb3-5024-4f27-8588-721ec26b6faa"}'
             start:
                 - "2026-08-07T16:37:43+02:00"
-        headers:
-            X-Token:
-                - 3tKMQ_QK2kPZpihZ1KF0a4KOqkj1sCfYCWO95j6yVrOWCy1NFFwwxQeLZ9fEUFzN
+        headers: {}
         url: https://70f266df-eee2-4689-9c46-3284861909c9.logs.cockpit.fr-par.scw.cloud/loki/api/v1/query_range?end=2026-08-07T18%3A37%3A43%2B02%3A00&query=%7Bresource_type%3D%22serverless_container%22%2C+resource_id%3D%22ec41deb3-5024-4f27-8588-721ec26b6faa%22%7D&start=2026-08-07T16%3A37%3A43%2B02%3A00
         method: GET
       response:

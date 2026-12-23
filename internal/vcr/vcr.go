@@ -32,12 +32,20 @@ func getTestFilePath(t *testing.T, pkgFolder string, suffix string) string {
 	return filepath.Join(pkgFolder, "testdata", fileName)
 }
 
+var sensitiveRequestHeaders = map[string]struct{}{
+	"authorization":   {},
+	"x-auth-token":    {},
+	"x-registry-auth": {},
+	"x-token":         {},
+}
+
 func cassetteRequestFilter(i *cassette.Interaction) error {
-	// Remove authorization headers
-	delete(i.Request.Headers, "x-auth-token")
-	delete(i.Request.Headers, "X-Auth-Token")
-	delete(i.Request.Headers, "Authorization")
-	delete(i.Request.Headers, "X-Registry-Auth")
+	// Remove credential headers, regardless of header case
+	for header := range i.Request.Headers {
+		if _, ok := sensitiveRequestHeaders[strings.ToLower(header)]; ok {
+			delete(i.Request.Headers, header)
+		}
+	}
 
 	// URL substitutions
 	i.Request.URL = regexp.MustCompile(`(.+)organization_id=[0-9a-f-]{36}(.+)`).
