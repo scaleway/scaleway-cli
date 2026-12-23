@@ -6,6 +6,7 @@ import (
 	"reflect"
 	"sort"
 	"strings"
+	"unicode"
 
 	"github.com/scaleway/scaleway-cli/v2/internal/args"
 	"github.com/scaleway/scaleway-cli/v2/internal/cache"
@@ -84,6 +85,17 @@ func AutocompleteProfileName() AutoCompleteArgFunc {
 
 var autocompleteResourceToNamespace = map[string]string{
 	"private-network": "vpc",
+}
+
+// isSafeSuggestionValue rejects values that would be split into multiple arguments or inject control characters when inserted unquoted into a command line.
+func isSafeSuggestionValue(value string) bool {
+	for _, r := range value {
+		if unicode.IsSpace(r) || unicode.IsControl(r) {
+			return false
+		}
+	}
+
+	return true
 }
 
 // AutocompleteGetArg tries to complete an argument by using the list verb if it exists for the same resource
@@ -193,6 +205,9 @@ func AutocompleteGetArg(
 			continue
 		}
 		value := resourceField.String()
+		if !isSafeSuggestionValue(value) {
+			continue
+		}
 		description := ""
 		if argName == "id" {
 			if nameField := resource.FieldByName("Name"); nameField.Kind() == reflect.String {

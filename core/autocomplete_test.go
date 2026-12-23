@@ -646,6 +646,14 @@ func TestAutocompleteArgs(t *testing.T) {
 					ID:   "id2",
 					Name: "flower2",
 				},
+				{
+					ID:   "id 3",
+					Name: "flower3",
+				},
+				{
+					ID:   "id\n4",
+					Name: "flower4",
+				},
 			}, nil
 		},
 	})
@@ -664,6 +672,12 @@ func TestAutocompleteArgs(t *testing.T) {
 				},
 				{
 					Name: "material2",
+				},
+				{
+					Name: "material 3",
+				},
+				{
+					Name: "material\t4",
 				},
 			}, nil
 		},
