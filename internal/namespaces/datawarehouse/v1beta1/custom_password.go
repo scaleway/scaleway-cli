@@ -2,12 +2,16 @@ package datawarehouse
 
 import (
 	"context"
+	"errors"
+	"time"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/passwordgenerator"
 	datawarehouse "github.com/scaleway/scaleway-sdk-go/api/datawarehouse/v1beta1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
+
+const deploymentActionTimeout = 20 * time.Minute
 
 type CreateDeploymentResult struct {
 	*datawarehouse.Deployment
@@ -46,6 +50,23 @@ func deploymentCreateBuilder(c *core.Command) *core.Command {
 		return result, nil
 	}
 
+	c.WaitFunc = func(ctx context.Context, _, respI any) (any, error) {
+		prev := respI.(CreateDeploymentResult)
+		api := datawarehouse.NewAPI(core.ExtractClient(ctx))
+
+		deployment, err := api.WaitForDeployment(&datawarehouse.WaitForDeploymentRequest{
+			DeploymentID:  prev.ID,
+			Region:        prev.Region,
+			Timeout:       new(deploymentActionTimeout),
+			RetryInterval: core.DefaultRetryInterval,
+		})
+		if err != nil {
+			return nil, err
+		}
+
+		return CreateDeploymentResult{Deployment: deployment, Password: prev.Password}, nil
+	}
+
 	return c
 }
 
@@ -80,16 +101,17 @@ func userCreateBuilder(c *core.Command) *core.Command {
 }
 
 func userUpdateBuilder(c *core.Command) *core.Command {
-	c.ArgSpecs.GetByName("password").Short += ". Leave empty to keep the current password."
-
-	run := c.Run
-	c.Run = func(ctx context.Context, args any) (any, error) {
-		req := args.(*datawarehouse.UpdateUserRequest)
-		if req.Password != nil && *req.Password == "" {
-			req.Password = nil
+	password := c.ArgSpecs.GetByName("password")
+	password.Short += ". Leave unset to keep the current password."
+	password.ValidateFunc = func(argSpec *core.ArgSpec, value any) error {
+		if ptr, ok := value.(*string); ok && ptr != nil && *ptr == "" {
+			return &core.CliError{
+				Err:  errors.New("password cannot be empty"),
+				Hint: "Unset the password argument to keep the current password.",
+			}
 		}
 
-		return run(ctx, req)
+		return core.DefaultArgSpecValidateFunc()(argSpec, value)
 	}
 
 	return c
