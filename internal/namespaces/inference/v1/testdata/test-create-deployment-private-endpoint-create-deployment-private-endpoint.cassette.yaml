@@ -1,81 +1,314 @@
 ---
-version: 1
+version: 2
 interactions:
-- request:
-    body: ""
-    form: {}
-    headers:
-      User-Agent:
-      - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
-    url: https://api.scaleway.com/inference/v1/regions/fr-par/node-types?include_disabled_types=false
-    method: GET
-  response:
-    body: '{"node_types":[{"name":"L4", "stock_status":"out_of_stock", "description":"A
-      dedicated instance with a single NVIDIA L4 GPU to run your inference workloads.",
-      "vcpus":8, "memory":51539607552, "vram":25769803776, "disabled":false, "beta":false,
-      "created_at":"2024-04-16T09:58:13.621624Z", "updated_at":"2026-12-21T14:00:28.554279Z",
-      "gpus":1, "region":"fr-par"}, {"name":"L40S", "stock_status":"out_of_stock",
-      "description":"A dedicated instance with a single NVIDIA L40S GPU to run your
-      inference workloads.", "vcpus":8, "memory":103079215104, "vram":51539607552,
-      "disabled":false, "beta":false, "created_at":"2025-02-07T16:52:13.795909Z",
-      "updated_at":"2026-12-21T14:00:28.563175Z", "gpus":1, "region":"fr-par"}, {"name":"H100",
-      "stock_status":"out_of_stock", "description":"A dedicated instance with a single
-      NVIDIA H100 GPU to run your inference workloads.", "vcpus":24, "memory":257698037760,
-      "vram":85899345920, "disabled":false, "beta":false, "created_at":"2024-03-07T18:27:32.146146Z",
-      "updated_at":"2026-12-21T14:00:28.586227Z", "gpus":1, "region":"fr-par"}, {"name":"RTX6000B-1",
-      "stock_status":"low_stock", "description":"A dedicated instance with a single
-      NVIDIA RTX6000B GPU to run your inference workloads.", "vcpus":28, "memory":257698037760,
-      "vram":103079215104, "disabled":false, "beta":false, "created_at":"2026-12-11T08:13:47.465729Z",
-      "updated_at":"2026-12-21T14:00:28.570200Z", "gpus":1, "region":"fr-par"}, {"name":"H100-2",
-      "stock_status":"out_of_stock", "description":"A dedicated instance with two
-      NVIDIA H100 GPUs to run your inference workloads.", "vcpus":48, "memory":515396075520,
-      "vram":171798691840, "disabled":false, "beta":false, "created_at":"2024-03-07T18:27:32.245284Z",
-      "updated_at":"2026-12-21T14:00:28.591746Z", "gpus":2, "region":"fr-par"}, {"name":"H100-SXM-2",
-      "stock_status":"out_of_stock", "description":"A dedicated instance with two
-      NVIDIA H100 SXM GPUs to run your inference workloads.", "vcpus":32, "memory":257698037760,
-      "vram":171798691840, "disabled":false, "beta":false, "created_at":"2025-07-18T08:50:24.097332Z",
-      "updated_at":"2026-12-21T14:00:28.596830Z", "gpus":2, "region":"fr-par"}, {"name":"RTX6000B-2",
-      "stock_status":"out_of_stock", "description":"A dedicated instance with two
-      NVIDIA RTX6000B GPU to run your inference workloads.", "vcpus":56, "memory":515396075520,
-      "vram":206158430208, "disabled":false, "beta":false, "created_at":"2026-12-11T08:13:47.471582Z",
-      "updated_at":"2026-12-21T14:00:28.575823Z", "gpus":2, "region":"fr-par"}, {"name":"H100-SXM-4",
-      "stock_status":"out_of_stock", "description":"A dedicated instance with four
-      NVIDIA H100 SXM GPUs to run your inference workloads.", "vcpus":64, "memory":515396075520,
-      "vram":343597383680, "disabled":false, "beta":false, "created_at":"2025-07-18T08:50:24.104442Z",
-      "updated_at":"2026-12-21T14:00:28.601784Z", "gpus":4, "region":"fr-par"}, {"name":"RTX6000B-4",
-      "stock_status":"out_of_stock", "description":"A dedicated instance with four
-      NVIDIA RTX6000B GPU to run your inference workloads.", "vcpus":112, "memory":1030792151040,
-      "vram":412316860416, "disabled":false, "beta":false, "created_at":"2026-12-11T08:13:47.476714Z",
-      "updated_at":"2026-12-21T14:00:28.581289Z", "gpus":4, "region":"fr-par"}, {"name":"H100-SXM-8",
-      "stock_status":"available", "description":"A dedicated instance with eight NVIDIA
-      H100 SXM GPUs to run your inference workloads.", "vcpus":128, "memory":1030792151040,
-      "vram":687194767360, "disabled":false, "beta":false, "created_at":"2025-07-18T08:50:24.110843Z",
-      "updated_at":"2026-12-21T14:00:28.606596Z", "gpus":8, "region":"fr-par"}], "total_count":10}'
-    headers:
-      Content-Length:
-      - "3601"
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      Content-Type:
-      - application/json
-      Date:
-      - Tue, 22 Dec 2026 12:57:48 GMT
-      Server:
-      - Scaleway API Gateway (fr-par-1;edge02)
-      Strict-Transport-Security:
-      - max-age=63072000
-      X-Content-Type-Options:
-      - nosniff
-      X-Frame-Options:
-      - DENY
-      X-Ratelimit-Limit:
-      - 50, 50;w=1
-      X-Ratelimit-Remaining:
-      - "48"
-      X-Ratelimit-Reset:
-      - "1"
-      X-Request-Id:
-      - 75e9c582-b5be-403a-b4d1-e0785e80cc3e
-    status: 200 OK
-    code: 200
-    duration: ""
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        form:
+            include_disabled_types:
+                - "false"
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/inference/v1/regions/fr-par/node-types?include_disabled_types=false
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 3592
+        body: '{"node_types":[{"name":"L4", "stock_status":"low_stock", "description":"A dedicated instance with a single NVIDIA L4 GPU to run your inference workloads.", "vcpus":8, "memory":51539607552, "vram":25769803776, "disabled":false, "beta":false, "created_at":"2024-04-16T09:58:13.621624Z", "updated_at":"2026-12-21T14:00:28.554279Z", "gpus":1, "region":"fr-par"}, {"name":"L40S", "stock_status":"out_of_stock", "description":"A dedicated instance with a single NVIDIA L40S GPU to run your inference workloads.", "vcpus":8, "memory":103079215104, "vram":51539607552, "disabled":false, "beta":false, "created_at":"2025-02-07T16:52:13.795909Z", "updated_at":"2026-12-21T14:00:28.563175Z", "gpus":1, "region":"fr-par"}, {"name":"H100", "stock_status":"out_of_stock", "description":"A dedicated instance with a single NVIDIA H100 GPU to run your inference workloads.", "vcpus":24, "memory":257698037760, "vram":85899345920, "disabled":false, "beta":false, "created_at":"2024-03-07T18:27:32.146146Z", "updated_at":"2026-12-21T14:00:28.586227Z", "gpus":1, "region":"fr-par"}, {"name":"RTX6000B-1", "stock_status":"low_stock", "description":"A dedicated instance with a single NVIDIA RTX6000B GPU to run your inference workloads.", "vcpus":28, "memory":257698037760, "vram":103079215104, "disabled":false, "beta":false, "created_at":"2026-12-11T08:13:47.465729Z", "updated_at":"2026-12-21T14:00:28.570200Z", "gpus":1, "region":"fr-par"}, {"name":"H100-2", "stock_status":"out_of_stock", "description":"A dedicated instance with two NVIDIA H100 GPUs to run your inference workloads.", "vcpus":48, "memory":515396075520, "vram":171798691840, "disabled":false, "beta":false, "created_at":"2024-03-07T18:27:32.245284Z", "updated_at":"2026-12-21T14:00:28.591746Z", "gpus":2, "region":"fr-par"}, {"name":"H100-SXM-2", "stock_status":"low_stock", "description":"A dedicated instance with two NVIDIA H100 SXM GPUs to run your inference workloads.", "vcpus":32, "memory":257698037760, "vram":171798691840, "disabled":false, "beta":false, "created_at":"2025-07-18T08:50:24.097332Z", "updated_at":"2026-12-21T14:00:28.596830Z", "gpus":2, "region":"fr-par"}, {"name":"RTX6000B-2", "stock_status":"low_stock", "description":"A dedicated instance with two NVIDIA RTX6000B GPU to run your inference workloads.", "vcpus":56, "memory":515396075520, "vram":206158430208, "disabled":false, "beta":false, "created_at":"2026-12-11T08:13:47.471582Z", "updated_at":"2026-12-21T14:00:28.575823Z", "gpus":2, "region":"fr-par"}, {"name":"H100-SXM-4", "stock_status":"out_of_stock", "description":"A dedicated instance with four NVIDIA H100 SXM GPUs to run your inference workloads.", "vcpus":64, "memory":515396075520, "vram":343597383680, "disabled":false, "beta":false, "created_at":"2025-07-18T08:50:24.104442Z", "updated_at":"2026-12-21T14:00:28.601784Z", "gpus":4, "region":"fr-par"}, {"name":"RTX6000B-4", "stock_status":"out_of_stock", "description":"A dedicated instance with four NVIDIA RTX6000B GPU to run your inference workloads.", "vcpus":112, "memory":1030792151040, "vram":412316860416, "disabled":false, "beta":false, "created_at":"2026-12-11T08:13:47.476714Z", "updated_at":"2026-12-21T14:00:28.581289Z", "gpus":4, "region":"fr-par"}, {"name":"H100-SXM-8", "stock_status":"available", "description":"A dedicated instance with eight NVIDIA H100 SXM GPUs to run your inference workloads.", "vcpus":128, "memory":1030792151040, "vram":687194767360, "disabled":false, "beta":false, "created_at":"2025-07-18T08:50:24.110843Z", "updated_at":"2026-12-21T14:00:28.606596Z", "gpus":8, "region":"fr-par"}], "total_count":10}'
+        headers:
+            Content-Length:
+                - "3592"
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 23 Dec 2026 09:58:22 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge03)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "47"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - a15d3ba8-e16d-4e1f-93f5-16e0da27c2ca
+        status: 200 OK
+        code: 200
+        duration: 133.481371ms
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 155
+        host: api.scaleway.com
+        body: '{"name":"cli-pn-friendly-satoshi","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","tags":null,"subnets":null,"default_route_propagation_enabled":false}'
+        headers:
+            Content-Type:
+                - application/json
+            User-Agent:
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/vpc/v2/regions/fr-par/private-networks
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1441
+        body: '{"srn":"srn://vpc.scw.eu/regions/fr-par/private-networks/0318f8f7-18c4-4b70-85c9-f0635ee73fb8", "id":"0318f8f7-18c4-4b70-85c9-f0635ee73fb8", "name":"cli-pn-friendly-satoshi", "tags":[], "organization_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "created_at":"2026-12-23T09:58:22.500334Z", "updated_at":"2026-12-23T09:58:22.500334Z", "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "subnets":[{"srn":"srn://vpc.scw.eu/regions/fr-par/subnets/137fb0f3-4191-4fc6-96b4-616207d26977", "id":"137fb0f3-4191-4fc6-96b4-616207d26977", "created_at":"2026-12-23T09:58:22.500334Z", "updated_at":"2026-12-23T09:58:22.500334Z", "subnet":"172.16.20.0/22", "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "private_network_id":"0318f8f7-18c4-4b70-85c9-f0635ee73fb8", "vpc_id":"23270651-dde6-4327-97d2-555da5222ae3", "region":"fr-par"}, {"srn":"srn://vpc.scw.eu/regions/fr-par/subnets/f7ebb895-060c-4fdb-9edb-f7ded7d8c6de", "id":"f7ebb895-060c-4fdb-9edb-f7ded7d8c6de", "created_at":"2026-12-23T09:58:22.500334Z", "updated_at":"2026-12-23T09:58:22.500334Z", "subnet":"fdcd:e4f1:8712:7284::/64", "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "private_network_id":"0318f8f7-18c4-4b70-85c9-f0635ee73fb8", "vpc_id":"23270651-dde6-4327-97d2-555da5222ae3", "region":"fr-par"}], "vpc_id":"23270651-dde6-4327-97d2-555da5222ae3", "dhcp_enabled":true, "default_route_propagation_enabled":false, "has_object_storage_private_access":false, "region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "1441"
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 23 Dec 2026 09:58:23 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge03)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "46"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 6ddf19e2-d93c-4285-9c04-c357d5aa16d2
+        status: 200 OK
+        code: 200
+        duration: 1.108023778s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/iam/v1alpha1/api-keys/SCWXXXXXXXXXXXXXXXXX
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 451
+        body: '{"srn":"srn://iam.scw.eu/api-keys/SCWMNEWKGKN3BMB2BQC8", "access_key":"SCWXXXXXXXXXXXXXXXXX", "secret_key":null, "description":"", "created_at":"2026-09-28T10:04:46.608598Z", "updated_at":"2026-09-28T10:04:46.608598Z", "expires_at":"2027-09-28T10:04:46.496Z", "default_project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "editable":true, "deletable":true, "managed":false, "creation_ip":"51.159.73.9", "user_id":"610961d8-b457-4784-9a80-54e6ed64ab00"}'
+        headers:
+            Content-Length:
+                - "451"
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 23 Dec 2026 09:58:23 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge03)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - e07287a3-6313-467e-9146-35d86039e851
+        status: 200 OK
+        code: 200
+        duration: 56.464347ms
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 363
+        host: api.scaleway.com
+        body: '{"name":"cli-inference-happy-chaplygin","project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2","model_id":"739d51ae-4f1e-4193-a4bf-f7380c090d46","accept_eula":true,"node_type_name":"H100-SXM-2","tags":null,"endpoints":[{"public_network":{},"disable_auth":false},{"private_network":{"private_network_id":"0318f8f7-18c4-4b70-85c9-f0635ee73fb8"},"disable_auth":false}]}'
+        headers:
+            Content-Type:
+                - application/json
+            User-Agent:
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/inference/v1/regions/fr-par/deployments
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 982
+        body: '{"id":"49e92472-a04c-4bab-95b0-86daba451961", "name":"cli-inference-happy-chaplygin", "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"creating", "tags":[], "node_type_name":"H100-SXM-2", "endpoints":[{"id":"50fb6669-257b-49d2-baa5-4e64da2fd806", "url":"https://49e92472-a04c-4bab-95b0-86daba451961.ifr.fr-par.scaleway.com", "public_network":{}, "disable_auth":false}, {"id":"0cad55bc-0b4d-49d9-bf00-0bbedc0196f1", "url":"https://49e92472-a04c-4bab-95b0-86daba451961.0318f8f7-18c4-4b70-85c9-f0635ee73fb8.internal", "private_network":{"private_network_id":"0318f8f7-18c4-4b70-85c9-f0635ee73fb8"}, "disable_auth":false}], "size":0, "min_size":1, "max_size":1, "created_at":"2026-12-23T09:58:23.591990Z", "updated_at":null, "model_id":"739d51ae-4f1e-4193-a4bf-f7380c090d46", "quantization":{"bits":4}, "model_name":"qwen/qwen3-235b-a22b-instruct-2507:awq", "srn":"srn://inference.scw.eu/regions/fr-par/deployments/49e92472-a04c-4bab-95b0-86daba451961", "region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "982"
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 23 Dec 2026 09:58:24 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge03)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "48"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - d2c0ca6c-c222-4195-808d-dc3fad3a9a0e
+        status: 200 OK
+        code: 200
+        duration: 570.724801ms
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/inference/v1/regions/fr-par/deployments/49e92472-a04c-4bab-95b0-86daba451961
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 982
+        body: '{"id":"49e92472-a04c-4bab-95b0-86daba451961", "name":"cli-inference-happy-chaplygin", "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"deleting", "tags":[], "node_type_name":"H100-SXM-2", "endpoints":[{"id":"50fb6669-257b-49d2-baa5-4e64da2fd806", "url":"https://49e92472-a04c-4bab-95b0-86daba451961.ifr.fr-par.scaleway.com", "public_network":{}, "disable_auth":false}, {"id":"0cad55bc-0b4d-49d9-bf00-0bbedc0196f1", "url":"https://49e92472-a04c-4bab-95b0-86daba451961.0318f8f7-18c4-4b70-85c9-f0635ee73fb8.internal", "private_network":{"private_network_id":"0318f8f7-18c4-4b70-85c9-f0635ee73fb8"}, "disable_auth":false}], "size":0, "min_size":1, "max_size":1, "created_at":"2026-12-23T09:58:23.591990Z", "updated_at":null, "model_id":"739d51ae-4f1e-4193-a4bf-f7380c090d46", "quantization":{"bits":4}, "model_name":"qwen/qwen3-235b-a22b-instruct-2507:awq", "srn":"srn://inference.scw.eu/regions/fr-par/deployments/49e92472-a04c-4bab-95b0-86daba451961", "region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "982"
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 23 Dec 2026 09:58:24 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge03)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 223b80e8-e5c6-4b2c-a8e2-75bb2fc4c03d
+        status: 200 OK
+        code: 200
+        duration: 156.847006ms
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/inference/v1/regions/fr-par/deployments/49e92472-a04c-4bab-95b0-86daba451961
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 982
+        body: '{"id":"49e92472-a04c-4bab-95b0-86daba451961", "name":"cli-inference-happy-chaplygin", "project_id":"5ebc0159-7cb7-406c-9521-9347d1987fb2", "status":"deleting", "tags":[], "node_type_name":"H100-SXM-2", "endpoints":[{"id":"50fb6669-257b-49d2-baa5-4e64da2fd806", "url":"https://49e92472-a04c-4bab-95b0-86daba451961.ifr.fr-par.scaleway.com", "public_network":{}, "disable_auth":false}, {"id":"0cad55bc-0b4d-49d9-bf00-0bbedc0196f1", "url":"https://49e92472-a04c-4bab-95b0-86daba451961.0318f8f7-18c4-4b70-85c9-f0635ee73fb8.internal", "private_network":{"private_network_id":"0318f8f7-18c4-4b70-85c9-f0635ee73fb8"}, "disable_auth":false}], "size":0, "min_size":1, "max_size":1, "created_at":"2026-12-23T09:58:23.591990Z", "updated_at":null, "model_id":"739d51ae-4f1e-4193-a4bf-f7380c090d46", "quantization":{"bits":4}, "model_name":"qwen/qwen3-235b-a22b-instruct-2507:awq", "srn":"srn://inference.scw.eu/regions/fr-par/deployments/49e92472-a04c-4bab-95b0-86daba451961", "region":"fr-par"}'
+        headers:
+            Content-Length:
+                - "982"
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 23 Dec 2026 09:58:24 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge03)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "48"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - f644b647-d1dc-41bc-9b92-cdcebe49e43d
+        status: 200 OK
+        code: 200
+        duration: 131.742487ms
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/inference/v1/regions/fr-par/deployments/49e92472-a04c-4bab-95b0-86daba451961
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 131
+        body: '{"message":"resource is not found","resource":"deployment","resource_id":"49e92472-a04c-4bab-95b0-86daba451961","type":"not_found"}'
+        headers:
+            Content-Length:
+                - "131"
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 23 Dec 2026 09:58:39 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge03)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - 00afc5e8-fc91-4269-8c2e-b1e6ff9850e0
+        status: 404 Not Found
+        code: 404
+        duration: 35.113378ms
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/vpc/v2/regions/fr-par/private-networks/0318f8f7-18c4-4b70-85c9-f0635ee73fb8
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 23 Dec 2026 09:58:41 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-1;edge03)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "48"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - a996dff4-b448-4be5-8d57-72b4e2059843
+        status: 204 No Content
+        code: 204
+        duration: 2.468861564s
