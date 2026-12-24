@@ -1,0 +1,16 @@
+🎲🎲🎲 EXIT CODE: 1 🎲🎲🎲
+🟥🟥🟥 STDERR️️ 🟥🟥🟥️
+Server is not ready
+
+Details:
+Server 54fe4f4b-0678-4052-adbd-e1bcb1513a9f is in ordered status
+
+Hint:
+Wait for the server to be ready with: scw baremetal server wait 54fe4f4b-0678-4052-adbd-e1bcb1513a9f zone=fr-par-2
+🟥🟥🟥 JSON STDERR 🟥🟥🟥
+{
+  "message": "server is not ready",
+  "error": {},
+  "details": "server 54fe4f4b-0678-4052-adbd-e1bcb1513a9f is in ordered status",
+  "hint": "Wait for the server to be ready with: scw baremetal server wait 54fe4f4b-0678-4052-adbd-e1bcb1513a9f zone=fr-par-2"
+}

@@ -12,6 +12,11 @@ import (
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
 
+const (
+	testSSHKey = `ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCbJuYSOQc01zjHsMyn4OUsW61cqRvttKt3StJgbvt2WBuGpwi1/5RtSoMQpudYlZpdeivFb21S8QRas8zcOc+6WqgWa2nj/8yA+cauRlV6CMWY+hOTkkg39xaekstuQ+WR2/AP7O/9hjVx5735+9ZNIxxHsFjVYdBEuk9gEX+1Rw== foobar@foobar`
+	testOSID   = `b9a016fc-947f-4bbc-bf95-343c8524535a`
+)
+
 func getenv(key, fallback string) string {
 	value := os.Getenv(key)
 	if len(value) == 0 {
@@ -132,8 +137,8 @@ func deleteServer() core.AfterFunc {
 }
 
 // add an ssh key with a given meta key
-func addSSH(key string) core.BeforeFunc {
-	return core.ExecStoreBeforeCmd("Key", "scw iam ssh-key create public-key='"+key+"'")
+func addSSH() core.BeforeFunc {
+	return core.ExecStoreBeforeCmd("Key", "scw iam ssh-key create public-key='"+testSSHKey+"'")
 }
 
 // delete an ssh key with a given meta key
