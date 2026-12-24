@@ -11,7 +11,6 @@ import (
 	"reflect"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
-	"github.com/scaleway/scaleway-cli/v2/internal/tasks"
 	function "github.com/scaleway/scaleway-sdk-go/api/function/v1beta1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
@@ -75,40 +74,142 @@ func functionDeploy() *core.Command {
 				return nil, errors.New("invalid zip-file, invalid size")
 			}
 
-			ts := tasks.Begin()
-
+			// Fetch the namespace from its ID, or list/create the namespace matching args.Name.
+			var namespace *function.Namespace
 			if args.NamespaceID != "" {
-				tasks.Add(
-					ts,
-					"Fetching namespace",
-					DeployStepFetchNamespace(api, args.Region, args.NamespaceID),
-				)
+				namespace, err = api.WaitForNamespace(&function.WaitForNamespaceRequest{
+					NamespaceID:   args.NamespaceID,
+					Region:        args.Region,
+					RetryInterval: core.DefaultRetryInterval,
+				})
+				if err != nil {
+					return nil, fmt.Errorf("could not fetch namespace: %w", err)
+				}
 			} else {
-				tasks.Add(
-					ts,
-					"Creating or fetching namespace",
-					DeployStepCreateNamespace(api, args.Region, args.Name),
-				)
-			}
-			tasks.Add(
-				ts,
-				"Creating or fetching function",
-				DeployStepCreateFunction(api, args.Name, args.Runtime),
-			)
-			tasks.Add(
-				ts,
-				"Uploading function",
-				DeployStepFunctionUpload(
-					httpClient,
-					scwClient,
-					api,
-					args.ZipFile,
-					zipFileStat.Size(),
-				),
-			)
-			tasks.Add(ts, "Deploying function", DeployStepFunctionDeploy(api, args.Runtime))
+				namespaceName := args.Name
 
-			return ts.Execute(ctx, nil)
+				namespaces, err := api.ListNamespaces(&function.ListNamespacesRequest{
+					Region: args.Region,
+					Name:   &namespaceName,
+				})
+				if err != nil {
+					return nil, fmt.Errorf("failed to list namespaces: %w", err)
+				}
+				for _, ns := range namespaces.Namespaces {
+					if ns.Name == namespaceName {
+						namespace = ns
+
+						break
+					}
+				}
+				if namespace == nil {
+					namespace, err = api.CreateNamespace(&function.CreateNamespaceRequest{
+						Name:   namespaceName,
+						Region: args.Region,
+					}, scw.WithContext(ctx))
+					if err != nil {
+						return nil, fmt.Errorf("could not create namespace: %w", err)
+					}
+
+					namespace, err = api.WaitForNamespace(&function.WaitForNamespaceRequest{
+						NamespaceID:   namespace.ID,
+						Region:        namespace.Region,
+						RetryInterval: core.DefaultRetryInterval,
+					})
+					if err != nil {
+						return nil, fmt.Errorf("could not fetch created namespace: %w", err)
+					}
+				}
+			}
+
+			// List the namespace for a matching function and create one when absent.
+			functionName := args.Name
+			functions, err := api.ListFunctions(&function.ListFunctionsRequest{
+				Name:        &functionName,
+				NamespaceID: namespace.ID,
+				Region:      namespace.Region,
+			})
+			if err != nil {
+				return nil, fmt.Errorf("failed to list functions: %w", err)
+			}
+			var fc *function.Function
+			for _, f := range functions.Functions {
+				if f.Name == functionName {
+					fc = f
+
+					break
+				}
+			}
+			if fc == nil {
+				fc, err = api.CreateFunction(&function.CreateFunctionRequest{
+					Name:        functionName,
+					NamespaceID: namespace.ID,
+					Runtime:     args.Runtime,
+					Region:      namespace.Region,
+				}, scw.WithContext(ctx))
+				if err != nil {
+					return nil, fmt.Errorf("could not create function: %w", err)
+				}
+			}
+
+			// Upload the zip to the pre-signed URL.
+			uploadURL, err := api.GetFunctionUploadURL(&function.GetFunctionUploadURLRequest{
+				Region:        fc.Region,
+				FunctionID:    fc.ID,
+				ContentLength: uint64(zipFileStat.Size()),
+			})
+			if err != nil {
+				return nil, err
+			}
+
+			zip, err := os.Open(args.ZipFile)
+			if err != nil {
+				return nil, fmt.Errorf("failed to read zip file: %w", err)
+			}
+			defer zip.Close()
+
+			req, err := http.NewRequest(http.MethodPut, uploadURL.URL, zip)
+			if err != nil {
+				return nil, fmt.Errorf("failed to init request: %w", err)
+			}
+			req = req.WithContext(ctx)
+			req.ContentLength = zipFileStat.Size()
+
+			for headerName, headerList := range uploadURL.Headers {
+				for _, header := range *headerList {
+					req.Header.Add(headerName, header)
+				}
+			}
+
+			secretKey, _ := scwClient.GetSecretKey()
+			req.Header.Add("X-Auth-Token", secretKey)
+
+			resp, err := httpClient.Do(req)
+			if err != nil {
+				return nil, fmt.Errorf("failed to send upload request: %w", err)
+			}
+			defer resp.Body.Close()
+
+			if resp.StatusCode != http.StatusOK {
+				return nil, fmt.Errorf("failed to upload function (Status: %d)", resp.StatusCode)
+			}
+
+			// Trigger the deploy and wait for the function to be ready.
+			updated, err := api.UpdateFunction(&function.UpdateFunctionRequest{
+				Region:     fc.Region,
+				FunctionID: fc.ID,
+				Runtime:    args.Runtime,
+				Redeploy:   new(true),
+			})
+			if err != nil {
+				return nil, err
+			}
+
+			return api.WaitForFunction(&function.WaitForFunctionRequest{
+				FunctionID:    updated.ID,
+				Region:        updated.Region,
+				RetryInterval: core.DefaultRetryInterval,
+			})
 		},
 	}
 }
@@ -129,193 +230,4 @@ func validateRuntime(api *function.API, region scw.Region, runtime function.Func
 	}
 
 	return fmt.Errorf("invalid runtime %q", runtimeName)
-}
-
-func DeployStepCreateNamespace(
-	api *function.API,
-	region scw.Region,
-	functionName string,
-) tasks.TaskFunc[any, *function.Namespace] {
-	return func(ctx context.Context, t *tasks.Task, _ any) (nextArgs *function.Namespace, err error) {
-		namespaceName := functionName
-
-		namespaces, err := api.ListNamespaces(&function.ListNamespacesRequest{
-			Region: region,
-			Name:   &namespaceName,
-		})
-		if err != nil {
-			return nil, fmt.Errorf("failed to list namespaces: %w", err)
-		}
-		for _, ns := range namespaces.Namespaces {
-			if ns.Name == namespaceName {
-				return ns, nil
-			}
-		}
-
-		namespace, err := api.CreateNamespace(&function.CreateNamespaceRequest{
-			Name:   namespaceName,
-			Region: region,
-		}, scw.WithContext(ctx))
-		if err != nil {
-			return nil, fmt.Errorf("could not create namespace: %w", err)
-		}
-
-		t.AddToCleanUp(func(_ context.Context) error {
-			_, err := api.DeleteNamespace(&function.DeleteNamespaceRequest{
-				Region:      namespace.Region,
-				NamespaceID: namespace.ID,
-			})
-
-			return err
-		})
-
-		namespace, err = api.WaitForNamespace(&function.WaitForNamespaceRequest{
-			NamespaceID:   namespace.ID,
-			Region:        namespace.Region,
-			RetryInterval: core.DefaultRetryInterval,
-		})
-		if err != nil {
-			return nil, fmt.Errorf("could not fetch created namespace: %w", err)
-		}
-
-		return namespace, nil
-	}
-}
-
-func DeployStepFetchNamespace(
-	api *function.API,
-	region scw.Region,
-	namespaceID string,
-) tasks.TaskFunc[any, *function.Namespace] {
-	return func(ctx context.Context, _ *tasks.Task, _ any) (nextArgs *function.Namespace, err error) {
-		namespace, err := api.WaitForNamespace(&function.WaitForNamespaceRequest{
-			NamespaceID:   namespaceID,
-			Region:        region,
-			RetryInterval: core.DefaultRetryInterval,
-		})
-		if err != nil {
-			return nil, fmt.Errorf("could not fetch namespace: %w", err)
-		}
-
-		return namespace, nil
-	}
-}
-
-func DeployStepCreateFunction(
-	api *function.API,
-	functionName string,
-	runtime function.FunctionRuntime,
-) tasks.TaskFunc[*function.Namespace, *function.Function] {
-	return func(ctx context.Context, t *tasks.Task, namespace *function.Namespace) (*function.Function, error) {
-		functions, err := api.ListFunctions(&function.ListFunctionsRequest{
-			Name:        &functionName,
-			NamespaceID: namespace.ID,
-			Region:      namespace.Region,
-		})
-		if err != nil {
-			return nil, fmt.Errorf("failed to list functions: %w", err)
-		}
-		for _, fc := range functions.Functions {
-			if fc.Name == functionName {
-				return fc, err
-			}
-		}
-
-		fc, err := api.CreateFunction(&function.CreateFunctionRequest{
-			Name:        functionName,
-			NamespaceID: namespace.ID,
-			Runtime:     runtime,
-			Region:      namespace.Region,
-		}, scw.WithContext(ctx))
-		if err != nil {
-			return nil, fmt.Errorf("could not create function: %w", err)
-		}
-
-		t.AddToCleanUp(func(_ context.Context) error {
-			_, err := api.DeleteFunction(&function.DeleteFunctionRequest{
-				FunctionID: fc.ID,
-				Region:     fc.Region,
-			})
-
-			return err
-		})
-
-		return fc, nil
-	}
-}
-
-func DeployStepFunctionUpload(
-	httpClient *http.Client,
-	scwClient *scw.Client,
-	api *function.API,
-	zipPath string,
-	zipSize int64,
-) tasks.TaskFunc[*function.Function, *function.Function] {
-	return func(ctx context.Context, t *tasks.Task, fc *function.Function) (nextArgs *function.Function, err error) {
-		uploadURL, err := api.GetFunctionUploadURL(&function.GetFunctionUploadURLRequest{
-			Region:        fc.Region,
-			FunctionID:    fc.ID,
-			ContentLength: uint64(zipSize),
-		})
-		if err != nil {
-			return nil, err
-		}
-
-		zip, err := os.Open(zipPath)
-		if err != nil {
-			return nil, fmt.Errorf("failed to read zip file: %w", err)
-		}
-		defer zip.Close()
-
-		req, err := http.NewRequest(http.MethodPut, uploadURL.URL, zip)
-		if err != nil {
-			return nil, fmt.Errorf("failed to init request: %w", err)
-		}
-		req = req.WithContext(ctx)
-		req.ContentLength = zipSize
-
-		for headerName, headerList := range uploadURL.Headers {
-			for _, header := range *headerList {
-				req.Header.Add(headerName, header)
-			}
-		}
-
-		secretKey, _ := scwClient.GetSecretKey()
-		req.Header.Add("X-Auth-Token", secretKey)
-
-		resp, err := httpClient.Do(req)
-		if err != nil {
-			return nil, fmt.Errorf("failed to send upload request: %w", err)
-		}
-		defer resp.Body.Close()
-
-		if resp.StatusCode != http.StatusOK {
-			return nil, fmt.Errorf("failed to upload function (Status: %d)", resp.StatusCode)
-		}
-
-		return fc, nil
-	}
-}
-
-func DeployStepFunctionDeploy(
-	api *function.API,
-	runtime function.FunctionRuntime,
-) tasks.TaskFunc[*function.Function, *function.Function] {
-	return func(ctx context.Context, _ *tasks.Task, fc *function.Function) (*function.Function, error) {
-		fc, err := api.UpdateFunction(&function.UpdateFunctionRequest{
-			Region:     fc.Region,
-			FunctionID: fc.ID,
-			Runtime:    runtime,
-			Redeploy:   new(true),
-		})
-		if err != nil {
-			return nil, err
-		}
-
-		return api.WaitForFunction(&function.WaitForFunctionRequest{
-			FunctionID:    fc.ID,
-			Region:        fc.Region,
-			RetryInterval: core.DefaultRetryInterval,
-		})
-	}
 }
