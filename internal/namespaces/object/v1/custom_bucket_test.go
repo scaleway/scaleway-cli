@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"math"
 	"math/big"
+	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"testing"
 
@@ -566,5 +568,77 @@ func checkACL(t *testing.T, expected string, actual []object.CustomS3ACLGrant, o
 		assert.Len(t, grantsMap, 2)
 		assert.Equal(t, owner, grantsMap["FULL_CONTROL"])
 		assert.Equal(t, "AuthenticatedUsers", grantsMap["READ"])
+	}
+}
+
+func Test_BucketGetWithSizePaginatedMultipart(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		q := r.URL.Query()
+		w.Header().Set("Content-Type", "application/xml")
+
+		switch {
+		case q.Has("versioning"):
+			_, _ = w.Write([]byte(`<VersioningConfiguration/>`))
+		case q.Has("tagging"):
+			_, _ = w.Write([]byte(`<Tagging><TagSet/></Tagging>`))
+		case q.Has("acl"):
+			_, _ = w.Write([]byte(`<AccessControlPolicy><Owner><ID>owner</ID></Owner><AccessControlList/></AccessControlPolicy>`))
+		case q.Get("list-type") == "2":
+			_, _ = w.Write([]byte(`<ListBucketResult><IsTruncated>false</IsTruncated><Contents><Key>obj-1</Key><Size>100</Size></Contents></ListBucketResult>`))
+		case q.Has("uploads"):
+			if q.Get("key-marker") == "" {
+				_, _ = w.Write([]byte(`<ListMultipartUploadsResult><IsTruncated>true</IsTruncated><NextKeyMarker>key-1</NextKeyMarker><NextUploadIdMarker>up-1</NextUploadIdMarker><Upload><Key>key-1</Key><UploadId>up-1</UploadId></Upload></ListMultipartUploadsResult>`))
+			} else {
+				_, _ = w.Write([]byte(`<ListMultipartUploadsResult><IsTruncated>false</IsTruncated><Upload><Key>key-2</Key><UploadId>up-2</UploadId></Upload></ListMultipartUploadsResult>`))
+			}
+		case q.Get("uploadId") == "up-1":
+			if q.Get("part-number-marker") == "" {
+				_, _ = w.Write([]byte(`<ListPartsResult><IsTruncated>true</IsTruncated><NextPartNumberMarker>1</NextPartNumberMarker><Part><PartNumber>1</PartNumber><Size>200</Size></Part></ListPartsResult>`))
+			} else {
+				_, _ = w.Write([]byte(`<ListPartsResult><IsTruncated>false</IsTruncated><Part><PartNumber>2</PartNumber><Size>300</Size></Part></ListPartsResult>`))
+			}
+		case q.Get("uploadId") == "up-2":
+			_, _ = w.Write([]byte(`<ListPartsResult><IsTruncated>false</IsTruncated><Part><PartNumber>1</PartNumber><Size>400</Size></Part></ListPartsResult>`))
+		default:
+			http.Error(w, "unexpected request: "+r.URL.String(), http.StatusNotFound)
+		}
+	}))
+	defer srv.Close()
+
+	var stdout, stderr bytes.Buffer
+	exitCode, result, err := core.Bootstrap(t.Context(), &core.BootstrapConfig{
+		Args: []string{
+			"scw", "object", "bucket", "get", "test-bucket",
+			"with-size=true",
+			"region=fr-par",
+			"s3-endpoint=" + srv.URL,
+			"s3-use-path-style=true",
+		},
+		Commands:  object.GetCommands(),
+		BuildInfo: &core.BuildInfo{Version: version.Must(version.NewSemver("0.0.0"))},
+		Client: newTestClient(
+			t,
+			scw.WithAuth("SCW00000000000000000", "00000000-0000-0000-0000-000000000000"),
+			scw.WithDefaultProjectID("11111111-1111-1111-1111-111111111111"),
+		),
+		Stdout:           &stdout,
+		Stderr:           &stderr,
+		DisableTelemetry: true,
+	})
+	assert.NoError(t, err)
+	assert.Equal(t, 0, exitCode, stderr.String())
+
+	res, ok := result.(object.BucketGetResult)
+	if !assert.True(t, ok, "expected object.BucketGetResult, got %T", result) {
+		return
+	}
+	if assert.NotNil(t, res.NbObjects) {
+		assert.Equal(t, int64(1), *res.NbObjects)
+	}
+	if assert.NotNil(t, res.NbParts) {
+		assert.Equal(t, int64(3), *res.NbParts)
+	}
+	if assert.NotNil(t, res.Size) {
+		assert.Equal(t, scw.Size(1000), *res.Size)
 	}
 }
