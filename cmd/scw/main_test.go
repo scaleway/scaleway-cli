@@ -123,7 +123,9 @@ func Test_DispatchPluginDottedName(t *testing.T) {
 	}
 	t.Setenv("PATH", dir+string(os.PathListSeparator)+os.Getenv("PATH"))
 
-	if _, handled := dispatchPlugin([]string{"scw", "instance.server", "list"}, commands); !handled {
+	if _, handled := dispatchPlugin(
+		[]string{"scw", "instance.server", "list"}, commands,
+	); !handled {
 		t.Fatal("expected scw-instance.server to be handled")
 	}
 }
@@ -141,7 +143,10 @@ func Test_DispatchPluginSkipsBuiltinCommands(t *testing.T) {
 	}
 	t.Setenv("PATH", dir+string(os.PathListSeparator)+os.Getenv("PATH"))
 
-	if _, handled := dispatchPlugin([]string{"scw", "instance", "server", "list"}, commands); handled {
+	if _, handled := dispatchPlugin(
+		[]string{"scw", "instance", "server", "list"},
+		commands,
+	); handled {
 		t.Fatal("expected built-in command to not be dispatched to a plugin")
 	}
 }
