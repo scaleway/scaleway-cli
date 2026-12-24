@@ -37,12 +37,16 @@ func serverInstallBuilder(c *core.Command) *core.Command {
 			orgID, _ := client.GetDefaultOrganizationID()
 			listKeys, err := iamAPI.ListSSHKeys(&iam.ListSSHKeysRequest{
 				OrganizationID: &orgID,
+				Disabled:       new(false),
 			}, scw.WithAllPages())
 			if err != nil {
 				return nil, err
 			}
 			var keyIDs []string
 			for _, key := range listKeys.SSHKeys {
+				if key.Disabled {
+					continue
+				}
 				keyIDs = append(keyIDs, key.ID)
 			}
 			tmpRequest.SSHKeyIDs = keyIDs
