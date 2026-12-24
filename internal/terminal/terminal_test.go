@@ -6,10 +6,23 @@ import (
 	"os"
 	"testing"
 
+	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
+
+func TestStyleHonorsNoColor(t *testing.T) {
+	oldNoColor := color.NoColor
+	t.Cleanup(func() { color.NoColor = oldNoColor })
+	t.Setenv("NO_COLOR", "")
+
+	color.NoColor = true
+	assert.Equal(t, "foo", terminal.Style("foo", color.FgRed))
+
+	color.NoColor = false
+	assert.Equal(t, "\x1b[31mfoo\x1b[0m", terminal.Style("foo", color.FgRed))
+}
 
 func TestGetWidthNoTTY(t *testing.T) {
 	old := os.Stderr
