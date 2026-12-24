@@ -48,14 +48,16 @@ func deleteConnectCluster() core.AfterFunc {
 }
 
 // checkNoCertLeftover asserts the connect command left no temporary TLS
-// certificate in os.TempDir (custom_connect.go writes them with os.CreateTemp
-// as scw-redis-*.crt).
-func checkNoCertLeftover(t *testing.T) {
+// certificate for the given cluster in os.TempDir (custom_connect.go writes
+// them with os.CreateTemp as scw-redis-<clusterID>-*.crt, so parallel
+// subtests only inspect their own cluster).
+func checkNoCertLeftover(t *testing.T, clusterID string) {
 	t.Helper()
 
-	matches, err := filepath.Glob(
-		filepath.Join(os.TempDir(), "scw-redis-*.crt"), //nolint:usetesting
-	)
+	matches, err := filepath.Glob(filepath.Join(
+		os.TempDir(), //nolint:usetesting
+		fmt.Sprintf("scw-redis-%s-*.crt", clusterID),
+	))
 	require.NoError(t, err)
 	assert.Empty(t, matches, "temporary certificates must be removed")
 }
@@ -116,7 +118,7 @@ func Test_ClusterConnect(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 
-				checkNoCertLeftover(t)
+				checkNoCertLeftover(t, ctx.Meta["Cluster"].(redis.ClusterResult).ID)
 			},
 		),
 		AfterFunc: deleteConnectCluster(),
@@ -157,7 +159,7 @@ func Test_ClusterConnect(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 
-				checkNoCertLeftover(t)
+				checkNoCertLeftover(t, ctx.Meta["Cluster"].(redis.ClusterResult).ID)
 			},
 		),
 		AfterFunc: deleteConnectCluster(),
@@ -199,7 +201,7 @@ func Test_ClusterConnect(t *testing.T) {
 			func(t *testing.T, _ *core.CheckFuncCtx) {
 				t.Helper()
 
-				checkNoCertLeftover(t)
+				checkNoCertLeftover(t, connectInterruptedClusterID)
 			},
 		),
 	}))

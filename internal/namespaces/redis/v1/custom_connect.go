@@ -116,19 +116,25 @@ func (d *clusterConnectTemplateData) Endpoint() (*endpoint, error) {
 // the connect command removes the file when it exits.
 func (d *clusterConnectTemplateData) CACert() (string, error) {
 	d.certOnce.Do(func() {
-		d.certPath, d.certErr = d.downloadCertificate()
+		d.certErr = d.downloadCertificate()
 	})
+	if d.certErr != nil {
+		return "", d.certErr
+	}
 
-	return d.certPath, d.certErr
+	return d.certPath, nil
 }
 
-func (d *clusterConnectTemplateData) downloadCertificate() (string, error) {
+// downloadCertificate downloads the cluster TLS certificate to d.certPath. The
+// connect command removes the file when it exits, including a partially
+// written file when writing fails.
+func (d *clusterConnectTemplateData) downloadCertificate() error {
 	cluster, err := d.Cluster()
 	if err != nil {
-		return "", err
+		return err
 	}
 	if !cluster.TLSEnabled {
-		return "", nil
+		return nil
 	}
 
 	certResp, err := redisSDK.NewAPI(d.client).GetClusterCertificate(
@@ -138,35 +144,32 @@ func (d *clusterConnectTemplateData) downloadCertificate() (string, error) {
 		},
 	)
 	if err != nil {
-		return "", fmt.Errorf("failed to get certificate: %w", err)
+		return fmt.Errorf("failed to get certificate: %w", err)
 	}
 
 	certContent, err := io.ReadAll(certResp.Content)
 	if err != nil {
-		return "", fmt.Errorf("failed to read certificate content: %w", err)
+		return fmt.Errorf("failed to read certificate content: %w", err)
 	}
 
 	// CreateTemp opens the file with O_EXCL, so the random name cannot be
 	// pre-created or symlinked by another user in a shared /tmp (unlike a
 	// predictable os.WriteFile target, which would allow TLS interception).
-	certFile, err := os.CreateTemp("", "scw-redis-*.crt")
+	certFile, err := os.CreateTemp("", fmt.Sprintf("scw-redis-%s-*.crt", d.ClusterID))
 	if err != nil {
-		return "", fmt.Errorf("failed to create temporary certificate: %w", err)
+		return fmt.Errorf("failed to create temporary certificate: %w", err)
 	}
-	certPath := certFile.Name()
+	d.certPath = certFile.Name()
 	if _, err := certFile.Write(certContent); err != nil {
-		certFile.Close()
-		os.Remove(certPath)
+		_ = certFile.Close()
 
-		return "", fmt.Errorf("failed to write certificate: %w", err)
+		return fmt.Errorf("failed to write certificate: %w", err)
 	}
 	if err := certFile.Close(); err != nil {
-		os.Remove(certPath)
-
-		return "", fmt.Errorf("failed to close certificate: %w", err)
+		return fmt.Errorf("failed to close certificate: %w", err)
 	}
 
-	return certPath, nil
+	return nil
 }
 
 func clusterConnectCommand() *core.Command {
