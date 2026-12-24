@@ -220,6 +220,40 @@ func Test_ConfigDumpCommand(t *testing.T) {
 	}))
 }
 
+func Test_ConfigResetCommand(t *testing.T) {
+	t.Run("Custom config path", func(t *testing.T) {
+		customConfigPath := path.Join(t.TempDir(), "custom.yaml")
+
+		core.Test(&core.TestConfig{
+			Commands: config.GetCommands(),
+			BeforeFunc: core.BeforeFuncCombine(
+				beforeFuncCreateFullConfig(),
+				func(_ *core.BeforeFuncCtx) error {
+					return (&scw.Config{
+						AccessKey: new("SCWXXXXXXXXXXXXXXXXX"),
+					}).SaveTo(customConfigPath)
+				},
+			),
+			Cmd: "scw --config " + customConfigPath + " config reset",
+			Check: core.TestCheckCombine(
+				core.TestCheckExitCode(0),
+				checkConfig(func(t *testing.T, config *scw.Config) {
+					t.Helper()
+					assert.Equal(t, "SCWXXXXXXXXXXXXXXXXX", *config.AccessKey)
+				}),
+				func(t *testing.T, ctx *core.CheckFuncCtx) {
+					t.Helper()
+					config, err := scw.LoadConfigFromPath(customConfigPath)
+					require.NoError(t, err)
+					assert.Nil(t, config.AccessKey)
+					assert.Nil(t, config.SecretKey)
+				},
+			),
+			TmpHomeDir: true,
+		})(t)
+	})
+}
+
 func Test_ConfigDestroyCommand(t *testing.T) {
 	path := "/tmp/test_config_destroy/"
 
