@@ -73,6 +73,8 @@ type BootstrapConfig struct {
 // Bootstrap is the main entry point. It is directly called from main.
 // BootstrapConfig.Args is usually os.Args
 // BootstrapConfig.Commands is a list of command available in CLI.
+//
+//nolint:gocyclo
 func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, result any, err error) {
 	// Handles Flags
 	var debug bool
@@ -151,6 +153,9 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 		NoHeaders:  noHeadersFlag,
 	})
 	if err != nil {
+		if exitCode, handled := dispatchPluginIfNotBuiltin(config); handled {
+			return exitCode, nil, nil
+		}
 		_, _ = fmt.Fprintln(config.Stderr, err)
 
 		return 1, nil, err
@@ -222,6 +227,9 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 	// Load CLI config
 	cliCfg, err := cliConfig.LoadConfig(ExtractCliConfigPath(ctx))
 	if err != nil {
+		if exitCode, handled := dispatchPluginIfNotBuiltin(config); handled {
+			return exitCode, nil, nil
+		}
 		printErr := printer.Print(err, nil)
 		if printErr != nil {
 			_, _ = fmt.Fprintln(config.Stderr, printErr)
@@ -239,14 +247,21 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 			NoHeaders:  noHeadersFlag,
 		})
 		if err != nil {
+			if exitCode, handled := dispatchPluginIfNotBuiltin(config); handled {
+				return exitCode, nil, nil
+			}
 			_, _ = fmt.Fprintln(config.Stderr, err)
 
 			return 1, nil, err
 		}
 	}
 
+	pluginHandled := false
 	// Run checks after command has been executed
 	defer func() { // if we plan to remove defer, do not forget logger is not set until cobra pre init func
+		if pluginHandled {
+			return
+		}
 		// Check CLI new version and api key expiration date
 		runAfterCommandChecks(ctx, config.BuildInfo.checkVersion, checkAPIKey)
 	}()
@@ -294,7 +309,16 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 	rootCmd.SetArgs(args)
 	rootCmd.SetHelpCommand(&cobra.Command{Hidden: true})
 
-	if exitCode, handled := handleCommandNotFound(rootCmd, args, config.Args); handled {
+	if exitCode, handled := handleCommandNotFound(
+		rootCmd,
+		args,
+		config.Args,
+		config.Stdin,
+		config.Stdout,
+		config.Stderr,
+	); handled {
+		pluginHandled = true
+
 		return exitCode, nil, nil
 	}
 
@@ -331,13 +355,33 @@ func handleCommandNotFound(
 	rootCmd *cobra.Command,
 	lookupArgs []string,
 	pluginArgs []string,
+	stdin io.Reader,
+	stdout io.Writer,
+	stderr io.Writer,
 ) (exitCode int, handled bool) {
-	cmd, _, findErr := rootCmd.Find(lookupArgs)
-	if findErr == nil || cmd != rootCmd {
+	cmd, _, _ := rootCmd.Find(lookupArgs)
+	if cmd != rootCmd {
 		return 0, false
 	}
 
-	return dispatchPlugin(pluginArgs)
+	return dispatchPlugin(pluginArgs, stdin, stdout, stderr)
+}
+
+// dispatchPluginIfNotBuiltin allows plugins to run even when the CLI config
+// cannot be loaded, as long as the requested command is not a built-in namespace.
+func dispatchPluginIfNotBuiltin(config *BootstrapConfig) (exitCode int, handled bool) {
+	if len(config.Args) < 2 {
+		return 0, false
+	}
+	if config.Commands != nil {
+		for _, cmd := range config.Commands.GetAll() {
+			if cmd.Namespace == config.Args[1] {
+				return 0, false
+			}
+		}
+	}
+
+	return dispatchPlugin(config.Args, config.Stdin, config.Stdout, config.Stderr)
 }
 
 func (config *BootstrapConfig) DebugString() string {
