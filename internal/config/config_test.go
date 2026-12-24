@@ -17,7 +17,7 @@ func TestConfigOutputSchemaPattern(t *testing.T) {
 	tag := field.Tag.Get("jsonschema")
 
 	var pattern string
-	for _, part := range strings.Split(tag, ",") {
+	for part := range strings.SplitSeq(tag, ",") {
 		if rest, ok := strings.CutPrefix(part, "pattern="); ok {
 			pattern = rest
 		}

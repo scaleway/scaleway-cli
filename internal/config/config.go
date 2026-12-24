@@ -54,9 +54,9 @@ alias:
 )
 
 type Config struct {
-	Alias               *alias.Config `json:"alias"                          jsonschema:"description=Custom aliases that expand a short name into a full command (e.g. isl into instance server list)" yaml:"alias"`
+	Alias               *alias.Config `json:"alias"                          jsonschema:"description=Custom aliases that expand a short name into a full command (e.g. isl into instance server list)"                                                yaml:"alias"`
 	Output              string        `json:"output"                         jsonschema:"description=Default output format for all commands,pattern=^(?:(?:human|wide)(?:=[\\s\\S]*)?|json(?:=(?:pretty)?)?|yaml(?:=[\\s\\S]*)?|template=[\\s\\S]+)$" yaml:"output"`
-	InstallAutocomplete *bool         `json:"install_autocomplete,omitempty" jsonschema:"description=Whether autocomplete installation was proposed during init"                                       yaml:"install_autocomplete,omitempty"`
+	InstallAutocomplete *bool         `json:"install_autocomplete,omitempty" jsonschema:"description=Whether autocomplete installation was proposed during init"                                                                                      yaml:"install_autocomplete,omitempty"`
 
 	path string
 }
