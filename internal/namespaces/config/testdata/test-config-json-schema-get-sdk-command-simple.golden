@@ -5,88 +5,114 @@
   "$id": "https://github.com/scaleway/scaleway-sdk-go/scw/config",
   "properties": {
     "access_key": {
-      "type": "string"
+      "type": "string",
+      "description": "A Scaleway access key"
     },
     "secret_key": {
-      "type": "string"
+      "type": "string",
+      "description": "A Scaleway secret key"
     },
     "api_url": {
-      "type": "string"
+      "type": "string",
+      "description": "Scaleway API URL"
     },
     "s3_endpoint": {
-      "type": "string"
+      "type": "string",
+      "description": "S3 API endpoint URL"
     },
     "s3_use_path_style": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Whether to use path-style S3 URLs"
     },
     "insecure": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Whether to allow insecure HTTPS connections"
     },
     "default_organization_id": {
-      "type": "string"
+      "type": "string",
+      "description": "A default Scaleway organization ID"
     },
     "default_project_id": {
-      "type": "string"
+      "type": "string",
+      "description": "A default Scaleway project ID"
     },
     "default_region": {
-      "type": "string"
+      "type": "string",
+      "description": "A default Scaleway region"
     },
     "default_zone": {
-      "type": "string"
+      "type": "string",
+      "description": "A default Scaleway zone"
     },
     "send_telemetry": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Whether to send telemetry"
     },
     "user_agent": {
-      "type": "string"
+      "type": "string",
+      "description": "User agent appended to API requests"
     },
     "active_profile": {
-      "type": "string"
+      "type": "string",
+      "description": "Name of the active profile"
     },
     "profiles": {
       "additionalProperties": {
         "properties": {
           "access_key": {
-            "type": "string"
+            "type": "string",
+            "description": "A Scaleway access key"
           },
           "secret_key": {
-            "type": "string"
+            "type": "string",
+            "description": "A Scaleway secret key"
           },
           "api_url": {
-            "type": "string"
+            "type": "string",
+            "description": "Scaleway API URL"
           },
           "s3_endpoint": {
-            "type": "string"
+            "type": "string",
+            "description": "S3 API endpoint URL"
           },
           "s3_use_path_style": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether to use path-style S3 URLs"
           },
           "insecure": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether to allow insecure HTTPS connections"
           },
           "default_organization_id": {
-            "type": "string"
+            "type": "string",
+            "description": "A default Scaleway organization ID"
           },
           "default_project_id": {
-            "type": "string"
+            "type": "string",
+            "description": "A default Scaleway project ID"
           },
           "default_region": {
-            "type": "string"
+            "type": "string",
+            "description": "A default Scaleway region"
           },
           "default_zone": {
-            "type": "string"
+            "type": "string",
+            "description": "A default Scaleway zone"
           },
           "send_telemetry": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether to send telemetry"
           },
           "user_agent": {
-            "type": "string"
+            "type": "string",
+            "description": "User agent appended to API requests"
           }
         },
         "additionalProperties": false,
         "type": "object"
       },
-      "type": "object"
+      "type": "object",
+      "description": "Named profiles"
     }
   },
   "additionalProperties": false,
@@ -100,88 +126,114 @@
   "$id": "https://github.com/scaleway/scaleway-sdk-go/scw/config",
   "properties": {
     "access_key": {
-      "type": "string"
+      "type": "string",
+      "description": "A Scaleway access key"
     },
     "secret_key": {
-      "type": "string"
+      "type": "string",
+      "description": "A Scaleway secret key"
     },
     "api_url": {
-      "type": "string"
+      "type": "string",
+      "description": "Scaleway API URL"
     },
     "s3_endpoint": {
-      "type": "string"
+      "type": "string",
+      "description": "S3 API endpoint URL"
     },
     "s3_use_path_style": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Whether to use path-style S3 URLs"
     },
     "insecure": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Whether to allow insecure HTTPS connections"
     },
     "default_organization_id": {
-      "type": "string"
+      "type": "string",
+      "description": "A default Scaleway organization ID"
     },
     "default_project_id": {
-      "type": "string"
+      "type": "string",
+      "description": "A default Scaleway project ID"
     },
     "default_region": {
-      "type": "string"
+      "type": "string",
+      "description": "A default Scaleway region"
     },
     "default_zone": {
-      "type": "string"
+      "type": "string",
+      "description": "A default Scaleway zone"
     },
     "send_telemetry": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Whether to send telemetry"
     },
     "user_agent": {
-      "type": "string"
+      "type": "string",
+      "description": "User agent appended to API requests"
     },
     "active_profile": {
-      "type": "string"
+      "type": "string",
+      "description": "Name of the active profile"
     },
     "profiles": {
       "additionalProperties": {
         "properties": {
           "access_key": {
-            "type": "string"
+            "type": "string",
+            "description": "A Scaleway access key"
           },
           "secret_key": {
-            "type": "string"
+            "type": "string",
+            "description": "A Scaleway secret key"
           },
           "api_url": {
-            "type": "string"
+            "type": "string",
+            "description": "Scaleway API URL"
           },
           "s3_endpoint": {
-            "type": "string"
+            "type": "string",
+            "description": "S3 API endpoint URL"
           },
           "s3_use_path_style": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether to use path-style S3 URLs"
           },
           "insecure": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether to allow insecure HTTPS connections"
           },
           "default_organization_id": {
-            "type": "string"
+            "type": "string",
+            "description": "A default Scaleway organization ID"
           },
           "default_project_id": {
-            "type": "string"
+            "type": "string",
+            "description": "A default Scaleway project ID"
           },
           "default_region": {
-            "type": "string"
+            "type": "string",
+            "description": "A default Scaleway region"
           },
           "default_zone": {
-            "type": "string"
+            "type": "string",
+            "description": "A default Scaleway zone"
           },
           "send_telemetry": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether to send telemetry"
           },
           "user_agent": {
-            "type": "string"
+            "type": "string",
+            "description": "User agent appended to API requests"
           }
         },
         "additionalProperties": false,
         "type": "object"
       },
-      "type": "object"
+      "type": "object",
+      "description": "Named profiles"
     }
   },
   "additionalProperties": false,

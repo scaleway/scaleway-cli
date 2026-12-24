@@ -15,6 +15,7 @@ import (
 	"github.com/fatih/color"
 	"github.com/invopop/jsonschema"
 	"github.com/scaleway/scaleway-cli/v2/core"
+	"github.com/scaleway/scaleway-cli/v2/internal/config"
 	"github.com/scaleway/scaleway-cli/v2/internal/editor"
 	"github.com/scaleway/scaleway-cli/v2/internal/interactive"
 	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
@@ -986,17 +987,8 @@ It can be used to enable validation in editors. Example with the Red Hat YAML ex
 	}
 }
 
-// jsonSchemaOutput is the raw JSON schema, printed as-is by both the human and the JSON printers.
-type jsonSchemaOutput string
-
-func (o jsonSchemaOutput) String() string { return string(o) }
-
-func (o jsonSchemaOutput) MarshalJSON() ([]byte, error) {
-	return []byte(o), nil
-}
-
-// buildJSONSchema reflects v into a JSON schema, printed as-is by both the human and the JSON printers.
-func buildJSONSchema(title, description string, v any) jsonSchemaOutput {
+// buildJSONSchema reflects v into a JSON schema, returned as a RawResult so every configured printer outputs it as-is.
+func buildJSONSchema(title, description string, v any) core.RawResult {
 	r := &jsonschema.Reflector{
 		// The config file is YAML, so validate against the yaml tags.
 		FieldNameTag: "yaml",
@@ -1016,11 +1008,11 @@ func buildJSONSchema(title, description string, v any) jsonSchemaOutput {
 		panic(err)
 	}
 
-	return jsonSchemaOutput(b)
+	return core.RawResult(append(b, '\n'))
 }
 
 // buildConfigJSONSchema returns the JSON schema of the CLI config file (internal/config.Config).
-func buildConfigJSONSchema() jsonSchemaOutput {
+func buildConfigJSONSchema() core.RawResult {
 	return buildJSONSchema(
 		"Scaleway CLI config file",
 		"Configuration file for the Scaleway CLI (cli.yaml)",
@@ -1029,8 +1021,7 @@ func buildConfigJSONSchema() jsonSchemaOutput {
 }
 
 // buildSDKJSONSchema returns the JSON schema of the SDK config file (scw.Config).
-// ponytail: no per-field descriptions, scw.Profile has no jsonschema tags; add them upstream in scaleway-sdk-go to get them here.
-func buildSDKJSONSchema() jsonSchemaOutput {
+func buildSDKJSONSchema() core.RawResult {
 	return buildJSONSchema(
 		"Scaleway SDK config file",
 		"Configuration file shared by the Scaleway CLI, the Terraform provider and the Go SDK (config.yaml)",

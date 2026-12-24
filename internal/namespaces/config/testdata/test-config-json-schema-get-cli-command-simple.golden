@@ -23,13 +23,7 @@
     },
     "output": {
       "type": "string",
-      "enum": [
-        "human",
-        "wide",
-        "json",
-        "yaml",
-        "template"
-      ],
+      "pattern": "^(?:(?:human|wide)(?:=[\\s\\S]*)?|json(?:=(?:pretty)?)?|yaml(?:=[\\s\\S]*)?|template=[\\s\\S]+)$",
       "description": "Default output format for all commands"
     },
     "install_autocomplete": {
@@ -66,13 +60,7 @@
     },
     "output": {
       "type": "string",
-      "enum": [
-        "human",
-        "wide",
-        "json",
-        "yaml",
-        "template"
-      ],
+      "pattern": "^(?:(?:human|wide)(?:=[\\s\\S]*)?|json(?:=(?:pretty)?)?|yaml(?:=[\\s\\S]*)?|template=[\\s\\S]+)$",
       "description": "Default output format for all commands"
     },
     "install_autocomplete": {
