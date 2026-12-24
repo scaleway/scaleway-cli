@@ -436,6 +436,37 @@ func Test_ConfigValidateCommand(t *testing.T) {
 	}))
 }
 
+func Test_ConfigJsonSchemaGetCLICommand(t *testing.T) {
+	t.Run("Simple", core.Test(&core.TestConfig{
+		Commands: config.GetCommands(),
+		Cmd:      "scw config jsonschema get-cli",
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(0),
+			core.TestCheckGolden(),
+			checkRawResult,
+		),
+		TmpHomeDir: true,
+	}))
+}
+
+func Test_ConfigJsonSchemaGetSDKCommand(t *testing.T) {
+	t.Run("Simple", core.Test(&core.TestConfig{
+		Commands: config.GetCommands(),
+		Cmd:      "scw config jsonschema get-sdk",
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(0),
+			core.TestCheckGolden(),
+			checkRawResult,
+		),
+		TmpHomeDir: true,
+	}))
+}
+
+func checkRawResult(t *testing.T, ctx *core.CheckFuncCtx) {
+	t.Helper()
+	assert.IsType(t, core.RawResult{}, ctx.Result)
+}
+
 func checkConfig(f func(t *testing.T, config *scw.Config)) core.TestCheck {
 	return func(t *testing.T, ctx *core.CheckFuncCtx) {
 		t.Helper()

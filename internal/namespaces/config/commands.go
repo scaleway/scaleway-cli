@@ -2,6 +2,7 @@ package config
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -12,7 +13,9 @@ import (
 	"charm.land/lipgloss/v2"
 	"charm.land/lipgloss/v2/table"
 	"github.com/fatih/color"
+	"github.com/invopop/jsonschema"
 	"github.com/scaleway/scaleway-cli/v2/core"
+	"github.com/scaleway/scaleway-cli/v2/internal/config"
 	"github.com/scaleway/scaleway-cli/v2/internal/editor"
 	"github.com/scaleway/scaleway-cli/v2/internal/interactive"
 	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
@@ -38,6 +41,9 @@ func GetCommands() *core.Commands {
 		configImportCommand(),
 		configValidateCommand(),
 		configEditCommand(),
+		configJsonSchemaCommand(),
+		configJsonSchemaGetCLICommand(),
+		configJsonSchemaGetSDKCommand(),
 	)
 }
 
@@ -883,6 +889,144 @@ func configEditCommand() *core.Command {
 			}, nil
 		},
 	}
+}
+
+// configJsonSchemaCommand is the parent of the jsonschema sub-commands
+func configJsonSchemaCommand() *core.Command {
+	return &core.Command{
+		Groups:    []string{"config"},
+		Short:     `Print the JSON schema of the config files`,
+		Namespace: "config",
+		Resource:  "jsonschema",
+		SeeAlsos: []*core.SeeAlso{
+			{
+				Short:   "Config management help",
+				Command: "scw config",
+			},
+		},
+	}
+}
+
+// configJsonSchemaGetCLICommand prints the JSON schema of the CLI config file
+func configJsonSchemaGetCLICommand() *core.Command {
+	type configJsonSchemaArgs struct{}
+
+	return &core.Command{
+		Groups: []string{"config"},
+		Short:  `Print the JSON schema of the CLI config file (cli.yaml)`,
+		Long: `Print the JSON schema of the Scaleway CLI config file (cli.yaml).
+It can be used to enable validation in editors. Example with the Red Hat YAML extension for VS Code:
+
+  scw config jsonschema get-cli > scw-cli-config-schema.json
+
+  {
+    "yaml.schemas": {
+      "file:///absolute/path/to/scw-cli-config-schema.json": ["~/.config/scw/cli.yaml"]
+    }
+  }`,
+		Namespace:            "config",
+		Resource:             "jsonschema",
+		Verb:                 "get-cli",
+		AllowAnonymousClient: true,
+		ArgsType:             reflect.TypeFor[configJsonSchemaArgs](),
+		Examples: []*core.Example{
+			{
+				Short: "Save the JSON schema of the CLI config file",
+				Raw:   "scw config jsonschema get-cli > scw-cli-config-schema.json",
+			},
+		},
+		SeeAlsos: []*core.SeeAlso{
+			{
+				Short:   "Config management help",
+				Command: "scw config",
+			},
+		},
+		Run: func(_ context.Context, _ any) (any, error) {
+			return buildConfigJSONSchema(), nil
+		},
+	}
+}
+
+// configJsonSchemaGetSDKCommand prints the JSON schema of the SDK config file
+func configJsonSchemaGetSDKCommand() *core.Command {
+	type configJsonSchemaArgs struct{}
+
+	return &core.Command{
+		Groups: []string{"config"},
+		Short:  `Print the JSON schema of the Scaleway SDK config file (config.yaml)`,
+		Long: `Print the JSON schema of the Scaleway SDK config file (config.yaml), shared by the CLI, the Terraform provider and the Go SDK.
+It can be used to enable validation in editors. Example with the Red Hat YAML extension for VS Code:
+
+  scw config jsonschema get-sdk > scw-sdk-config-schema.json
+
+  {
+    "yaml.schemas": {
+      "file:///absolute/path/to/scw-sdk-config-schema.json": ["~/.config/scw/config.yaml"]
+    }
+  }`,
+		Namespace:            "config",
+		Resource:             "jsonschema",
+		Verb:                 "get-sdk",
+		AllowAnonymousClient: true,
+		ArgsType:             reflect.TypeFor[configJsonSchemaArgs](),
+		Examples: []*core.Example{
+			{
+				Short: "Save the JSON schema of the SDK config file",
+				Raw:   "scw config jsonschema get-sdk > scw-sdk-config-schema.json",
+			},
+		},
+		SeeAlsos: []*core.SeeAlso{
+			{
+				Short:   "Config management help",
+				Command: "scw config",
+			},
+		},
+		Run: func(_ context.Context, _ any) (any, error) {
+			return buildSDKJSONSchema(), nil
+		},
+	}
+}
+
+// buildJSONSchema reflects v into a JSON schema, returned as a RawResult so every configured printer outputs it as-is.
+func buildJSONSchema(title, description string, v any) core.RawResult {
+	r := &jsonschema.Reflector{
+		// The config file is YAML, so validate against the yaml tags.
+		FieldNameTag: "yaml",
+		// No field is required in the config file: every one has a default.
+		RequiredFromJSONSchemaTags: true,
+		// The configs are small: inline the whole tree instead of a $defs/$ref indirection.
+		// Also avoids a $defs name clash between config.Config and alias.Config.
+		DoNotReference: true,
+	}
+	schema := r.Reflect(v)
+	schema.Title = title
+	schema.Description = description
+
+	b, err := json.MarshalIndent(schema, "", "  ")
+	if err != nil {
+		// The schema is static data: marshaling cannot fail.
+		panic(err)
+	}
+
+	return core.RawResult(append(b, '\n'))
+}
+
+// buildConfigJSONSchema returns the JSON schema of the CLI config file (internal/config.Config).
+func buildConfigJSONSchema() core.RawResult {
+	return buildJSONSchema(
+		"Scaleway CLI config file",
+		"Configuration file for the Scaleway CLI (cli.yaml)",
+		&config.Config{},
+	)
+}
+
+// buildSDKJSONSchema returns the JSON schema of the SDK config file (scw.Config).
+func buildSDKJSONSchema() core.RawResult {
+	return buildJSONSchema(
+		"Scaleway SDK config file",
+		"Configuration file shared by the Scaleway CLI, the Terraform provider and the Go SDK (config.yaml)",
+		&scw.Config{},
+	)
 }
 
 // Helper functions
