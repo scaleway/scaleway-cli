@@ -337,6 +337,8 @@ Lookup /root/.ssh/authorized_keys on your server for more information`,
 			removedKeys := []*SSHKeyFormat(nil)
 			for _, tag := range server.Server.Tags {
 				if !isSSHKeyTag(tag) {
+					newTags = append(newTags, tag)
+
 					continue
 				}
 				key := expandSSHKeyTag(tag)
