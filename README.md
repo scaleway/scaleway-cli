@@ -49,6 +49,20 @@ choco install scaleway-cli
 We provide [static-compiled binaries](https://github.com/scaleway/scaleway-cli/releases/latest) for darwin (macOS), GNU/Linux, and Windows platforms.
 You just have to download the binary compatible with your platform to a directory available in your `PATH`:
 
+Release artifacts and container images are attested with GitHub artifact attestations.
+
+Verify a downloaded binary with:
+
+```bash
+gh attestation verify --repo scaleway/scaleway-cli scaleway-cli_<version>_linux_amd64
+```
+
+Verify a container image with:
+
+```bash
+gh attestation verify --repo scaleway/scaleway-cli oci://docker.io/scaleway/cli:<version>
+```
+
 #### Linux
 
 ```bash
