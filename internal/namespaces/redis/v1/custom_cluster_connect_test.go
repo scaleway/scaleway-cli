@@ -13,6 +13,7 @@ import (
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/redis/v1"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 // connectInterruptedClusterID is a syntactically valid uuid. The interrupted
@@ -46,17 +47,19 @@ func deleteConnectCluster() core.AfterFunc {
 	return core.ExecAfterCmd("scw redis cluster delete {{ .Cluster.ID }} --wait")
 }
 
-// checkNoCertLeftover asserts the temporary TLS certificate of the given
-// cluster has been removed from os.TempDir.
+// checkNoCertLeftover asserts the connect command left no temporary TLS
+// certificate for the given cluster in os.TempDir (custom_connect.go writes
+// them with os.CreateTemp as scw-redis-<clusterID>-*.crt, so parallel
+// subtests only inspect their own cluster).
 func checkNoCertLeftover(t *testing.T, clusterID string) {
 	t.Helper()
 
-	// The connect command writes the certificate to os.TempDir() (custom_connect.go).
-	_, err := os.Stat(filepath.Join(
+	matches, err := filepath.Glob(filepath.Join(
 		os.TempDir(), //nolint:usetesting
-		"redis-cert-"+clusterID+".crt",
+		fmt.Sprintf("scw-redis-%s-*.crt", clusterID),
 	))
-	assert.True(t, os.IsNotExist(err), "temporary certificate must be removed")
+	require.NoError(t, err)
+	assert.Empty(t, matches, "temporary certificates must be removed")
 }
 
 func Test_ClusterConnect(t *testing.T) {
