@@ -481,7 +481,7 @@ func Test_Server_Filesystem(t *testing.T) {
 				assert.NotNil(t, ctx.Result)
 				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 
-				assert.Len(t, server.Filesystems, 0)
+				assert.Empty(t, server.Filesystems)
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(

@@ -374,7 +374,7 @@ func Test_Server_PrivateNetworkInterface(t *testing.T) {
 				assert.NotNil(t, ctx.Result)
 				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 
-				assert.Len(t, server.PrivateNetworkInterfaces, 0)
+				assert.Empty(t, server.PrivateNetworkInterfaces)
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(

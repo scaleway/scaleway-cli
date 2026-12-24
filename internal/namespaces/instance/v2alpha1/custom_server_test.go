@@ -261,7 +261,7 @@ func Test_Server_Delete(t *testing.T) {
 	//	AfterFunc: core.ExecAfterCmd(
 	//		`scw instance volume delete {{ (index .Server.Volumes 0).ID }}`,
 	//	),
-	//}))
+	// }))
 
 	// t.Run("only local volumes", core.Test(&core.TestConfig{ // TODO: need upstream fix
 	//	Commands: core.NewCommandsMerge(
@@ -286,7 +286,7 @@ func Test_Server_Delete(t *testing.T) {
 	//		//),
 	//		core.ExecAfterCmd(`scw block volume delete {{ (index .Server.Volumes 1).ID }}`),
 	//	),
-	//}))
+	// }))
 
 	t.Run("with none volumes", core.Test(&core.TestConfig{
 		Commands: core.NewCommandsMerge(

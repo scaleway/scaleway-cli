@@ -505,7 +505,7 @@ func serverAttachPrivateNetworkInterfaceBuilder(c *core.Command) *core.Command {
 	c.APIVersion = "v2alpha1"
 
 	c.ArgSpecs.GetByName("private-network-interface-id").Required = true
-	//c.ArgSpecs.GetByName("volume-id").Required = true
+	// c.ArgSpecs.GetByName("volume-id").Required = true
 
 	c.WaitFunc = serverWaitFunc
 
