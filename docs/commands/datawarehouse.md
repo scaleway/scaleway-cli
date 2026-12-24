@@ -398,7 +398,7 @@ scw datawarehouse user update [arg=value ...]
 |---------------|-----------------------------------------------------------------------------|-----------------------------------------|
 | deployment-id | UUID of the deployment                                                      | Required                                |
 | name          | Name of the user                                                            | Required                                |
-| password      | New password for the user. Leave empty to keep the current password.        |                                         |
+| password      | New password for the user. Leave unset to keep the current password.        |                                         |
 | is-admin      | Updates the user administrator permissions                                  |                                         |
 | region        | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par` |
 

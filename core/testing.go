@@ -13,7 +13,6 @@ import (
 	"path"
 	"path/filepath"
 	"regexp"
-	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -26,6 +25,7 @@ import (
 	"github.com/scaleway/scaleway-cli/v2/internal/interactive"
 	"github.com/scaleway/scaleway-cli/v2/internal/pkg/shlex"
 	"github.com/scaleway/scaleway-cli/v2/internal/platform/terminal"
+	"github.com/scaleway/scaleway-cli/v2/internal/vcr"
 	"github.com/scaleway/scaleway-sdk-go/api/test/v1"
 	"github.com/scaleway/scaleway-sdk-go/logger"
 	"github.com/scaleway/scaleway-sdk-go/scw"
@@ -312,61 +312,6 @@ func createTestClient(
 // because they will be executed without waiting.
 var DefaultRetryInterval *time.Duration
 
-var foldersUsingVCRv4 = []string{
-	"cmd/scw",
-	"core",
-	"internal/e2e",
-	"internal/namespaces/alias",
-	"internal/namespaces/applesilicon/v1alpha1",
-	"internal/namespaces/autoscaling/v1alpha2",
-	"internal/namespaces/baremetal/v1",
-	"internal/namespaces/block/v1",
-	"internal/namespaces/config",
-	"internal/namespaces/container/v1",
-	"internal/namespaces/domain/v2beta1",
-	"internal/namespaces/feedback",
-	"internal/namespaces/function/v1beta1",
-	"internal/namespaces/flexibleip/v1alpha1",
-	"internal/namespaces/iam/v1alpha1",
-	"internal/namespaces/info",
-	"internal/namespaces/instance/v1",
-	"internal/namespaces/instance/v2alpha1",
-	"internal/namespaces/iot/v1",
-	"internal/namespaces/k8s/v1",
-	"internal/namespaces/lb/v1",
-	"internal/namespaces/marketplace/v2",
-	"internal/namespaces/mcp/server",
-	"internal/namespaces/mnq/v1beta1",
-	"internal/namespaces/object/v1",
-	"internal/namespaces/redis/v1",
-	"internal/namespaces/registry/v1",
-	"internal/namespaces/searchdb/v1alpha1",
-	"internal/namespaces/secret/v1beta1",
-	"internal/namespaces/test/custom",
-	"internal/namespaces/webhosting/v1",
-	"internal/namespaces/vpc/v2",
-}
-
-func folderUsesVCRv4(path string) bool {
-	var moduleRoot string
-	current, _ := os.Getwd()
-	for current != "/" {
-		if _, err := os.Stat(filepath.Join(current, "go.mod")); err == nil {
-			moduleRoot = current
-
-			break
-		}
-		current = filepath.Dir(current)
-	}
-
-	pkg, err := filepath.Rel(moduleRoot, path)
-	if err != nil {
-		panic(err)
-	}
-
-	return slices.Contains(foldersUsingVCRv4, pkg)
-}
-
 // Run a CLI integration test. See TestConfig for configuration option
 func Test(config *TestConfig) func(t *testing.T) {
 	return func(t *testing.T) {
@@ -414,20 +359,22 @@ func Test(config *TestConfig) func(t *testing.T) {
 			t.Fatalf("cannot detect working directory for testing")
 		}
 
-		// Create an HTTP client with recording capabilities
-		var (
-			httpClient *http.Client
-			cleanup    func()
+		recorder, err := vcr.NewHTTPRecorder(
+			t,
+			folder,
+			*UpdateCassettes,
+			&SocketPassthroughTransport{},
 		)
-
-		if folderUsesVCRv4(folder) {
-			httpClient, cleanup, err = newHTTPRecorder(t, folder, *UpdateCassettes)
-		} else {
-			httpClient, cleanup, err = getHTTPRecoder(t, *UpdateCassettes)
-		}
-
 		require.NoError(t, err)
-		defer cleanup()
+		defer func() {
+			assert.NoError(t, recorder.Stop()) // Make sure recorder is stopped once done with it
+		}()
+
+		httpClient := &http.Client{
+			Transport: &retryableHTTPTransport{
+				transport: recorder,
+			},
+		}
 
 		// We try to use the client provided in the config
 		// if no client is provided in the config we create a test client

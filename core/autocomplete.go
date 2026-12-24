@@ -7,6 +7,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"unicode"
 
 	"github.com/scaleway/scaleway-cli/v2/internal/args"
 )
@@ -446,11 +447,39 @@ func AutoCompleteArgValue(
 	return filterSuggestions(possibleValues, argValuePrefix)
 }
 
+// HasControlChars reports whether value contains a control character.
+func HasControlChars(value string) bool {
+	return strings.ContainsFunc(value, unicode.IsControl)
+}
+
+// HasUnsafeSuggestionChars reports whether value contains whitespace or a control character.
+func HasUnsafeSuggestionChars(value string) bool {
+	return strings.ContainsFunc(value, func(r rune) bool {
+		return unicode.IsSpace(r) || unicode.IsControl(r)
+	})
+}
+
+// SanitizeSuggestionDescription replaces control characters with spaces.
+func SanitizeSuggestionDescription(description string) string {
+	return strings.Map(func(r rune) rune {
+		if unicode.IsControl(r) {
+			return ' '
+		}
+
+		return r
+	}, description)
+}
+
 // filterSuggestions keeps the suggestions matching the prefix, deduplicated by value.
+// It rejects values with control characters and sanitizes descriptions.
 func filterSuggestions(values AutocompleteSuggestions, prefix string) AutocompleteSuggestions {
 	suggestions := AutocompleteSuggestions{}
 	seen := make(map[string]struct{}, len(values))
 	for _, suggestion := range values {
+		if HasControlChars(suggestion.Value) {
+			continue
+		}
+		suggestion.Description = SanitizeSuggestionDescription(suggestion.Description)
 		if !strings.HasPrefix(suggestion.Value, prefix) {
 			continue
 		}

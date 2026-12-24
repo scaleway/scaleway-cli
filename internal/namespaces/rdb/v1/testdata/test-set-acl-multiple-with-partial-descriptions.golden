@@ -4,10 +4,10 @@
 
 Rules:
 IP          PROTOCOL  DIRECTION  ACTION  DESCRIPTION  PORT
-0.0.0.0/0   tcp       inbound    allow   Allow All    24134
-1.1.1.1/32  tcp       inbound    allow   first        24134
-2.2.2.2/32  tcp       inbound    allow   second       24134
-3.3.3.3/32  tcp       inbound    allow   third        24134
+0.0.0.0/0   tcp       inbound    allow   Allow All    27779
+1.1.1.1/32  tcp       inbound    allow   first        27779
+2.2.2.2/32  tcp       inbound    allow   second       27779
+3.3.3.3/32  tcp       inbound    allow   third        27779
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
   "Rules": [
@@ -17,7 +17,7 @@ IP          PROTOCOL  DIRECTION  ACTION  DESCRIPTION  PORT
       "direction": "inbound",
       "action": "allow",
       "description": "Allow All",
-      "port": 24134
+      "port": 27779
     },
     {
       "ip": "1.1.1.1/32",
@@ -25,7 +25,7 @@ IP          PROTOCOL  DIRECTION  ACTION  DESCRIPTION  PORT
       "direction": "inbound",
       "action": "allow",
       "description": "first",
-      "port": 24134
+      "port": 27779
     },
     {
       "ip": "2.2.2.2/32",
@@ -33,7 +33,7 @@ IP          PROTOCOL  DIRECTION  ACTION  DESCRIPTION  PORT
       "direction": "inbound",
       "action": "allow",
       "description": "second",
-      "port": 24134
+      "port": 27779
     },
     {
       "ip": "3.3.3.3/32",
@@ -41,7 +41,7 @@ IP          PROTOCOL  DIRECTION  ACTION  DESCRIPTION  PORT
       "direction": "inbound",
       "action": "allow",
       "description": "third",
-      "port": 24134
+      "port": 27779
     }
   ],
   "Success": {

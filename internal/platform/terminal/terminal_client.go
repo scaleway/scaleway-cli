@@ -142,10 +142,7 @@ func validateClient(client *scw.Client) error {
 
 	if !validation.IsAccessKey(accessKey) {
 		return &platform.ClientError{
-			Err: fmt.Errorf(
-				"invalid access key format '%s', expected SCWXXXXXXXXXXXXXXXXX format",
-				accessKey,
-			),
+			Err: errors.New("invalid access key format, expected SCWXXXXXXXXXXXXXXXXX format"),
 		}
 	}
 
@@ -158,9 +155,8 @@ func validateClient(client *scw.Client) error {
 
 	if !validation.IsSecretKey(secretKey) {
 		return &platform.ClientError{
-			Err: fmt.Errorf(
-				"invalid secret key format '%s', expected a UUID: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-				secretKey,
+			Err: errors.New(
+				"invalid secret key format, expected a UUID: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
 			),
 		}
 	}

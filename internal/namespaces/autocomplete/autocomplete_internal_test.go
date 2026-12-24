@@ -30,3 +30,15 @@ func TestZshScriptRegistersBasename(t *testing.T) {
 	assert.True(t, strings.HasPrefix(script, "#compdef scw\n"), script)
 	assert.Contains(t, script, "compdef _scw scw")
 }
+
+func TestBashSuggestions(t *testing.T) {
+	res := &core.AutocompleteResponse{
+		Suggestions: core.AutocompleteSuggestions{
+			{Value: "id 1"},
+			{Value: "id\x1b[31m2"},
+			{Value: "id3"},
+		},
+	}
+
+	assert.Equal(t, "id3", bashSuggestions(res))
+}

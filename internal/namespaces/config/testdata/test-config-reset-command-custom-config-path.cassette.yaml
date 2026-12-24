@@ -10,7 +10,7 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.37.0.20261005125851-bba713c8ec7e (go1.27.1; linux; amd64) scaleway-cli/0.0.0+test
+                - scaleway-sdk-go/v1.39.1-0.20261020175058-1678d4b821f3 (go1.27.3; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/iam/v1alpha1/api-keys/SCWXXXXXXXXXXXXXXXXX
         method: GET
       response:
@@ -25,20 +25,20 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Wed, 07 Oct 2026 15:20:18 GMT
+                - Wed, 21 Oct 2026 12:45:22 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge02)
+                - Scaleway API Gateway (fr-par-1;edge01)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "46"
+                - "38"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 662e4a15-f6ee-4389-8812-ce09200daf11
+                - 3302b2e2-7500-4a15-ba0d-038ed41435eb
         status: 200 OK
         code: 200
-        duration: 32.992678ms
+        duration: 36.308213ms
     - id: 1
       request:
         proto: HTTP/1.1
@@ -48,7 +48,7 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.37.0.20261005125851-bba713c8ec7e (go1.27.1; linux; amd64) scaleway-cli/0.0.0+test
+                - scaleway-sdk-go/v1.39.1-0.20261020175058-1678d4b821f3 (go1.27.3; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/metadata
         method: GET
       response:
@@ -63,17 +63,17 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Wed, 07 Oct 2026 15:20:18 GMT
+                - Wed, 21 Oct 2026 12:45:22 GMT
             Server:
-                - Scaleway API Gateway (fr-par-3;edge02)
+                - Scaleway API Gateway (fr-par-1;edge01)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "45"
+                - "44"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - a3aa8470-0cea-4d77-ab8e-9dae6e347134
+                - fee4bfc6-9774-425b-8f65-e5032e77d8a1
         status: 200 OK
         code: 200
-        duration: 9.678969ms
+        duration: 9.792211ms

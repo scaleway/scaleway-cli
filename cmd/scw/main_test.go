@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/hashicorp/go-version"
 	"github.com/scaleway/scaleway-cli/v2/commands"
 	"github.com/scaleway/scaleway-cli/v2/core"
 )
@@ -30,7 +31,8 @@ func Test_AllUsage(t *testing.T) {
 		"autocomplete script": true,
 	}
 
-	for _, cmd := range commands.GetCommands(t.Context()).GetAll() {
+	allCommands := commands.GetCommands(t.Context())
+	for _, cmd := range allCommands.GetAll() {
 		commandLine := cmd.GetCommandLine("scw")
 		commandLine = strings.TrimPrefix(commandLine, "scw ")
 		if _, exists := excludedCommands[commandLine]; exists || cmd.Hidden {
@@ -38,7 +40,7 @@ func Test_AllUsage(t *testing.T) {
 		}
 
 		t.Run(commandLine+" usage", core.Test(&core.TestConfig{
-			Commands: commands.GetCommands(t.Context()),
+			Commands: allCommands,
 			Cmd:      "scw " + commandLine + " -h",
 			Check: core.TestCheckCombine(
 				core.TestCheckExitCode(0),
@@ -49,6 +51,20 @@ func Test_AllUsage(t *testing.T) {
 				}),
 			),
 		}))
+	}
+}
+
+func Test_CleanupPanicExitCode(t *testing.T) {
+	buildInfo := &core.BuildInfo{
+		Version: version.Must(version.NewSemver("v0.0.0+test")),
+	}
+	exitCode := 0
+	func() {
+		defer cleanup(buildInfo, &exitCode)
+		panic("boom")
+	}()
+	if exitCode == 0 {
+		t.Fatal("expected non-zero exit code after recovered panic")
 	}
 }
 

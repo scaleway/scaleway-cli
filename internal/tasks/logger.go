@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"sync"
 	"time"
 
 	buildkit "github.com/moby/buildkit/client"
@@ -15,6 +16,8 @@ import (
 )
 
 type Logger struct {
+	mu       sync.Mutex
+	closed   bool
 	status   chan *buildkit.SolveStatus
 	done     <-chan struct{}
 	err      error
@@ -63,11 +66,22 @@ func NewTasksLogger(ctx context.Context, mode LoggerMode) (*Logger, error) {
 }
 
 func (l *Logger) Write(s *buildkit.SolveStatus) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+
+	if l.closed {
+		return
+	}
+
 	l.status <- s
 }
 
 func (l *Logger) CloseAndWait() error {
+	l.mu.Lock()
+	l.closed = true
 	close(l.status)
+	l.mu.Unlock()
+
 	<-l.done
 
 	return l.err

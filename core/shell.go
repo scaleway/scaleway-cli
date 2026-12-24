@@ -255,6 +255,9 @@ func (c *Completer) Complete(d prompt.Document) []prompt.Suggest {
 	suggestions := []prompt.Suggest(nil)
 	rawSuggestions := make([]string, 0, len(acr.Suggestions))
 	for _, suggestion := range acr.Suggestions {
+		if HasUnsafeSuggestionChars(suggestion.Value) {
+			continue
+		}
 		rawSuggestions = append(rawSuggestions, suggestion.Value)
 	}
 

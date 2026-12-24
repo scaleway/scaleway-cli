@@ -274,6 +274,14 @@ func backupListBuilder(c *core.Command) *core.Command {
 			if err != nil {
 				return listBackupResp, err
 			}
+
+			// Pin "now" in tests: recorded download URLs expire 24h after
+			// cassette recording, which would otherwise flip url_expired.
+			now := time.Now()
+			if args.TestForceNow != nil {
+				now = *args.TestForceNow
+			}
+
 			backupList := listBackupResp.([]*rdb.DatabaseBackup)
 			var res []customBackup
 			for _, backup := range backupList {
@@ -293,9 +301,10 @@ func backupListBuilder(c *core.Command) *core.Command {
 					UpdatedAt:    backup.UpdatedAt,
 					InstanceName: backup.InstanceName,
 					IsExported:   isExported,
-					URLExpired:   urlExpired(backup.DownloadURLExpiresAt),
-					Region:       backup.Region,
-					SameRegion:   backup.SameRegion,
+					URLExpired: backup.DownloadURLExpiresAt == nil ||
+						now.After(*backup.DownloadURLExpiresAt),
+					Region:     backup.Region,
+					SameRegion: backup.SameRegion,
 				})
 			}
 
@@ -304,15 +313,6 @@ func backupListBuilder(c *core.Command) *core.Command {
 	)
 
 	return c
-}
-
-// urlExpired: indicates if the backup url is still valid after the indicated date.
-func urlExpired(expirationDate *time.Time) bool {
-	if expirationDate == nil {
-		return true
-	}
-
-	return time.Now().After(*expirationDate)
 }
 
 func getDefaultFileName(rawURL string) (string, error) {

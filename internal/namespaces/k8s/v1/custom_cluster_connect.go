@@ -51,7 +51,9 @@ is rendered as a Go text/template and the result is executed as the connect comm
 Available variables:
 {{.ClusterID}}, {{.Cluster}} (the cluster object, e.g. {{.Cluster.Name}}),
 {{.Region}}, {{.Organization}}, {{.Project}} and
-{{.Kubeconfig}} (path to the temporary kubeconfig file, removed when the command exits).`,
+{{.Kubeconfig}} (path to the temporary kubeconfig file, removed when the command exits).
+API-returned values are not quoted automatically: wrap them with the shellquote
+function (e.g. {{shellquote .Cluster.Name}}) to keep each one a single argument.`,
 		ArgsType: reflect.TypeFor[clusterConnectArgs](),
 		ArgSpecs: core.ArgSpecs{
 			{
@@ -148,7 +150,7 @@ Available variables:
 			},
 			{
 				Short: "Connect to a cluster with an arbitrary tool via template",
-				Raw:   `scw k8s cluster connect 11111111-1111-1111-1111-111111111111 template="kubectl --kubeconfig {{.Kubeconfig}} get pods"`,
+				Raw:   `scw k8s cluster connect 11111111-1111-1111-1111-111111111111 template="kubectl --kubeconfig {{shellquote .Kubeconfig}} get pods"`,
 			},
 		},
 		ExcludeFromMCP: true,

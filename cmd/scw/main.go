@@ -42,8 +42,9 @@ var (
 
 // cleanup does the recover
 // If name change, must be reported in internal/sentry
-func cleanup(buildInfo *core.BuildInfo) {
+func cleanup(buildInfo *core.BuildInfo, exitCode *int) {
 	if err := recover(); err != nil {
+		*exitCode = 1
 		fmt.Println(sentry.ErrorBanner)
 		fmt.Println(err)
 		fmt.Println("stacktrace from panic: \n" + string(debug.Stack()))
@@ -101,7 +102,7 @@ func dispatchPlugin(args []string) (exitCode int, handled bool) {
 	return 0, true
 }
 
-func mainNoExit() int {
+func mainNoExit() (exitCode int) {
 	if exitCode, handled := dispatchPlugin(os.Args); handled {
 		return exitCode
 	}
@@ -118,7 +119,7 @@ func mainNoExit() int {
 		GoArch:          GoArch,
 		UserAgentPrefix: userAgentPrefix,
 	}
-	defer cleanup(buildInfo)
+	defer cleanup(buildInfo, &exitCode)
 
 	// Beta mode must be known before GetCommands is called, as it controls which
 	// command namespaces (e.g. dedibox) are registered. Bootstrap will re-parse
@@ -134,7 +135,7 @@ func mainNoExit() int {
 	ctx := context.Background()
 	ctx = core.InjectMeta(ctx, &core.Meta{BetaMode: betaMode})
 
-	exitCode, _, _ := core.Bootstrap(ctx, &core.BootstrapConfig{
+	exitCode, _, _ = core.Bootstrap(ctx, &core.BootstrapConfig{
 		Args:      os.Args,
 		Commands:  commands.GetCommands(ctx),
 		BuildInfo: buildInfo,

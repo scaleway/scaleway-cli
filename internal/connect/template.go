@@ -22,7 +22,10 @@ func RenderCommand(tmpl string, data any) ([]string, error) {
 		return nil, errors.New("empty connect template")
 	}
 
-	t, err := template.New("connect").Option("missingkey=error").Parse(tmpl)
+	t, err := template.New("connect").
+		Option("missingkey=error").
+		Funcs(template.FuncMap{"shellquote": ShellQuote}).
+		Parse(tmpl)
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse connect template: %w", err)
 	}
@@ -41,6 +44,13 @@ func RenderCommand(tmpl string, data any) ([]string, error) {
 	}
 
 	return fields, nil
+}
+
+// ShellQuote quotes s as a single shlex word, so an API-provided value cannot
+// split into extra command arguments. Backslashes and double quotes are
+// escaped; shlex treats every escaped rune inside double quotes as literal.
+func ShellQuote(s string) string {
+	return `"` + strings.NewReplacer(`\`, `\\`, `"`, `\"`).Replace(s) + `"`
 }
 
 // TemplateData is the base template data for connect commands, embedded by

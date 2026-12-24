@@ -193,10 +193,13 @@ func AutocompleteGetArg(
 			continue
 		}
 		value := resourceField.String()
+		if HasUnsafeSuggestionChars(value) {
+			continue
+		}
 		description := ""
 		if argName == "id" {
 			if nameField := resource.FieldByName("Name"); nameField.Kind() == reflect.String {
-				description = nameField.String()
+				description = SanitizeSuggestionDescription(nameField.String())
 			}
 		}
 		values = append(values, Suggestion{Value: value, Description: description})

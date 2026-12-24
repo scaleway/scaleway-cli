@@ -1,8 +1,8 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                 896af1ed-836c-40e2-94e7-f563b7802466
-Name               cli-inference-optimistic-mendel
-ProjectID          d3520a52-2c75-4ba0-bda8-82dd087f07f2
+ID                 49e92472-a04c-4bab-95b0-86daba451961
+Name               cli-inference-happy-chaplygin
+ProjectID          5ebc0159-7cb7-406c-9521-9347d1987fb2
 Status             creating
 NodeTypeName       H100-SXM-2
 Size               0
@@ -13,31 +13,31 @@ Quantization.Bits  4
 ModelName          qwen/qwen3-235b-a22b-instruct-2507:awq
 CreatedAt          few seconds ago
 Region             fr-par
-Srn                -
+Srn                srn://inference.scw.eu/regions/fr-par/deployments/49e92472-a04c-4bab-95b0-86daba451961
 
 Endpoints:
 ID                                    URL                                                                                         DISABLE AUTH
-d0fb99b1-0018-4025-aa46-62dce0f3bc78  https://896af1ed-836c-40e2-94e7-f563b7802466.ifr.fr-par.scaleway.com                        false
-e1eef3b8-3ee9-4b4c-9a11-d56e1df8bb39  https://896af1ed-836c-40e2-94e7-f563b7802466.b0caf5f9-fadc-4afe-bdff-42d252b9f698.internal  false
+50fb6669-257b-49d2-baa5-4e64da2fd806  https://49e92472-a04c-4bab-95b0-86daba451961.ifr.fr-par.scaleway.com                        false
+0cad55bc-0b4d-49d9-bf00-0bbedc0196f1  https://49e92472-a04c-4bab-95b0-86daba451961.0318f8f7-18c4-4b70-85c9-f0635ee73fb8.internal  false
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "896af1ed-836c-40e2-94e7-f563b7802466",
-  "name": "cli-inference-optimistic-mendel",
-  "project_id": "d3520a52-2c75-4ba0-bda8-82dd087f07f2",
+  "id": "49e92472-a04c-4bab-95b0-86daba451961",
+  "name": "cli-inference-happy-chaplygin",
+  "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
   "status": "creating",
   "tags": [],
   "node_type_name": "H100-SXM-2",
   "endpoints": [
     {
-      "id": "d0fb99b1-0018-4025-aa46-62dce0f3bc78",
-      "url": "https://896af1ed-836c-40e2-94e7-f563b7802466.ifr.fr-par.scaleway.com",
+      "id": "50fb6669-257b-49d2-baa5-4e64da2fd806",
+      "url": "https://49e92472-a04c-4bab-95b0-86daba451961.ifr.fr-par.scaleway.com",
       "disable_auth": false
     },
     {
-      "id": "e1eef3b8-3ee9-4b4c-9a11-d56e1df8bb39",
-      "url": "https://896af1ed-836c-40e2-94e7-f563b7802466.b0caf5f9-fadc-4afe-bdff-42d252b9f698.internal",
+      "id": "0cad55bc-0b4d-49d9-bf00-0bbedc0196f1",
+      "url": "https://49e92472-a04c-4bab-95b0-86daba451961.0318f8f7-18c4-4b70-85c9-f0635ee73fb8.internal",
       "private_network": {
-        "private_network_id": "b0caf5f9-fadc-4afe-bdff-42d252b9f698"
+        "private_network_id": "0318f8f7-18c4-4b70-85c9-f0635ee73fb8"
       },
       "disable_auth": false
     }
@@ -54,5 +54,5 @@ e1eef3b8-3ee9-4b4c-9a11-d56e1df8bb39  https://896af1ed-836c-40e2-94e7-f563b78024
   "created_at": "1970-01-01T00:00:00.0Z",
   "updated_at": null,
   "region": "fr-par",
-  "srn": ""
+  "srn": "srn://inference.scw.eu/regions/fr-par/deployments/49e92472-a04c-4bab-95b0-86daba451961"
 }

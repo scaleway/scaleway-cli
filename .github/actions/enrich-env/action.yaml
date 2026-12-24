@@ -1,0 +1,16 @@
+name: Enrich Env
+description: Export REPO_SLUG (repo name), RUN_DATE (workflow run start date) and RUN_URL (attempt-pinned run URL)
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        repo_slug=${GITHUB_REPOSITORY##*/}
+        run_date=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .run_started_at | cut -dT -f1 || date -u +%F)
+        {
+          echo "REPO_SLUG=$repo_slug"
+          echo "RUN_DATE=$run_date"
+          echo "RUN_URL=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT"
+        } >> "$GITHUB_ENV"

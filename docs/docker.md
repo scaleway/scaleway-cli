@@ -74,6 +74,18 @@ complete -F _scw scw
 
 The trick is to remove the `-t` when using docker inside the completion function.
 
+## Software bill of materials (SBOM)
+
+Published `scaleway/cli` images include an SPDX SBOM as a Docker build attestation.
+You can extract it with Docker Buildx:
+
+```sh
+docker buildx imagetools inspect scaleway/cli:latest \
+  --format '{{ json (index .SBOM "linux/amd64").SPDX }}' > sbom.spdx.json
+```
+
+Replace `linux/amd64` with `linux/arm64` to get the SBOM for the ARM64 image.
+
 # Using the CLI with Podman
 If running with Podman and SELinux in enforcing mode, one must use the :Z option when mounting the configuration file.  
 For instance:  
