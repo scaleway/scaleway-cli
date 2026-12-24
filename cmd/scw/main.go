@@ -2,13 +2,10 @@ package main
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"os"
-	"os/exec"
 	"runtime"
 	"runtime/debug"
-	"strings"
 
 	"github.com/hashicorp/go-version"
 	"github.com/mattn/go-colorable"
@@ -74,44 +71,6 @@ func main() {
 	os.Exit(exitCode)
 }
 
-// dispatchPlugin implements external plugins, the same way git runs `git foo`
-// from an executable `git-foo` on PATH: `scw foo` looks for `scw-foo` and
-// executes it with the remaining arguments passed through unchanged.
-// Built-in commands always win over plugins (like git does): a plugin is only
-// looked up when args[1] is not a top-level command, so an executable named
-// `scw-instance` on PATH can never shadow the real `scw instance` command.
-func dispatchPlugin(args []string, commands *core.Commands) (exitCode int, handled bool) {
-	if len(args) < 2 || strings.HasPrefix(args[1], "-") {
-		return 0, false
-	}
-	// Compare against namespaces, not commands.Find: Find resolves dotted
-	// paths, so Find("instance.server") would match the internal `instance
-	// server` command key and suppress a scw-instance.server plugin even
-	// though "instance.server" is not a valid command invocation.
-	for _, cmd := range commands.GetAll() {
-		if cmd.Namespace == args[1] {
-			return 0, false
-		}
-	}
-	bin, err := exec.LookPath("scw-" + args[1])
-	if err != nil {
-		return 0, false
-	}
-
-	cmd := exec.Command(bin, args[2:]...)
-	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
-	if err := cmd.Run(); err != nil {
-		if exitErr, ok := errors.AsType[*exec.ExitError](err); ok {
-			return exitErr.ExitCode(), true
-		}
-		_, _ = fmt.Fprintln(os.Stderr, err)
-
-		return 1, true
-	}
-
-	return 0, true
-}
-
 func mainNoExit() (exitCode int) {
 	buildInfo := &core.BuildInfo{
 		Version: version.Must(
@@ -141,17 +100,9 @@ func mainNoExit() (exitCode int) {
 	ctx := context.Background()
 	ctx = core.InjectMeta(ctx, &core.Meta{BetaMode: betaMode})
 
-	commandList := commands.GetCommands(ctx)
-
-	// Built-in commands always win over external plugins, so plugin dispatch must
-	// run after the command tree is built (needed to detect built-ins).
-	if exitCode, handled := dispatchPlugin(os.Args, commandList); handled {
-		return exitCode
-	}
-
 	exitCode, _, _ = core.Bootstrap(ctx, &core.BootstrapConfig{
 		Args:      os.Args,
-		Commands:  commandList,
+		Commands:  commands.GetCommands(ctx),
 		BuildInfo: buildInfo,
 		Stdout:    colorable.NewColorableStdout(),
 		Stderr:    colorable.NewColorableStderr(),

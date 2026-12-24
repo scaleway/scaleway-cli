@@ -293,6 +293,11 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 	rootCmd.PersistentFlags().BoolVarP(&betaFlag, "beta", "B", false, "Enable beta mode")
 	rootCmd.SetArgs(args)
 	rootCmd.SetHelpCommand(&cobra.Command{Hidden: true})
+
+	if exitCode, handled := handleCommandNotFound(rootCmd, args, config.Args); handled {
+		return exitCode, nil, nil
+	}
+
 	err = rootCmd.Execute()
 	if err != nil {
 		if _, ok := errors.AsType[*interactive.InterruptError](err); ok {
@@ -318,6 +323,21 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 	}
 
 	return 0, meta.result, nil
+}
+
+// handleCommandNotFound dispatches external plugins only when Cobra cannot
+// resolve the command, so a built-in command can never be shadowed.
+func handleCommandNotFound(
+	rootCmd *cobra.Command,
+	lookupArgs []string,
+	pluginArgs []string,
+) (exitCode int, handled bool) {
+	cmd, _, findErr := rootCmd.Find(lookupArgs)
+	if findErr == nil || cmd != rootCmd {
+		return 0, false
+	}
+
+	return dispatchPlugin(pluginArgs)
 }
 
 func (config *BootstrapConfig) DebugString() string {
