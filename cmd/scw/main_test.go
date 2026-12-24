@@ -31,7 +31,8 @@ func Test_AllUsage(t *testing.T) {
 		"autocomplete script": true,
 	}
 
-	for _, cmd := range commands.GetCommands(t.Context()).GetAll() {
+	allCommands := commands.GetCommands(t.Context())
+	for _, cmd := range allCommands.GetAll() {
 		commandLine := cmd.GetCommandLine("scw")
 		commandLine = strings.TrimPrefix(commandLine, "scw ")
 		if _, exists := excludedCommands[commandLine]; exists || cmd.Hidden {
@@ -39,7 +40,7 @@ func Test_AllUsage(t *testing.T) {
 		}
 
 		t.Run(commandLine+" usage", core.Test(&core.TestConfig{
-			Commands: commands.GetCommands(t.Context()),
+			Commands: allCommands,
 			Cmd:      "scw " + commandLine + " -h",
 			Check: core.TestCheckCombine(
 				core.TestCheckExitCode(0),
