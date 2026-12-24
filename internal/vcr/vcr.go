@@ -32,12 +32,20 @@ func getTestFilePath(t *testing.T, pkgFolder string, suffix string) string {
 	return filepath.Join(pkgFolder, "testdata", fileName)
 }
 
-func cassetteRequestFilter(i *cassette.Interaction) error {
-	// Remove authorization headers
-	delete(i.Request.Headers, "x-auth-token")
-	delete(i.Request.Headers, "X-Auth-Token")
-	delete(i.Request.Headers, "Authorization")
-	delete(i.Request.Headers, "X-Registry-Auth")
+var sensitiveRequestHeaders = map[string]struct{}{
+	"authorization":   {},
+	"x-auth-token":    {},
+	"x-registry-auth": {},
+	"x-token":         {},
+}
+
+func CassetteRequestFilter(i *cassette.Interaction) error {
+	// Remove credential headers, regardless of header case
+	for header := range i.Request.Headers {
+		if _, ok := sensitiveRequestHeaders[strings.ToLower(header)]; ok {
+			delete(i.Request.Headers, header)
+		}
+	}
 
 	// URL substitutions
 	i.Request.URL = regexp.MustCompile(`(.+)organization_id=[0-9a-f-]{36}(.+)`).
@@ -114,7 +122,7 @@ func NewHTTPRecorder(
 		// Docker URLs on Test_Deploy (container), so we need to unescape these paths on this step.
 		recorder.WithHook(unescapeDockerURL, recorder.AfterCaptureHook),
 		// Remove information that is either sensitive or that would disrupt matching from the request
-		recorder.WithHook(cassetteRequestFilter, recorder.BeforeSaveHook),
+		recorder.WithHook(CassetteRequestFilter, recorder.BeforeSaveHook),
 		// Remove secrets and unnecessary information from the response
 		recorder.WithHook(cassetteResponseFilter, recorder.BeforeSaveHook),
 		// Add custom matcher for requests and cassettes
