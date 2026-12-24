@@ -1,8 +1,8 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                           2960570b-e89d-4d01-b4d6-fe92233c885a
-Srn                          srn://instance.scw.eu/zones/fr-par-1/servers/2960570b-e89d-4d01-b4d6-fe92233c885a
-Name                         cli-srv-intelligent-nash
+ID                           e072f4ea-a80a-4cba-ae4a-3b6a6f1746e2
+Srn                          srn://instance.scw.eu/zones/fr-par-1/servers/e072f4ea-a80a-4cba-ae4a-3b6a6f1746e2
+Name                         cli-srv-brave-elbakyan
 ProjectID                    fa1e3217-dc80-42ac-85c3-3f034b78b552
 ServerType                   POP2-2C-8G
 Status                       stopped
@@ -16,31 +16,31 @@ MaintenanceInfo.Description  -
 
 Volumes:
 ID                                    VOLUME TYPE
-2adc7ec9-b04b-4afe-ab82-a47b071534d1  sbs
+c50df435-1f59-4ffa-a7a8-7ce04fb97d38  sbs
 
 Public Network Interface:
 Status                    available
-MacAddress                de:00:00:d1:bd:74
+MacAddress                de:00:00:01:d2:12
 SecurityGroupID           ff73465e-bfd3-4e9f-816e-f8138809a870
-IPs.0.ID                  f78d9a2e-b937-400b-8bc2-27519fb10452
+IPs.0.ID                  a9707404-979b-45da-8e55-3caf990c4445
 IPs.0.Dynamic             false
 IPs.0.Status              attached
 IPs.0.Default             true
-IPs.0.ProvisionedAddress  212.47.238.32/32
-DNS                       2960570b-e89d-4d01-b4d6-fe92233c885a.pub.instances.scw.cloud
+IPs.0.ProvisionedAddress  51.158.64.236/32
+DNS                       e072f4ea-a80a-4cba-ae4a-3b6a6f1746e2.pub.instances.scw.cloud
 
 Server Filesystems:
 ID                                    STATUS
-70e79de4-72f4-4634-8653-d20104269ac4  available
+e07bde2a-2ac1-4f59-8ca4-32d21d7851f5  available
 
 Runtime Info:
 Spot            false
 PhysicalHostID  -
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "2960570b-e89d-4d01-b4d6-fe92233c885a",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/2960570b-e89d-4d01-b4d6-fe92233c885a",
-  "name": "cli-srv-intelligent-nash",
+  "id": "e072f4ea-a80a-4cba-ae4a-3b6a6f1746e2",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/e072f4ea-a80a-4cba-ae4a-3b6a6f1746e2",
+  "name": "cli-srv-brave-elbakyan",
   "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
   "tags": [],
   "server_type": "POP2-2C-8G",
@@ -49,13 +49,13 @@ PhysicalHostID  -
   "status": "stopped",
   "volumes": [
     {
-      "id": "2adc7ec9-b04b-4afe-ab82-a47b071534d1",
+      "id": "c50df435-1f59-4ffa-a7a8-7ce04fb97d38",
       "volume_type": "sbs"
     }
   ],
   "filesystems": [
     {
-      "id": "70e79de4-72f4-4634-8653-d20104269ac4",
+      "id": "e07bde2a-2ac1-4f59-8ca4-32d21d7851f5",
       "status": "available"
     }
   ],
@@ -69,18 +69,18 @@ PhysicalHostID  -
   "windows_rdp_password": null,
   "public_network_interface": {
     "status": "available",
-    "mac_address": "de:00:00:d1:bd:74",
+    "mac_address": "de:00:00:01:d2:12",
     "security_group_id": "ff73465e-bfd3-4e9f-816e-f8138809a870",
     "ips": [
       {
-        "id": "f78d9a2e-b937-400b-8bc2-27519fb10452",
+        "id": "a9707404-979b-45da-8e55-3caf990c4445",
         "dynamic": false,
         "status": "attached",
         "default": true,
-        "provisioned_address": "212.47.238.32/32"
+        "provisioned_address": "51.158.64.236/32"
       }
     ],
-    "dns": "2960570b-e89d-4d01-b4d6-fe92233c885a.pub.instances.scw.cloud"
+    "dns": "e072f4ea-a80a-4cba-ae4a-3b6a6f1746e2.pub.instances.scw.cloud"
   },
   "zone": "fr-par-1",
   "runtime_info": {

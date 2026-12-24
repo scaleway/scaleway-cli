@@ -16,7 +16,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func Test_Server_Create_Volumes(t *testing.T) {
+func Test_Server_Create_WithVolumes(t *testing.T) {
 	cmds := instance.GetCommands()
 
 	t.Run("valid single local volume", core.Test(&core.TestConfig{
@@ -419,7 +419,7 @@ func Test_Server_Filesystem(t *testing.T) {
 		BeforeFunc: core.BeforeFuncCombine(
 			core.ExecStoreBeforeCmd(
 				"FileSystem",
-				"scw file filesystem create name=instance-fs-cli size=100000000000",
+				"scw file filesystem create name=cli-test-server-fs-attach size=100000000000",
 			),
 			core.ExecStoreBeforeCmd(
 				"Server",
@@ -431,11 +431,60 @@ func Test_Server_Filesystem(t *testing.T) {
 		Check: core.TestCheckCombine(
 			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
+			func(t *testing.T, ctx *core.CheckFuncCtx) {
+				t.Helper()
+				assert.NotNil(t, ctx.Result)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
+				filesystemID := ctx.Meta.Render("{{ .FileSystem.ID }}")
+
+				assert.Len(t, server.Filesystems, 1)
+				assert.Equal(t, filesystemID, server.Filesystems[0].ID)
+			},
 		),
 		AfterFunc: core.AfterFuncCombine(
+			deleteServer(t, "Server"),
 			core.ExecAfterCmd(
-				"scw instance server detach-filesystem server-id={{ .Server.ID }} filesystem-id={{ .FileSystem.ID }}",
+				"scw file filesystem delete {{ .FileSystem.ID }}",
 			),
+		),
+	}))
+
+	t.Run("Detach", core.Test(&core.TestConfig{
+		Commands: core.NewCommandsMerge(
+			file.GetCommands(),
+			instance.GetCommands(),
+		),
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		BeforeFunc: core.BeforeFuncCombine(
+			core.ExecStoreBeforeCmd(
+				"FileSystem",
+				"scw file filesystem create name=cli-test-server-fs-detach size=100000000000",
+			),
+			core.ExecStoreBeforeCmd(
+				"Server",
+				"scw instance server create server-type=POP2-2C-8G root-volume=b:10G "+
+					"public-network-interface.ips.0.new-ip.type=zonal_ipv4 image="+testImageLabelLatest,
+			),
+			core.ExecStoreBeforeCmd(
+				"Server",
+				"scw instance server attach-filesystem {{ .Server.ID }} filesystem-id={{ .FileSystem.ID }}",
+			),
+		),
+		Cmd: "scw instance server detach-filesystem server-id={{ .Server.ID }} filesystem-id={{ .FileSystem.ID }} -w",
+		Check: core.TestCheckCombine(
+			core.TestCheckGolden(),
+			core.TestCheckExitCode(0),
+			func(t *testing.T, ctx *core.CheckFuncCtx) {
+				t.Helper()
+				assert.NotNil(t, ctx.Result)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
+
+				assert.Len(t, server.Filesystems, 0)
+			},
+		),
+		AfterFunc: core.AfterFuncCombine(
 			deleteServer(t, "Server"),
 			core.ExecAfterCmd(
 				"scw file filesystem delete {{ .FileSystem.ID }}",

@@ -88,7 +88,7 @@ func Test_UserData_SetUploadFile(t *testing.T) {
 		},
 		Commands: instance.GetCommands(),
 		BeforeFunc: core.BeforeFuncCombine(
-			core.ExecStoreBeforeCmd("Server", testServerCommand("")),
+			createServer("Server"),
 			func(ctx *core.BeforeFuncCtx) error {
 				ctx.Meta["filePath"] = file.Name()
 
@@ -141,7 +141,7 @@ users:
 		},
 		Commands: instance.GetCommands(),
 		BeforeFunc: core.BeforeFuncCombine(
-			core.ExecStoreBeforeCmd("Server", testServerCommand("")),
+			createServer("Server"),
 			func(ctx *core.BeforeFuncCtx) error {
 				ctx.Meta["filePath"] = file.Name()
 

@@ -24,6 +24,7 @@ ARGS:
   [volumes.{index}.new-volume.perf-iops]                       Performance IOPS for the volume
   [windows-rdp-ssh-key-id]                                     IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use
   [security-group-id]                                          ID of the security group for the interface
+  [ip]                                                         Either an IP, an IP ID, ('new', 'ipv4', 'ipv6' or 'both') to create new IPs, 'none' for no public IP (new | ipv4 | ipv6 | both | none | <ipam-id> | <ipam-reserved-address>)
   [public-network-interface.ips.{index}.ipam-ip-id]            ID of the IPAM IP to attach
   [public-network-interface.ips.{index}.new-ip.type]           Type of IP to book (unknown_ip_type | zonal_ipv4 | zonal_ipv6)
   [public-network-interface.ips.{index}.new-ip.tags.{index}]   Tags to associate with the IP

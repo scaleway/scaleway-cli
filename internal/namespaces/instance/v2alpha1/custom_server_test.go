@@ -333,7 +333,7 @@ func Test_Server_Delete(t *testing.T) {
 				"BlockVolume",
 				"scw block volume create perf-iops=5000 from-empty.size=10G name=cli-test-server-delete-with-sbs-volumes",
 			),
-			core.ExecStoreBeforeCmd("Server", testServerCommand("")),
+			createServer("Server"),
 			core.ExecBeforeCmd(
 				"scw instance server attach-volume server-id={{ .Server.ID }} volume-id={{ .BlockVolume.ID }} volume-type=sbs",
 			),

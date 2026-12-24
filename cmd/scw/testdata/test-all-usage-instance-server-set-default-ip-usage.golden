@@ -3,7 +3,7 @@
 Set the default IP for an Instance.
 
 USAGE:
-  scw instance server set-default-ip [arg=value ...]
+  scw instance server set-default-ip <server-id ...> [arg=value ...]
 
 ARGS:
   server-id         ID of the server to set the default IP for

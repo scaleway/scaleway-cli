@@ -7,13 +7,15 @@ import (
 	"github.com/scaleway/scaleway-cli/v2/internal/config"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v2alpha1"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/ipam/v1"
+	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/vpc/v2"
+	"github.com/scaleway/scaleway-cli/v2/internal/testhelpers"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 const testZone = "fr-par-1"
 
-func Test_Server_Create_IPs(t *testing.T) {
+func Test_Server_Create_WithIPs(t *testing.T) {
 	cmds := instance.GetCommands()
 
 	t.Run("explicit new IP", core.Test(&core.TestConfig{
@@ -165,7 +167,7 @@ func Test_Server_AttachIP(t *testing.T) {
 		},
 		BeforeFunc: core.BeforeFuncCombine(
 			createIPAMZonalIPv4("IPAMIP", testZone),
-			core.ExecStoreBeforeCmd("Server", testServerCommand("")),
+			createServer("Server"),
 		),
 		Cmd: "scw instance server attach-ip server-id={{ .Server.ID }} ip-id={{ .IPAMIP.ID }} default=true",
 		Check: core.TestCheckCombine(
@@ -197,7 +199,7 @@ func Test_Server_AttachIP(t *testing.T) {
 		},
 		BeforeFunc: core.BeforeFuncCombine(
 			createIPAMZonalIPv4("IPAMIP", testZone),
-			core.ExecStoreBeforeCmd("Server", testServerCommand("")),
+			createServer("Server"),
 		),
 		Cmd: "scw instance server attach-ip server-id={{ .Server.ID }} ip={{ .IPAMIPAddress }}",
 		Check: core.TestCheckCombine(
@@ -317,6 +319,65 @@ func Test_Server_DetachIP(t *testing.T) {
 		),
 		AfterFunc: core.AfterFuncCombine(
 			ipam.DeleteIP("IPAMIP1"),
+			deleteServer(t, "CmdResult"),
+		),
+	}))
+}
+
+func Test_Server_PrivateNetworkInterface(t *testing.T) {
+	cmds := instance.GetCommands()
+	cmds.Merge(vpc.GetCommands())
+
+	t.Run("Attach", core.Test(&core.TestConfig{
+		Commands: cmds,
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		BeforeFunc: core.BeforeFuncCombine(
+			testhelpers.CreatePN(),
+			createServer("Server"),
+			core.ExecStoreBeforeCmd(
+				"PNI",
+				"scw instance private-network-interface create private-network-id={{ .PN.ID }}",
+			),
+		),
+		Cmd: "scw instance server attach-private-network-interface {{ .Server.ID }} private-network-interface-id={{ .PNI.ID }}",
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(0),
+			func(t *testing.T, ctx *core.CheckFuncCtx) {
+				t.Helper()
+				assert.NotNil(t, ctx.Result)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
+				pniID := ctx.Meta.Render("{{ .PNI.ID }}")
+
+				assert.Len(t, server.PrivateNetworkInterfaces, 1)
+				assert.Equal(t, pniID, server.PrivateNetworkInterfaces[0].ID)
+			},
+		),
+		AfterFunc: core.AfterFuncCombine(
+			deleteServer(t, "CmdResult"),
+		),
+	}))
+
+	t.Run("Detach", core.Test(&core.TestConfig{
+		Commands: cmds,
+		BeforeFunc: core.BeforeFuncCombine(
+			testhelpers.CreatePN(),
+			createServer("Server"),
+			createPrivateNetworkInterface("Server", "PN"),
+		),
+		Cmd: "scw instance server detach-private-network-interface {{ .Server.ID }} private-network-interface-id={{ .PNI.ID }}",
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(0),
+			func(t *testing.T, ctx *core.CheckFuncCtx) {
+				t.Helper()
+				assert.NotNil(t, ctx.Result)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
+
+				assert.Len(t, server.PrivateNetworkInterfaces, 0)
+			},
+		),
+		AfterFunc: core.AfterFuncCombine(
 			deleteServer(t, "CmdResult"),
 		),
 	}))
