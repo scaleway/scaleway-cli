@@ -5,7 +5,6 @@ import (
 	"errors"
 	"reflect"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-sdk-go/api/k8s/v1"
@@ -43,11 +42,11 @@ func GetCommands() *core.Commands {
 	))
 
 	human.RegisterEnumFormat(human.EnumFormats[k8s.ClusterStatus]{
-		k8s.ClusterStatusCreating:     {Color: color.FgBlue},
-		k8s.ClusterStatusReady:        {Color: color.FgGreen},
-		k8s.ClusterStatusPoolRequired: {Color: color.FgRed},
-		k8s.ClusterStatusLocked:       {Color: color.FgRed},
-		k8s.ClusterStatusUpdating:     {Color: color.FgBlue},
+		k8s.ClusterStatusCreating:     {Color: human.TransitionColor},
+		k8s.ClusterStatusReady:        {Color: human.ValidColor},
+		k8s.ClusterStatusPoolRequired: {Color: human.InvalidColor},
+		k8s.ClusterStatusLocked:       {Color: human.InvalidColor},
+		k8s.ClusterStatusUpdating:     {Color: human.TransitionColor},
 	})
 
 	human.RegisterLayout(reflect.TypeFor[k8s.Cluster](), human.Layout{
@@ -65,20 +64,20 @@ func GetCommands() *core.Commands {
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[k8s.NodeStatus]{
-		k8s.NodeStatusCreating:      {Color: color.FgBlue},
-		k8s.NodeStatusRebooting:     {Color: color.FgBlue},
-		k8s.NodeStatusReady:         {Color: color.FgGreen},
-		k8s.NodeStatusNotReady:      {Color: color.FgYellow},
-		k8s.NodeStatusCreationError: {Color: color.FgRed},
-		k8s.NodeStatusLocked:        {Color: color.FgRed},
+		k8s.NodeStatusCreating:      {Color: human.TransitionColor},
+		k8s.NodeStatusRebooting:     {Color: human.TransitionColor},
+		k8s.NodeStatusReady:         {Color: human.ValidColor},
+		k8s.NodeStatusNotReady:      {Color: human.LowColor},
+		k8s.NodeStatusCreationError: {Color: human.InvalidColor},
+		k8s.NodeStatusLocked:        {Color: human.InvalidColor},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[k8s.PoolStatus]{
-		k8s.PoolStatusScaling:   {Color: color.FgBlue},
-		k8s.PoolStatusReady:     {Color: color.FgGreen},
-		k8s.PoolStatusLocked:    {Color: color.FgRed},
-		k8s.PoolStatusUpgrading: {Color: color.FgBlue},
-		k8s.PoolStatusWarning:   {Color: color.FgHiYellow},
+		k8s.PoolStatusScaling:   {Color: human.TransitionColor},
+		k8s.PoolStatusReady:     {Color: human.ValidColor},
+		k8s.PoolStatusLocked:    {Color: human.InvalidColor},
+		k8s.PoolStatusUpgrading: {Color: human.TransitionColor},
+		k8s.PoolStatusWarning:   {Color: human.LowColor},
 	})
 
 	human.RegisterLayout(reflect.TypeFor[k8s.Pool](), human.Layout{

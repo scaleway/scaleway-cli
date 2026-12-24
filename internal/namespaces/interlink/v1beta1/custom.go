@@ -1,7 +1,6 @@
 package interlink
 
 import (
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	interlink "github.com/scaleway/scaleway-sdk-go/api/interlink/v1beta1"
@@ -13,23 +12,23 @@ func GetCommands() *core.Commands {
 	cmds.MustFind("interlink").Groups = []string{"network"}
 
 	human.RegisterEnumFormat(human.EnumFormats[interlink.BgpStatus]{
-		interlink.BgpStatusDown: {Color: color.FgRed},
-		interlink.BgpStatusUp:   {Color: color.FgGreen},
+		interlink.BgpStatusDown: {Color: human.InvalidColor},
+		interlink.BgpStatusUp:   {Color: human.ValidColor},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[interlink.LinkStatus]{
-		interlink.LinkStatusActive:              {Color: color.FgGreen},
-		interlink.LinkStatusAllDown:             {Color: color.FgRed},
-		interlink.LinkStatusConfiguring:         {Color: color.FgBlue},
-		interlink.LinkStatusDeleted:             {Color: color.FgRed},
-		interlink.LinkStatusDeprovisioning:      {Color: color.FgBlue},
-		interlink.LinkStatusExpired:             {Color: color.FgRed},
-		interlink.LinkStatusFailed:              {Color: color.FgRed},
-		interlink.LinkStatusLimitedConnectivity: {Color: color.FgYellow},
-		interlink.LinkStatusLocked:              {Color: color.FgRed},
-		interlink.LinkStatusProvisioning:        {Color: color.FgBlue},
-		interlink.LinkStatusRefused:             {Color: color.FgRed},
-		interlink.LinkStatusRequested:           {Color: color.FgBlue},
+		interlink.LinkStatusActive:              {Color: human.ValidColor},
+		interlink.LinkStatusAllDown:             {Color: human.InvalidColor},
+		interlink.LinkStatusConfiguring:         {Color: human.TransitionColor},
+		interlink.LinkStatusDeleted:             {Color: human.InvalidColor},
+		interlink.LinkStatusDeprovisioning:      {Color: human.TransitionColor},
+		interlink.LinkStatusExpired:             {Color: human.InvalidColor},
+		interlink.LinkStatusFailed:              {Color: human.InvalidColor},
+		interlink.LinkStatusLimitedConnectivity: {Color: human.LowColor},
+		interlink.LinkStatusLocked:              {Color: human.InvalidColor},
+		interlink.LinkStatusProvisioning:        {Color: human.TransitionColor},
+		interlink.LinkStatusRefused:             {Color: human.InvalidColor},
+		interlink.LinkStatusRequested:           {Color: human.TransitionColor},
 	})
 
 	return cmds

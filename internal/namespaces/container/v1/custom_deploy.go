@@ -25,6 +25,7 @@ import (
 	"github.com/moby/moby/client/pkg/jsonmessage"
 	ocispec "github.com/opencontainers/image-spec/specs-go/v1"
 	"github.com/scaleway/scaleway-cli/v2/core"
+	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/container/v1/getorcreate"
 	"github.com/scaleway/scaleway-cli/v2/internal/tasks"
 	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
@@ -182,8 +183,8 @@ func containerDeployRun(ctx context.Context, argsI any) (i any, e error) {
 	c := result.(*DeployStepCreateContainerResponse).Container
 
 	return fmt.Sprintln(
-		terminal.Style("Your application is now available at", color.FgGreen),
-		terminal.Style(c.PublicEndpoint, color.FgGreen, color.Bold),
+		terminal.Style("Your application is now available at", human.ValidColor),
+		terminal.Style(c.PublicEndpoint, human.ValidColor, color.Bold),
 	), nil
 }
 

@@ -7,6 +7,7 @@ import (
 
 	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
+	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-cli/v2/internal/interactive"
 	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
 )
@@ -24,7 +25,7 @@ func promptIPFlexibleServer(
 		}
 	}
 	var err error
-	quitMessage := terminal.Style("Type Ctrl+c or q to quit", color.FgHiBlue, color.Bold)
+	quitMessage := terminal.Style("Type Ctrl+c or q to quit", human.TransitionColor, color.Bold)
 	fmt.Println(quitMessage)
 	req.IPType, err = promptChooseIPType(ctx)
 	if err != nil {

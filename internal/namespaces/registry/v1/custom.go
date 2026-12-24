@@ -1,7 +1,6 @@
 package registry
 
 import (
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-sdk-go/api/registry/v1"
@@ -30,24 +29,24 @@ func GetCommands() *core.Commands {
 	cmds.MustFind("registry", "image", "list").Override(imageListBuilder)
 
 	human.RegisterEnumFormat(human.EnumFormats[registry.NamespaceStatus]{
-		registry.NamespaceStatusReady:    {Color: color.FgGreen},
-		registry.NamespaceStatusLocked:   {Color: color.FgRed},
-		registry.NamespaceStatusError:    {Color: color.FgRed},
-		registry.NamespaceStatusDeleting: {Color: color.FgBlue},
+		registry.NamespaceStatusReady:    {Color: human.ValidColor},
+		registry.NamespaceStatusLocked:   {Color: human.InvalidColor},
+		registry.NamespaceStatusError:    {Color: human.InvalidColor},
+		registry.NamespaceStatusDeleting: {Color: human.TransitionColor},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[registry.ImageStatus]{
-		registry.ImageStatusReady:    {Color: color.FgGreen},
-		registry.ImageStatusLocked:   {Color: color.FgRed},
-		registry.ImageStatusError:    {Color: color.FgRed},
-		registry.ImageStatusDeleting: {Color: color.FgBlue},
+		registry.ImageStatusReady:    {Color: human.ValidColor},
+		registry.ImageStatusLocked:   {Color: human.InvalidColor},
+		registry.ImageStatusError:    {Color: human.InvalidColor},
+		registry.ImageStatusDeleting: {Color: human.TransitionColor},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[registry.TagStatus]{
-		registry.TagStatusReady:    {Color: color.FgGreen},
-		registry.TagStatusLocked:   {Color: color.FgRed},
-		registry.TagStatusError:    {Color: color.FgRed},
-		registry.TagStatusDeleting: {Color: color.FgBlue},
+		registry.TagStatusReady:    {Color: human.ValidColor},
+		registry.TagStatusLocked:   {Color: human.InvalidColor},
+		registry.TagStatusError:    {Color: human.InvalidColor},
+		registry.TagStatusDeleting: {Color: human.TransitionColor},
 	})
 
 	return cmds
