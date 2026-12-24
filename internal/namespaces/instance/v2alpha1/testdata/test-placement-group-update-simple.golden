@@ -1,22 +1,24 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID          232b9c90-ac7a-4467-8b2c-8c9a47d31173
-Srn         srn://instance.scw.eu/zones/fr-par-1/placement-groups/232b9c90-ac7a-4467-8b2c-8c9a47d31173
-ProjectID   fa1e3217-dc80-42ac-85c3-3f034b78b552
-Name        cli-test-pg-update
-PolicyType  low_latency
-Tags.0      test-update
-Tags.1      cli
-CreatedAt   few seconds ago
-UpdatedAt   few seconds ago
-Zone        fr-par-1
+ID               b1edd2ef-ca96-4a82-8121-d24412363e70
+Srn              srn://instance.scw.eu/zones/fr-par-1/placement-groups/b1edd2ef-ca96-4a82-8121-d24412363e70
+ProjectID        fa1e3217-dc80-42ac-85c3-3f034b78b552
+Name             cli-test-pg-update
+PolicyType       low_latency
+PolicyRespected  true
+Tags.0           test-update
+Tags.1           cli
+CreatedAt        few seconds ago
+UpdatedAt        few seconds ago
+Zone             fr-par-1
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "232b9c90-ac7a-4467-8b2c-8c9a47d31173",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/placement-groups/232b9c90-ac7a-4467-8b2c-8c9a47d31173",
+  "id": "b1edd2ef-ca96-4a82-8121-d24412363e70",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/placement-groups/b1edd2ef-ca96-4a82-8121-d24412363e70",
   "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
   "name": "cli-test-pg-update",
   "policy_type": "low_latency",
+  "policy_respected": true,
   "tags": [
     "test-update",
     "cli"

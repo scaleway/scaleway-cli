@@ -1,48 +1,46 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                ce24e750-5db3-45e4-92be-818c37f9ac69
-Srn               srn://instance.scw.eu/zones/fr-par-1/servers/ce24e750-5db3-45e4-92be-818c37f9ac69
-Name              cli-srv-cocky-haibt
-ProjectID         fa1e3217-dc80-42ac-85c3-3f034b78b552
-ServerType        DEV1-S
-PlacementGroupID  7822165d-474d-4277-9e5c-c03e3e5e7cd6
-Status            stopped
-Architecture      x86_64
-CreatedAt         few seconds ago
-UpdatedAt         few seconds ago
-RescueMode        false
-StatusDetail      -
-Zone              fr-par-1
+ID                           1c3a4ab9-f4ed-4f87-861d-6a5642ec8e50
+Srn                          srn://instance.scw.eu/zones/fr-par-1/servers/1c3a4ab9-f4ed-4f87-861d-6a5642ec8e50
+Name                         cli-srv-ecstatic-haibt
+ProjectID                    fa1e3217-dc80-42ac-85c3-3f034b78b552
+ServerType                   DEV1-S
+PlacementGroupID             4ade7f3c-35ab-472a-8eaa-c09024826707
+Status                       stopped
+Architecture                 x86_64
+CreatedAt                    few seconds ago
+UpdatedAt                    few seconds ago
+RescueMode                   false
+StatusDetail                 -
+Zone                         fr-par-1
+MaintenanceInfo.Description  -
 
 Volumes:
-ID   VOLUME TYPE
+ID  VOLUME TYPE
 
 Public Network Interface:
 Status                    available
-MacAddress                de:00:00:04:05:34
-SecurityGroupID           da505169-540e-4c2b-b0da-c854139224e0
-IPs.0.ID                  7ea87728-3826-4145-a54b-ceb4c9bd64c2
+MacAddress                de:00:00:82:39:ac
+SecurityGroupID           ff73465e-bfd3-4e9f-816e-f8138809a870
+IPs.0.ID                  9479fd86-3543-41ca-8984-fac1a25544d8
 IPs.0.Dynamic             false
 IPs.0.Status              attached
 IPs.0.Default             true
-IPs.0.ProvisionedAddress  51.158.97.46/32
-DNS                       ce24e750-5db3-45e4-92be-818c37f9ac69.pub.instances.scw.cloud
+IPs.0.ProvisionedAddress  78.232.46.238/32
+DNS                       1c3a4ab9-f4ed-4f87-861d-6a5642ec8e50.pub.instances.scw.cloud
 
 Runtime Info:
 Spot            false
 PhysicalHostID  -
-
-Warnings:
-[]
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "ce24e750-5db3-45e4-92be-818c37f9ac69",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/ce24e750-5db3-45e4-92be-818c37f9ac69",
-  "name": "cli-srv-cocky-haibt",
+  "id": "1c3a4ab9-f4ed-4f87-861d-6a5642ec8e50",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/1c3a4ab9-f4ed-4f87-861d-6a5642ec8e50",
+  "name": "cli-srv-ecstatic-haibt",
   "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
   "tags": [],
   "server_type": "DEV1-S",
-  "placement_group_id": "7822165d-474d-4277-9e5c-c03e3e5e7cd6",
+  "placement_group_id": "4ade7f3c-35ab-472a-8eaa-c09024826707",
   "dedicated_pool_id": null,
   "status": "stopped",
   "volumes": [],
@@ -57,25 +55,27 @@ Warnings:
   "windows_rdp_password": null,
   "public_network_interface": {
     "status": "available",
-    "mac_address": "de:00:00:04:05:34",
-    "security_group_id": "da505169-540e-4c2b-b0da-c854139224e0",
+    "mac_address": "de:00:00:82:39:ac",
+    "security_group_id": "ff73465e-bfd3-4e9f-816e-f8138809a870",
     "ips": [
       {
-        "id": "7ea87728-3826-4145-a54b-ceb4c9bd64c2",
+        "id": "9479fd86-3543-41ca-8984-fac1a25544d8",
         "dynamic": false,
         "status": "attached",
         "default": true,
-        "provisioned_address": "51.158.97.46/32"
+        "provisioned_address": "78.232.46.238/32"
       }
     ],
-    "dns": "ce24e750-5db3-45e4-92be-818c37f9ac69.pub.instances.scw.cloud"
+    "dns": "1c3a4ab9-f4ed-4f87-861d-6a5642ec8e50.pub.instances.scw.cloud"
   },
   "zone": "fr-par-1",
   "runtime_info": {
     "spot": false,
     "physical_host_id": ""
   },
-  "Warnings": [
-    ""
-  ]
+  "maintenance_info": {
+    "description": "",
+    "planned_start_at": null
+  },
+  "Warnings": null
 }

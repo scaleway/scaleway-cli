@@ -1,31 +1,31 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                61b0dc4b-68b7-4423-b2b4-fa698faec210
-Srn               srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/61b0dc4b-68b7-4423-b2b4-fa698faec210
-PrivateNetworkID  aad363ff-9048-423e-838e-19f872c53d38
+ID                e7f613de-becd-40d4-ae3f-46da4f679dc3
+Srn               srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/e7f613de-becd-40d4-ae3f-46da4f679dc3
+PrivateNetworkID  8495b25b-12a7-4364-b058-8d38499bafe4
 ProjectID         fa1e3217-dc80-42ac-85c3-3f034b78b552
-ServerID          37c913e3-40d7-4743-aca1-b91bef9d0ebf
+ServerID          53b7af8a-e3f3-45d0-b982-16c1c49d46ba
 SecurityGroupID   -
-MacAddress        02:00:00:1f:43:44
+MacAddress        02:00:00:13:c0:8c
 Status            available
-IPIDs.0           3e99f2ca-d8c1-4e29-ad3c-0c532e23353a
-IPIDs.1           9748674e-4c8a-455c-8369-2531c296f3bd
+IPIDs.0           ca6a357d-5efb-4341-bb6f-d4256d723009
+IPIDs.1           2ebdab4d-7f6f-4ccb-bfde-68ef31eedce0
 CreatedAt         few seconds ago
 UpdatedAt         few seconds ago
 Zone              fr-par-1
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "61b0dc4b-68b7-4423-b2b4-fa698faec210",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/61b0dc4b-68b7-4423-b2b4-fa698faec210",
-  "private_network_id": "aad363ff-9048-423e-838e-19f872c53d38",
+  "id": "e7f613de-becd-40d4-ae3f-46da4f679dc3",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/e7f613de-becd-40d4-ae3f-46da4f679dc3",
+  "private_network_id": "8495b25b-12a7-4364-b058-8d38499bafe4",
   "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
-  "server_id": "37c913e3-40d7-4743-aca1-b91bef9d0ebf",
+  "server_id": "53b7af8a-e3f3-45d0-b982-16c1c49d46ba",
   "security_group_id": "",
-  "mac_address": "02:00:00:1f:43:44",
+  "mac_address": "02:00:00:13:c0:8c",
   "status": "available",
   "ip_ids": [
-    "3e99f2ca-d8c1-4e29-ad3c-0c532e23353a",
-    "9748674e-4c8a-455c-8369-2531c296f3bd"
+    "ca6a357d-5efb-4341-bb6f-d4256d723009",
+    "2ebdab4d-7f6f-4ccb-bfde-68ef31eedce0"
   ],
   "tags": [],
   "created_at": "1970-01-01T00:00:00.0Z",

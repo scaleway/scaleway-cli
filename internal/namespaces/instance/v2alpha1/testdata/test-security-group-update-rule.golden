@@ -1,8 +1,8 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                     73fe0555-7bc0-4e00-85f5-9bf8cc1c6934
-Srn                    srn://instance.scw.eu/zones/fr-par-1/security-groups/73fe0555-7bc0-4e00-85f5-9bf8cc1c6934
-Name                   cli-sg-fervent-satoshi
+ID                     6ce5cc0c-ad75-4f1b-8558-d493ed8a5856
+Srn                    srn://instance.scw.eu/zones/fr-par-1/security-groups/6ce5cc0c-ad75-4f1b-8558-d493ed8a5856
+Name                   cli-sg-determined-swanson
 Description            -
 ProjectID              fa1e3217-dc80-42ac-85c3-3f034b78b552
 DisableDefaultRules    false
@@ -19,7 +19,7 @@ Tags:
 
 Rules:
 ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  DEST PORTS
-0cbb7d72-d157-4fd5-af02-f5db33742e51  icmp      outbound   drop    2.2.2.2/32       1-65535       -              1-65535
+86cbbaf5-0a69-41bd-8c3f-559ef9344b78  icmp      outbound   drop    2.2.2.2/32       1-65535       -              1-65535
 
 Default Rules:
 ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  DEST PORTS
@@ -31,9 +31,9 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
 11111111-2222-4333-8444-000000000006  tcp       outbound   drop    ::/0             1-65535       -              587
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "73fe0555-7bc0-4e00-85f5-9bf8cc1c6934",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/security-groups/73fe0555-7bc0-4e00-85f5-9bf8cc1c6934",
-  "name": "cli-sg-fervent-satoshi",
+  "id": "6ce5cc0c-ad75-4f1b-8558-d493ed8a5856",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/security-groups/6ce5cc0c-ad75-4f1b-8558-d493ed8a5856",
+  "name": "cli-sg-determined-swanson",
   "description": "",
   "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
   "tags": [],
@@ -150,7 +150,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
   ],
   "rules": [
     {
-      "id": "0cbb7d72-d157-4fd5-af02-f5db33742e51",
+      "id": "86cbbaf5-0a69-41bd-8c3f-559ef9344b78",
       "protocol": "icmp",
       "direction": "outbound",
       "action": "drop",

@@ -198,62 +198,33 @@ func GetCommands() *core.Commands {
 	// Server
 	//
 
+	serverLayoutSection := make([]human.Section, 0, 7)
+	serverLayoutSection = append(serverLayoutSection, human.Section{Path: "Volumes"})
+	serverLayoutSection = append(serverLayoutSection, human.Section{Path: "PublicNetworkInterface"})
+	serverLayoutSection = append(
+		serverLayoutSection,
+		human.Section{Path: "PrivateNetworkInterfaces", Omittable: true},
+	)
+	serverLayoutSection = append(
+		serverLayoutSection,
+		human.Section{Path: "Filesystems", Title: "Server Filesystems", Omittable: true},
+	)
+	serverLayoutSection = append(serverLayoutSection, human.Section{Path: "Tags", Omittable: true})
+	serverLayoutSection = append(serverLayoutSection, human.Section{Path: "RuntimeInfo"})
+
 	human.RegisterLayout(reflect.TypeFor[instance.Server](), human.Layout{
-		Sections: []human.Section{
-			{Path: "Volumes"},
-			{Path: "PublicNetworkInterface"},
-			{
-				Path:      "PrivateNetworkInterfaces",
-				Omittable: true,
-			},
-			{Path: "Filesystems", Title: "Server Filesystems", Omittable: true},
-			{Path: "Tags", Omittable: true},
-			{Path: "RuntimeInfo"},
-		},
+		Sections: serverLayoutSection,
+	})
+	human.RegisterLayout(reflect.TypeFor[ServerWithWarningsResponse](), human.Layout{
+		Sections: append(serverLayoutSection, human.Section{
+			Path:      "Warnings",
+			Omittable: true,
+		}),
 	})
 
-	human.RegisterEnumFormat(human.EnumFormats[instance.ServerStatus]{
-		instance.ServerStatusStarted:       {Color: color.FgGreen},
-		instance.ServerStatusStarting:      {Color: color.FgBlue},
-		instance.ServerStatusStopping:      {Color: color.FgBlue},
-		instance.ServerStatusPausing:       {Color: color.FgBlue},
-		instance.ServerStatusRebooting:     {Color: color.FgBlue},
-		instance.ServerStatusLocked:        {Color: color.FgRed},
-		instance.ServerStatusStopped:       {Color: color.Faint},
-		instance.ServerStatusPaused:        {Color: color.Faint},
-		instance.ServerStatusUnknownStatus: {Color: color.Faint},
-	})
-
-	human.RegisterEnumFormat(human.EnumFormats[instance.ServerPublicNetworkInterfaceStatus]{
-		instance.ServerPublicNetworkInterfaceStatusAvailable:     {Color: color.FgGreen},
-		instance.ServerPublicNetworkInterfaceStatusSyncing:       {Color: color.FgBlue},
-		instance.ServerPublicNetworkInterfaceStatusUnknownStatus: {Color: color.Faint},
-	})
-
-	human.RegisterEnumFormat(human.EnumFormats[instance.ServerPrivateNetworkInterfaceStatus]{
-		instance.ServerPrivateNetworkInterfaceStatusAvailable:     {Color: color.FgGreen},
-		instance.ServerPrivateNetworkInterfaceStatusAttaching:     {Color: color.FgBlue},
-		instance.ServerPrivateNetworkInterfaceStatusDetaching:     {Color: color.FgBlue},
-		instance.ServerPrivateNetworkInterfaceStatusSyncing:       {Color: color.FgBlue},
-		instance.ServerPrivateNetworkInterfaceStatusDeleting:      {Color: color.FgBlue},
-		instance.ServerPrivateNetworkInterfaceStatusDetachError:   {Color: color.FgRed},
-		instance.ServerPrivateNetworkInterfaceStatusDeleteError:   {Color: color.FgRed},
-		instance.ServerPrivateNetworkInterfaceStatusUnknownStatus: {Color: color.Faint},
-	})
-	//human.RegisterMarshalerFunc(instanceSDK.Server{}, serverMarshalerFunc)
-	////human.RegisterMarshalerFunc(ServerWithWarningsResponse{}, serverWithWarningsMarshalerFunc)
-	//human.RegisterMarshalerFunc(
-	//	instanceSDK.ServerStatus(""),
-	//	human.EnumMarshalFunc(serverStatusMarshalSpecs),
-	//)
-	//human.RegisterMarshalerFunc(
-	//	instanceSDK.ServerPublicNetworkInterfaceStatus(""),
-	//	human.EnumMarshalFunc(serverPublicNetworkInterfaceStatusMarshalSpecs),
-	//)
-	//human.RegisterMarshalerFunc(
-	//	instanceSDK.ServerPrivateNetworkInterfaceStatus(""),
-	//	human.EnumMarshalFunc(serverPrivateNetworkInterfaceStatusMarshalSpecs),
-	//)
+	human.RegisterEnumFormat(serverStatusMarshalSpecs)
+	human.RegisterEnumFormat(serverPublicNetworkInterfaceStatusMarshalSpecs)
+	human.RegisterEnumFormat(serverPrivateNetworkInterfaceStatusMarshalSpecs)
 
 	cmds.MustFind("instance").Groups = []string{"compute"}
 

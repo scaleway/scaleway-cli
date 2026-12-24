@@ -1,7 +1,8 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
 ID                                    SERVER ID                             PRIVATE NETWORK ID                    MAC ADDRESS        TAGS  STATUS     IP IDS                                                                       PROJECT ID                            CREATED AT       UPDATED AT
-6dd5793d-ca7b-4769-b5e4-97b7e2269269  12e7fadf-1cba-4346-8daa-bf82ed428fb1  eb8c1120-c82a-4f59-a618-f8538ff9c177  02:00:00:11:78:42  []    available  [bfcc2b25-22c0-4d7f-bb26-336fc440a82a 6dc4e66c-9d17-485c-90cc-006edef40206]  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago
+7e65844f-7520-457b-97f8-328481eb9368  f4764115-91f1-4fef-8cd5-5dc2957b3991  060ac247-5fe0-4c1e-83a8-0364bc282ab5  02:00:00:18:e7:09  []    available  [ba30dddf-f17b-4fee-bfa2-27bf79fef33e bb496d9e-2ccf-403a-8aa0-4871f76ca1eb]  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago
+cb4fd025-44ec-4781-b757-c2a517f3cde1  -                                     bc951823-cb57-4e61-b8f8-ae6721bb8397  02:00:00:19:c9:92  []    available  [a0fbb4c8-4ee2-4913-b914-66717a9c0cec 41534c82-9117-4470-9816-9a79c39c423d]  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago
 967fa0fb-e662-4f39-be9f-7e54a2a98725  -                                     b63c9ef9-0c57-422c-ab85-f0c40688826d  02:00:00:1b:7f:14  []    available  [8c07c8b9-10d2-4162-82d9-6c124960859d f82a8d38-6274-4768-9292-c60f8f990c63]  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago
 811d710e-22bf-4cef-818a-5b1e16365935  -                                     85e18600-f670-4692-9c9c-6b60d4f11a24  02:00:00:19:bb:eb  []    available  [0925d380-55ba-4862-b419-ddc298ee0791 bd3e2566-a6d5-4703-bf52-2f2682bde26e]  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago
 d44b92a4-142f-4b20-9c8c-ea4fdcf82dcf  -                                     2d2069a8-f9f8-4c7b-bf0e-e22202415d19  02:00:00:1c:a9:96  []    available  [5bf1ae8f-8cc4-4ea6-b102-79b2b9694ec9 81f8f121-a303-4969-a50b-daf842efa84b]  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago
@@ -34,17 +35,35 @@ e8392a2e-ef29-4a4a-a048-8ea4c72df435  -                                     9765
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 [
   {
-    "id": "6dd5793d-ca7b-4769-b5e4-97b7e2269269",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/6dd5793d-ca7b-4769-b5e4-97b7e2269269",
-    "private_network_id": "eb8c1120-c82a-4f59-a618-f8538ff9c177",
+    "id": "7e65844f-7520-457b-97f8-328481eb9368",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/7e65844f-7520-457b-97f8-328481eb9368",
+    "private_network_id": "060ac247-5fe0-4c1e-83a8-0364bc282ab5",
     "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
-    "server_id": "12e7fadf-1cba-4346-8daa-bf82ed428fb1",
+    "server_id": "f4764115-91f1-4fef-8cd5-5dc2957b3991",
     "security_group_id": "",
-    "mac_address": "02:00:00:11:78:42",
+    "mac_address": "02:00:00:18:e7:09",
     "status": "available",
     "ip_ids": [
-      "bfcc2b25-22c0-4d7f-bb26-336fc440a82a",
-      "6dc4e66c-9d17-485c-90cc-006edef40206"
+      "ba30dddf-f17b-4fee-bfa2-27bf79fef33e",
+      "bb496d9e-2ccf-403a-8aa0-4871f76ca1eb"
+    ],
+    "tags": [],
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "cb4fd025-44ec-4781-b757-c2a517f3cde1",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/private-network-interfaces/cb4fd025-44ec-4781-b757-c2a517f3cde1",
+    "private_network_id": "bc951823-cb57-4e61-b8f8-ae6721bb8397",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "server_id": "",
+    "security_group_id": "",
+    "mac_address": "02:00:00:19:c9:92",
+    "status": "available",
+    "ip_ids": [
+      "a0fbb4c8-4ee2-4913-b914-66717a9c0cec",
+      "41534c82-9117-4470-9816-9a79c39c423d"
     ],
     "tags": [],
     "created_at": "1970-01-01T00:00:00.0Z",

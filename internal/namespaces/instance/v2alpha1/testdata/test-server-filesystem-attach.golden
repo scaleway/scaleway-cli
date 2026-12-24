@@ -1,45 +1,46 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID            ed212944-e51d-4d72-ba1f-7990772443d6
-Srn           srn://instance.scw.eu/zones/fr-par-1/servers/ed212944-e51d-4d72-ba1f-7990772443d6
-Name          cli-srv-cranky-khayyam
-ProjectID     fa1e3217-dc80-42ac-85c3-3f034b78b552
-ServerType    POP2-2C-8G
-Status        stopped
-Architecture  x86_64
-CreatedAt     few seconds ago
-UpdatedAt     few seconds ago
-RescueMode    false
-StatusDetail  -
-Zone          fr-par-1
+ID                           2960570b-e89d-4d01-b4d6-fe92233c885a
+Srn                          srn://instance.scw.eu/zones/fr-par-1/servers/2960570b-e89d-4d01-b4d6-fe92233c885a
+Name                         cli-srv-intelligent-nash
+ProjectID                    fa1e3217-dc80-42ac-85c3-3f034b78b552
+ServerType                   POP2-2C-8G
+Status                       stopped
+Architecture                 x86_64
+CreatedAt                    few seconds ago
+UpdatedAt                    few seconds ago
+RescueMode                   false
+StatusDetail                 -
+Zone                         fr-par-1
+MaintenanceInfo.Description  -
 
 Volumes:
 ID                                    VOLUME TYPE
-7c216351-8867-4338-961c-896d2f981144  sbs
+2adc7ec9-b04b-4afe-ab82-a47b071534d1  sbs
 
 Public Network Interface:
 Status                    available
-MacAddress                de:00:00:fa:27:b8
-SecurityGroupID           da505169-540e-4c2b-b0da-c854139224e0
-IPs.0.ID                  c81f9156-ef53-4e53-97cc-04f36e4d2476
+MacAddress                de:00:00:d1:bd:74
+SecurityGroupID           ff73465e-bfd3-4e9f-816e-f8138809a870
+IPs.0.ID                  f78d9a2e-b937-400b-8bc2-27519fb10452
 IPs.0.Dynamic             false
 IPs.0.Status              attached
 IPs.0.Default             true
-IPs.0.ProvisionedAddress  78.232.62.70/32
-DNS                       ed212944-e51d-4d72-ba1f-7990772443d6.pub.instances.scw.cloud
+IPs.0.ProvisionedAddress  212.47.238.32/32
+DNS                       2960570b-e89d-4d01-b4d6-fe92233c885a.pub.instances.scw.cloud
 
 Server Filesystems:
 ID                                    STATUS
-879b87ae-6efe-490c-a52d-4ad1d5765179  available
+70e79de4-72f4-4634-8653-d20104269ac4  available
 
 Runtime Info:
 Spot            false
 PhysicalHostID  -
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "ed212944-e51d-4d72-ba1f-7990772443d6",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/ed212944-e51d-4d72-ba1f-7990772443d6",
-  "name": "cli-srv-cranky-khayyam",
+  "id": "2960570b-e89d-4d01-b4d6-fe92233c885a",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/2960570b-e89d-4d01-b4d6-fe92233c885a",
+  "name": "cli-srv-intelligent-nash",
   "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
   "tags": [],
   "server_type": "POP2-2C-8G",
@@ -48,13 +49,13 @@ PhysicalHostID  -
   "status": "stopped",
   "volumes": [
     {
-      "id": "7c216351-8867-4338-961c-896d2f981144",
+      "id": "2adc7ec9-b04b-4afe-ab82-a47b071534d1",
       "volume_type": "sbs"
     }
   ],
   "filesystems": [
     {
-      "id": "879b87ae-6efe-490c-a52d-4ad1d5765179",
+      "id": "70e79de4-72f4-4634-8653-d20104269ac4",
       "status": "available"
     }
   ],
@@ -68,22 +69,26 @@ PhysicalHostID  -
   "windows_rdp_password": null,
   "public_network_interface": {
     "status": "available",
-    "mac_address": "de:00:00:fa:27:b8",
-    "security_group_id": "da505169-540e-4c2b-b0da-c854139224e0",
+    "mac_address": "de:00:00:d1:bd:74",
+    "security_group_id": "ff73465e-bfd3-4e9f-816e-f8138809a870",
     "ips": [
       {
-        "id": "c81f9156-ef53-4e53-97cc-04f36e4d2476",
+        "id": "f78d9a2e-b937-400b-8bc2-27519fb10452",
         "dynamic": false,
         "status": "attached",
         "default": true,
-        "provisioned_address": "78.232.62.70/32"
+        "provisioned_address": "212.47.238.32/32"
       }
     ],
-    "dns": "ed212944-e51d-4d72-ba1f-7990772443d6.pub.instances.scw.cloud"
+    "dns": "2960570b-e89d-4d01-b4d6-fe92233c885a.pub.instances.scw.cloud"
   },
   "zone": "fr-par-1",
   "runtime_info": {
     "spot": false,
     "physical_host_id": ""
+  },
+  "maintenance_info": {
+    "description": "",
+    "planned_start_at": null
   }
 }

@@ -128,7 +128,7 @@ func Test_Template(t *testing.T) {
 		),
 		AfterFunc: core.AfterFuncCombine(
 			testhelpers.DeleteTemplate("Template"),
-			deleteServer("CmdResult"),
+			deleteServer(t, "CmdResult"),
 		),
 	}))
 }

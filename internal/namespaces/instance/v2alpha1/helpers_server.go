@@ -29,6 +29,18 @@ type ServerWithWarningsResponse struct {
 	Warnings []string
 }
 
+func newServerWithWarningsResponse(server any, warnings ...string) *ServerWithWarningsResponse {
+	if server == nil {
+		return &ServerWithWarningsResponse{Warnings: warnings}
+	}
+
+	if s, ok := server.(*instance.Server); ok {
+		return &ServerWithWarningsResponse{Server: s, Warnings: warnings}
+	}
+
+	return &ServerWithWarningsResponse{Warnings: warnings}
+}
+
 func autocompleteServerID(
 	ctx context.Context,
 	prefix string,
@@ -333,35 +345,33 @@ func getIPAMIPIDFromIP(ctx context.Context, ip string, zone scw.Zone) (string, e
 // Get server
 //
 
-type CustomServer struct {
-	ID                 string                      `json:"id"`
-	Name               string                      `json:"name"`
-	ProjectID          string                      `json:"project_id"`
-	ServerType         string                      `json:"server_type"`        // fka commercial_type
-	PlacementGroupID   *string                     `json:"placement_group_id"` // fka placement_group
-	DedicatedPoolID    *string                     `json:"dedicated_pool_id"`
-	Status             instance.ServerStatus       `json:"status"` // fka state
-	StatusDetail       string                      `json:"status_detail"`
-	Architecture       instance.ServerArchitecture `json:"architecture"` // fka arch
-	CreatedAt          *time.Time                  `json:"created_at"`   // fka creation_date
-	UpdatedAt          *time.Time                  `json:"updated_at"`   // fka modification_date
-	RescueMode         bool                        `json:"rescue_mode"`
-	BootVolumeID       *string                     `json:"boot_volume_id"`
-	WindowsRdpPassword *instance.ServerRDPPassword `json:"windows_rdp_password"` // fka admin_password_encryption_ssh_key_id + admin_password_encrypted_value
-	Srn                string                      `json:"srn"`
-	Zone               scw.Zone                    `json:"zone"`
-
-	Image                    string                                    `json:"image"` // added for backwards compatibility
-	Volumes                  []*instance.ServerVolume                  `json:"volumes"`
-	PublicNetworkInterface   *instance.ServerPublicNetworkInterface    `json:"public_network_interface"`
-	PublicIPs                []*instance.ServerIP                      `json:"public_ips"`
-	PrivateNetworkInterfaces []*instance.ServerPrivateNetworkInterface `json:"private_network_interfaces"` // fka private_ip
-	Filesystems              []*instance.ServerFilesystem              `json:"filesystems"`
-	Tags                     []string                                  `json:"tags"`
-	RuntimeInfo              *instance.ServerRuntimeInfo               `json:"runtime_info"`
-
-	Warnings []string `json:"warnings"`
-}
+// type customServer struct { // TODO: could we drop this struct ??
+//	ID                 string                      `json:"id"`
+//	Name               string                      `json:"name"`
+//	ProjectID          string                      `json:"project_id"`
+//	ServerType         string                      `json:"server_type"`        // fka commercial_type
+//	PlacementGroupID   *string                     `json:"placement_group_id"` // fka placement_group
+//	DedicatedPoolID    *string                     `json:"dedicated_pool_id"`
+//	Status             instance.ServerStatus       `json:"status"` // fka state
+//	StatusDetail       string                      `json:"status_detail"`
+//	Architecture       instance.ServerArchitecture `json:"architecture"` // fka arch
+//	CreatedAt          *time.Time                  `json:"created_at"`   // fka creation_date
+//	UpdatedAt          *time.Time                  `json:"updated_at"`   // fka modification_date
+//	RescueMode         bool                        `json:"rescue_mode"`
+//	BootVolumeID       *string                     `json:"boot_volume_id"`
+//	WindowsRdpPassword *instance.ServerRDPPassword `json:"windows_rdp_password"` // fka admin_password_encryption_ssh_key_id + admin_password_encrypted_value
+//	Srn                string                      `json:"srn"`
+//	Zone               scw.Zone                    `json:"zone"`
+//
+//	Image                    string                                    `json:"image"` // added for backwards compatibility
+//	Volumes                  []*instance.ServerVolume                  `json:"volumes"`
+//	PublicNetworkInterface   *instance.ServerPublicNetworkInterface    `json:"public_network_interface"`
+//	PublicIPs                []*instance.ServerIP                      `json:"public_ips"`
+//	PrivateNetworkInterfaces []*instance.ServerPrivateNetworkInterface `json:"private_network_interfaces"` // fka private_ip
+//	Filesystems              []*instance.ServerFilesystem              `json:"filesystems"`
+//	Tags                     []string                                  `json:"tags"`
+//	RuntimeInfo              *instance.ServerRuntimeInfo               `json:"runtime_info"`
+//}
 
 // TODO: remove this comment later
 // Dropped attributes (only in v1)
@@ -369,51 +379,51 @@ type CustomServer struct {
 // Moved attributes
 // mac_address and security_group --> public_network_interface
 
-func CustomServerFromInstanceServer(server *instance.Server, warnings ...string) *CustomServer {
-	if server == nil {
-		return &CustomServer{Warnings: warnings}
-	}
-
-	cs := &CustomServer{
-		ID:                 server.ID,
-		Name:               server.Name,
-		ProjectID:          server.ProjectID,
-		ServerType:         server.ServerType,
-		PlacementGroupID:   server.PlacementGroupID,
-		DedicatedPoolID:    server.DedicatedPoolID,
-		Status:             server.Status,
-		StatusDetail:       server.StatusDetail,
-		Architecture:       server.Architecture,
-		CreatedAt:          server.CreatedAt,
-		UpdatedAt:          server.UpdatedAt,
-		RescueMode:         server.RescueMode,
-		BootVolumeID:       server.BootVolumeID,
-		WindowsRdpPassword: server.WindowsRdpPassword,
-		Srn:                server.Srn,
-		Zone:               server.Zone,
-
-		Volumes:                  server.Volumes,
-		PublicNetworkInterface:   server.PublicNetworkInterface,
-		PrivateNetworkInterfaces: server.PrivateNetworkInterfaces,
-		RuntimeInfo:              server.RuntimeInfo,
-
-		Warnings: warnings,
-	}
-
-	//if server.PublicNetworkInterface != nil {
-	//	cs.PublicIPs = server.PublicNetworkInterface.IPs
-	//}
-	//
-	//if len(server.Filesystems) > 0 {
-	//	cs.Filesystems = server.Filesystems
-	//}
-	//
-	//if len(server.Tags) > 0 {
-	//	cs.Tags = server.Tags
-	//}
-
-	return cs
-}
+// func customServerFromInstanceServer(server *instance.Server) *customServer {
+//	//if server == nil {
+//	//	return &CustomServer{Warnings: warnings}
+//	//}
+//
+//	cs := &customServer{
+//		ID:                 server.ID,
+//		Name:               server.Name,
+//		ProjectID:          server.ProjectID,
+//		ServerType:         server.ServerType,
+//		PlacementGroupID:   server.PlacementGroupID,
+//		DedicatedPoolID:    server.DedicatedPoolID,
+//		Status:             server.Status,
+//		StatusDetail:       server.StatusDetail,
+//		Architecture:       server.Architecture,
+//		CreatedAt:          server.CreatedAt,
+//		UpdatedAt:          server.UpdatedAt,
+//		RescueMode:         server.RescueMode,
+//		BootVolumeID:       server.BootVolumeID,
+//		WindowsRdpPassword: server.WindowsRdpPassword,
+//		Srn:                server.Srn,
+//		Zone:               server.Zone,
+//
+//		Volumes:                  server.Volumes,
+//		PublicNetworkInterface:   server.PublicNetworkInterface,
+//		PrivateNetworkInterfaces: server.PrivateNetworkInterfaces,
+//		Filesystems:              server.Filesystems,
+//		Tags:                     server.Tags,
+//		RuntimeInfo:              server.RuntimeInfo,
+//	}
+//
+//	//if server.PublicNetworkInterface != nil {
+//	//	cs.PublicIPs = server.PublicNetworkInterface.IPs
+//	//}
+//	//
+//	//if len(server.Filesystems) > 0 {
+//	//	cs.Filesystems = server.Filesystems
+//	//}
+//	//
+//	//if len(server.Tags) > 0 {
+//	//	cs.Tags = server.Tags
+//	//}
+//
+//	return cs
+//}
 
 type customVolume struct {
 	ID         string       `json:"id"`
@@ -653,7 +663,7 @@ const (
 	withVolumesAll   = withVolumes("all")
 )
 
-//func deleteBlockVolume(ctx context.Context, volumeID, serverID string, zone scw.Zone) error {
+// func deleteBlockVolume(ctx context.Context, volumeID, serverID string, zone scw.Zone) error {
 //	client := core.ExtractClient(ctx)
 //	instanceAPI := instance.NewAPI(client)
 //

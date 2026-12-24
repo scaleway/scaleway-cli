@@ -29,7 +29,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			core.TestCheckExitCode(0),
 			testServerLocalVolumesSize(0, 20*scw.GB),
 		),
-		AfterFunc: deleteServer("CmdResult"),
+		AfterFunc: deleteServer(t, "CmdResult"),
 	}))
 
 	t.Run("valid single local snapshot", core.Test(&core.TestConfig{
@@ -53,8 +53,8 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			testServerLocalVolumesSize(0, 20*scw.GB),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer("Server"),
-			deleteServer("CmdResult"),
+			deleteServer(t, "Server"),
+			deleteServer(t, "CmdResult"),
 			deleteSnapshot("Snapshot"),
 		),
 	}))
@@ -70,7 +70,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			testServerLocalVolumesSize(0, 10*scw.GB),
 			testServerLocalVolumesSize(1, 10*scw.GB),
 		),
-		AfterFunc: deleteServer("CmdResult"),
+		AfterFunc: deleteServer(t, "CmdResult"),
 	}))
 
 	t.Run("valid double snapshot", core.Test(&core.TestConfig{
@@ -101,8 +101,8 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			testServerBlockVolumesSize(1, 20*scw.GB),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer("Server"),
-			deleteServer("CmdResult"),
+			deleteServer(t, "Server"),
+			deleteServer(t, "CmdResult"),
 			deleteBlockSnapshot("Snapshot"),
 		),
 	}))
@@ -120,7 +120,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			testServerBlockVolumesSize(2, 5*scw.GB),
 			testServerBlockVolumesSize(3, 10*scw.GB),
 		),
-		AfterFunc: deleteServer("CmdResult"),
+		AfterFunc: deleteServer(t, "CmdResult"),
 	}))
 
 	t.Run("sbs additional volumes from id", core.Test(&core.TestConfig{
@@ -139,7 +139,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 
 				assert.Len(t, server.Volumes, 2)
 				volume := server.Volumes[1]
@@ -149,7 +149,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			core.TestCheckExitCode(0),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer("CmdResult"),
+			deleteServer(t, "CmdResult"),
 		),
 	}))
 
@@ -164,7 +164,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 
 				assert.Len(t, server.Volumes, 2)
 				volume := server.Volumes[1]
@@ -174,7 +174,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer("CmdResult"),
+			deleteServer(t, "CmdResult"),
 		),
 	}))
 
@@ -195,7 +195,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			testServerBlockVolumesSize(0, 20*scw.GB),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer("CmdResult"),
+			deleteServer(t, "CmdResult"),
 		),
 	}))
 
@@ -213,7 +213,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 
 				assert.Len(t, server.Volumes, 1)
 				rootVolume := server.Volumes[0]
@@ -236,7 +236,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer("CmdResult"),
+			deleteServer(t, "CmdResult"),
 		),
 	}))
 
@@ -250,7 +250,7 @@ func Test_Server_Create_Volumes(t *testing.T) {
 			t.Helper()
 
 			assert.NotNil(t, ctx.Result)
-			server := ctx.Result.(*instance.CustomServer)
+			server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 
 			assert.Len(t, server.Volumes, 2)
 
@@ -290,7 +290,7 @@ func Test_Server_AttachVolume(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 				volumeID := ctx.Meta.Render("{{ .Volume.ID }}")
 
 				assert.Len(t, server.Volumes, 2)
@@ -304,7 +304,7 @@ func Test_Server_AttachVolume(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer("CmdResult"),
+			deleteServer(t, "CmdResult"),
 		),
 	}))
 
@@ -326,7 +326,7 @@ func Test_Server_AttachVolume(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instanceSDK.Server)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 				volumeID := ctx.Meta.Render("{{ .LocalVol.ID }}")
 
 				assert.Len(t, server.Volumes, 2)
@@ -340,7 +340,7 @@ func Test_Server_AttachVolume(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer("CmdResult"),
+			deleteServer(t, "CmdResult"),
 		),
 	}))
 }
@@ -363,7 +363,7 @@ func Test_Server_DetachVolume(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instanceSDK.Server)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 				additionalVolumeID := ctx.Meta.Render("{{ (index .Server.Volumes 1).ID }}")
 
 				assert.Len(t, server.Volumes, 1)
@@ -372,7 +372,7 @@ func Test_Server_DetachVolume(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer("CmdResult"),
+			deleteServer(t, "CmdResult"),
 		),
 	}))
 
@@ -393,7 +393,7 @@ func Test_Server_DetachVolume(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instanceSDK.Server)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 				additionalVolumeID := ctx.Meta.Render("{{ (index .Server.Volumes 1).ID }}")
 
 				assert.Len(t, server.Volumes, 1)
@@ -402,7 +402,7 @@ func Test_Server_DetachVolume(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer("CmdResult"),
+			deleteServer(t, "CmdResult"),
 		),
 	}))
 }
@@ -436,7 +436,7 @@ func Test_Server_Filesystem(t *testing.T) {
 			core.ExecAfterCmd(
 				"scw instance server detach-filesystem server-id={{ .Server.ID }} filesystem-id={{ .FileSystem.ID }}",
 			),
-			deleteServer("Server"),
+			deleteServer(t, "Server"),
 			core.ExecAfterCmd(
 				"scw file filesystem delete {{ .FileSystem.ID }}",
 			),

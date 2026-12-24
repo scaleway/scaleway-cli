@@ -26,7 +26,7 @@ func Test_Server_Create_IPs(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 				assert.NotNil(t, server.PublicNetworkInterface)
 				assert.Len(t, server.PublicNetworkInterface.IPs, 1)
 				assert.True(t, server.PublicNetworkInterface.IPs[0].Default)
@@ -35,7 +35,7 @@ func Test_Server_Create_IPs(t *testing.T) {
 			},
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteServer("CmdResult"),
+		AfterFunc: deleteServer(t, "CmdResult"),
 	}))
 
 	t.Run("existing IP", core.Test(&core.TestConfig{
@@ -52,7 +52,7 @@ func Test_Server_Create_IPs(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 				ipamIPID := ctx.Meta.Render("{{ .IPAMIP.ID }}")
 				ipamIPAddr := ctx.Meta.Render("{{ .IPAMIP.Address }}")
 
@@ -69,7 +69,7 @@ func Test_Server_Create_IPs(t *testing.T) {
 			},
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteServer("CmdResult"),
+		AfterFunc: deleteServer(t, "CmdResult"),
 	}))
 
 	t.Run("existing IP ID", core.Test(&core.TestConfig{
@@ -86,7 +86,7 @@ func Test_Server_Create_IPs(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 				ipamIPID := ctx.Meta.Render("{{ .IPAMIP.ID }}")
 
 				assert.NotNil(t, server.PublicNetworkInterface)
@@ -95,7 +95,7 @@ func Test_Server_Create_IPs(t *testing.T) {
 			},
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteServer("CmdResult"),
+		AfterFunc: deleteServer(t, "CmdResult"),
 	}))
 
 	t.Run("with ipv6", core.Test(&core.TestConfig{
@@ -108,17 +108,17 @@ func Test_Server_Create_IPs(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				require.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 				assert.NotNil(t, server.PublicNetworkInterface)
 				assert.Len(t, server.PublicNetworkInterface.IPs, 1)
 				assert.True(
 					t,
-					isIPAMIPv6(ctx, t, server.PublicNetworkInterface.IPs[0].ID, server.Zone),
+					isIPAMIPv6(t, ctx, server.PublicNetworkInterface.IPs[0].ID, server.Zone),
 				)
 			},
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteServer("CmdResult"),
+		AfterFunc: deleteServer(t, "CmdResult"),
 	}))
 
 	t.Run("with ipv6 and ipv4", core.Test(&core.TestConfig{
@@ -132,7 +132,7 @@ func Test_Server_Create_IPs(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 
 				assert.NotNil(t, server.PublicNetworkInterface)
 				assert.Len(t, server.PublicNetworkInterface.IPs, 2)
@@ -140,15 +140,15 @@ func Test_Server_Create_IPs(t *testing.T) {
 				ipV4 := server.PublicNetworkInterface.IPs[0]
 				assert.NotEmpty(t, ipV4.ProvisionedAddress)
 				assert.True(t, ipV4.Default)
-				assert.False(t, isIPAMIPv6(ctx, t, ipV4.ID, server.Zone))
+				assert.False(t, isIPAMIPv6(t, ctx, ipV4.ID, server.Zone))
 
 				ipV6 := server.PublicNetworkInterface.IPs[1]
 				assert.NotEmpty(t, ipV6.ProvisionedAddress)
 				assert.False(t, ipV6.Default)
-				assert.True(t, isIPAMIPv6(ctx, t, ipV6.ID, server.Zone))
+				assert.True(t, isIPAMIPv6(t, ctx, ipV6.ID, server.Zone))
 			},
 		),
-		AfterFunc: deleteServer("CmdResult"),
+		AfterFunc: deleteServer(t, "CmdResult"),
 	}))
 }
 
@@ -173,7 +173,7 @@ func Test_Server_AttachIP(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 				ipamIPID := ctx.Meta.Render("{{ .IPAMIP.ID }}")
 
 				assert.NotNil(t, server.PublicNetworkInterface)
@@ -183,7 +183,7 @@ func Test_Server_AttachIP(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer("CmdResult"),
+			deleteServer(t, "CmdResult"),
 		),
 	}))
 
@@ -205,7 +205,7 @@ func Test_Server_AttachIP(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 
 				assert.NotNil(t, server.PublicNetworkInterface)
 				assert.Len(t, server.PublicNetworkInterface.IPs, 2)
@@ -218,7 +218,7 @@ func Test_Server_AttachIP(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer("CmdResult"),
+			deleteServer(t, "CmdResult"),
 		),
 	}))
 }
@@ -251,7 +251,7 @@ func Test_Server_DetachIP(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 
 				assert.NotNil(t, server.PublicNetworkInterface)
 				assert.Len(t, server.PublicNetworkInterface.IPs, 2)
@@ -269,7 +269,7 @@ func Test_Server_DetachIP(t *testing.T) {
 		),
 		AfterFunc: core.AfterFuncCombine(
 			ipam.DeleteIP("IPAMIP2"),
-			deleteServer("CmdResult"),
+			deleteServer(t, "CmdResult"),
 		),
 	}))
 
@@ -298,7 +298,7 @@ func Test_Server_DetachIP(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				assert.NotNil(t, ctx.Result)
-				server := ctx.Result.(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 
 				assert.NotNil(t, server.PublicNetworkInterface)
 				assert.Len(t, server.PublicNetworkInterface.IPs, 2)
@@ -317,7 +317,7 @@ func Test_Server_DetachIP(t *testing.T) {
 		),
 		AfterFunc: core.AfterFuncCombine(
 			ipam.DeleteIP("IPAMIP1"),
-			deleteServer("CmdResult"),
+			deleteServer(t, "CmdResult"),
 		),
 	}))
 }

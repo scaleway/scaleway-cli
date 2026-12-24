@@ -27,7 +27,7 @@ func Test_UserData(t *testing.T) {
 		),
 		Commands:  cmds,
 		Cmd:       "scw instance user-data get server-id={{.Server.ID}} key=happy",
-		AfterFunc: deleteServer("Server"),
+		AfterFunc: deleteServer(t, "Server"),
 		Check: core.TestCheckCombine(
 			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
@@ -41,7 +41,7 @@ func Test_UserData(t *testing.T) {
 		BeforeFunc: createServer("Server"),
 		Commands:   cmds,
 		Cmd:        "scw instance user-data get server-id={{.Server.ID}} key=happy",
-		AfterFunc:  deleteServer("Server"),
+		AfterFunc:  deleteServer(t, "Server"),
 		Check: core.TestCheckCombine(
 			core.TestCheckGolden(),
 			core.TestCheckExitCode(1),
@@ -63,7 +63,7 @@ func Test_UserData(t *testing.T) {
 		),
 		Commands:  cmds,
 		Cmd:       "scw instance user-data list server-id={{ .Server.ID }}",
-		AfterFunc: deleteServer("Server"),
+		AfterFunc: deleteServer(t, "Server"),
 		Check: core.TestCheckCombine(
 			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
@@ -110,7 +110,7 @@ func Test_UserData_SetUploadFile(t *testing.T) {
 			func(_ *core.AfterFuncCtx) error {
 				return deleteTmpFile(file)
 			},
-			deleteServer("Server"),
+			deleteServer(t, "Server"),
 		),
 	}))
 }
@@ -163,7 +163,7 @@ users:
 			func(_ *core.AfterFuncCtx) error {
 				return deleteTmpFile(file)
 			},
-			deleteServer("Server"),
+			deleteServer(t, "Server"),
 		),
 	}))
 }
@@ -173,7 +173,7 @@ func assertUserDataContentAtKey(t *testing.T,
 	key, expected string,
 ) error {
 	t.Helper()
-	server := ctx.Meta["Server"].(*instance.CustomServer)
+	server := getServerFromMetaOrFail(t, ctx.Meta, "Server")
 
 	ud, err := instanceSDK.NewAPI(ctx.Client).GetUserData(&instanceSDK.GetUserDataRequest{
 		Zone:     testZone,

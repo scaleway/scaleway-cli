@@ -6,31 +6,31 @@ interactions:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 256
+        content_length: 254
         host: api.scaleway.com
-        body: '{"name":"cli-sg-hardcore-dewdney","description":"","disable_default_rules":false,"project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","tags":null,"project_default":false,"inbound_default_action":"accept","outbound_default_action":"accept","stateless":false}'
+        body: '{"name":"cli-sg-reverent-allen","description":"","disable_default_rules":false,"project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","tags":null,"project_default":false,"inbound_default_action":"accept","outbound_default_action":"accept","stateless":false}'
         headers:
             Content-Type:
                 - application/json
             User-Agent:
-                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+                - scaleway-sdk-go/v1.44.0 (go1.27.4; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/security-groups
         method: POST
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 2114
-        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/security-groups/4dfe06e1-d832-4042-a1b9-87c7d67093b3", "id":"4dfe06e1-d832-4042-a1b9-87c7d67093b3", "name":"cli-sg-hardcore-dewdney", "description":"", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "tags":[], "disable_default_rules":false, "project_default":false, "inbound_default_action":"accept", "outbound_default_action":"accept", "stateless":false, "created_at":"2026-12-21T14:32:59.153268Z", "updated_at":"2026-12-21T14:32:59.153268Z", "default_rules":[{"id":"11111111-2222-4333-8444-000000000001", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"0.0.0.0/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":25, "end":25}, "position":1}, {"id":"11111111-2222-4333-8444-000000000002", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"0.0.0.0/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":465, "end":465}, "position":2}, {"id":"11111111-2222-4333-8444-000000000003", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"0.0.0.0/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":587, "end":587}, "position":3}, {"id":"11111111-2222-4333-8444-000000000004", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"::/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":25, "end":25}, "position":4}, {"id":"11111111-2222-4333-8444-000000000005", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"::/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":465, "end":465}, "position":5}, {"id":"11111111-2222-4333-8444-000000000006", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"::/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":587, "end":587}, "position":6}], "rules":[], "zone":"fr-par-1"}'
+        content_length: 2112
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/security-groups/c215ac93-c328-4698-beb7-94d3c2051665", "id":"c215ac93-c328-4698-beb7-94d3c2051665", "name":"cli-sg-reverent-allen", "description":"", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "tags":[], "disable_default_rules":false, "project_default":false, "inbound_default_action":"accept", "outbound_default_action":"accept", "stateless":false, "created_at":"2026-12-22T15:18:05.662865Z", "updated_at":"2026-12-22T15:18:05.662865Z", "default_rules":[{"id":"11111111-2222-4333-8444-000000000001", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"0.0.0.0/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":25, "end":25}, "position":1}, {"id":"11111111-2222-4333-8444-000000000002", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"0.0.0.0/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":465, "end":465}, "position":2}, {"id":"11111111-2222-4333-8444-000000000003", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"0.0.0.0/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":587, "end":587}, "position":3}, {"id":"11111111-2222-4333-8444-000000000004", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"::/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":25, "end":25}, "position":4}, {"id":"11111111-2222-4333-8444-000000000005", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"::/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":465, "end":465}, "position":5}, {"id":"11111111-2222-4333-8444-000000000006", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"::/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":587, "end":587}, "position":6}], "rules":[], "zone":"fr-par-1"}'
         headers:
             Content-Length:
-                - "2114"
+                - "2112"
             Content-Type:
                 - application/json
             Date:
-                - Mon, 21 Dec 2026 14:32:59 GMT
+                - Tue, 22 Dec 2026 15:18:05 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge02)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
@@ -38,102 +38,64 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 25102f85-706d-43da-aafd-9eb584f6b304
+                - 40d1f97b-ef27-4453-97b4-2c328efd5034
         status: 200 OK
         code: 200
-        duration: 163.094517ms
+        duration: 167.946132ms
     - id: 1
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        host: api.scaleway.com
-        headers:
-            User-Agent:
-                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/metadata
-        method: GET
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        content_length: 59
-        body: '{"platform":"external","partition":"scw","domain":"scw.eu"}'
-        headers:
-            Content-Length:
-                - "59"
-            Content-Type:
-                - application/json
-            Date:
-                - Mon, 21 Dec 2026 14:32:59 GMT
-            Server:
-                - Scaleway API Gateway (fr-par-1;edge02)
-            X-Ratelimit-Limit:
-                - 50, 50;w=1
-            X-Ratelimit-Remaining:
-                - "42"
-            X-Ratelimit-Reset:
-                - "1"
-            X-Request-Id:
-                - 02169f25-ea19-4156-8e5a-12db610ea544
-        status: 200 OK
-        code: 200
-        duration: 7.258412ms
-    - id: 2
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         content_length: 780
         host: api.scaleway.com
-        body: '{"security_group_id":"4dfe06e1-d832-4042-a1b9-87c7d67093b3","security_group_rules":[{"protocol":"tcp","direction":"inbound","action":"drop","source_ip_range":"1.1.1.1/32","destination_ip_range":"","source_ports":null,"destination_ports":null,"position":0},{"protocol":"udp","direction":"outbound","action":"drop","source_ip_range":"2.2.2.2/32","destination_ip_range":"","source_ports":null,"destination_ports":null,"position":0},{"protocol":"icmp","direction":"inbound","action":"accept","source_ip_range":"3.3.3.3/32","destination_ip_range":"","source_ports":null,"destination_ports":null,"position":0},{"protocol":"any","direction":"outbound","action":"accept","source_ip_range":"4.4.4.4/32","destination_ip_range":"","source_ports":null,"destination_ports":null,"position":0}]}'
+        body: '{"security_group_id":"c215ac93-c328-4698-beb7-94d3c2051665","security_group_rules":[{"protocol":"tcp","direction":"inbound","action":"drop","source_ip_range":"1.1.1.1/32","destination_ip_range":"","source_ports":null,"destination_ports":null,"position":0},{"protocol":"udp","direction":"outbound","action":"drop","source_ip_range":"2.2.2.2/32","destination_ip_range":"","source_ports":null,"destination_ports":null,"position":0},{"protocol":"icmp","direction":"inbound","action":"accept","source_ip_range":"3.3.3.3/32","destination_ip_range":"","source_ports":null,"destination_ports":null,"position":0},{"protocol":"any","direction":"outbound","action":"accept","source_ip_range":"4.4.4.4/32","destination_ip_range":"","source_ports":null,"destination_ports":null,"position":0}]}'
         headers:
             Content-Type:
                 - application/json
             User-Agent:
-                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+                - scaleway-sdk-go/v1.44.0 (go1.27.4; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/security-group-rules
         method: PUT
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 3179
-        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/security-groups/4dfe06e1-d832-4042-a1b9-87c7d67093b3", "id":"4dfe06e1-d832-4042-a1b9-87c7d67093b3", "name":"cli-sg-hardcore-dewdney", "description":"", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "tags":[], "disable_default_rules":false, "project_default":false, "inbound_default_action":"accept", "outbound_default_action":"accept", "stateless":false, "created_at":"2026-12-21T14:32:59.153268Z", "updated_at":"2026-12-21T14:32:59.226129Z", "default_rules":[{"id":"11111111-2222-4333-8444-000000000001", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"0.0.0.0/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":25, "end":25}, "position":1}, {"id":"11111111-2222-4333-8444-000000000002", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"0.0.0.0/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":465, "end":465}, "position":2}, {"id":"11111111-2222-4333-8444-000000000003", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"0.0.0.0/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":587, "end":587}, "position":3}, {"id":"11111111-2222-4333-8444-000000000004", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"::/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":25, "end":25}, "position":4}, {"id":"11111111-2222-4333-8444-000000000005", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"::/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":465, "end":465}, "position":5}, {"id":"11111111-2222-4333-8444-000000000006", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"::/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":587, "end":587}, "position":6}], "rules":[{"id":"5d1bc699-fa15-4395-a9af-c6189ca08286", "protocol":"tcp", "direction":"inbound", "action":"drop", "source_ip_range":"1.1.1.1/32", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":1, "end":65535}, "position":1}, {"id":"af952945-ac07-4cd2-b17a-e7ccea8a700a", "protocol":"udp", "direction":"outbound", "action":"drop", "source_ip_range":"2.2.2.2/32", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":1, "end":65535}, "position":2}, {"id":"c42631b3-19e0-4f0f-a80c-a0a281da283e", "protocol":"icmp", "direction":"inbound", "action":"accept", "source_ip_range":"3.3.3.3/32", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":1, "end":65535}, "position":3}, {"id":"f976f1e8-a46a-4930-8471-79f4e06ddd3f", "protocol":"any", "direction":"outbound", "action":"accept", "source_ip_range":"4.4.4.4/32", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":1, "end":65535}, "position":4}], "zone":"fr-par-1"}'
+        content_length: 3177
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/security-groups/c215ac93-c328-4698-beb7-94d3c2051665", "id":"c215ac93-c328-4698-beb7-94d3c2051665", "name":"cli-sg-reverent-allen", "description":"", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "tags":[], "disable_default_rules":false, "project_default":false, "inbound_default_action":"accept", "outbound_default_action":"accept", "stateless":false, "created_at":"2026-12-22T15:18:05.662865Z", "updated_at":"2026-12-22T15:18:05.739515Z", "default_rules":[{"id":"11111111-2222-4333-8444-000000000001", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"0.0.0.0/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":25, "end":25}, "position":1}, {"id":"11111111-2222-4333-8444-000000000002", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"0.0.0.0/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":465, "end":465}, "position":2}, {"id":"11111111-2222-4333-8444-000000000003", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"0.0.0.0/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":587, "end":587}, "position":3}, {"id":"11111111-2222-4333-8444-000000000004", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"::/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":25, "end":25}, "position":4}, {"id":"11111111-2222-4333-8444-000000000005", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"::/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":465, "end":465}, "position":5}, {"id":"11111111-2222-4333-8444-000000000006", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"::/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":587, "end":587}, "position":6}], "rules":[{"id":"c11af3b0-422f-471e-875b-738472853059", "protocol":"tcp", "direction":"inbound", "action":"drop", "source_ip_range":"1.1.1.1/32", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":1, "end":65535}, "position":1}, {"id":"bcaf563b-388f-4b82-9ca7-520be8cd153b", "protocol":"udp", "direction":"outbound", "action":"drop", "source_ip_range":"2.2.2.2/32", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":1, "end":65535}, "position":2}, {"id":"dd68b93f-1abf-4e23-b496-b66a58606ae1", "protocol":"icmp", "direction":"inbound", "action":"accept", "source_ip_range":"3.3.3.3/32", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":1, "end":65535}, "position":3}, {"id":"dd1242dc-ffce-40eb-8f57-e22245b7f307", "protocol":"any", "direction":"outbound", "action":"accept", "source_ip_range":"4.4.4.4/32", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":1, "end":65535}, "position":4}], "zone":"fr-par-1"}'
         headers:
             Content-Length:
-                - "3179"
+                - "3177"
             Content-Type:
                 - application/json
             Date:
-                - Mon, 21 Dec 2026 14:32:59 GMT
+                - Tue, 22 Dec 2026 15:18:05 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge02)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "41"
+                - "45"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - dc83909b-733c-434d-ba88-2d8a6aecbb26
+                - aece0ec7-d1a3-49c5-8c23-41a169e97ab3
         status: 200 OK
         code: 200
-        duration: 168.769968ms
-    - id: 3
+        duration: 146.964276ms
+    - id: 2
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         content_length: 146
         host: api.scaleway.com
-        body: '{"security_group_rule_ids":["5d1bc699-fa15-4395-a9af-c6189ca08286","af952945-ac07-4cd2-b17a-e7ccea8a700a","f976f1e8-a46a-4930-8471-79f4e06ddd3f"]}'
+        body: '{"security_group_rule_ids":["c11af3b0-422f-471e-875b-738472853059","bcaf563b-388f-4b82-9ca7-520be8cd153b","dd1242dc-ffce-40eb-8f57-e22245b7f307"]}'
         headers:
             Content-Type:
                 - application/json
             User-Agent:
-                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
+                - scaleway-sdk-go/v1.44.0 (go1.27.4; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/security-group-rules
         method: DELETE
       response:
@@ -146,20 +108,58 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Mon, 21 Dec 2026 14:32:59 GMT
+                - Tue, 22 Dec 2026 15:18:05 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge02)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "41"
+                - "47"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 2cf1c782-8b16-49ee-ae30-935bce869558
+                - 8014f548-2003-4c92-a7c2-9504217bf3c8
         status: 204 No Content
         code: 204
-        duration: 107.598ms
+        duration: 128.54483ms
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: api.scaleway.com
+        headers:
+            User-Agent:
+                - scaleway-sdk-go/v1.44.0 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/security-groups/c215ac93-c328-4698-beb7-94d3c2051665
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 2378
+        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/security-groups/c215ac93-c328-4698-beb7-94d3c2051665", "id":"c215ac93-c328-4698-beb7-94d3c2051665", "name":"cli-sg-reverent-allen", "description":"", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "tags":[], "disable_default_rules":false, "project_default":false, "inbound_default_action":"accept", "outbound_default_action":"accept", "stateless":false, "created_at":"2026-12-22T15:18:05.662865Z", "updated_at":"2026-12-22T15:18:05.970915Z", "default_rules":[{"id":"11111111-2222-4333-8444-000000000001", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"0.0.0.0/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":25, "end":25}, "position":1}, {"id":"11111111-2222-4333-8444-000000000002", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"0.0.0.0/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":465, "end":465}, "position":2}, {"id":"11111111-2222-4333-8444-000000000003", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"0.0.0.0/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":587, "end":587}, "position":3}, {"id":"11111111-2222-4333-8444-000000000004", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"::/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":25, "end":25}, "position":4}, {"id":"11111111-2222-4333-8444-000000000005", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"::/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":465, "end":465}, "position":5}, {"id":"11111111-2222-4333-8444-000000000006", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"::/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":587, "end":587}, "position":6}], "rules":[{"id":"dd68b93f-1abf-4e23-b496-b66a58606ae1", "protocol":"icmp", "direction":"inbound", "action":"accept", "source_ip_range":"3.3.3.3/32", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":1, "end":65535}, "position":1}], "zone":"fr-par-1"}'
+        headers:
+            Content-Length:
+                - "2378"
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 22 Dec 2026 15:18:06 GMT
+            Server:
+                - Scaleway API Gateway (fr-par-3;edge02)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "40"
+            X-Ratelimit-Reset:
+                - "1"
+            X-Request-Id:
+                - ad96af4c-6721-4abd-bad5-334ccdc95297
+        status: 200 OK
+        code: 200
+        duration: 62.936362ms
     - id: 4
       request:
         proto: HTTP/1.1
@@ -169,46 +169,8 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/security-groups/4dfe06e1-d832-4042-a1b9-87c7d67093b3
-        method: GET
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        content_length: 2380
-        body: '{"srn":"srn://instance.scw.eu/zones/fr-par-1/security-groups/4dfe06e1-d832-4042-a1b9-87c7d67093b3", "id":"4dfe06e1-d832-4042-a1b9-87c7d67093b3", "name":"cli-sg-hardcore-dewdney", "description":"", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "tags":[], "disable_default_rules":false, "project_default":false, "inbound_default_action":"accept", "outbound_default_action":"accept", "stateless":false, "created_at":"2026-12-21T14:32:59.153268Z", "updated_at":"2026-12-21T14:32:59.469888Z", "default_rules":[{"id":"11111111-2222-4333-8444-000000000001", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"0.0.0.0/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":25, "end":25}, "position":1}, {"id":"11111111-2222-4333-8444-000000000002", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"0.0.0.0/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":465, "end":465}, "position":2}, {"id":"11111111-2222-4333-8444-000000000003", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"0.0.0.0/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":587, "end":587}, "position":3}, {"id":"11111111-2222-4333-8444-000000000004", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"::/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":25, "end":25}, "position":4}, {"id":"11111111-2222-4333-8444-000000000005", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"::/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":465, "end":465}, "position":5}, {"id":"11111111-2222-4333-8444-000000000006", "protocol":"tcp", "direction":"outbound", "action":"drop", "source_ip_range":"::/0", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":587, "end":587}, "position":6}], "rules":[{"id":"c42631b3-19e0-4f0f-a80c-a0a281da283e", "protocol":"icmp", "direction":"inbound", "action":"accept", "source_ip_range":"3.3.3.3/32", "destination_ip_range":"", "source_ports":{"start":1, "end":65535}, "destination_ports":{"start":1, "end":65535}, "position":1}], "zone":"fr-par-1"}'
-        headers:
-            Content-Length:
-                - "2380"
-            Content-Type:
-                - application/json
-            Date:
-                - Mon, 21 Dec 2026 14:32:59 GMT
-            Server:
-                - Scaleway API Gateway (fr-par-1;edge02)
-            X-Ratelimit-Limit:
-                - 50, 50;w=1
-            X-Ratelimit-Remaining:
-                - "43"
-            X-Ratelimit-Reset:
-                - "1"
-            X-Request-Id:
-                - fc11aac4-1d2d-4558-8387-cf55630af6cb
-        status: 200 OK
-        code: 200
-        duration: 61.340345ms
-    - id: 5
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        host: api.scaleway.com
-        headers:
-            User-Agent:
-                - scaleway-sdk-go/v1.40.2-0.20261126104047-d5b724367ac9 (go1.27.4; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/security-groups/4dfe06e1-d832-4042-a1b9-87c7d67093b3
+                - scaleway-sdk-go/v1.44.0 (go1.27.4; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/security-groups/c215ac93-c328-4698-beb7-94d3c2051665
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -220,9 +182,9 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Mon, 21 Dec 2026 14:32:59 GMT
+                - Tue, 22 Dec 2026 15:18:06 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge02)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
@@ -230,7 +192,7 @@ interactions:
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - 7628344e-0d7b-487b-9043-07d931978864
+                - cd616f2d-89ac-4395-8f25-4703c892826e
         status: 204 No Content
         code: 204
-        duration: 128.95013ms
+        duration: 143.72361ms

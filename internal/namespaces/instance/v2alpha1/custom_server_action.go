@@ -85,7 +85,7 @@ func serverStopAndDeleteBuilder(c *core.Command) *core.Command {
 	c.WaitFunc = func(ctx context.Context, argsI, _ any) (any, error) {
 		req := argsI.(*instance.StopAndDeleteServerRequest)
 
-		server, err := waitForServer(ctx, req.ServerID, req.Zone, nil, nil)
+		server, err := waitForServer(ctx, req.ServerID, req.Zone, nil, core.DefaultRetryInterval)
 		if err != nil {
 			if _, ok := errors.AsType[*scw.ResourceNotFoundError](err); !ok {
 				return nil, err

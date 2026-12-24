@@ -1,92 +1,50 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
-🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID            41a66388-197e-4a44-baed-f006530c56d4
-Name          cli-srv-vigilant-payne
-ProjectID     fa1e3217-dc80-42ac-85c3-3f034b78b552
-ServerType    DEV1-S
-Status        stopped
-StatusDetail  -
-Architecture  x86_64
-CreatedAt     few seconds ago
-UpdatedAt     few seconds ago
-RescueMode    false
-Srn           srn://instance.scw.eu/zones/fr-par-1/servers/41a66388-197e-4a44-baed-f006530c56d4
-Zone          fr-par-1
-
-Server Image (deprecated):
-Name  ubuntu_resolute
-
-Volumes:
-ID                                    NAME                           SIZE   VOLUME TYPE  IOPS  STATUS     CREATED AT       UPDATED AT
-dbf026d1-362a-432f-ba4b-5ba4e4430a50  ubuntu_resolute                10 GB  sbs_5k       5K    in_use     few seconds ago  few seconds ago
-eb383ca5-bd91-44dd-8cfb-2d77a190e94e  cli-srv-vol-intelligent-morse  20 GB  l_ssd        -     available  few seconds ago  few seconds ago
-
-Public Network Interface:
-MacAddress       de:00:00:9d:2b:a4
-SecurityGroupID  da505169-540e-4c2b-b0da-c854139224e0
-DNS              41a66388-197e-4a44-baed-f006530c56d4.pub.instances.scw.cloud
-Status           available
-
-Public IPs:
-ID                                    DYNAMIC  STATUS    DEFAULT  PROVISIONED ADDRESS
-ff30a15f-c544-46cd-8cbd-a6bcc4b473b6  false    attached  true     51.158.97.46/32
-
-Private Network Interfaces:
-ID                                    MAC ADDRESS        PRIVATE NETWORK NAME      PRIVATE NETWORK ID                    STATUS     SECURITY GROUP ID  IP IDS
-c88141ec-df03-4595-ad9d-b48fd6039209  02:00:00:19:5c:d9  cli-pn-intelligent-hugle  730a1e4d-2c48-4d37-ac0f-8bd871c53ea1  available  -                  [626e6709-cc66-4418-8657-5eeeb4e6a6cb bf642bb6-7a88-47ab-ae27-79df6f44c445]
-
-Runtime Info:
-Spot            false
-PhysicalHostID  -
+🟥🟥🟥 STDERR️️ 🟥🟥🟥️
+path "PublicIPs" not found in instance.CustomGetServerResponse: path "PublicIPs" not found in instance.CustomGetServerResponse
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "41a66388-197e-4a44-baed-f006530c56d4",
-  "name": "cli-srv-vigilant-payne",
+  "id": "a8c33273-ddbf-44d7-8f75-08aa4986c1ee",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/a8c33273-ddbf-44d7-8f75-08aa4986c1ee",
+  "name": "cli-srv-nice-feistel",
   "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+  "tags": [],
   "server_type": "DEV1-S",
   "placement_group_id": null,
   "dedicated_pool_id": null,
   "status": "stopped",
-  "status_detail": "",
+  "volumes": [
+    {
+      "id": "4f11eddd-9399-4de1-be9e-d189b62c178e",
+      "volume_type": "sbs"
+    },
+    {
+      "id": "43c98f0d-bc5d-4bea-9776-5f93507c4174",
+      "volume_type": "l_ssd"
+    }
+  ],
+  "filesystems": [],
   "architecture": "x86_64",
   "created_at": "1970-01-01T00:00:00.0Z",
   "updated_at": "1970-01-01T00:00:00.0Z",
   "rescue_mode": false,
   "boot_volume_id": null,
+  "status_detail": "",
   "windows_rdp_password": null,
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/41a66388-197e-4a44-baed-f006530c56d4",
   "zone": "fr-par-1",
-  "volumes": [
-    {
-      "id": "dbf026d1-362a-432f-ba4b-5ba4e4430a50",
-      "volume_type": "sbs"
-    },
-    {
-      "id": "eb383ca5-bd91-44dd-8cfb-2d77a190e94e",
-      "volume_type": "l_ssd"
-    }
-  ],
-  "public_ips": [
-    {
-      "id": "ff30a15f-c544-46cd-8cbd-a6bcc4b473b6",
-      "dynamic": false,
-      "status": "attached",
-      "default": true,
-      "provisioned_address": "51.158.97.46/32"
-    }
-  ],
-  "filesystems": null,
-  "tags": null,
   "runtime_info": {
     "spot": false,
     "physical_host_id": ""
+  },
+  "maintenance_info": {
+    "description": "",
+    "planned_start_at": null
   },
   "image": {
     "Name": "ubuntu_resolute"
   },
   "Volumes": [
     {
-      "id": "dbf026d1-362a-432f-ba4b-5ba4e4430a50",
+      "id": "4f11eddd-9399-4de1-be9e-d189b62c178e",
       "name": "ubuntu_resolute",
       "size": 10000000000,
       "volume_type": "sbs_5k",
@@ -96,8 +54,8 @@ PhysicalHostID  -
       "updated_at": "1970-01-01T00:00:00.0Z"
     },
     {
-      "id": "eb383ca5-bd91-44dd-8cfb-2d77a190e94e",
-      "name": "cli-srv-vol-intelligent-morse",
+      "id": "43c98f0d-bc5d-4bea-9776-5f93507c4174",
+      "name": "cli-srv-vol-kind-keldysh",
       "size": 20000000000,
       "volume_type": "l_ssd",
       "iops": "",
@@ -107,22 +65,22 @@ PhysicalHostID  -
     }
   ],
   "public_network_interface": {
-    "mac_address": "de:00:00:9d:2b:a4",
-    "security_group_id": "da505169-540e-4c2b-b0da-c854139224e0",
-    "dns": "41a66388-197e-4a44-baed-f006530c56d4.pub.instances.scw.cloud",
+    "mac_address": "de:00:00:ef:ff:c6",
+    "security_group_id": "ff73465e-bfd3-4e9f-816e-f8138809a870",
+    "dns": "a8c33273-ddbf-44d7-8f75-08aa4986c1ee.pub.instances.scw.cloud",
     "status": "available"
   },
   "private_network_interfaces": [
     {
-      "id": "c88141ec-df03-4595-ad9d-b48fd6039209",
-      "mac_address": "02:00:00:19:5c:d9",
-      "private_network_name": "cli-pn-intelligent-hugle",
-      "private_network_id": "730a1e4d-2c48-4d37-ac0f-8bd871c53ea1",
+      "id": "f92cd528-3347-4bba-9c25-48894c6ca627",
+      "mac_address": "02:00:00:1e:01:b7",
+      "private_network_name": "cli-pn-youthful-yalow",
+      "private_network_id": "b46d3f99-862d-4512-8525-1ddd8e87e660",
       "status": "available",
       "security_group_id": "",
       "ip_ids": [
-        "626e6709-cc66-4418-8657-5eeeb4e6a6cb",
-        "bf642bb6-7a88-47ab-ae27-79df6f44c445"
+        "9336fa4f-cbc9-4b33-b837-bc4b5036c0d4",
+        "6427de3c-f008-45ed-9045-9c8f29b72f1a"
       ]
     }
   ],

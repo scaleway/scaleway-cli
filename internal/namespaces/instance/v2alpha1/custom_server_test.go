@@ -36,7 +36,7 @@ func Test_Server_Create(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 
-				server := ctx.Meta["CmdResult"].(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 
 				assert.Equal(t, "DEV1-S", server.ServerType)
 				assert.Equal(t, "cli-test-server-create", server.Name)
@@ -45,7 +45,7 @@ func Test_Server_Create(t *testing.T) {
 				assert.Equal(t, "server-create", server.Tags[1])
 			},
 		),
-		AfterFunc: deleteServer("CmdResult"),
+		AfterFunc: deleteServer(t, "CmdResult"),
 	}))
 
 	t.Run("Placement Group", core.Test(&core.TestConfig{
@@ -61,7 +61,7 @@ func Test_Server_Create(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 
-				server := ctx.Meta["CmdResult"].(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 				expectedPGID := ctx.Meta.Render("{{ .PG.ID }}")
 
 				assert.Equal(t, "DEV1-S", server.ServerType)
@@ -70,7 +70,7 @@ func Test_Server_Create(t *testing.T) {
 				assert.Equal(t, expectedPGID, *server.PlacementGroupID)
 			},
 		),
-		AfterFunc: deleteServer("CmdResult"),
+		AfterFunc: deleteServer(t, "CmdResult"),
 	}))
 
 	t.Run("Security Group", core.Test(&core.TestConfig{
@@ -86,7 +86,7 @@ func Test_Server_Create(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 
-				server := ctx.Meta["CmdResult"].(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 				expectedSGID := ctx.Meta.Render("{{ .SG.ID }}")
 
 				assert.Equal(t, "DEV1-S", server.ServerType)
@@ -95,7 +95,7 @@ func Test_Server_Create(t *testing.T) {
 				assert.Equal(t, expectedSGID, server.PublicNetworkInterface.SecurityGroupID)
 			},
 		),
-		AfterFunc: deleteServer("CmdResult"),
+		AfterFunc: deleteServer(t, "CmdResult"),
 	}))
 
 	t.Run("Rdp password", core.Test(&core.TestConfig{
@@ -120,7 +120,7 @@ func Test_Server_Create(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 
-				server := ctx.Meta["CmdResult"].(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 				expectedSSHKeyID := ctx.Meta.Render("{{ .SSHKey.ID }}")
 
 				assert.Equal(t, "POP2-2C-8G-WIN", server.ServerType)
@@ -129,26 +129,31 @@ func Test_Server_Create(t *testing.T) {
 
 				api := instanceSDK.NewAPI(ctx.Client)
 
+				retryInterval := 20 * time.Second
+				if core.DefaultRetryInterval != nil {
+					retryInterval = *core.DefaultRetryInterval
+				}
+
 				timeout := time.NewTimer(5 * time.Minute)
 				defer timeout.Stop()
 
 				for {
 					var err error
-					res, err := api.GetServer(&instanceSDK.GetServerRequest{
+					server, err = api.GetServer(&instanceSDK.GetServerRequest{
 						Zone:     server.Zone,
 						ServerID: server.ID,
 					}, scw.WithContext(t.Context()))
 					require.NoError(t, err)
 
-					if res.WindowsRdpPassword != nil &&
-						res.WindowsRdpPassword.EncryptedPassword != "" {
+					if server.WindowsRdpPassword != nil &&
+						server.WindowsRdpPassword.EncryptedPassword != "" {
 						break
 					}
 
 					select {
 					case <-timeout.C:
 						t.Fatalf("timed out waiting for RDP password of server %q", server.ID)
-					case <-time.After(20 * time.Second):
+					case <-time.After(retryInterval):
 					}
 				}
 
@@ -156,7 +161,7 @@ func Test_Server_Create(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer("CmdResult"),
+			deleteServer(t, "CmdResult"),
 			core.ExecAfterCmd("scw iam ssh-key delete {{ .SSHKey.ID }}"),
 		),
 		TmpHomeDir: true,
@@ -188,7 +193,7 @@ func Test_Server(t *testing.T) {
 			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteServer("Server"),
+		AfterFunc: deleteServer(t, "Server"),
 	}))
 
 	t.Run("List", core.Test(&core.TestConfig{
@@ -214,8 +219,8 @@ func Test_Server(t *testing.T) {
 			core.TestCheckExitCode(0),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer("Server1"),
-			deleteServer("Server2"),
+			deleteServer(t, "Server1"),
+			deleteServer(t, "Server2"),
 		),
 	}))
 }
@@ -239,7 +244,7 @@ func Test_Server_Delete(t *testing.T) {
 		),
 	}))
 
-	//t.Run("only block volumes", core.Test(&core.TestConfig{ // TODO: need upstream fix
+	// t.Run("only block volumes", core.Test(&core.TestConfig{ // TODO: need upstream fix
 	//	Commands: cmds,
 	//	OverrideEnv: map[string]string{
 	//		config.ScwEnableInstanceV2Env: "true",
@@ -258,7 +263,7 @@ func Test_Server_Delete(t *testing.T) {
 	//	),
 	//}))
 
-	//t.Run("only local volumes", core.Test(&core.TestConfig{ // TODO: need upstream fix
+	// t.Run("only local volumes", core.Test(&core.TestConfig{ // TODO: need upstream fix
 	//	Commands: core.NewCommandsMerge(
 	//		block.GetCommands(),
 	//		cmds,
@@ -302,7 +307,7 @@ func Test_Server_Delete(t *testing.T) {
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
 				api := instanceSDK.NewVolumeAPI(ctx.Client)
-				server := ctx.Meta["Server"].(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "Server")
 				_, err := api.GetVolume(&instanceSDK.VolumeAPIGetVolumeRequest{
 					VolumeID: server.Volumes[0].ID,
 				}, scw.WithContext(t.Context()))
@@ -367,7 +372,7 @@ func Test_Server_Delete(t *testing.T) {
 
 				// Fetch the IPs of the deleted server from the meta
 				require.NotNil(t, ctx.Meta["Server"])
-				server := ctx.Meta["Server"].(*instance.CustomServer)
+				server := getServerFromMetaOrFail(t, ctx.Meta, "Server")
 				api := ipam.NewAPI(ctx.Client)
 				for _, ip := range server.PublicNetworkInterface.IPs {
 					region, _ := server.Zone.Region()

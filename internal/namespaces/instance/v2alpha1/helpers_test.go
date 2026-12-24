@@ -47,7 +47,56 @@ func testServerCommand(params string) string {
 	return baseCommand + params
 }
 
-//func getServerFromMeta(meta core.TestMetadata, metaKey string) *instanceSDK.Server {
+func getServerFromMetaOrFail(
+	t *testing.T,
+	meta core.TestMetadata,
+	metaKey string,
+) *instanceSDK.Server {
+	t.Helper()
+
+	switch resp := meta[metaKey].(type) {
+	case *instanceSDK.Server:
+		return resp
+	case *instance.ServerWithWarningsResponse:
+		return resp.Server
+	// case *instance.customServer: // TODO: temporary
+	//	return &instanceSDK.Server{
+	//		ID:                       resp.ID,
+	//		Srn:                      resp.Srn,
+	//		Name:                     resp.Name,
+	//		ProjectID:                resp.ProjectID,
+	//		Tags:                     resp.Tags,
+	//		ServerType:               resp.ServerType,
+	//		PlacementGroupID:         resp.PlacementGroupID,
+	//		DedicatedPoolID:          resp.DedicatedPoolID,
+	//		Status:                   resp.Status,
+	//		Volumes:                  resp.Volumes,
+	//		Filesystems:              resp.Filesystems,
+	//		Architecture:             resp.Architecture,
+	//		CreatedAt:                resp.CreatedAt,
+	//		UpdatedAt:                resp.UpdatedAt,
+	//		PrivateNetworkInterfaces: resp.PrivateNetworkInterfaces,
+	//		RescueMode:               resp.RescueMode,
+	//		BootVolumeID:             resp.BootVolumeID,
+	//		StatusDetail:             resp.StatusDetail,
+	//		WindowsRdpPassword:       resp.WindowsRdpPassword,
+	//		PublicNetworkInterface:   resp.PublicNetworkInterface,
+	//		Zone:                     resp.Zone,
+	//		RuntimeInfo:              resp.RuntimeInfo,
+	//		// MaintenanceInfo:          resp.,
+	//	}
+	case nil:
+		t.Errorf("server in meta at %q is nil", metaKey)
+	default:
+		t.Errorf("unexpected type for server in meta at %q: %T", metaKey, resp)
+	}
+
+	t.Fail()
+
+	return nil
+}
+
+// func getServerFromMeta(meta core.TestMetadata, metaKey string) *instanceSDK.Server {
 //	switch resp := meta[metaKey].(type) {
 //	case *instanceSDK.Server:
 //		return resp
@@ -60,9 +109,11 @@ func testServerCommand(params string) string {
 
 // deleteServer deletes a server and all its attached resources (IPs, volumes, private-network-interfaces)
 // previously registered in the context Meta at metaKey.
-func deleteServer(metaKey string) core.AfterFunc {
+func deleteServer(t *testing.T, metaKey string) core.AfterFunc {
+	t.Helper()
+
 	return func(ctx *core.AfterFuncCtx) error {
-		server := ctx.Meta[metaKey].(*instance.CustomServer)
+		server := getServerFromMetaOrFail(t, ctx.Meta, metaKey)
 
 		cmd := "scw instance server "
 		if server.Status == instanceSDK.ServerStatusStarted ||
@@ -86,7 +137,7 @@ func testServerLocalVolumesSize(index int, expectedSize scw.Size) core.TestCheck
 		t.Helper()
 
 		assert.NotNil(t, ctx.Result)
-		server := ctx.Result.(*instance.CustomServer)
+		server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 
 		if index >= len(server.Volumes) {
 			t.Errorf("no volume was found at index %d", index)
@@ -115,7 +166,7 @@ func testServerBlockVolumesSize(index int, expectedSize scw.Size) core.TestCheck
 		t.Helper()
 
 		assert.NotNil(t, ctx.Result)
-		server := ctx.Result.(*instance.CustomServer)
+		server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
 
 		if index >= len(server.Volumes) {
 			t.Errorf("no volume was found at index %d", index)
@@ -146,6 +197,8 @@ func testServerBlockVolumesSize(index int, expectedSize scw.Size) core.TestCheck
 
 // createIPAMZonalIPv4 creates a public IPAM IPv4 address and stores it at metaKey.
 // It also stores the IP address (without the mask) at "$metaKeyAddress".
+//
+//nolint:unparam
 func createIPAMZonalIPv4(metaKey string, zone string) core.BeforeFunc {
 	return func(ctx *core.BeforeFuncCtx) error {
 		err := core.ExecStoreBeforeCmd(
@@ -163,7 +216,9 @@ func createIPAMZonalIPv4(metaKey string, zone string) core.BeforeFunc {
 	}
 }
 
-func isIPAMIPv6(ctx *core.CheckFuncCtx, t *testing.T, ipID string, zone scw.Zone) bool {
+func isIPAMIPv6(t *testing.T, ctx *core.CheckFuncCtx, ipID string, zone scw.Zone) bool {
+	t.Helper()
+
 	region, _ := zone.Region()
 	ipamIP, err := ipamSDK.NewAPI(ctx.Client).GetIP(&ipamSDK.GetIPRequest{
 		Region: region,
@@ -337,10 +392,10 @@ func createNonEmptyLocalVolume(metaKey string, sizeInGB int) core.BeforeFunc {
 			sizeInGB,
 			testImageLabelLatest,
 		)
-		server := ctx.ExecuteCmd(strings.Split(cmd, " "))
-		createServerResponse := server.(*instance.CustomServer)
-		serverID := createServerResponse.ID
-		volume := createServerResponse.Volumes[0]
+		createServerResponse := ctx.ExecuteCmd(strings.Split(cmd, " "))
+		server := createServerResponse.(*instance.ServerWithWarningsResponse)
+		serverID := server.ID
+		volume := server.Volumes[0]
 
 		ctx.Meta[metaKey] = volume
 
@@ -383,14 +438,14 @@ func deleteVolume(metaKey string) core.AfterFunc {
 	return core.ExecAfterCmd(fmt.Sprintf("scw instance volume delete {{ .%s.ID }}", metaKey))
 }
 
-//func instanceV1AndV2Commands() *core.Commands {
+// func instanceV1AndV2Commands() *core.Commands {
 //	cmds := instanceV1.GetCommands()
 //	cmds.Merge(instance.GetCommands())
 //
 //	return cmds
 //}
 
-//func getServerFromMeta(meta core.TestMetadata, metaKey string) *instanceSDKV1.Server {
+// func getServerFromMeta(meta core.TestMetadata, metaKey string) *instanceSDKV1.Server {
 //	switch resp := meta[metaKey].(type) {
 //	case *instanceSDKV1.Server:
 //		return resp
@@ -403,7 +458,7 @@ func deleteVolume(metaKey string) core.AfterFunc {
 
 // deleteServerV1 deletes a v1 server and its attached IP and volumes
 // previously registered in the context Meta at metaKey.
-//func deleteServerV1(metaKey string) core.AfterFunc {
+// func deleteServerV1(metaKey string) core.AfterFunc {
 //	return func(ctx *core.AfterFuncCtx) error {
 //		server := getServerFromMeta(ctx.Meta, metaKey)
 //		if server.State == instanceSDKV1.ServerStateRunning {

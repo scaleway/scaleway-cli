@@ -1,8 +1,8 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                     4e5fe43f-2bf1-4321-8ec8-fe245a6bc1c5
-Srn                    srn://instance.scw.eu/zones/fr-par-2/security-groups/4e5fe43f-2bf1-4321-8ec8-fe245a6bc1c5
-Name                   cli-sg-pedantic-ptolemy
+ID                     31958d38-a3fe-4117-a7f4-08e44763a0d7
+Srn                    srn://instance.scw.eu/zones/fr-par-2/security-groups/31958d38-a3fe-4117-a7f4-08e44763a0d7
+Name                   cli-sg-amazing-mendel
 Description            -
 ProjectID              fa1e3217-dc80-42ac-85c3-3f034b78b552
 DisableDefaultRules    false
@@ -19,9 +19,9 @@ Tags:
 
 Rules:
 ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  DEST PORTS
-eedda931-dbe3-48ef-8782-2da08787573f  tcp       inbound    drop    1.1.1.1/32       1-65535       -              1-65535
-1532f5a9-6673-4ebe-9f62-012f31c911f7  udp       outbound   drop    2.2.2.2/32       1-65535       -              1-65535
-d11899d3-2d02-4b65-b5bf-4e7c316f90ba  icmp      inbound    accept  3.3.3.3/32       1-65535       -              1-65535
+793e5733-655b-4062-9e83-ee4df22e487d  tcp       inbound    drop    1.1.1.1/32       1-65535       -              1-65535
+cb48eb8e-8f13-45ea-a7e0-a53cc2ee331a  udp       outbound   drop    2.2.2.2/32       1-65535       -              1-65535
+fcaaac4a-de77-4330-983e-bb2e6746dfd8  icmp      inbound    accept  3.3.3.3/32       1-65535       -              1-65535
 
 Default Rules:
 ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  DEST PORTS
@@ -33,9 +33,9 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
 11111111-2222-4333-8444-000000000006  tcp       outbound   drop    ::/0             1-65535       -              587
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "4e5fe43f-2bf1-4321-8ec8-fe245a6bc1c5",
-  "srn": "srn://instance.scw.eu/zones/fr-par-2/security-groups/4e5fe43f-2bf1-4321-8ec8-fe245a6bc1c5",
-  "name": "cli-sg-pedantic-ptolemy",
+  "id": "31958d38-a3fe-4117-a7f4-08e44763a0d7",
+  "srn": "srn://instance.scw.eu/zones/fr-par-2/security-groups/31958d38-a3fe-4117-a7f4-08e44763a0d7",
+  "name": "cli-sg-amazing-mendel",
   "description": "",
   "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
   "tags": [],
@@ -152,7 +152,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
   ],
   "rules": [
     {
-      "id": "eedda931-dbe3-48ef-8782-2da08787573f",
+      "id": "793e5733-655b-4062-9e83-ee4df22e487d",
       "protocol": "tcp",
       "direction": "inbound",
       "action": "drop",
@@ -169,7 +169,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "position": 1
     },
     {
-      "id": "1532f5a9-6673-4ebe-9f62-012f31c911f7",
+      "id": "cb48eb8e-8f13-45ea-a7e0-a53cc2ee331a",
       "protocol": "udp",
       "direction": "outbound",
       "action": "drop",
@@ -186,7 +186,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "position": 2
     },
     {
-      "id": "d11899d3-2d02-4b65-b5bf-4e7c316f90ba",
+      "id": "fcaaac4a-de77-4330-983e-bb2e6746dfd8",
       "protocol": "icmp",
       "direction": "inbound",
       "action": "accept",

@@ -97,7 +97,7 @@ func Test_ServerAction(t *testing.T) {
 		),
 		AfterFunc: core.AfterFuncCombine(
 			core.ExecAfterCmd("scw instance server stop {{ .Server.ID }} zone=pl-waw-3 -w"),
-			deleteServer("Server"),
+			deleteServer(t, "Server"),
 		),
 	}))
 }

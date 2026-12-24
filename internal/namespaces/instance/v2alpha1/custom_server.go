@@ -54,7 +54,7 @@ func serverCreateBuilder(c *core.Command) *core.Command {
 		args := argsI.(*customCreateServerRequest)
 		req := args.CreateServerRequest
 
-		volumes, volWarnings, err := buildCreateServerVolumesRequest(ctx, args)
+		volumes, warnings, err := buildCreateServerVolumesRequest(ctx, args)
 		if err != nil {
 			return nil, err
 		}
@@ -68,15 +68,17 @@ func serverCreateBuilder(c *core.Command) *core.Command {
 			IPs: ips,
 		}
 
+		if ipWarning != "" {
+			warnings = append(warnings, ipWarning)
+		}
+
 		if args.SecurityGroupID != nil {
 			req.PublicNetworkInterface.SecurityGroupID = args.SecurityGroupID
 		}
 
 		server, err := runner(ctx, req)
 
-		return CustomServerFromInstanceServer(
-			server.(*instance.Server),
-			append(volWarnings, ipWarning)...), err
+		return newServerWithWarningsResponse(server, warnings...), err
 	}
 
 	c.WaitFunc = serverWaitFunc
@@ -125,12 +127,12 @@ func serverListBuilder(c *core.Command) *core.Command {
 }
 
 type CustomGetServerResponse struct {
-	*CustomServer
+	*instance.Server
 	Image                    customImage `json:"image"`
 	Volumes                  []*customVolume
 	PublicNetworkInterface   *customPubNetworkInterface    `json:"public_network_interface"`
 	PrivateNetworkInterfaces []*customPrivNetworkInterface `json:"private_network_interfaces"`
-	// Warnings                 []string                      `json:"warnings"`
+	Warnings                 []string                      `json:"warnings"`
 }
 
 func serverGetBuilder(c *core.Command) *core.Command {
@@ -176,12 +178,12 @@ func serverGetBuilder(c *core.Command) *core.Command {
 		}
 
 		return &CustomGetServerResponse{
-			CustomServerFromInstanceServer(server, warnings...),
+			server,
 			image,
 			volumes,
 			pubNetwork,
 			pnis,
-			// warnings,
+			warnings,
 		}, nil
 	}
 
@@ -284,28 +286,20 @@ func serverDeleteBuilder(c *core.Command) *core.Command {
 				if len(localVolumes) == len(server.Volumes) {
 					req.DeleteAllVolumes = new(true)
 				} else {
-					for _, localVolumeID := range localVolumes {
-						volumesToDelete = append(volumesToDelete, localVolumeID)
-					}
+					volumesToDelete = append(volumesToDelete, localVolumes...)
 				}
 			case withVolumesBlock:
 				blockVolumes := volumesByType[instance.ServerVolumeVolumeTypeSbs]
 				if len(blockVolumes) == len(server.Volumes) {
 					req.DeleteAllVolumes = new(true)
 				} else {
-					for _, blockVolumeID := range blockVolumes {
-						volumesToDelete = append(volumesToDelete, blockVolumeID)
-						//err = deleteBlockVolume(ctx, blockVolumeID, server.ID, server.Zone)
-						//if err != nil {
-						//	return nil, err
-						//}
-					}
+					volumesToDelete = append(volumesToDelete, blockVolumes...)
 				}
 			}
 		}
 
 		// Delete block volumes here if needed
-		//if args.WithVolumes != nil &&
+		// if args.WithVolumes != nil &&
 		//	(*args.WithVolumes == withVolumesBlock || *args.WithVolumes == withVolumesAll) {
 		//	blockVolumes := volumesByType[instance.ServerVolumeVolumeTypeSbs]
 		//	for _, blockVolumeID := range blockVolumes {
@@ -314,26 +308,26 @@ func serverDeleteBuilder(c *core.Command) *core.Command {
 		//			return nil, err
 		//		}
 		//	}
-		//}
+		// }
 
 		// Mark local volumes for deletion if needed
-		//if args.WithVolumes != nil &&
+		// if args.WithVolumes != nil &&
 		//	(*args.WithVolumes == withVolumesLocal || *args.WithVolumes == withVolumesAll) {
 		//	localVolumes := volumesByType[instance.ServerVolumeVolumeTypeLSSD]
 		//	for _, localVolumeID := range localVolumes {
 		//		instanceVolumesToDelete = append(instanceVolumesToDelete, localVolumeID)
 		//	}
-		//}
+		// }
 
 		// Mark scratch volumes for deletion if needed
-		//if args.WithVolumes != nil && *args.WithVolumes == withVolumesAll {
+		// if args.WithVolumes != nil && *args.WithVolumes == withVolumesAll {
 		//	scratchVolumes := volumesByType[instance.ServerVolumeVolumeTypeScratch]
 		//	for _, scratchVolumeID := range scratchVolumes {
 		//		instanceVolumesToDelete = append(instanceVolumesToDelete, scratchVolumeID)
 		//	}
-		//}
+		// }
 
-		//req.DeleteVolumeIDs = &instanceVolumesToDelete
+		// req.DeleteVolumeIDs = &instanceVolumesToDelete
 		req.DeleteVolumeIDs = &volumesToDelete
 
 		return runner(ctx, req)
@@ -364,12 +358,6 @@ func serverAttachVolumeBuilder(c *core.Command) *core.Command {
 	c.ArgSpecs.GetByName("volume-type").Required = true
 	c.ArgSpecs.GetByName("volume-id").Required = true
 
-	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
-		resp, err := runner(ctx, argsI)
-
-		return CustomServerFromInstanceServer(resp.(*instance.Server)), err
-	}
-
 	c.WaitFunc = serverWaitFunc
 
 	return c
@@ -379,12 +367,6 @@ func serverDetachVolumeBuilder(c *core.Command) *core.Command {
 	c.APIVersion = "v2alpha1"
 
 	c.ArgSpecs.GetByName("volume-id").Required = true
-
-	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
-		resp, err := runner(ctx, argsI)
-
-		return CustomServerFromInstanceServer(resp.(*instance.Server)), err
-	}
 
 	c.WaitFunc = serverWaitFunc
 
@@ -396,12 +378,6 @@ func serverAttachFilesystemBuilder(c *core.Command) *core.Command {
 
 	c.ArgSpecs.GetByName("filesystem-id").Required = true
 
-	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
-		resp, err := runner(ctx, argsI)
-
-		return CustomServerFromInstanceServer(resp.(*instance.Server)), err
-	}
-
 	c.WaitFunc = serverWaitFunc
 
 	return c
@@ -411,12 +387,6 @@ func serverDetachFilesystemBuilder(c *core.Command) *core.Command {
 	c.APIVersion = "v2alpha1"
 
 	c.ArgSpecs.GetByName("filesystem-id").Required = true
-
-	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
-		resp, err := runner(ctx, argsI)
-
-		return CustomServerFromInstanceServer(resp.(*instance.Server)), err
-	}
 
 	c.WaitFunc = serverWaitFunc
 
@@ -463,11 +433,8 @@ func serverAttachIPBuilder(c *core.Command) *core.Command {
 		}
 
 		server, err := runner(ctx, req)
-		if err != nil {
-			return CustomServerFromInstanceServer(nil, warning), err
-		}
 
-		return CustomServerFromInstanceServer(server.(*instance.Server), warning), err
+		return newServerWithWarningsResponse(server, warning), err
 	}
 
 	c.Examples = []*core.Example{
@@ -520,11 +487,8 @@ func serverDetachIPBuilder(c *core.Command) *core.Command {
 		}
 
 		server, err := runner(ctx, req)
-		if err != nil {
-			return CustomServerFromInstanceServer(nil, warning), err
-		}
 
-		return CustomServerFromInstanceServer(server.(*instance.Server), warning), err
+		return newServerWithWarningsResponse(server, warning), err
 	}
 
 	c.Examples = []*core.Example{
@@ -628,7 +592,7 @@ func serverWaitFunc(ctx context.Context, argsI, respI any) (any, error) {
 	var serverID string
 
 	switch resp := respI.(type) {
-	case *CustomServer:
+	case *ServerWithWarningsResponse:
 		zone = resp.Zone
 		serverID = resp.ID
 	case *instance.Server:

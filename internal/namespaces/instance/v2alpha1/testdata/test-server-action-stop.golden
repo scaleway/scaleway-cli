@@ -1,41 +1,42 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID            6ad2f5aa-c83c-4a26-92b0-9db2e08eb9de
-Srn           srn://instance.scw.eu/zones/fr-par-1/servers/6ad2f5aa-c83c-4a26-92b0-9db2e08eb9de
-Name          cli-srv-goofy-varahamihira
-ProjectID     fa1e3217-dc80-42ac-85c3-3f034b78b552
-ServerType    DEV1-S
-Status        stopped
-Architecture  x86_64
-CreatedAt     few seconds ago
-UpdatedAt     few seconds ago
-RescueMode    false
-StatusDetail  -
-Zone          fr-par-1
+ID                           12df3aba-a8b9-4480-842d-36ca3bcb41d8
+Srn                          srn://instance.scw.eu/zones/fr-par-1/servers/12df3aba-a8b9-4480-842d-36ca3bcb41d8
+Name                         cli-srv-elastic-jepsen
+ProjectID                    fa1e3217-dc80-42ac-85c3-3f034b78b552
+ServerType                   DEV1-S
+Status                       stopped
+Architecture                 x86_64
+CreatedAt                    few seconds ago
+UpdatedAt                    few seconds ago
+RescueMode                   false
+StatusDetail                 -
+Zone                         fr-par-1
+MaintenanceInfo.Description  -
 
 Volumes:
 ID                                    VOLUME TYPE
-2270982a-0f7c-4976-ab32-eadb88e8c470  sbs
+2b1e6c9d-0da0-48fb-a5af-91b13716475f  sbs
 
 Public Network Interface:
 Status                    available
-MacAddress                de:00:00:2b:63:58
+MacAddress                de:00:00:d9:3d:d4
 SecurityGroupID           ff73465e-bfd3-4e9f-816e-f8138809a870
-IPs.0.ID                  add12c23-1d28-47c9-a30a-41e36d53ba63
+IPs.0.ID                  8815f397-b1a9-4fa0-babe-0f540edba729
 IPs.0.Dynamic             false
 IPs.0.Status              attached
 IPs.0.Default             true
-IPs.0.ProvisionedAddress  62.210.77.179/32
-DNS                       6ad2f5aa-c83c-4a26-92b0-9db2e08eb9de.pub.instances.scw.cloud
+IPs.0.ProvisionedAddress  163.172.180.243/32
+DNS                       12df3aba-a8b9-4480-842d-36ca3bcb41d8.pub.instances.scw.cloud
 
 Runtime Info:
 Spot            false
 PhysicalHostID  -
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "6ad2f5aa-c83c-4a26-92b0-9db2e08eb9de",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/6ad2f5aa-c83c-4a26-92b0-9db2e08eb9de",
-  "name": "cli-srv-goofy-varahamihira",
+  "id": "12df3aba-a8b9-4480-842d-36ca3bcb41d8",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/12df3aba-a8b9-4480-842d-36ca3bcb41d8",
+  "name": "cli-srv-elastic-jepsen",
   "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
   "tags": [],
   "server_type": "DEV1-S",
@@ -44,7 +45,7 @@ PhysicalHostID  -
   "status": "stopped",
   "volumes": [
     {
-      "id": "2270982a-0f7c-4976-ab32-eadb88e8c470",
+      "id": "2b1e6c9d-0da0-48fb-a5af-91b13716475f",
       "volume_type": "sbs"
     }
   ],
@@ -59,22 +60,26 @@ PhysicalHostID  -
   "windows_rdp_password": null,
   "public_network_interface": {
     "status": "available",
-    "mac_address": "de:00:00:2b:63:58",
+    "mac_address": "de:00:00:d9:3d:d4",
     "security_group_id": "ff73465e-bfd3-4e9f-816e-f8138809a870",
     "ips": [
       {
-        "id": "add12c23-1d28-47c9-a30a-41e36d53ba63",
+        "id": "8815f397-b1a9-4fa0-babe-0f540edba729",
         "dynamic": false,
         "status": "attached",
         "default": true,
-        "provisioned_address": "62.210.77.179/32"
+        "provisioned_address": "163.172.180.243/32"
       }
     ],
-    "dns": "6ad2f5aa-c83c-4a26-92b0-9db2e08eb9de.pub.instances.scw.cloud"
+    "dns": "12df3aba-a8b9-4480-842d-36ca3bcb41d8.pub.instances.scw.cloud"
   },
   "zone": "fr-par-1",
   "runtime_info": {
     "spot": false,
     "physical_host_id": ""
+  },
+  "maintenance_info": {
+    "description": "",
+    "planned_start_at": null
   }
 }
