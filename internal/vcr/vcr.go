@@ -48,12 +48,12 @@ func CassetteRequestFilter(i *cassette.Interaction) error {
 	}
 
 	// URL substitutions
-	i.Request.URL = regexp.MustCompile(`(.+)organization_id=[0-9a-f-]{36}(.+)`).
-		ReplaceAllString(i.Request.URL, "${1}organization_id=11111111-1111-1111-1111-111111111111${2}")
+	i.Request.URL = regexp.MustCompile(`organization_id=[0-9a-f-]{36}`).
+		ReplaceAllString(i.Request.URL, "organization_id=11111111-1111-1111-1111-111111111111")
 	i.Request.URL = regexp.MustCompile(`^https://api\.scaleway\.com/account/v1/tokens/[0-9a-f-]{36}$`).
 		ReplaceAllString(i.Request.URL, "api.scaleway.com/account/v1/tokens/11111111-1111-1111-1111-111111111111")
-	i.Request.URL = regexp.MustCompile(`(.+)?SCW[0-9A-Z]{17}(.+)?`).
-		ReplaceAllString(i.Request.URL, "${1}SCWXXXXXXXXXXXXXXXXX${2}")
+	i.Request.URL = regexp.MustCompile(`SCW[0-9A-Z]{17}`).
+		ReplaceAllString(i.Request.URL, "SCWXXXXXXXXXXXXXXXXX")
 
 	// Buildpacks
 	i.Request.URL = regexp.MustCompile(`pack\.local%2Fbuilder%2F[0-9a-f]{20}`).
@@ -65,17 +65,17 @@ func CassetteRequestFilter(i *cassette.Interaction) error {
 
 	for _, vs := range i.Request.Form {
 		for idx, v := range vs {
-			vs[idx] = regexp.MustCompile(`(.+)organization_id=[0-9a-f-]{36}(.+)`).
-				ReplaceAllString(v, "${1}organization_id=11111111-1111-1111-1111-111111111111${2}")
-			vs[idx] = regexp.MustCompile(`(.+)?SCW[0-9A-Z]{17}(.+)?`).
-				ReplaceAllString(v, "${1}SCWXXXXXXXXXXXXXXXXX${2}")
+			v = regexp.MustCompile(`organization_id=[0-9a-f-]{36}`).
+				ReplaceAllString(v, "organization_id=11111111-1111-1111-1111-111111111111")
+			vs[idx] = regexp.MustCompile(`SCW[0-9A-Z]{17}`).
+				ReplaceAllString(v, "SCWXXXXXXXXXXXXXXXXX")
 		}
 	}
 
 	return nil
 }
 
-func cassetteResponseFilter(i *cassette.Interaction) error {
+func CassetteResponseFilter(i *cassette.Interaction) error {
 	delete(i.Response.Headers, "Content-Security-Policy")
 	delete(i.Response.Headers, "Strict-Transport-Security")
 	delete(i.Response.Headers, "X-Content-Type-Options")
@@ -89,8 +89,8 @@ func cassetteResponseFilter(i *cassette.Interaction) error {
 		ReplaceAllString(i.Response.Body, "pack.local/builder/11111111111111111111")
 
 	// Some interactions like the instance snapshot download have API keys in their responses.
-	i.Response.Body = regexp.MustCompile(`(.+)?SCW[0-9A-Z]{17}(.+)?`).
-		ReplaceAllString(i.Response.Body, "${1}SCWXXXXXXXXXXXXXXXXX${2}")
+	i.Response.Body = regexp.MustCompile(`SCW[0-9A-Z]{17}`).
+		ReplaceAllString(i.Response.Body, "SCWXXXXXXXXXXXXXXXXX")
 
 	return nil
 }
@@ -124,7 +124,7 @@ func NewHTTPRecorder(
 		// Remove information that is either sensitive or that would disrupt matching from the request
 		recorder.WithHook(CassetteRequestFilter, recorder.BeforeSaveHook),
 		// Remove secrets and unnecessary information from the response
-		recorder.WithHook(cassetteResponseFilter, recorder.BeforeSaveHook),
+		recorder.WithHook(CassetteResponseFilter, recorder.BeforeSaveHook),
 		// Add custom matcher for requests and cassettes
 		recorder.WithMatcher(CassetteMatcher),
 	}

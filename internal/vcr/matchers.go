@@ -199,10 +199,10 @@ func CassetteMatcher(request *http.Request, cassette cassette.Request) bool {
 	cassetteURL.RawQuery = cassetteURLValues.Encode()
 
 	// Make API key generic for URL comparison
-	request.URL.Path = regexp.MustCompile(`(.+)?SCW[0-9A-Z]{17}(.+)?`).
+	request.URL.Path = regexp.MustCompile(`SCW[0-9A-Z]{17}`).
 		ReplaceAllString(
 			request.URL.Path,
-			"${1}SCWXXXXXXXXXXXXXXXXX${2}")
+			"SCWXXXXXXXXXXXXXXXXX")
 
 	requestPath := requestURL.Path
 	cassettePath := cassetteURL.Path
