@@ -1,0 +1,88 @@
+🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
+🟥🟥🟥 STDERR️️ 🟥🟥🟥️
+path "PublicIPs" not found in instance.CustomGetServerResponse: path "PublicIPs" not found in instance.CustomGetServerResponse
+🟩🟩🟩 JSON STDOUT 🟩🟩🟩
+{
+  "id": "a8c33273-ddbf-44d7-8f75-08aa4986c1ee",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/a8c33273-ddbf-44d7-8f75-08aa4986c1ee",
+  "name": "cli-srv-nice-feistel",
+  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+  "tags": [],
+  "server_type": "DEV1-S",
+  "placement_group_id": null,
+  "dedicated_pool_id": null,
+  "status": "stopped",
+  "volumes": [
+    {
+      "id": "4f11eddd-9399-4de1-be9e-d189b62c178e",
+      "volume_type": "sbs"
+    },
+    {
+      "id": "43c98f0d-bc5d-4bea-9776-5f93507c4174",
+      "volume_type": "l_ssd"
+    }
+  ],
+  "filesystems": [],
+  "architecture": "x86_64",
+  "created_at": "1970-01-01T00:00:00.0Z",
+  "updated_at": "1970-01-01T00:00:00.0Z",
+  "rescue_mode": false,
+  "boot_volume_id": null,
+  "status_detail": "",
+  "windows_rdp_password": null,
+  "zone": "fr-par-1",
+  "runtime_info": {
+    "spot": false,
+    "physical_host_id": ""
+  },
+  "maintenance_info": {
+    "description": "",
+    "planned_start_at": null
+  },
+  "image": {
+    "Name": "ubuntu_resolute"
+  },
+  "Volumes": [
+    {
+      "id": "4f11eddd-9399-4de1-be9e-d189b62c178e",
+      "name": "ubuntu_resolute",
+      "size": 10000000000,
+      "volume_type": "sbs_5k",
+      "iops": "5K",
+      "status": "in_use",
+      "created_at": "1970-01-01T00:00:00.0Z",
+      "updated_at": "1970-01-01T00:00:00.0Z"
+    },
+    {
+      "id": "43c98f0d-bc5d-4bea-9776-5f93507c4174",
+      "name": "cli-srv-vol-kind-keldysh",
+      "size": 20000000000,
+      "volume_type": "l_ssd",
+      "iops": "",
+      "status": "available",
+      "created_at": "1970-01-01T00:00:00.0Z",
+      "updated_at": "1970-01-01T00:00:00.0Z"
+    }
+  ],
+  "public_network_interface": {
+    "mac_address": "de:00:00:ef:ff:c6",
+    "security_group_id": "ff73465e-bfd3-4e9f-816e-f8138809a870",
+    "dns": "a8c33273-ddbf-44d7-8f75-08aa4986c1ee.pub.instances.scw.cloud",
+    "status": "available"
+  },
+  "private_network_interfaces": [
+    {
+      "id": "f92cd528-3347-4bba-9c25-48894c6ca627",
+      "mac_address": "02:00:00:1e:01:b7",
+      "private_network_name": "cli-pn-youthful-yalow",
+      "private_network_id": "b46d3f99-862d-4512-8525-1ddd8e87e660",
+      "status": "available",
+      "security_group_id": "",
+      "ip_ids": [
+        "9336fa4f-cbc9-4b33-b837-bc4b5036c0d4",
+        "6427de3c-f008-45ed-9045-9c8f29b72f1a"
+      ]
+    }
+  ],
+  "warnings": null
+}

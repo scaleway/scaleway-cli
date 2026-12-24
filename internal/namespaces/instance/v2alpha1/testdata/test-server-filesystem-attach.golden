@@ -1,0 +1,94 @@
+🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
+🟩🟩🟩 STDOUT️ 🟩🟩🟩️
+ID                           e072f4ea-a80a-4cba-ae4a-3b6a6f1746e2
+Srn                          srn://instance.scw.eu/zones/fr-par-1/servers/e072f4ea-a80a-4cba-ae4a-3b6a6f1746e2
+Name                         cli-srv-brave-elbakyan
+ProjectID                    fa1e3217-dc80-42ac-85c3-3f034b78b552
+ServerType                   POP2-2C-8G
+Status                       stopped
+Architecture                 x86_64
+CreatedAt                    few seconds ago
+UpdatedAt                    few seconds ago
+RescueMode                   false
+StatusDetail                 -
+Zone                         fr-par-1
+MaintenanceInfo.Description  -
+
+Volumes:
+ID                                    VOLUME TYPE
+c50df435-1f59-4ffa-a7a8-7ce04fb97d38  sbs
+
+Public Network Interface:
+Status                    available
+MacAddress                de:00:00:01:d2:12
+SecurityGroupID           ff73465e-bfd3-4e9f-816e-f8138809a870
+IPs.0.ID                  a9707404-979b-45da-8e55-3caf990c4445
+IPs.0.Dynamic             false
+IPs.0.Status              attached
+IPs.0.Default             true
+IPs.0.ProvisionedAddress  51.158.64.236/32
+DNS                       e072f4ea-a80a-4cba-ae4a-3b6a6f1746e2.pub.instances.scw.cloud
+
+Server Filesystems:
+ID                                    STATUS
+e07bde2a-2ac1-4f59-8ca4-32d21d7851f5  available
+
+Runtime Info:
+Spot            false
+PhysicalHostID  -
+🟩🟩🟩 JSON STDOUT 🟩🟩🟩
+{
+  "id": "e072f4ea-a80a-4cba-ae4a-3b6a6f1746e2",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/e072f4ea-a80a-4cba-ae4a-3b6a6f1746e2",
+  "name": "cli-srv-brave-elbakyan",
+  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+  "tags": [],
+  "server_type": "POP2-2C-8G",
+  "placement_group_id": null,
+  "dedicated_pool_id": null,
+  "status": "stopped",
+  "volumes": [
+    {
+      "id": "c50df435-1f59-4ffa-a7a8-7ce04fb97d38",
+      "volume_type": "sbs"
+    }
+  ],
+  "filesystems": [
+    {
+      "id": "e07bde2a-2ac1-4f59-8ca4-32d21d7851f5",
+      "status": "available"
+    }
+  ],
+  "architecture": "x86_64",
+  "created_at": "1970-01-01T00:00:00.0Z",
+  "updated_at": "1970-01-01T00:00:00.0Z",
+  "private_network_interfaces": [],
+  "rescue_mode": false,
+  "boot_volume_id": null,
+  "status_detail": "",
+  "windows_rdp_password": null,
+  "public_network_interface": {
+    "status": "available",
+    "mac_address": "de:00:00:01:d2:12",
+    "security_group_id": "ff73465e-bfd3-4e9f-816e-f8138809a870",
+    "ips": [
+      {
+        "id": "a9707404-979b-45da-8e55-3caf990c4445",
+        "dynamic": false,
+        "status": "attached",
+        "default": true,
+        "provisioned_address": "51.158.64.236/32"
+      }
+    ],
+    "dns": "e072f4ea-a80a-4cba-ae4a-3b6a6f1746e2.pub.instances.scw.cloud"
+  },
+  "zone": "fr-par-1",
+  "runtime_info": {
+    "spot": false,
+    "physical_host_id": ""
+  },
+  "maintenance_info": {
+    "description": "",
+    "planned_start_at": null
+  }
+}

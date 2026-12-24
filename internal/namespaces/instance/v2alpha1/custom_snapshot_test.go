@@ -4,15 +4,20 @@ import (
 	"testing"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
+	"github.com/scaleway/scaleway-cli/v2/internal/config"
+	instance "github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v2alpha1"
 	"github.com/scaleway/scaleway-cli/v2/internal/testhelpers"
 	instanceSDK "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 	"github.com/stretchr/testify/assert"
 )
 
 func Test_Snapshot(t *testing.T) {
-	cmds := instanceV1AndV2Commands()
+	cmds := instance.GetCommands()
 
 	t.Run("Create", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		Commands:   cmds,
 		BeforeFunc: createNonEmptyLocalVolume("Volume", 10),
 		Cmd:        "scw instance snapshot create base-volume-id={{ .Volume.ID }} name=cli-test-snapshot-create tags.0=foo tags.1=bar",
@@ -38,6 +43,9 @@ func Test_Snapshot(t *testing.T) {
 	}))
 
 	t.Run("List", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		Commands: cmds,
 		BeforeFunc: core.BeforeFuncCombine(
 			createNonEmptyLocalVolume("Vol1", 10),
@@ -81,6 +89,9 @@ func Test_Snapshot(t *testing.T) {
 	}))
 
 	t.Run("Update", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		Commands: cmds,
 		BeforeFunc: core.BeforeFuncCombine(
 			createNonEmptyLocalVolume("Volume", 10),

@@ -1,9 +1,9 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ProjectID        5ebc0159-7cb7-406c-9521-9347d1987fb2
-ID               15d0432b-a15b-4d36-9ace-5a31f4608688
-Srn              srn://instance.scw.eu/zones/fr-par-1/templates/15d0432b-a15b-4d36-9ace-5a31f4608688
-Name             cli-tpl-epic-knuth
+ProjectID        fa1e3217-dc80-42ac-85c3-3f034b78b552
+ID               1587ec9b-b944-4b72-89dd-9d4204582e16
+Srn              srn://instance.scw.eu/zones/fr-par-1/templates/1587ec9b-b944-4b72-89dd-9d4204582e16
+Name             cli-tpl-magical-jennings
 ServerType       POP2-HM-8C-64G
 PublicIPV4Count  0
 PublicIPV6Count  1
@@ -22,10 +22,10 @@ VOLUME TYPE  NAME      TAGS  SIZE   BASE SNAPSHOT ID  IMAGE LABEL      PERF IOPS
 sbs          cli-test  []    20 GB  -                 ubuntu_resolute  -
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
-  "id": "15d0432b-a15b-4d36-9ace-5a31f4608688",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/templates/15d0432b-a15b-4d36-9ace-5a31f4608688",
-  "name": "cli-tpl-epic-knuth",
+  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+  "id": "1587ec9b-b944-4b72-89dd-9d4204582e16",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/templates/1587ec9b-b944-4b72-89dd-9d4204582e16",
+  "name": "cli-tpl-magical-jennings",
   "tags": [
     "new",
     "tags"

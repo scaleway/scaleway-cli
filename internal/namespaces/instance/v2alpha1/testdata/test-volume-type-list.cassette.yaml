@@ -10,32 +10,32 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.43.1-0.20261217094610-d0271bc54bdb (go1.27.4; linux; amd64) cli-e2e-test
+                - scaleway-sdk-go/v1.44.0 (go1.27.4; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/instance/v2alpha1/zones/fr-par-1/volume-types
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 164
-        body: '{"volume_types":[{"name":"l_ssd","min_size":1000000000,"max_size":800000000000},{"name":"scratch","min_size":1000000000,"max_size":60000000000000}],"total_count":2}'
+        content_length: 170
+        body: '{"volume_types":[{"name":"l_ssd", "min_size":1000000000, "max_size":800000000000}, {"name":"scratch", "min_size":1000000000, "max_size":60000000000000}], "total_count":2}'
         headers:
             Content-Length:
-                - "164"
+                - "170"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 10:04:39 GMT
+                - Tue, 22 Dec 2026 15:19:47 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge01)
+                - Scaleway API Gateway (fr-par-3;edge02)
             X-Ratelimit-Limit:
                 - 50, 50;w=1
             X-Ratelimit-Remaining:
-                - "49"
+                - "46"
             X-Ratelimit-Reset:
                 - "1"
             X-Request-Id:
-                - a7db813f-e4a1-46bf-a5e4-acb254fc794b
+                - b067c207-abb3-4fe1-b815-956175c1780a
         status: 200 OK
         code: 200
-        duration: 31.734359ms
+        duration: 36.378885ms

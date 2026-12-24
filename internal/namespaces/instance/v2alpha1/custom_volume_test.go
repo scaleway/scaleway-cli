@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
+	"github.com/scaleway/scaleway-cli/v2/internal/config"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v2alpha1"
 	instanceSDK "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
@@ -33,9 +34,12 @@ func Test_Volume(t *testing.T) {
 		AfterFunc: core.ExecAfterCmd("scw instance volume delete {{ .CmdResult.ID }}"),
 	}))
 
-	cmds := instanceV1AndV2Commands()
+	cmds := instance.GetCommands()
 
 	t.Run("Create from snapshot", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		Commands: cmds,
 		BeforeFunc: core.BeforeFuncCombine(
 			createNonEmptyLocalVolume("Volume", 10),

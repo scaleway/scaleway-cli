@@ -1,15 +1,30 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                                    NAME            SIZE    BASE SNAPSHOT ID  VOLUME TYPE  STATUS     TAGS        SERVER ID  ZONE      PROJECT ID                            CREATED AT       UPDATED AT       SRN
-6a81106b-937e-48dd-81a5-7061851ed1e1  list-test-vol3  200 GB  -                 scratch      available  []          -          fr-par-1  5ebc0159-7cb7-406c-9521-9347d1987fb2  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/6a81106b-937e-48dd-81a5-7061851ed1e1
-5bde8bd8-f3d6-4cd3-90af-246b8d2f643d  list-test-vol2  20 GB   -                 l_ssd        available  [cli-test]  -          fr-par-1  5ebc0159-7cb7-406c-9521-9347d1987fb2  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/5bde8bd8-f3d6-4cd3-90af-246b8d2f643d
-500a923a-9a75-4762-8fdd-06ea49f20912  list-test-vol1  25 GB   -                 l_ssd        available  []          -          fr-par-1  5ebc0159-7cb7-406c-9521-9347d1987fb2  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/500a923a-9a75-4762-8fdd-06ea49f20912
+ID                                    NAME                              SIZE    BASE SNAPSHOT ID                      VOLUME TYPE  STATUS     TAGS        SERVER ID                             ZONE      PROJECT ID                            CREATED AT       UPDATED AT       SRN
+a926f4ea-1a8f-4d03-963f-735972769d0c  list-test-vol3                    200 GB  -                                     scratch      available  []          -                                     fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/a926f4ea-1a8f-4d03-963f-735972769d0c
+ca1a0ba3-afb0-4ec6-a0c1-c825ac9ce178  list-test-vol2                    20 GB   -                                     l_ssd        available  [cli-test]  -                                     fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/ca1a0ba3-afb0-4ec6-a0c1-c825ac9ce178
+bf9c37de-c56a-4250-a391-2dabccee15f2  ubuntu_resolute                   10 GB   1c7047e0-9945-4805-9c40-fa870bab3cb0  l_ssd        available  []          -                                     fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/bf9c37de-c56a-4250-a391-2dabccee15f2
+65fee420-83b7-4ce6-9b1d-cb80fc484dcd  list-test-vol1                    25 GB   -                                     l_ssd        available  []          -                                     fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/65fee420-83b7-4ce6-9b1d-cb80fc484dcd
+0961205c-1889-4f36-a2d8-8b613084c16a  cli-tpl                           20 GB   1c7047e0-9945-4805-9c40-fa870bab3cb0  l_ssd        available  []          52e7e8ab-727b-40d7-8ffc-953b6bb8fa30  fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/0961205c-1889-4f36-a2d8-8b613084c16a
+b3af3338-d79b-4101-b6ea-f08ce5bd17bc  ubuntu_resolute                   20 GB   1c7047e0-9945-4805-9c40-fa870bab3cb0  l_ssd        available  []          d4aa543a-ebd2-4c6b-8590-297cd74a5494  fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/b3af3338-d79b-4101-b6ea-f08ce5bd17bc
+39f657d4-903f-4c29-96ca-66395ad4921d  cli-srv-vol-nervous-sammet        10 GB   -                                     l_ssd        available  []          -                                     fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/39f657d4-903f-4c29-96ca-66395ad4921d
+24d7cabb-da3a-4b92-9dd1-b5149649dfaf  ubuntu_resolute                   20 GB   1c7047e0-9945-4805-9c40-fa870bab3cb0  l_ssd        available  []          b07c87c8-3101-4b18-87f2-ebda997b2d1e  fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/24d7cabb-da3a-4b92-9dd1-b5149649dfaf
+87aba6dc-9d70-43d9-83b7-d4968941fc51  cli-vol-cool-banach               10 GB   -                                     l_ssd        available  []          b07c87c8-3101-4b18-87f2-ebda997b2d1e  fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/87aba6dc-9d70-43d9-83b7-d4968941fc51
+fab1e493-f116-466b-8a97-c94c6a160969  cli-srv-vol-hungry-murdock        40 GB   -                                     scratch      available  []          cc528219-b575-4089-b6af-0dd71331b060  fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/fab1e493-f116-466b-8a97-c94c6a160969
+c4548c44-d399-4e2e-a9c8-bdf31591f3f9  cli-srv-vol-vigilant-ritchie      40 GB   -                                     scratch      available  []          -                                     fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/c4548c44-d399-4e2e-a9c8-bdf31591f3f9
+59a2456d-cc34-46bd-8412-2d3a9c70f2b6  cli-srv-vol-xenodochial-bose      40 GB   -                                     scratch      available  []          -                                     fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/59a2456d-cc34-46bd-8412-2d3a9c70f2b6
+96bb21ee-4f69-453d-b2eb-9b29ecd3b434  cli-srv-vol-elegant-pasteur       40 GB   -                                     scratch      available  []          -                                     fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/96bb21ee-4f69-453d-b2eb-9b29ecd3b434
+b85f262c-1b93-4210-a246-8cc0214fe5a7  cli-srv-vol-determined-matsumoto  40 GB   -                                     scratch      available  []          -                                     fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/b85f262c-1b93-4210-a246-8cc0214fe5a7
+ff297e96-be03-4574-a063-aac83d86e7f9  cli-srv-vol-jovial-blackwell      40 GB   -                                     scratch      available  []          -                                     fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/ff297e96-be03-4574-a063-aac83d86e7f9
+6deb2815-c886-4f37-a77c-ef15b6b756c1  cli-srv-vol-romantic-knuth        40 GB   -                                     scratch      available  []          -                                     fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/6deb2815-c886-4f37-a77c-ef15b6b756c1
+9a6f92d0-dfbc-4899-8dfa-3b52deeec22d  list-test-vol3                    200 GB  -                                     scratch      available  []          -                                     fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/9a6f92d0-dfbc-4899-8dfa-3b52deeec22d
+92ff299c-dea4-4e56-a4cf-32ee6297cab8  list-test-vol3                    200 GB  -                                     scratch      available  []          -                                     fr-par-1  fa1e3217-dc80-42ac-85c3-3f034b78b552  few seconds ago  few seconds ago  srn://instance.scw.eu/zones/fr-par-1/volumes/92ff299c-dea4-4e56-a4cf-32ee6297cab8
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 [
   {
-    "id": "6a81106b-937e-48dd-81a5-7061851ed1e1",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/6a81106b-937e-48dd-81a5-7061851ed1e1",
-    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "id": "a926f4ea-1a8f-4d03-963f-735972769d0c",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/a926f4ea-1a8f-4d03-963f-735972769d0c",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
     "name": "list-test-vol3",
     "tags": [],
     "size": 200000000000,
@@ -22,9 +37,9 @@ ID                                    NAME            SIZE    BASE SNAPSHOT ID  
     "zone": "fr-par-1"
   },
   {
-    "id": "5bde8bd8-f3d6-4cd3-90af-246b8d2f643d",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/5bde8bd8-f3d6-4cd3-90af-246b8d2f643d",
-    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "id": "ca1a0ba3-afb0-4ec6-a0c1-c825ac9ce178",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/ca1a0ba3-afb0-4ec6-a0c1-c825ac9ce178",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
     "name": "list-test-vol2",
     "tags": [
       "cli-test"
@@ -39,15 +54,240 @@ ID                                    NAME            SIZE    BASE SNAPSHOT ID  
     "zone": "fr-par-1"
   },
   {
-    "id": "500a923a-9a75-4762-8fdd-06ea49f20912",
-    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/500a923a-9a75-4762-8fdd-06ea49f20912",
-    "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+    "id": "bf9c37de-c56a-4250-a391-2dabccee15f2",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/bf9c37de-c56a-4250-a391-2dabccee15f2",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "name": "ubuntu_resolute",
+    "tags": [],
+    "size": 10000000000,
+    "base_snapshot_id": "1c7047e0-9945-4805-9c40-fa870bab3cb0",
+    "status": "available",
+    "volume_type": "l_ssd",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "server_id": null,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "65fee420-83b7-4ce6-9b1d-cb80fc484dcd",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/65fee420-83b7-4ce6-9b1d-cb80fc484dcd",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
     "name": "list-test-vol1",
     "tags": [],
     "size": 25000000000,
     "base_snapshot_id": null,
     "status": "available",
     "volume_type": "l_ssd",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "server_id": null,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "0961205c-1889-4f36-a2d8-8b613084c16a",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/0961205c-1889-4f36-a2d8-8b613084c16a",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "name": "cli-tpl",
+    "tags": [],
+    "size": 20000000000,
+    "base_snapshot_id": "1c7047e0-9945-4805-9c40-fa870bab3cb0",
+    "status": "available",
+    "volume_type": "l_ssd",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "server_id": "52e7e8ab-727b-40d7-8ffc-953b6bb8fa30",
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "b3af3338-d79b-4101-b6ea-f08ce5bd17bc",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/b3af3338-d79b-4101-b6ea-f08ce5bd17bc",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "name": "ubuntu_resolute",
+    "tags": [],
+    "size": 20000000000,
+    "base_snapshot_id": "1c7047e0-9945-4805-9c40-fa870bab3cb0",
+    "status": "available",
+    "volume_type": "l_ssd",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "server_id": "d4aa543a-ebd2-4c6b-8590-297cd74a5494",
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "39f657d4-903f-4c29-96ca-66395ad4921d",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/39f657d4-903f-4c29-96ca-66395ad4921d",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "name": "cli-srv-vol-nervous-sammet",
+    "tags": [],
+    "size": 10000000000,
+    "base_snapshot_id": null,
+    "status": "available",
+    "volume_type": "l_ssd",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "server_id": null,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "24d7cabb-da3a-4b92-9dd1-b5149649dfaf",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/24d7cabb-da3a-4b92-9dd1-b5149649dfaf",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "name": "ubuntu_resolute",
+    "tags": [],
+    "size": 20000000000,
+    "base_snapshot_id": "1c7047e0-9945-4805-9c40-fa870bab3cb0",
+    "status": "available",
+    "volume_type": "l_ssd",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "server_id": "b07c87c8-3101-4b18-87f2-ebda997b2d1e",
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "87aba6dc-9d70-43d9-83b7-d4968941fc51",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/87aba6dc-9d70-43d9-83b7-d4968941fc51",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "name": "cli-vol-cool-banach",
+    "tags": [],
+    "size": 10000000000,
+    "base_snapshot_id": null,
+    "status": "available",
+    "volume_type": "l_ssd",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "server_id": "b07c87c8-3101-4b18-87f2-ebda997b2d1e",
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "fab1e493-f116-466b-8a97-c94c6a160969",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/fab1e493-f116-466b-8a97-c94c6a160969",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "name": "cli-srv-vol-hungry-murdock",
+    "tags": [],
+    "size": 40000000000,
+    "base_snapshot_id": null,
+    "status": "available",
+    "volume_type": "scratch",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "server_id": "cc528219-b575-4089-b6af-0dd71331b060",
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "c4548c44-d399-4e2e-a9c8-bdf31591f3f9",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/c4548c44-d399-4e2e-a9c8-bdf31591f3f9",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "name": "cli-srv-vol-vigilant-ritchie",
+    "tags": [],
+    "size": 40000000000,
+    "base_snapshot_id": null,
+    "status": "available",
+    "volume_type": "scratch",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "server_id": null,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "59a2456d-cc34-46bd-8412-2d3a9c70f2b6",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/59a2456d-cc34-46bd-8412-2d3a9c70f2b6",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "name": "cli-srv-vol-xenodochial-bose",
+    "tags": [],
+    "size": 40000000000,
+    "base_snapshot_id": null,
+    "status": "available",
+    "volume_type": "scratch",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "server_id": null,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "96bb21ee-4f69-453d-b2eb-9b29ecd3b434",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/96bb21ee-4f69-453d-b2eb-9b29ecd3b434",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "name": "cli-srv-vol-elegant-pasteur",
+    "tags": [],
+    "size": 40000000000,
+    "base_snapshot_id": null,
+    "status": "available",
+    "volume_type": "scratch",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "server_id": null,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "b85f262c-1b93-4210-a246-8cc0214fe5a7",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/b85f262c-1b93-4210-a246-8cc0214fe5a7",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "name": "cli-srv-vol-determined-matsumoto",
+    "tags": [],
+    "size": 40000000000,
+    "base_snapshot_id": null,
+    "status": "available",
+    "volume_type": "scratch",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "server_id": null,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "ff297e96-be03-4574-a063-aac83d86e7f9",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/ff297e96-be03-4574-a063-aac83d86e7f9",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "name": "cli-srv-vol-jovial-blackwell",
+    "tags": [],
+    "size": 40000000000,
+    "base_snapshot_id": null,
+    "status": "available",
+    "volume_type": "scratch",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "server_id": null,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "6deb2815-c886-4f37-a77c-ef15b6b756c1",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/6deb2815-c886-4f37-a77c-ef15b6b756c1",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "name": "cli-srv-vol-romantic-knuth",
+    "tags": [],
+    "size": 40000000000,
+    "base_snapshot_id": null,
+    "status": "available",
+    "volume_type": "scratch",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "server_id": null,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "9a6f92d0-dfbc-4899-8dfa-3b52deeec22d",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/9a6f92d0-dfbc-4899-8dfa-3b52deeec22d",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "name": "list-test-vol3",
+    "tags": [],
+    "size": 200000000000,
+    "base_snapshot_id": null,
+    "status": "available",
+    "volume_type": "scratch",
+    "created_at": "1970-01-01T00:00:00.0Z",
+    "updated_at": "1970-01-01T00:00:00.0Z",
+    "server_id": null,
+    "zone": "fr-par-1"
+  },
+  {
+    "id": "92ff299c-dea4-4e56-a4cf-32ee6297cab8",
+    "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/92ff299c-dea4-4e56-a4cf-32ee6297cab8",
+    "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+    "name": "list-test-vol3",
+    "tags": [],
+    "size": 200000000000,
+    "base_snapshot_id": null,
+    "status": "available",
+    "volume_type": "scratch",
     "created_at": "1970-01-01T00:00:00.0Z",
     "updated_at": "1970-01-01T00:00:00.0Z",
     "server_id": null,

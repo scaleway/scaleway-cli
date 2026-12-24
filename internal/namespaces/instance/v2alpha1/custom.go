@@ -7,8 +7,8 @@ import (
 
 	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
-	human "github.com/scaleway/scaleway-cli/v2/core/human"
-	instance "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
+	"github.com/scaleway/scaleway-cli/v2/core/human"
+	"github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 )
 
 // GetCommands returns instance commands.
@@ -20,6 +20,7 @@ import (
 // - Merge handwritten commands
 func GetCommands() *core.Commands {
 	cmds := core.NewCommands(
+		instanceRoot(),
 		instancePlacementGroup(),
 		instancePrivateNetworkInterface(),
 		instanceSecurityGroup(),
@@ -48,6 +49,21 @@ func GetCommands() *core.Commands {
 		instanceSecurityGroupSetRules(),
 		instanceSecurityGroupUpdateRule(),
 		instanceSecurityGroupDeleteRules(),
+		instanceServer(),
+		instanceServerList(),
+		instanceServerCreate(),
+		instanceServerGet(),
+		instanceServerUpdate(),
+		instanceServerDelete(),
+		instanceServerAttachVolume(),
+		instanceServerDetachVolume(),
+		instanceServerAttachFilesystem(),
+		instanceServerDetachFilesystem(),
+		instanceServerAttachIP(),
+		instanceServerDetachIP(),
+		instanceServerSetDefaultIP(),
+		instanceServerAttachPrivateNetworkInterface(),
+		instanceServerDetachPrivateNetworkInterface(),
 		instanceServerStart(),
 		instanceServerReboot(),
 		instanceServerPause(),
@@ -182,48 +198,52 @@ func GetCommands() *core.Commands {
 	// Server
 	//
 
+	serverLayoutSection := make([]human.Section, 0, 7)
+	serverLayoutSection = append(serverLayoutSection, human.Section{Path: "Volumes"})
+	serverLayoutSection = append(serverLayoutSection, human.Section{Path: "PublicNetworkInterface"})
+	serverLayoutSection = append(
+		serverLayoutSection,
+		human.Section{Path: "PrivateNetworkInterfaces", Omittable: true},
+	)
+	serverLayoutSection = append(
+		serverLayoutSection,
+		human.Section{Path: "Filesystems", Title: "Server Filesystems", Omittable: true},
+	)
+	serverLayoutSection = append(serverLayoutSection, human.Section{Path: "Tags", Omittable: true})
+	serverLayoutSection = append(serverLayoutSection, human.Section{Path: "RuntimeInfo"})
+
 	human.RegisterLayout(reflect.TypeFor[instance.Server](), human.Layout{
-		Sections: []human.Section{
-			{Path: "Volumes"},
-			{Path: "PublicNetworkInterface"},
-			{
-				Path:      "PrivateNetworkInterfaces",
-				Omittable: true,
-			},
-			{Path: "Filesystems", Title: "Server Filesystems", Omittable: true},
-			{Path: "Tags", Omittable: true},
-			{Path: "RuntimeInfo"},
-		},
+		Sections: serverLayoutSection,
+	})
+	human.RegisterLayout(reflect.TypeFor[ServerWithWarningsResponse](), human.Layout{
+		Sections: append(serverLayoutSection, human.Section{
+			Path:      "Warnings",
+			Omittable: true,
+		}),
 	})
 
-	human.RegisterEnumFormat(human.EnumFormats[instance.ServerStatus]{
-		instance.ServerStatusStarted:       {Color: color.FgGreen},
-		instance.ServerStatusStarting:      {Color: color.FgBlue},
-		instance.ServerStatusStopping:      {Color: color.FgBlue},
-		instance.ServerStatusPausing:       {Color: color.FgBlue},
-		instance.ServerStatusRebooting:     {Color: color.FgBlue},
-		instance.ServerStatusLocked:        {Color: color.FgRed},
-		instance.ServerStatusStopped:       {Color: color.Faint},
-		instance.ServerStatusPaused:        {Color: color.Faint},
-		instance.ServerStatusUnknownStatus: {Color: color.Faint},
-	})
+	human.RegisterEnumFormat(serverStatusMarshalSpecs)
+	human.RegisterEnumFormat(serverPublicNetworkInterfaceStatusMarshalSpecs)
+	human.RegisterEnumFormat(serverPrivateNetworkInterfaceStatusMarshalSpecs)
 
-	human.RegisterEnumFormat(human.EnumFormats[instance.ServerPublicNetworkInterfaceStatus]{
-		instance.ServerPublicNetworkInterfaceStatusAvailable:     {Color: color.FgGreen},
-		instance.ServerPublicNetworkInterfaceStatusSyncing:       {Color: color.FgBlue},
-		instance.ServerPublicNetworkInterfaceStatusUnknownStatus: {Color: color.Faint},
-	})
+	cmds.MustFind("instance").Groups = []string{"compute"}
 
-	human.RegisterEnumFormat(human.EnumFormats[instance.ServerPrivateNetworkInterfaceStatus]{
-		instance.ServerPrivateNetworkInterfaceStatusAvailable:     {Color: color.FgGreen},
-		instance.ServerPrivateNetworkInterfaceStatusAttaching:     {Color: color.FgBlue},
-		instance.ServerPrivateNetworkInterfaceStatusDetaching:     {Color: color.FgBlue},
-		instance.ServerPrivateNetworkInterfaceStatusSyncing:       {Color: color.FgBlue},
-		instance.ServerPrivateNetworkInterfaceStatusDeleting:      {Color: color.FgBlue},
-		instance.ServerPrivateNetworkInterfaceStatusDetachError:   {Color: color.FgRed},
-		instance.ServerPrivateNetworkInterfaceStatusDeleteError:   {Color: color.FgRed},
-		instance.ServerPrivateNetworkInterfaceStatusUnknownStatus: {Color: color.Faint},
-	})
+	cmds.MustFind("instance", "server", "create").Override(serverCreateBuilder)
+	cmds.MustFind("instance", "server", "list").Override(serverListBuilder)
+	cmds.MustFind("instance", "server", "get").Override(serverGetBuilder)
+	cmds.MustFind("instance", "server", "update").Override(serverUpdateBuilder)
+	cmds.MustFind("instance", "server", "delete").Override(serverDeleteBuilder)
+
+	cmds.MustFind("instance", "server", "attach-ip").Override(serverAttachIPBuilder)
+	cmds.MustFind("instance", "server", "detach-ip").Override(serverDetachIPBuilder)
+	cmds.MustFind("instance", "server", "attach-volume").Override(serverAttachVolumeBuilder)
+	cmds.MustFind("instance", "server", "detach-volume").Override(serverDetachVolumeBuilder)
+	cmds.MustFind("instance", "server", "attach-filesystem").Override(serverAttachFilesystemBuilder)
+	cmds.MustFind("instance", "server", "detach-filesystem").Override(serverDetachFilesystemBuilder)
+	cmds.MustFind("instance", "server", "attach-private-network-interface").
+		Override(serverAttachPrivateNetworkInterfaceBuilder)
+	cmds.MustFind("instance", "server", "detach-private-network-interface").
+		Override(serverDetachPrivateNetworkInterfaceBuilder)
 
 	cmds.MustFind("instance", "server", "start").Override(serverStartBuilder)
 	cmds.MustFind("instance", "server", "reboot").Override(serverRebootBuilder)

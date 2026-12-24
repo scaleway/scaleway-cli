@@ -1,10 +1,10 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                     2e871f7c-e1cb-458f-9f0f-cea962a17a2b
-Srn                    srn://instance.scw.eu/zones/fr-par-2/security-groups/2e871f7c-e1cb-458f-9f0f-cea962a17a2b
-Name                   cli-sg-admiring-banzai
+ID                     31958d38-a3fe-4117-a7f4-08e44763a0d7
+Srn                    srn://instance.scw.eu/zones/fr-par-2/security-groups/31958d38-a3fe-4117-a7f4-08e44763a0d7
+Name                   cli-sg-amazing-mendel
 Description            -
-ProjectID              5ebc0159-7cb7-406c-9521-9347d1987fb2
+ProjectID              fa1e3217-dc80-42ac-85c3-3f034b78b552
 DisableDefaultRules    false
 ProjectDefault         false
 InboundDefaultAction   accept
@@ -19,9 +19,9 @@ Tags:
 
 Rules:
 ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  DEST PORTS
-53af90d3-8517-4e06-bccf-920baf0f1dc6  tcp       inbound    drop    1.1.1.1/32       1-65535       -              1-65535
-d55f8f1e-c99a-42c1-b879-fb02625eba69  udp       outbound   drop    2.2.2.2/32       1-65535       -              1-65535
-d631f031-4e77-4fc1-b4c4-88c5c3c5671d  icmp      inbound    accept  3.3.3.3/32       1-65535       -              1-65535
+793e5733-655b-4062-9e83-ee4df22e487d  tcp       inbound    drop    1.1.1.1/32       1-65535       -              1-65535
+cb48eb8e-8f13-45ea-a7e0-a53cc2ee331a  udp       outbound   drop    2.2.2.2/32       1-65535       -              1-65535
+fcaaac4a-de77-4330-983e-bb2e6746dfd8  icmp      inbound    accept  3.3.3.3/32       1-65535       -              1-65535
 
 Default Rules:
 ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RANGE  SOURCE PORTS  DEST IP RANGE  DEST PORTS
@@ -33,11 +33,11 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
 11111111-2222-4333-8444-000000000006  tcp       outbound   drop    ::/0             1-65535       -              587
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "2e871f7c-e1cb-458f-9f0f-cea962a17a2b",
-  "srn": "srn://instance.scw.eu/zones/fr-par-2/security-groups/2e871f7c-e1cb-458f-9f0f-cea962a17a2b",
-  "name": "cli-sg-admiring-banzai",
+  "id": "31958d38-a3fe-4117-a7f4-08e44763a0d7",
+  "srn": "srn://instance.scw.eu/zones/fr-par-2/security-groups/31958d38-a3fe-4117-a7f4-08e44763a0d7",
+  "name": "cli-sg-amazing-mendel",
   "description": "",
-  "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
   "tags": [],
   "disable_default_rules": false,
   "project_default": false,
@@ -152,7 +152,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
   ],
   "rules": [
     {
-      "id": "53af90d3-8517-4e06-bccf-920baf0f1dc6",
+      "id": "793e5733-655b-4062-9e83-ee4df22e487d",
       "protocol": "tcp",
       "direction": "inbound",
       "action": "drop",
@@ -169,7 +169,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "position": 1
     },
     {
-      "id": "d55f8f1e-c99a-42c1-b879-fb02625eba69",
+      "id": "cb48eb8e-8f13-45ea-a7e0-a53cc2ee331a",
       "protocol": "udp",
       "direction": "outbound",
       "action": "drop",
@@ -186,7 +186,7 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
       "position": 2
     },
     {
-      "id": "d631f031-4e77-4fc1-b4c4-88c5c3c5671d",
+      "id": "fcaaac4a-de77-4330-983e-bb2e6746dfd8",
       "protocol": "icmp",
       "direction": "inbound",
       "action": "accept",

@@ -5,26 +5,29 @@ import (
 	"testing"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
-	instanceCLIV1 "github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v1"
-	"github.com/scaleway/scaleway-cli/v2/internal/testhelpers"
-	instanceSDKV2 "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
+	"github.com/scaleway/scaleway-cli/v2/internal/config"
+	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v2alpha1"
+	instanceSDK "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 	"github.com/stretchr/testify/assert"
 )
 
 func Test_UserData(t *testing.T) {
-	cmds := instanceV1AndV2Commands()
+	cmds := instance.GetCommands()
 
 	t.Run("Get an existing key", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		BeforeFunc: core.BeforeFuncCombine(
-			createServerV1("Server"),
+			createServer("Server"),
 			core.ExecBeforeCmd(
 				"scw instance user-data set server-id={{.Server.ID}} key=happy content=true",
 			),
 		),
 		Commands:  cmds,
 		Cmd:       "scw instance user-data get server-id={{.Server.ID}} key=happy",
-		AfterFunc: deleteServerV1("Server"),
+		AfterFunc: deleteServer(t, "Server"),
 		Check: core.TestCheckCombine(
 			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
@@ -32,10 +35,13 @@ func Test_UserData(t *testing.T) {
 	}))
 
 	t.Run("Get a nonexistent key", core.Test(&core.TestConfig{
-		BeforeFunc: createServerV1("Server"),
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		BeforeFunc: createServer("Server"),
 		Commands:   cmds,
 		Cmd:        "scw instance user-data get server-id={{.Server.ID}} key=happy",
-		AfterFunc:  deleteServerV1("Server"),
+		AfterFunc:  deleteServer(t, "Server"),
 		Check: core.TestCheckCombine(
 			core.TestCheckGolden(),
 			core.TestCheckExitCode(1),
@@ -43,8 +49,11 @@ func Test_UserData(t *testing.T) {
 	}))
 
 	t.Run("List", core.Test(&core.TestConfig{
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
 		BeforeFunc: core.BeforeFuncCombine(
-			createServerV1("Server"),
+			createServer("Server"),
 			core.ExecBeforeCmd(
 				"scw instance user-data set {{ .Server.ID }} key=foo content=bar",
 			),
@@ -54,7 +63,7 @@ func Test_UserData(t *testing.T) {
 		),
 		Commands:  cmds,
 		Cmd:       "scw instance user-data list server-id={{ .Server.ID }}",
-		AfterFunc: deleteServerV1("Server"),
+		AfterFunc: deleteServer(t, "Server"),
 		Check: core.TestCheckCombine(
 			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
@@ -74,9 +83,12 @@ func Test_UserData_SetUploadFile(t *testing.T) {
 	}
 
 	t.Run("on random key", core.Test(&core.TestConfig{
-		Commands: instanceV1AndV2Commands(),
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		Commands: instance.GetCommands(),
 		BeforeFunc: core.BeforeFuncCombine(
-			core.ExecStoreBeforeCmd("Server", testServerCommand("stopped=true")),
+			createServer("Server"),
 			func(ctx *core.BeforeFuncCtx) error {
 				ctx.Meta["filePath"] = file.Name()
 
@@ -98,7 +110,7 @@ func Test_UserData_SetUploadFile(t *testing.T) {
 			func(_ *core.AfterFuncCtx) error {
 				return deleteTmpFile(file)
 			},
-			deleteServerV1("Server"),
+			deleteServer(t, "Server"),
 		),
 	}))
 }
@@ -124,9 +136,12 @@ users:
 	}
 
 	t.Run("from file", core.Test(&core.TestConfig{
-		Commands: instanceV1AndV2Commands(),
+		OverrideEnv: map[string]string{
+			config.ScwEnableInstanceV2Env: "true",
+		},
+		Commands: instance.GetCommands(),
 		BeforeFunc: core.BeforeFuncCombine(
-			core.ExecStoreBeforeCmd("Server", testServerCommand("stopped=true")),
+			createServer("Server"),
 			func(ctx *core.BeforeFuncCtx) error {
 				ctx.Meta["filePath"] = file.Name()
 
@@ -148,7 +163,7 @@ users:
 			func(_ *core.AfterFuncCtx) error {
 				return deleteTmpFile(file)
 			},
-			deleteServerV1("Server"),
+			deleteServer(t, "Server"),
 		),
 	}))
 }
@@ -158,14 +173,10 @@ func assertUserDataContentAtKey(t *testing.T,
 	key, expected string,
 ) error {
 	t.Helper()
-	server := testhelpers.MapValue[*instanceCLIV1.ServerWithWarningsResponse](
-		t,
-		ctx.Meta,
-		"Server",
-	)
+	server := getServerFromMetaOrFail(t, ctx.Meta, "Server")
 
-	ud, err := instanceSDKV2.NewAPI(ctx.Client).GetUserData(&instanceSDKV2.GetUserDataRequest{
-		Zone:     "fr-par-1",
+	ud, err := instanceSDK.NewAPI(ctx.Client).GetUserData(&instanceSDK.GetUserDataRequest{
+		Zone:     testZone,
 		ServerID: server.ID,
 		Key:      key,
 	}, scw.WithContext(t.Context()))

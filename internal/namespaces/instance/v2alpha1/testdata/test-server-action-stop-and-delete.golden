@@ -1,9 +1,9 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                           dd222fb3-1718-4bfd-9b00-3d50a11fe7c3
-Srn                          srn://instance.scw.eu/zones/fr-par-1/servers/dd222fb3-1718-4bfd-9b00-3d50a11fe7c3
-Name                         cli-srv-thirsty-sinoussi
-ProjectID                    5ebc0159-7cb7-406c-9521-9347d1987fb2
+ID                           786ede32-5138-4297-89d7-ee4451d58b60
+Srn                          srn://instance.scw.eu/zones/fr-par-1/servers/786ede32-5138-4297-89d7-ee4451d58b60
+Name                         cli-srv-intelligent-swanson
+ProjectID                    fa1e3217-dc80-42ac-85c3-3f034b78b552
 ServerType                   DEV1-S
 Status                       stopping
 Architecture                 x86_64
@@ -16,23 +16,28 @@ MaintenanceInfo.Description  -
 
 Volumes:
 ID                                    VOLUME TYPE
-3c8bfbbc-7937-4769-8dda-0477662c93ec  sbs
+cb096e26-deaf-4022-8942-5e76eaa35fcf  sbs
 
 Public Network Interface:
-Status           available
-MacAddress       de:00:00:eb:8a:38
-SecurityGroupID  5bad66e4-7e6a-4959-9c6e-2a618e529b32
-DNS              dd222fb3-1718-4bfd-9b00-3d50a11fe7c3.pub.instances.scw.cloud
+Status                    syncing
+MacAddress                de:00:00:ca:99:40
+SecurityGroupID           ff73465e-bfd3-4e9f-816e-f8138809a870
+IPs.0.ID                  31601cd8-5638-4720-a40b-3ae034257d38
+IPs.0.Dynamic             false
+IPs.0.Status              pending
+IPs.0.Default             true
+IPs.0.ProvisionedAddress  51.15.201.253/32
+DNS                       786ede32-5138-4297-89d7-ee4451d58b60.pub.instances.scw.cloud
 
 Runtime Info:
 Spot            false
-PhysicalHostID  bf7d4305-c4af-48cd-a5c6-a10e65fde1fd
+PhysicalHostID  0a5c3928-b440-4edb-a002-d19fa050d47b
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "dd222fb3-1718-4bfd-9b00-3d50a11fe7c3",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/dd222fb3-1718-4bfd-9b00-3d50a11fe7c3",
-  "name": "cli-srv-thirsty-sinoussi",
-  "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+  "id": "786ede32-5138-4297-89d7-ee4451d58b60",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/786ede32-5138-4297-89d7-ee4451d58b60",
+  "name": "cli-srv-intelligent-swanson",
+  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
   "tags": [],
   "server_type": "DEV1-S",
   "placement_group_id": null,
@@ -40,7 +45,7 @@ PhysicalHostID  bf7d4305-c4af-48cd-a5c6-a10e65fde1fd
   "status": "stopping",
   "volumes": [
     {
-      "id": "3c8bfbbc-7937-4769-8dda-0477662c93ec",
+      "id": "cb096e26-deaf-4022-8942-5e76eaa35fcf",
       "volume_type": "sbs"
     }
   ],
@@ -54,16 +59,24 @@ PhysicalHostID  bf7d4305-c4af-48cd-a5c6-a10e65fde1fd
   "status_detail": "terminating",
   "windows_rdp_password": null,
   "public_network_interface": {
-    "status": "available",
-    "mac_address": "de:00:00:eb:8a:38",
-    "security_group_id": "5bad66e4-7e6a-4959-9c6e-2a618e529b32",
-    "ips": [],
-    "dns": "dd222fb3-1718-4bfd-9b00-3d50a11fe7c3.pub.instances.scw.cloud"
+    "status": "syncing",
+    "mac_address": "de:00:00:ca:99:40",
+    "security_group_id": "ff73465e-bfd3-4e9f-816e-f8138809a870",
+    "ips": [
+      {
+        "id": "31601cd8-5638-4720-a40b-3ae034257d38",
+        "dynamic": false,
+        "status": "pending",
+        "default": true,
+        "provisioned_address": "51.15.201.253/32"
+      }
+    ],
+    "dns": "786ede32-5138-4297-89d7-ee4451d58b60.pub.instances.scw.cloud"
   },
   "zone": "fr-par-1",
   "runtime_info": {
     "spot": false,
-    "physical_host_id": "bf7d4305-c4af-48cd-a5c6-a10e65fde1fd"
+    "physical_host_id": "0a5c3928-b440-4edb-a002-d19fa050d47b"
   },
   "maintenance_info": {
     "description": "",
