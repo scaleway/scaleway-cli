@@ -1,0 +1,944 @@
+---
+version: 1
+interactions:
+- request:
+    body: '{"project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae","name":"cli-wait-cmd","tags":null,"version":"v26","replica_count":1,"password":"cqJ!_VOa5gUSoW*9YKOQ$","cpu_min":2,"cpu_max":4,"endpoints":[{"public":{}}],"ram_per_cpu":4}'
+    form: {}
+    headers:
+      Content-Type:
+      - application/json
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments
+    method: POST
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"creating", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/endpoints/5a3ed31d-af1c-4449-8c47-78fe9f9c5438",
+      "id":"5a3ed31d-af1c-4449-8c47-78fe9f9c5438", "dns_record":"f32efb4f-0e54-4d50-8494-45eaea8a96ce.dtwh.fr-par.scw.cloud",
+      "services":[{"protocol":"https", "port":8443}, {"protocol":"mysql", "port":9004},
+      {"protocol":"tcp", "port":9440}], "public":{}, "region":"fr-par"}], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":null, "ram_per_cpu":4, "shard_count":1, "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "890"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:00:42 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - edc228cf-62d4-48c0-aa84-72dc5cf77472
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/metadata
+    method: GET
+  response:
+    body: '{"platform":"external","partition":"scw","domain":"scw.eu"}'
+    headers:
+      Content-Length:
+      - "59"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:00:42 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "48"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - bb57c21d-3110-4f95-8bf8-6e3492237338
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: GET
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"creating", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/endpoints/5a3ed31d-af1c-4449-8c47-78fe9f9c5438",
+      "id":"5a3ed31d-af1c-4449-8c47-78fe9f9c5438", "dns_record":"f32efb4f-0e54-4d50-8494-45eaea8a96ce.dtwh.fr-par.scw.cloud",
+      "services":[{"protocol":"https", "port":8443}, {"protocol":"mysql", "port":9004},
+      {"protocol":"tcp", "port":9440}], "public":{}, "region":"fr-par"}], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":null, "ram_per_cpu":4, "shard_count":1, "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "890"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:00:42 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - fc5f360f-f4b2-4105-b18a-4c1176271536
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: GET
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"creating", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/endpoints/5a3ed31d-af1c-4449-8c47-78fe9f9c5438",
+      "id":"5a3ed31d-af1c-4449-8c47-78fe9f9c5438", "dns_record":"f32efb4f-0e54-4d50-8494-45eaea8a96ce.dtwh.fr-par.scw.cloud",
+      "services":[{"protocol":"https", "port":8443}, {"protocol":"mysql", "port":9004},
+      {"protocol":"tcp", "port":9440}], "public":{}, "region":"fr-par"}], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":"2026-12-23T09:00:44.782078Z", "ram_per_cpu":4, "shard_count":1,
+      "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "915"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:00:57 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - d43b4cdc-703c-49d6-914a-c752a04a76ad
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: GET
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"creating", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/endpoints/5a3ed31d-af1c-4449-8c47-78fe9f9c5438",
+      "id":"5a3ed31d-af1c-4449-8c47-78fe9f9c5438", "dns_record":"f32efb4f-0e54-4d50-8494-45eaea8a96ce.dtwh.fr-par.scw.cloud",
+      "services":[{"protocol":"https", "port":8443}, {"protocol":"mysql", "port":9004},
+      {"protocol":"tcp", "port":9440}], "public":{}, "region":"fr-par"}], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":"2026-12-23T09:00:59.633028Z", "ram_per_cpu":4, "shard_count":1,
+      "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "915"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:01:12 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - 8b0e1ebd-3644-4cee-99cf-3cd24fa074b3
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: GET
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"creating", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/endpoints/5a3ed31d-af1c-4449-8c47-78fe9f9c5438",
+      "id":"5a3ed31d-af1c-4449-8c47-78fe9f9c5438", "dns_record":"f32efb4f-0e54-4d50-8494-45eaea8a96ce.dtwh.fr-par.scw.cloud",
+      "services":[{"protocol":"https", "port":8443}, {"protocol":"mysql", "port":9004},
+      {"protocol":"tcp", "port":9440}], "public":{}, "region":"fr-par"}], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":"2026-12-23T09:00:59.633028Z", "ram_per_cpu":4, "shard_count":1,
+      "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "915"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:01:27 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - 937e8ae7-930b-453d-862c-7d801b55c269
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: GET
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"creating", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/endpoints/5a3ed31d-af1c-4449-8c47-78fe9f9c5438",
+      "id":"5a3ed31d-af1c-4449-8c47-78fe9f9c5438", "dns_record":"f32efb4f-0e54-4d50-8494-45eaea8a96ce.dtwh.fr-par.scw.cloud",
+      "services":[{"protocol":"https", "port":8443}, {"protocol":"mysql", "port":9004},
+      {"protocol":"tcp", "port":9440}], "public":{}, "region":"fr-par"}], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":"2026-12-23T09:00:59.633028Z", "ram_per_cpu":4, "shard_count":1,
+      "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "915"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:01:42 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - c93f2281-0ece-4f6a-8202-5ca61a0187d9
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: GET
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"creating", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/endpoints/5a3ed31d-af1c-4449-8c47-78fe9f9c5438",
+      "id":"5a3ed31d-af1c-4449-8c47-78fe9f9c5438", "dns_record":"f32efb4f-0e54-4d50-8494-45eaea8a96ce.dtwh.fr-par.scw.cloud",
+      "services":[{"protocol":"https", "port":8443}, {"protocol":"mysql", "port":9004},
+      {"protocol":"tcp", "port":9440}], "public":{}, "region":"fr-par"}], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":"2026-12-23T09:00:59.633028Z", "ram_per_cpu":4, "shard_count":1,
+      "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "915"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:01:57 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - 5e76d36d-ab9d-4fe9-a8d7-b2805dd981f1
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: GET
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"creating", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/endpoints/5a3ed31d-af1c-4449-8c47-78fe9f9c5438",
+      "id":"5a3ed31d-af1c-4449-8c47-78fe9f9c5438", "dns_record":"f32efb4f-0e54-4d50-8494-45eaea8a96ce.dtwh.fr-par.scw.cloud",
+      "services":[{"protocol":"https", "port":8443}, {"protocol":"mysql", "port":9004},
+      {"protocol":"tcp", "port":9440}], "public":{}, "region":"fr-par"}], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":"2026-12-23T09:00:59.633028Z", "ram_per_cpu":4, "shard_count":1,
+      "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "915"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:02:12 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - 2a1b34d2-afa7-410c-8221-372a173c9cbd
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: GET
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"creating", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/endpoints/5a3ed31d-af1c-4449-8c47-78fe9f9c5438",
+      "id":"5a3ed31d-af1c-4449-8c47-78fe9f9c5438", "dns_record":"f32efb4f-0e54-4d50-8494-45eaea8a96ce.dtwh.fr-par.scw.cloud",
+      "services":[{"protocol":"https", "port":8443}, {"protocol":"mysql", "port":9004},
+      {"protocol":"tcp", "port":9440}], "public":{}, "region":"fr-par"}], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":"2026-12-23T09:00:59.633028Z", "ram_per_cpu":4, "shard_count":1,
+      "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "915"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:02:27 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - 30a4c6eb-e372-43d1-8cda-b1f5e0429609
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: GET
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"creating", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/endpoints/5a3ed31d-af1c-4449-8c47-78fe9f9c5438",
+      "id":"5a3ed31d-af1c-4449-8c47-78fe9f9c5438", "dns_record":"f32efb4f-0e54-4d50-8494-45eaea8a96ce.dtwh.fr-par.scw.cloud",
+      "services":[{"protocol":"https", "port":8443}, {"protocol":"mysql", "port":9004},
+      {"protocol":"tcp", "port":9440}], "public":{}, "region":"fr-par"}], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":"2026-12-23T09:00:59.633028Z", "ram_per_cpu":4, "shard_count":1,
+      "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "915"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:02:43 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - a9dcc011-4709-414c-a997-3f3dd7ce139c
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: GET
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"creating", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/endpoints/5a3ed31d-af1c-4449-8c47-78fe9f9c5438",
+      "id":"5a3ed31d-af1c-4449-8c47-78fe9f9c5438", "dns_record":"f32efb4f-0e54-4d50-8494-45eaea8a96ce.dtwh.fr-par.scw.cloud",
+      "services":[{"protocol":"https", "port":8443}, {"protocol":"mysql", "port":9004},
+      {"protocol":"tcp", "port":9440}], "public":{}, "region":"fr-par"}], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":"2026-12-23T09:00:59.633028Z", "ram_per_cpu":4, "shard_count":1,
+      "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "915"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:02:58 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - ec8588ec-54a0-4d74-9a3e-b265d30b55b0
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: GET
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"creating", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/endpoints/5a3ed31d-af1c-4449-8c47-78fe9f9c5438",
+      "id":"5a3ed31d-af1c-4449-8c47-78fe9f9c5438", "dns_record":"f32efb4f-0e54-4d50-8494-45eaea8a96ce.dtwh.fr-par.scw.cloud",
+      "services":[{"protocol":"https", "port":8443}, {"protocol":"mysql", "port":9004},
+      {"protocol":"tcp", "port":9440}], "public":{}, "region":"fr-par"}], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":"2026-12-23T09:00:59.633028Z", "ram_per_cpu":4, "shard_count":1,
+      "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "915"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:03:13 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - 1f511c64-f70f-460c-b613-35f481564921
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: GET
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"ready", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/endpoints/5a3ed31d-af1c-4449-8c47-78fe9f9c5438",
+      "id":"5a3ed31d-af1c-4449-8c47-78fe9f9c5438", "dns_record":"f32efb4f-0e54-4d50-8494-45eaea8a96ce.dtwh.fr-par.scw.cloud",
+      "services":[{"protocol":"https", "port":8443}, {"protocol":"mysql", "port":9004},
+      {"protocol":"tcp", "port":9440}], "public":{}, "region":"fr-par"}], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":"2026-12-23T09:03:17.338917Z", "ram_per_cpu":4, "shard_count":1,
+      "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "912"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:03:28 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - 1cebb5d7-1d3c-4794-ae2e-4d07ea1af612
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: GET
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"ready", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/endpoints/5a3ed31d-af1c-4449-8c47-78fe9f9c5438",
+      "id":"5a3ed31d-af1c-4449-8c47-78fe9f9c5438", "dns_record":"f32efb4f-0e54-4d50-8494-45eaea8a96ce.dtwh.fr-par.scw.cloud",
+      "services":[{"protocol":"https", "port":8443}, {"protocol":"mysql", "port":9004},
+      {"protocol":"tcp", "port":9440}], "public":{}, "region":"fr-par"}], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":"2026-12-23T09:03:17.338917Z", "ram_per_cpu":4, "shard_count":1,
+      "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "912"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:03:28 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - 4d8ffddb-68c5-4a96-8795-143ec908d3ea
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: DELETE
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"deleting", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/endpoints/5a3ed31d-af1c-4449-8c47-78fe9f9c5438",
+      "id":"5a3ed31d-af1c-4449-8c47-78fe9f9c5438", "dns_record":"f32efb4f-0e54-4d50-8494-45eaea8a96ce.dtwh.fr-par.scw.cloud",
+      "services":[{"protocol":"https", "port":8443}, {"protocol":"mysql", "port":9004},
+      {"protocol":"tcp", "port":9440}], "public":{}, "region":"fr-par"}], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":"2026-12-23T09:03:28.526059Z", "ram_per_cpu":4, "shard_count":1,
+      "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "915"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:03:28 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "48"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - 350fe986-93ab-4a23-9091-ff6808aa88d3
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: GET
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"deleting", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/endpoints/5a3ed31d-af1c-4449-8c47-78fe9f9c5438",
+      "id":"5a3ed31d-af1c-4449-8c47-78fe9f9c5438", "dns_record":"f32efb4f-0e54-4d50-8494-45eaea8a96ce.dtwh.fr-par.scw.cloud",
+      "services":[{"protocol":"https", "port":8443}, {"protocol":"mysql", "port":9004},
+      {"protocol":"tcp", "port":9440}], "public":{}, "region":"fr-par"}], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":"2026-12-23T09:03:28.526059Z", "ram_per_cpu":4, "shard_count":1,
+      "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "915"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:03:28 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "48"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - f8d37c9e-bad0-4e19-8d9a-d63d6dd97ba0
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: GET
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"deleting", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":"2026-12-23T09:03:28.526059Z", "ram_per_cpu":4, "shard_count":1,
+      "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "549"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:03:43 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - ebfa51f6-036f-4f6a-9b7d-b4c000c3ee34
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: GET
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"deleting", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":"2026-12-23T09:03:28.526059Z", "ram_per_cpu":4, "shard_count":1,
+      "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "549"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:03:58 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - e3735caa-12b2-41e7-9cef-2ffed36d73bb
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: GET
+  response:
+    body: '{"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce",
+      "id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce", "name":"cli-wait-cmd", "organization_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae",
+      "project_id":"46fd79d8-1a35-4548-bfb8-03df51a0ebae", "status":"deleting", "version":"v26",
+      "tags":[], "replica_count":1, "cpu_min":2, "cpu_max":4, "endpoints":[], "created_at":"2026-12-23T09:00:41.981478Z",
+      "updated_at":"2026-12-23T09:03:28.526059Z", "ram_per_cpu":4, "shard_count":1,
+      "move_factor":0.1, "region":"fr-par"}'
+    headers:
+      Content-Length:
+      - "549"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:04:14 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - 73aa4ad7-ac4e-47f9-b9c0-88dd48acb7de
+    status: 200 OK
+    code: 200
+    duration: ""
+- request:
+    body: ""
+    form: {}
+    headers:
+      User-Agent:
+      - scaleway-sdk-go/v1.44.0 (go1.27.1; darwin; arm64) cli-e2e-test
+    url: https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/f32efb4f-0e54-4d50-8494-45eaea8a96ce
+    method: GET
+  response:
+    body: '{"message":"resource is not found","resource":"deployment","resource_id":"f32efb4f-0e54-4d50-8494-45eaea8a96ce","type":"not_found"}'
+    headers:
+      Content-Length:
+      - "131"
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 09:04:29 GMT
+      Server:
+      - Scaleway API Gateway (fr-par-3;edge03)
+      Strict-Transport-Security:
+      - max-age=63072000
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+      X-Ratelimit-Limit:
+      - 50, 50;w=1
+      X-Ratelimit-Remaining:
+      - "49"
+      X-Ratelimit-Reset:
+      - "1"
+      X-Request-Id:
+      - 7028f938-48f5-4780-ad56-affe7cc96474
+    status: 404 Not Found
+    code: 404
+    duration: ""
