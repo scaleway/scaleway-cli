@@ -10,11 +10,21 @@ import (
 )
 
 func TestLoadConfig_NullAlias(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "cli.yaml")
-	require.NoError(t, os.WriteFile(path, []byte("output: human\nalias:\n"), 0o600))
+	for name, content := range map[string]string{
+		"empty alias": "output: human\nalias:\n",
+		"null alias":  "alias: null\n",
+		"empty file":  "",
+		"null file":   "null\n",
+	} {
+		t.Run(name, func(t *testing.T) {
+			path := filepath.Join(t.TempDir(), "cli.yaml")
+			require.NoError(t, os.WriteFile(path, []byte(content), 0o600))
 
-	cfg, err := LoadConfig(path)
-	require.NoError(t, err)
-	require.NotNil(t, cfg.Alias)
-	assert.Empty(t, cfg.Alias.Aliases)
+			cfg, err := LoadConfig(path)
+			require.NoError(t, err)
+			require.NotNil(t, cfg)
+			require.NotNil(t, cfg.Alias)
+			assert.Empty(t, cfg.Alias.Aliases)
+		})
+	}
 }
