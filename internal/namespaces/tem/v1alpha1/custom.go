@@ -1,7 +1,6 @@
 package tem
 
 import (
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	tem "github.com/scaleway/scaleway-sdk-go/api/tem/v1alpha1"
@@ -25,20 +24,20 @@ func GetCommands() *core.Commands {
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[tem.DomainStatus]{
-		tem.DomainStatusChecked:   {Color: color.FgGreen, Value: "checked"},
-		tem.DomainStatusInvalid:   {Color: color.FgRed, Value: "invalid"},
-		tem.DomainStatusLocked:    {Color: color.FgRed, Value: "locked"},
-		tem.DomainStatusPending:   {Color: color.FgBlue, Value: "pending"},
-		tem.DomainStatusRevoked:   {Color: color.FgRed, Value: "revoked"},
-		tem.DomainStatusUnchecked: {Color: color.FgRed, Value: "unchecked"},
+		tem.DomainStatusChecked:   {Color: human.ValidColor, Value: "checked"},
+		tem.DomainStatusInvalid:   {Color: human.InvalidColor, Value: "invalid"},
+		tem.DomainStatusLocked:    {Color: human.InvalidColor, Value: "locked"},
+		tem.DomainStatusPending:   {Color: human.TransitionColor, Value: "pending"},
+		tem.DomainStatusRevoked:   {Color: human.InvalidColor, Value: "revoked"},
+		tem.DomainStatusUnchecked: {Color: human.InvalidColor, Value: "unchecked"},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[tem.EmailStatus]{
-		tem.EmailStatusFailed:   {Color: color.FgRed, Value: "failed"},
-		tem.EmailStatusCanceled: {Color: color.FgRed, Value: "canceled"},
-		tem.EmailStatusSending:  {Color: color.FgBlue, Value: "sending"},
-		tem.EmailStatusSent:     {Color: color.FgGreen, Value: "sent"},
-		tem.EmailStatusNew:      {Color: color.FgBlue, Value: "new"},
+		tem.EmailStatusFailed:   {Color: human.InvalidColor, Value: "failed"},
+		tem.EmailStatusCanceled: {Color: human.InvalidColor, Value: "canceled"},
+		tem.EmailStatusSending:  {Color: human.TransitionColor, Value: "sending"},
+		tem.EmailStatusSent:     {Color: human.ValidColor, Value: "sent"},
+		tem.EmailStatusNew:      {Color: human.TransitionColor, Value: "new"},
 	})
 
 	return cmds

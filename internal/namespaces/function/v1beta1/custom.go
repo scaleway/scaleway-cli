@@ -1,7 +1,6 @@
 package function
 
 import (
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	function "github.com/scaleway/scaleway-sdk-go/api/function/v1beta1"
@@ -19,32 +18,32 @@ func GetCommands() *core.Commands {
 	cmds.Add(functionCockpitCommand())
 
 	human.RegisterEnumFormat(human.EnumFormats[function.NamespaceStatus]{
-		function.NamespaceStatusCreating: {Color: color.FgBlue},
-		function.NamespaceStatusDeleting: {Color: color.FgBlue},
-		function.NamespaceStatusError:    {Color: color.FgRed},
-		function.NamespaceStatusLocked:   {Color: color.FgRed},
-		function.NamespaceStatusPending:  {Color: color.FgBlue},
-		function.NamespaceStatusReady:    {Color: color.FgGreen},
-		function.NamespaceStatusUnknown:  {Color: color.Faint},
+		function.NamespaceStatusCreating: {Color: human.TransitionColor},
+		function.NamespaceStatusDeleting: {Color: human.TransitionColor},
+		function.NamespaceStatusError:    {Color: human.InvalidColor},
+		function.NamespaceStatusLocked:   {Color: human.InvalidColor},
+		function.NamespaceStatusPending:  {Color: human.TransitionColor},
+		function.NamespaceStatusReady:    {Color: human.ValidColor},
+		function.NamespaceStatusUnknown:  {Color: human.UnknownColor},
 	})
 	human.RegisterEnumFormat(human.EnumFormats[function.CronStatus]{
-		function.CronStatusCreating: {Color: color.FgBlue},
-		function.CronStatusDeleting: {Color: color.FgBlue},
-		function.CronStatusError:    {Color: color.FgRed},
-		function.CronStatusLocked:   {Color: color.FgRed},
-		function.CronStatusPending:  {Color: color.FgBlue},
-		function.CronStatusReady:    {Color: color.FgGreen},
-		function.CronStatusUnknown:  {Color: color.Faint},
+		function.CronStatusCreating: {Color: human.TransitionColor},
+		function.CronStatusDeleting: {Color: human.TransitionColor},
+		function.CronStatusError:    {Color: human.InvalidColor},
+		function.CronStatusLocked:   {Color: human.InvalidColor},
+		function.CronStatusPending:  {Color: human.TransitionColor},
+		function.CronStatusReady:    {Color: human.ValidColor},
+		function.CronStatusUnknown:  {Color: human.UnknownColor},
 	})
 	human.RegisterEnumFormat(human.EnumFormats[function.FunctionStatus]{
-		function.FunctionStatusCreated:  {Color: color.FgGreen},
-		function.FunctionStatusCreating: {Color: color.FgBlue},
-		function.FunctionStatusDeleting: {Color: color.FgBlue},
-		function.FunctionStatusError:    {Color: color.FgRed},
-		function.FunctionStatusLocked:   {Color: color.FgRed},
-		function.FunctionStatusPending:  {Color: color.FgBlue},
-		function.FunctionStatusReady:    {Color: color.FgGreen},
-		function.FunctionStatusUnknown:  {Color: color.Faint},
+		function.FunctionStatusCreated:  {Color: human.ValidColor},
+		function.FunctionStatusCreating: {Color: human.TransitionColor},
+		function.FunctionStatusDeleting: {Color: human.TransitionColor},
+		function.FunctionStatusError:    {Color: human.InvalidColor},
+		function.FunctionStatusLocked:   {Color: human.InvalidColor},
+		function.FunctionStatusPending:  {Color: human.TransitionColor},
+		function.FunctionStatusReady:    {Color: human.ValidColor},
+		function.FunctionStatusUnknown:  {Color: human.UnknownColor},
 	})
 
 	return cmds

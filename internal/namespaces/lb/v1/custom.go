@@ -16,75 +16,75 @@ const (
 )
 
 func warningKapsuleTaggedMessageView() string {
-	return terminal.Style("Warning: ", color.Bold, color.FgRed) + warningKapsuleTaggedMessage
+	return terminal.Style("Warning: ", color.Bold, human.InvalidColor) + warningKapsuleTaggedMessage
 }
 
 func GetCommands() *core.Commands {
 	human.RegisterEnumFormat(human.EnumFormats[lb.LBTypeStock]{
-		lb.LBTypeStockLowStock:   {Color: color.FgYellow, Value: "low stock"},
-		lb.LBTypeStockAvailable:  {Color: color.FgGreen, Value: "available"},
-		lb.LBTypeStockOutOfStock: {Color: color.FgRed, Value: "out of stock"},
+		lb.LBTypeStockLowStock:   {Color: human.LowColor, Value: "low stock"},
+		lb.LBTypeStockAvailable:  {Color: human.ValidColor, Value: "available"},
+		lb.LBTypeStockOutOfStock: {Color: human.InvalidColor, Value: "out of stock"},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[lb.LBStatus]{
-		lb.LBStatusError:     {Color: color.FgRed, Value: "error"},
-		lb.LBStatusLocked:    {Color: color.FgRed, Value: "locked"},
-		lb.LBStatusMigrating: {Color: color.FgBlue, Value: "migrating"},
-		lb.LBStatusPending:   {Color: color.FgBlue, Value: "pending"},
-		lb.LBStatusReady:     {Color: color.FgGreen, Value: "ready"},
-		lb.LBStatusStopped:   {Color: color.Faint, Value: "stopped"},
-		lb.LBStatusUnknown:   {Color: color.Faint, Value: "unknown"},
+		lb.LBStatusError:     {Color: human.InvalidColor, Value: "error"},
+		lb.LBStatusLocked:    {Color: human.InvalidColor, Value: "locked"},
+		lb.LBStatusMigrating: {Color: human.TransitionColor, Value: "migrating"},
+		lb.LBStatusPending:   {Color: human.TransitionColor, Value: "pending"},
+		lb.LBStatusReady:     {Color: human.ValidColor, Value: "ready"},
+		lb.LBStatusStopped:   {Color: human.UnknownColor, Value: "stopped"},
+		lb.LBStatusUnknown:   {Color: human.UnknownColor, Value: "unknown"},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[lb.CertificateStatus]{
-		lb.CertificateStatusError:   {Color: color.FgRed, Value: "error"},
-		lb.CertificateStatusPending: {Color: color.FgBlue, Value: "pending"},
-		lb.CertificateStatusReady:   {Color: color.FgGreen, Value: "ready"},
+		lb.CertificateStatusError:   {Color: human.InvalidColor, Value: "error"},
+		lb.CertificateStatusPending: {Color: human.TransitionColor, Value: "pending"},
+		lb.CertificateStatusReady:   {Color: human.ValidColor, Value: "ready"},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[lb.ACLActionType]{
-		lb.ACLActionTypeAllow:    {Color: color.FgGreen, Value: "allow"},
-		lb.ACLActionTypeDeny:     {Color: color.FgRed, Value: "deny"},
+		lb.ACLActionTypeAllow:    {Color: human.ValidColor, Value: "allow"},
+		lb.ACLActionTypeDeny:     {Color: human.InvalidColor, Value: "deny"},
 		lb.ACLActionTypeRedirect: {Value: "redirect"},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[lb.BackendServerStatsHealthCheckStatus]{
 		lb.BackendServerStatsHealthCheckStatusPassed: {
-			Color: color.FgGreen,
+			Color: human.ValidColor,
 			Value: "passed",
 		},
 		lb.BackendServerStatsHealthCheckStatusFailed: {
-			Color: color.FgRed,
+			Color: human.InvalidColor,
 			Value: "failed",
 		},
 		lb.BackendServerStatsHealthCheckStatusUnknown: {
-			Color: color.Faint,
+			Color: human.UnknownColor,
 			Value: "unknown",
 		},
 		lb.BackendServerStatsHealthCheckStatusNeutral: {
-			Color: color.Faint,
+			Color: human.UnknownColor,
 			Value: "neutral",
 		},
 		lb.BackendServerStatsHealthCheckStatusCondpass: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "condition passed",
 		},
 	})
 	human.RegisterEnumFormat(human.EnumFormats[lb.BackendServerStatsServerState]{
 		lb.BackendServerStatsServerStateStopped: {
-			Color: color.FgRed,
+			Color: human.InvalidColor,
 			Value: "stopped",
 		},
 		lb.BackendServerStatsServerStateStarting: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "starting",
 		},
 		lb.BackendServerStatsServerStateRunning: {
-			Color: color.FgGreen,
+			Color: human.ValidColor,
 			Value: "running",
 		},
 		lb.BackendServerStatsServerStateStopping: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "stopping",
 		},
 	})

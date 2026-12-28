@@ -3,7 +3,6 @@ package baremetal
 import (
 	"reflect"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	baremetalV3 "github.com/scaleway/scaleway-cli/v2/internal/namespaces/baremetal/v3"
@@ -21,22 +20,22 @@ func GetCommands() *core.Commands {
 	))
 
 	human.RegisterEnumFormat(human.EnumFormats[baremetal.OfferStock]{
-		baremetal.OfferStockEmpty:     {Color: color.FgRed, Value: "empty"},
-		baremetal.OfferStockLow:       {Color: color.FgYellow, Value: "low"},
-		baremetal.OfferStockAvailable: {Color: color.FgGreen, Value: "available"},
+		baremetal.OfferStockEmpty:     {Color: human.InvalidColor, Value: "empty"},
+		baremetal.OfferStockLow:       {Color: human.LowColor, Value: "low"},
+		baremetal.OfferStockAvailable: {Color: human.ValidColor, Value: "available"},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[baremetal.ServerPingStatus]{
 		baremetal.ServerPingStatusPingStatusDown: {
-			Color: color.FgRed,
+			Color: human.InvalidColor,
 			Value: "down",
 		},
 		baremetal.ServerPingStatusPingStatusUp: {
-			Color: color.FgGreen,
+			Color: human.ValidColor,
 			Value: "up",
 		},
 		baremetal.ServerPingStatusPingStatusUnknown: {
-			Color: color.Faint,
+			Color: human.UnknownColor,
 			Value: "unknown",
 		},
 	})

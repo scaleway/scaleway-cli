@@ -1,7 +1,6 @@
 package mnq
 
 import (
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	mnq "github.com/scaleway/scaleway-sdk-go/api/mnq/v1beta1"
@@ -13,9 +12,9 @@ func GetCommands() *core.Commands {
 	cmds.MustFind("mnq").Groups = []string{"integration"}
 
 	human.RegisterEnumFormat(human.EnumFormats[mnq.SqsInfoStatus]{
-		mnq.SqsInfoStatusUnknownStatus: {Color: color.Faint},
-		mnq.SqsInfoStatusEnabled:       {Color: color.FgGreen},
-		mnq.SqsInfoStatusDisabled:      {Color: color.FgRed},
+		mnq.SqsInfoStatusUnknownStatus: {Color: human.UnknownColor},
+		mnq.SqsInfoStatusEnabled:       {Color: human.ValidColor},
+		mnq.SqsInfoStatusDisabled:      {Color: human.InvalidColor},
 	})
 
 	cmds.MustFind("mnq", "nats", "get-account").Override(mnqNatsGetAccountBuilder)

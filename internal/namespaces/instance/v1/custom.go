@@ -4,7 +4,6 @@ import (
 	"reflect"
 	"strconv"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-sdk-go/api/instance/v1"
@@ -91,12 +90,12 @@ func GetCommands() *core.Commands {
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[instance.ServerState]{
-		instance.ServerStateRunning:        {Color: color.FgGreen},
-		instance.ServerStateStopped:        {Color: color.Faint, Value: "archived"},
-		instance.ServerStateStoppedInPlace: {Color: color.Faint},
-		instance.ServerStateStarting:       {Color: color.FgBlue},
-		instance.ServerStateStopping:       {Color: color.FgBlue},
-		instance.ServerStateLocked:         {Color: color.FgRed},
+		instance.ServerStateRunning:        {Color: human.ValidColor},
+		instance.ServerStateStopped:        {Color: human.UnknownColor, Value: "archived"},
+		instance.ServerStateStoppedInPlace: {Color: human.UnknownColor},
+		instance.ServerStateStarting:       {Color: human.TransitionColor},
+		instance.ServerStateStopping:       {Color: human.TransitionColor},
+		instance.ServerStateLocked:         {Color: human.InvalidColor},
 	})
 
 	human.RegisterFormatFunc(func(t instance.ServerLocation) (string, error) {
@@ -198,9 +197,9 @@ func GetCommands() *core.Commands {
 		},
 	})
 	human.RegisterEnumFormat(human.EnumFormats[instance.ImageState]{
-		instance.ImageStateCreating:  {Color: color.FgBlue},
-		instance.ImageStateAvailable: {Color: color.FgGreen},
-		instance.ImageStateError:     {Color: color.FgRed},
+		instance.ImageStateCreating:  {Color: human.TransitionColor},
+		instance.ImageStateAvailable: {Color: human.ValidColor},
+		instance.ImageStateError:     {Color: human.InvalidColor},
 	})
 
 	human.RegisterFormatFunc(func(volumes []*instance.VolumeSummary) (string, error) {
@@ -244,8 +243,8 @@ func GetCommands() *core.Commands {
 	// Security Group Rule
 	//
 	human.RegisterEnumFormat(human.EnumFormats[instance.SecurityGroupRuleAction]{
-		instance.SecurityGroupRuleActionDrop:   {Color: color.FgRed},
-		instance.SecurityGroupRuleActionAccept: {Color: color.FgGreen},
+		instance.SecurityGroupRuleActionDrop:   {Color: human.InvalidColor},
+		instance.SecurityGroupRuleActionAccept: {Color: human.ValidColor},
 	})
 	human.RegisterLayout(
 		reflect.TypeFor[instance.CreateSecurityGroupRuleResponse](),
@@ -286,9 +285,9 @@ func GetCommands() *core.Commands {
 	// Private NICs
 	//
 	human.RegisterEnumFormat(human.EnumFormats[instance.PrivateNICState]{
-		instance.PrivateNICStateAvailable:    {Color: color.FgGreen},
-		instance.PrivateNICStateSyncing:      {Color: color.FgBlue},
-		instance.PrivateNICStateSyncingError: {Color: color.FgRed},
+		instance.PrivateNICStateAvailable:    {Color: human.ValidColor},
+		instance.PrivateNICStateSyncing:      {Color: human.TransitionColor},
+		instance.PrivateNICStateSyncingError: {Color: human.InvalidColor},
 	})
 
 	deprecatePrivateNicCommand(cmds.MustFind("instance", "private-nic"))

@@ -8,8 +8,8 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
+	"github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-cli/v2/internal/interactive"
 	"github.com/scaleway/scaleway-cli/v2/internal/namespaces/autocomplete"
 	iamcommands "github.com/scaleway/scaleway-cli/v2/internal/namespaces/iam/v1alpha1"
@@ -246,7 +246,7 @@ Default path for configuration file is based on the following priority order:
 			interactive.Printf(
 				"Config saved at %s:\n%s\n",
 				configPath,
-				terminal.Style(fmt.Sprint(config), color.Faint),
+				terminal.Style(fmt.Sprint(config), human.UnknownColor),
 			)
 			err = config.SaveTo(configPath)
 			if err != nil {

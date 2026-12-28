@@ -1,7 +1,6 @@
 package mongodb
 
 import (
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-sdk-go/api/mongodb/v1"
@@ -14,56 +13,56 @@ func GetCommands() *core.Commands {
 
 	human.RegisterEnumFormat(human.EnumFormats[mongodb.InstanceStatus]{
 		mongodb.InstanceStatusConfiguring: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "configuring",
 		},
 		mongodb.InstanceStatusDeleting: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "deleting",
 		},
-		mongodb.InstanceStatusError: {Color: color.FgRed, Value: "error"},
+		mongodb.InstanceStatusError: {Color: human.InvalidColor, Value: "error"},
 		mongodb.InstanceStatusInitializing: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "initializing",
 		},
-		mongodb.InstanceStatusLocked: {Color: color.FgRed, Value: "locked"},
+		mongodb.InstanceStatusLocked: {Color: human.InvalidColor, Value: "locked"},
 		mongodb.InstanceStatusProvisioning: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "provisioning",
 		},
 		mongodb.InstanceStatusReady: {
-			Color: color.FgGreen,
+			Color: human.ValidColor,
 			Value: "ready",
 		},
 		mongodb.InstanceStatusSnapshotting: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "snapshotting",
 		},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[mongodb.NodeTypeStock]{
 		mongodb.NodeTypeStockAvailable: {
-			Color: color.FgGreen,
+			Color: human.ValidColor,
 			Value: "available",
 		},
 		mongodb.NodeTypeStockLowStock: {
-			Color: color.FgYellow,
+			Color: human.LowColor,
 			Value: "low stock",
 		},
 		mongodb.NodeTypeStockOutOfStock: {
-			Color: color.FgRed,
+			Color: human.InvalidColor,
 			Value: "out of stock",
 		},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[mongodb.SnapshotStatus]{
-		mongodb.SnapshotStatusCreating: {Color: color.FgBlue, Value: "creating"},
-		mongodb.SnapshotStatusDeleting: {Color: color.FgBlue, Value: "deleting"},
-		mongodb.SnapshotStatusError:    {Color: color.FgRed, Value: "error"},
-		mongodb.SnapshotStatusLocked:   {Color: color.FgRed, Value: "locked"},
-		mongodb.SnapshotStatusReady:    {Color: color.FgGreen, Value: "ready"},
+		mongodb.SnapshotStatusCreating: {Color: human.TransitionColor, Value: "creating"},
+		mongodb.SnapshotStatusDeleting: {Color: human.TransitionColor, Value: "deleting"},
+		mongodb.SnapshotStatusError:    {Color: human.InvalidColor, Value: "error"},
+		mongodb.SnapshotStatusLocked:   {Color: human.InvalidColor, Value: "locked"},
+		mongodb.SnapshotStatusReady:    {Color: human.ValidColor, Value: "ready"},
 		mongodb.SnapshotStatusRestoring: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "restoring",
 		},
 	})

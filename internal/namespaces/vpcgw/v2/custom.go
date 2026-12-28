@@ -3,7 +3,6 @@ package vpcgw
 import (
 	"reflect"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-sdk-go/api/vpcgw/v2"
@@ -20,24 +19,24 @@ func GetCommands() *core.Commands {
 	cmds.MustFind("vpc-gw").Groups = []string{"network"}
 
 	human.RegisterEnumFormat(human.EnumFormats[vpcgw.GatewayNetworkStatus]{
-		vpcgw.GatewayNetworkStatusAttaching:     {Color: color.FgBlue},
-		vpcgw.GatewayNetworkStatusConfiguring:   {Color: color.FgBlue},
-		vpcgw.GatewayNetworkStatusCreated:       {Color: color.FgGreen},
-		vpcgw.GatewayNetworkStatusDetaching:     {Color: color.FgBlue},
-		vpcgw.GatewayNetworkStatusReady:         {Color: color.FgGreen},
-		vpcgw.GatewayNetworkStatusUnknownStatus: {Color: color.Faint},
+		vpcgw.GatewayNetworkStatusAttaching:     {Color: human.TransitionColor},
+		vpcgw.GatewayNetworkStatusConfiguring:   {Color: human.TransitionColor},
+		vpcgw.GatewayNetworkStatusCreated:       {Color: human.ValidColor},
+		vpcgw.GatewayNetworkStatusDetaching:     {Color: human.TransitionColor},
+		vpcgw.GatewayNetworkStatusReady:         {Color: human.ValidColor},
+		vpcgw.GatewayNetworkStatusUnknownStatus: {Color: human.UnknownColor},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[vpcgw.GatewayStatus]{
-		vpcgw.GatewayStatusUnknownStatus: {Color: color.Faint},
-		vpcgw.GatewayStatusAllocating:    {Color: color.FgBlue},
-		vpcgw.GatewayStatusConfiguring:   {Color: color.FgBlue},
-		vpcgw.GatewayStatusDeleting:      {Color: color.FgBlue},
-		vpcgw.GatewayStatusFailed:        {Color: color.FgRed},
-		vpcgw.GatewayStatusRunning:       {Color: color.FgGreen},
-		vpcgw.GatewayStatusStopped:       {Color: color.FgRed},
-		vpcgw.GatewayStatusLocked:        {Color: color.FgRed},
-		vpcgw.GatewayStatusStopping:      {Color: color.FgBlue},
+		vpcgw.GatewayStatusUnknownStatus: {Color: human.UnknownColor},
+		vpcgw.GatewayStatusAllocating:    {Color: human.TransitionColor},
+		vpcgw.GatewayStatusConfiguring:   {Color: human.TransitionColor},
+		vpcgw.GatewayStatusDeleting:      {Color: human.TransitionColor},
+		vpcgw.GatewayStatusFailed:        {Color: human.InvalidColor},
+		vpcgw.GatewayStatusRunning:       {Color: human.ValidColor},
+		vpcgw.GatewayStatusStopped:       {Color: human.InvalidColor},
+		vpcgw.GatewayStatusLocked:        {Color: human.InvalidColor},
+		vpcgw.GatewayStatusStopping:      {Color: human.TransitionColor},
 	})
 
 	human.RegisterLayout(reflect.TypeFor[vpcgw.Gateway](), human.Layout{

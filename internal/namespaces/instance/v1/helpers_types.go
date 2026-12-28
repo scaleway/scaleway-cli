@@ -8,6 +8,7 @@ import (
 
 	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
+	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-cli/v2/internal/terminal"
 	block "github.com/scaleway/scaleway-sdk-go/api/block/v1"
 	"github.com/scaleway/scaleway-sdk-go/api/instance/v1"
@@ -73,7 +74,7 @@ func warningServerTypeDeprecated(
 			server.CommercialType,
 		),
 		color.Bold,
-		color.FgYellow,
+		human.LowColor,
 	))
 
 	eosDate, err := getEndOfServiceDate(ctx, client, server.Zone, server.CommercialType)

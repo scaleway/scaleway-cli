@@ -7,7 +7,6 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-cli/v2/internal/args"
@@ -53,10 +52,10 @@ func GetCommands() *core.Commands {
 	cmds.MustFind("iam", "api-key", "list").Override(iamApiKeyListCustomBuilder)
 
 	human.RegisterEnumFormat(human.EnumFormats[iam.LogAction]{
-		iam.LogActionUnknownAction: {Color: color.Faint},
-		iam.LogActionCreated:       {Color: color.FgGreen},
-		iam.LogActionUpdated:       {Color: color.FgBlue},
-		iam.LogActionDeleted:       {Color: color.FgRed},
+		iam.LogActionUnknownAction: {Color: human.UnknownColor},
+		iam.LogActionCreated:       {Color: human.ValidColor},
+		iam.LogActionUpdated:       {Color: human.TransitionColor},
+		iam.LogActionDeleted:       {Color: human.InvalidColor},
 	})
 
 	human.RegisterLayout(reflect.TypeFor[apiKeyResponse](), human.Layout{

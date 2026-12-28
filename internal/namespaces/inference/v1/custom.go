@@ -3,7 +3,6 @@ package inference
 import (
 	"reflect"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-sdk-go/api/inference/v1"
@@ -20,12 +19,12 @@ func GetCommands() *core.Commands {
 	cmds.Add(listServerlessModels())
 
 	human.RegisterEnumFormat(human.EnumFormats[inference.DeploymentStatus]{
-		inference.DeploymentStatusCreating:  {Color: color.FgBlue},
-		inference.DeploymentStatusDeploying: {Color: color.FgBlue},
-		inference.DeploymentStatusDeleting:  {Color: color.FgBlue},
-		inference.DeploymentStatusError:     {Color: color.FgRed},
-		inference.DeploymentStatusReady:     {Color: color.FgGreen},
-		inference.DeploymentStatusLocked:    {Color: color.FgRed},
+		inference.DeploymentStatusCreating:  {Color: human.TransitionColor},
+		inference.DeploymentStatusDeploying: {Color: human.TransitionColor},
+		inference.DeploymentStatusDeleting:  {Color: human.TransitionColor},
+		inference.DeploymentStatusError:     {Color: human.InvalidColor},
+		inference.DeploymentStatusReady:     {Color: human.ValidColor},
+		inference.DeploymentStatusLocked:    {Color: human.InvalidColor},
 	})
 
 	human.RegisterLayout(reflect.TypeFor[*inference.Deployment](), human.Layout{

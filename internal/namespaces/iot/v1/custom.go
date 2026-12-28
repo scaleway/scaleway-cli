@@ -3,7 +3,6 @@ package iot
 import (
 	"reflect"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-sdk-go/api/iot/v1"
@@ -16,25 +15,25 @@ func GetCommands() *core.Commands {
 
 	human.RegisterEnumFormat(human.EnumFormats[iot.DeviceMessageFiltersRulePolicy]{
 		iot.DeviceMessageFiltersRulePolicyAccept: {
-			Color: color.FgGreen,
+			Color: human.ValidColor,
 			Value: "accept",
 		},
 		iot.DeviceMessageFiltersRulePolicyReject: {
-			Color: color.FgRed,
+			Color: human.InvalidColor,
 			Value: "reject",
 		},
 	})
 	human.RegisterEnumFormat(human.EnumFormats[iot.DeviceStatus]{
-		iot.DeviceStatusEnabled:  {Color: color.FgGreen, Value: "enabled"},
-		iot.DeviceStatusDisabled: {Color: color.FgRed, Value: "disabled"},
-		iot.DeviceStatusError:    {Color: color.FgRed, Value: "error"},
+		iot.DeviceStatusEnabled:  {Color: human.ValidColor, Value: "enabled"},
+		iot.DeviceStatusDisabled: {Color: human.InvalidColor, Value: "disabled"},
+		iot.DeviceStatusError:    {Color: human.InvalidColor, Value: "error"},
 	})
 	human.RegisterEnumFormat(human.EnumFormats[iot.HubStatus]{
-		iot.HubStatusDisabled:  {Color: color.FgRed, Value: "disabled"},
-		iot.HubStatusDisabling: {Color: color.FgBlue, Value: "disabling"},
-		iot.HubStatusEnabling:  {Color: color.FgBlue, Value: "enabling"},
-		iot.HubStatusError:     {Color: color.FgRed, Value: "error"},
-		iot.HubStatusReady:     {Color: color.FgGreen, Value: "ready"},
+		iot.HubStatusDisabled:  {Color: human.InvalidColor, Value: "disabled"},
+		iot.HubStatusDisabling: {Color: human.TransitionColor, Value: "disabling"},
+		iot.HubStatusEnabling:  {Color: human.TransitionColor, Value: "enabling"},
+		iot.HubStatusError:     {Color: human.InvalidColor, Value: "error"},
+		iot.HubStatusReady:     {Color: human.ValidColor, Value: "ready"},
 	})
 
 	human.RegisterLayout(reflect.TypeFor[*iot.CreateDeviceResponse](), human.Layout{

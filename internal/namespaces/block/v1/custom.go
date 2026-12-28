@@ -1,7 +1,6 @@
 package block
 
 import (
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	block "github.com/scaleway/scaleway-sdk-go/api/block/v1"
@@ -19,34 +18,34 @@ func GetCommands() *core.Commands {
 	cmds.MustFind("block", "volume", "create").Override(blockVolumeCreateBuilder)
 
 	human.RegisterEnumFormat(human.EnumFormats[block.VolumeStatus]{
-		block.VolumeStatusUnknownStatus: {Color: color.Faint},
-		block.VolumeStatusCreating:      {Color: color.FgBlue},
-		block.VolumeStatusAvailable:     {Color: color.FgGreen},
-		block.VolumeStatusInUse:         {Color: color.FgHiGreen},
-		block.VolumeStatusDeleting:      {Color: color.FgBlue},
-		block.VolumeStatusResizing:      {Color: color.FgBlue},
-		block.VolumeStatusError:         {Color: color.FgRed},
-		block.VolumeStatusSnapshotting:  {Color: color.FgBlue},
-		block.VolumeStatusLocked:        {Color: color.FgRed},
+		block.VolumeStatusUnknownStatus: {Color: human.UnknownColor},
+		block.VolumeStatusCreating:      {Color: human.TransitionColor},
+		block.VolumeStatusAvailable:     {Color: human.ValidColor},
+		block.VolumeStatusInUse:         {Color: human.ValidColor},
+		block.VolumeStatusDeleting:      {Color: human.TransitionColor},
+		block.VolumeStatusResizing:      {Color: human.TransitionColor},
+		block.VolumeStatusError:         {Color: human.InvalidColor},
+		block.VolumeStatusSnapshotting:  {Color: human.TransitionColor},
+		block.VolumeStatusLocked:        {Color: human.InvalidColor},
 	})
 	human.RegisterEnumFormat(human.EnumFormats[block.SnapshotStatus]{
-		block.SnapshotStatusUnknownStatus: {Color: color.Faint},
-		block.SnapshotStatusCreating:      {Color: color.FgBlue},
-		block.SnapshotStatusAvailable:     {Color: color.FgGreen},
-		block.SnapshotStatusError:         {Color: color.FgRed},
-		block.SnapshotStatusDeleting:      {Color: color.FgBlue},
-		block.SnapshotStatusDeleted:       {Color: color.Faint},
-		block.SnapshotStatusInUse:         {Color: color.FgHiGreen},
-		block.SnapshotStatusLocked:        {Color: color.FgRed},
+		block.SnapshotStatusUnknownStatus: {Color: human.UnknownColor},
+		block.SnapshotStatusCreating:      {Color: human.TransitionColor},
+		block.SnapshotStatusAvailable:     {Color: human.ValidColor},
+		block.SnapshotStatusError:         {Color: human.InvalidColor},
+		block.SnapshotStatusDeleting:      {Color: human.TransitionColor},
+		block.SnapshotStatusDeleted:       {Color: human.UnknownColor},
+		block.SnapshotStatusInUse:         {Color: human.ValidColor},
+		block.SnapshotStatusLocked:        {Color: human.InvalidColor},
 	})
 	human.RegisterEnumFormat(human.EnumFormats[block.ReferenceStatus]{
-		block.ReferenceStatusUnknownStatus: {Color: color.Faint},
-		block.ReferenceStatusAttaching:     {Color: color.FgBlue},
-		block.ReferenceStatusAttached:      {Color: color.FgHiGreen},
-		block.ReferenceStatusDetaching:     {Color: color.FgBlue},
-		block.ReferenceStatusDetached:      {Color: color.FgGreen},
-		block.ReferenceStatusCreating:      {Color: color.FgBlue},
-		block.ReferenceStatusError:         {Color: color.FgRed},
+		block.ReferenceStatusUnknownStatus: {Color: human.UnknownColor},
+		block.ReferenceStatusAttaching:     {Color: human.TransitionColor},
+		block.ReferenceStatusAttached:      {Color: human.ValidColor},
+		block.ReferenceStatusDetaching:     {Color: human.TransitionColor},
+		block.ReferenceStatusDetached:      {Color: human.ValidColor},
+		block.ReferenceStatusCreating:      {Color: human.TransitionColor},
+		block.ReferenceStatusError:         {Color: human.InvalidColor},
 	})
 
 	return cmds

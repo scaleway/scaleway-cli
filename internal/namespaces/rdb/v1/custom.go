@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	human "github.com/scaleway/scaleway-cli/v2/core/human"
 	"github.com/scaleway/scaleway-sdk-go/api/rdb/v1"
@@ -16,70 +15,70 @@ func GetCommands() *core.Commands {
 	cmds.MustFind("rdb").Groups = []string{"database"}
 
 	human.RegisterEnumFormat(human.EnumFormats[rdb.ACLRuleAction]{
-		rdb.ACLRuleActionAllow: {Color: color.FgGreen, Value: "allow"},
-		rdb.ACLRuleActionDeny:  {Color: color.FgRed, Value: "deny"},
+		rdb.ACLRuleActionAllow: {Color: human.ValidColor, Value: "allow"},
+		rdb.ACLRuleActionDeny:  {Color: human.InvalidColor, Value: "deny"},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[rdb.DatabaseBackupStatus]{
-		rdb.DatabaseBackupStatusUnknown: {Color: color.Faint, Value: "unknown"},
+		rdb.DatabaseBackupStatusUnknown: {Color: human.UnknownColor, Value: "unknown"},
 		rdb.DatabaseBackupStatusCreating: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "creating",
 		},
-		rdb.DatabaseBackupStatusReady: {Color: color.FgGreen, Value: "ready"},
+		rdb.DatabaseBackupStatusReady: {Color: human.ValidColor, Value: "ready"},
 		rdb.DatabaseBackupStatusRestoring: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "restoring",
 		},
 		rdb.DatabaseBackupStatusDeleting: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "deleting",
 		},
-		rdb.DatabaseBackupStatusError: {Color: color.FgRed, Value: "error"},
+		rdb.DatabaseBackupStatusError: {Color: human.InvalidColor, Value: "error"},
 		rdb.DatabaseBackupStatusExporting: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "exporting",
 		},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[rdb.InstanceStatus]{
-		rdb.InstanceStatusUnknown: {Color: color.Faint, Value: "unknown"},
-		rdb.InstanceStatusReady:   {Color: color.FgGreen, Value: "ready"},
+		rdb.InstanceStatusUnknown: {Color: human.UnknownColor, Value: "unknown"},
+		rdb.InstanceStatusReady:   {Color: human.ValidColor, Value: "ready"},
 		rdb.InstanceStatusProvisioning: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "provisioning",
 		},
 		rdb.InstanceStatusConfiguring: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "configuring",
 		},
-		rdb.InstanceStatusDeleting: {Color: color.FgBlue, Value: "deleting"},
-		rdb.InstanceStatusError:    {Color: color.FgRed, Value: "error"},
+		rdb.InstanceStatusDeleting: {Color: human.TransitionColor, Value: "deleting"},
+		rdb.InstanceStatusError:    {Color: human.InvalidColor, Value: "error"},
 		rdb.InstanceStatusAutohealing: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "auto-healing",
 		},
-		rdb.InstanceStatusLocked: {Color: color.FgRed, Value: "locked"},
+		rdb.InstanceStatusLocked: {Color: human.InvalidColor, Value: "locked"},
 		rdb.InstanceStatusInitializing: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "initialized",
 		},
-		rdb.InstanceStatusDiskFull:  {Color: color.FgRed, Value: "disk_full"},
-		rdb.InstanceStatusBackuping: {Color: color.FgBlue, Value: "backuping"},
+		rdb.InstanceStatusDiskFull:  {Color: human.InvalidColor, Value: "disk_full"},
+		rdb.InstanceStatusBackuping: {Color: human.TransitionColor, Value: "backuping"},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[rdb.InstanceLogStatus]{
-		rdb.InstanceLogStatusUnknown:  {Color: color.Faint, Value: "unknown"},
-		rdb.InstanceLogStatusReady:    {Color: color.FgGreen, Value: "ready"},
-		rdb.InstanceLogStatusCreating: {Color: color.FgBlue, Value: "creating"},
-		rdb.InstanceLogStatusError:    {Color: color.FgRed, Value: "error"},
+		rdb.InstanceLogStatusUnknown:  {Color: human.UnknownColor, Value: "unknown"},
+		rdb.InstanceLogStatusReady:    {Color: human.ValidColor, Value: "ready"},
+		rdb.InstanceLogStatusCreating: {Color: human.TransitionColor, Value: "creating"},
+		rdb.InstanceLogStatusError:    {Color: human.InvalidColor, Value: "error"},
 	})
 
 	human.RegisterEnumFormat(human.EnumFormats[rdb.NodeTypeStock]{
-		rdb.NodeTypeStockAvailable:  {Color: color.FgGreen, Value: "available"},
-		rdb.NodeTypeStockUnknown:    {Color: color.Faint, Value: "unknown"},
-		rdb.NodeTypeStockLowStock:   {Color: color.FgYellow, Value: "low stock"},
-		rdb.NodeTypeStockOutOfStock: {Color: color.FgRed, Value: "out of stock"},
+		rdb.NodeTypeStockAvailable:  {Color: human.ValidColor, Value: "available"},
+		rdb.NodeTypeStockUnknown:    {Color: human.UnknownColor, Value: "unknown"},
+		rdb.NodeTypeStockLowStock:   {Color: human.LowColor, Value: "low stock"},
+		rdb.NodeTypeStockOutOfStock: {Color: human.InvalidColor, Value: "out of stock"},
 	})
 
 	human.RegisterLayout(reflect.TypeFor[CustomACLResult](), human.Layout{

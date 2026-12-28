@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/fatih/color"
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/core/human"
 	applesilicon "github.com/scaleway/scaleway-sdk-go/api/applesilicon/v1alpha1"
@@ -39,34 +38,34 @@ func GetCommands() *core.Commands {
 
 	human.RegisterEnumFormat(human.EnumFormats[applesilicon.ServerTypeStock]{
 		applesilicon.ServerTypeStockLowStock: {
-			Color: color.FgYellow,
+			Color: human.LowColor,
 			Value: "low stock",
 		},
 		applesilicon.ServerTypeStockNoStock: {
-			Color: color.FgRed,
+			Color: human.InvalidColor,
 			Value: "no stock",
 		},
 		applesilicon.ServerTypeStockHighStock: {
-			Color: color.FgGreen,
+			Color: human.ValidColor,
 			Value: "high stock",
 		},
 	})
 	human.RegisterEnumFormat(human.EnumFormats[applesilicon.ServerStatus]{
-		applesilicon.ServerStatusError: {Color: color.FgRed, Value: "error"},
+		applesilicon.ServerStatusError: {Color: human.InvalidColor, Value: "error"},
 		applesilicon.ServerStatusReady: {
-			Color: color.FgGreen,
+			Color: human.ValidColor,
 			Value: "ready",
 		},
 		applesilicon.ServerStatusRebooting: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "rebooting",
 		},
 		applesilicon.ServerStatusStarting: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "starting",
 		},
 		applesilicon.ServerStatusUpdating: {
-			Color: color.FgBlue,
+			Color: human.TransitionColor,
 			Value: "updating",
 		},
 	})
