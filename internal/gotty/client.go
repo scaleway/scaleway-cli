@@ -85,7 +85,7 @@ func (c *Client) Connect() error {
 	if err != nil {
 		return fmt.Errorf("error setting raw terminal: %w", err)
 	}
-	defer cns.Reset() //nolint:errcheck
+	defer cns.Reset()
 	defer cns.Close()
 
 	// Create a channel that will receive all resizes signals

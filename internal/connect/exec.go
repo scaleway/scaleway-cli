@@ -15,7 +15,7 @@ import (
 
 // Command prepares a subprocess for ExecCmd.
 func Command(name string, args ...string) *exec.Cmd {
-	return exec.Command(name, args...) //nolint:gosec
+	return exec.Command(name, args...)
 }
 
 // CommandContext prepares a subprocess whose lifetime is bound to ctx.
