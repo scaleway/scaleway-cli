@@ -94,6 +94,12 @@ func LoadConfig(configPath string) (*Config, error) {
 	if err != nil {
 		return nil, fmt.Errorf("failed to unmarshal cli config: %w", err)
 	}
+	if config == nil {
+		config = &Config{Output: DefaultOutput, path: configPath}
+	}
+	if config.Alias == nil {
+		config.Alias = alias.EmptyConfig()
+	}
 
 	return config, nil
 }
