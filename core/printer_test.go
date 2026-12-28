@@ -94,10 +94,7 @@ func Test_JSONPrinter(t *testing.T) {
 	t.Run("nil-result", core.Test(&core.TestConfig{
 		Commands: commands,
 		Cmd:      "scw nil-result -o json",
-		Check: core.TestCheckCombine(
-			core.TestCheckExitCode(0),
-			core.TestCheckStdout("null\n"),
-		),
+		Check:    core.TestCheckGolden(),
 	}))
 }
 
