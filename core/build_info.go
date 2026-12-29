@@ -42,9 +42,9 @@ const (
 
 // IsRelease returns true when the version of the CLI is an official release:
 // - version must be non-empty (exclude tests)
-// - version must not contain metadata (e.g. '+dev')
+// - version must not contain metadata (e.g. '+dev') or a prerelease (e.g. '-dev', Go pseudo-versions)
 func (b *BuildInfo) IsRelease() bool {
-	return b.Version != nil && b.Version.Metadata() == ""
+	return b.Version != nil && b.Version.Prerelease() == "" && b.Version.Metadata() == ""
 }
 
 func (b *BuildInfo) GetUserAgent() string {
