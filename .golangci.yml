@@ -75,8 +75,8 @@ linters:
             - "$all"
             - "!$test"
             - "!**/internal/connect/**"
-            # Existing plugin dispatch and the test hook signature.
-            - "!**/cmd/scw/main.go"
+            # Plugin dispatch and the test hook signature.
+            - "!**/core/plugins.go"
             - "!**/core/testing.go"
           deny:
             - pkg: os/exec$
