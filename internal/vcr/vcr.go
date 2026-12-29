@@ -55,14 +55,6 @@ func CassetteRequestFilter(i *cassette.Interaction) error {
 	i.Request.URL = regexp.MustCompile(`SCW[0-9A-Z]{17}`).
 		ReplaceAllString(i.Request.URL, "SCWXXXXXXXXXXXXXXXXX")
 
-	// Buildpacks
-	i.Request.URL = regexp.MustCompile(`pack\.local%2Fbuilder%2F[0-9a-f]{20}`).
-		ReplaceAllString(i.Request.URL, "pack.local%2Fbuilder%2F11111111111111111111")
-	i.Request.URL = regexp.MustCompile(`pack\.local/builder/[0-9a-f]{20}`).
-		ReplaceAllString(i.Request.URL, "pack.local/builder/11111111111111111111")
-	i.Request.Body = regexp.MustCompile(`pack\.local/builder/[0-9a-f]{20}`).
-		ReplaceAllString(i.Request.Body, "pack.local/builder/11111111111111111111")
-
 	for _, vs := range i.Request.Form {
 		for idx, v := range vs {
 			v = regexp.MustCompile(`organization_id=[0-9a-f-]{36}`).
@@ -83,10 +75,6 @@ func CassetteResponseFilter(i *cassette.Interaction) error {
 
 	i.Response.Body = regexp.MustCompile(`"secret_key":"[0-9a-f-]{36}"`).
 		ReplaceAllString(i.Response.Body, `"secret_key":"11111111-1111-1111-1111-111111111111"`)
-
-	// Buildpacks
-	i.Response.Body = regexp.MustCompile(`pack\.local/builder/[0-9a-f]{20}`).
-		ReplaceAllString(i.Response.Body, "pack.local/builder/11111111111111111111")
 
 	// Some interactions like the instance snapshot download have API keys in their responses.
 	i.Response.Body = regexp.MustCompile(`SCW[0-9A-Z]{17}`).

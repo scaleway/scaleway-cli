@@ -36,15 +36,7 @@ func customDockerMatcher(r *http.Request, i cassette.Request) bool {
 			i.URL,
 			"http://"+escapedUnixDockerEngine+"${1}")
 
-	// Buildpacks
-	// URL is stored normalized on the cassette, so we need to normalize the request to compare them
-	normalizedRequestURL := r.URL.String()
-	normalizedRequestURL = regexp.MustCompile(`pack\.local/builder/[0-9a-f]{20}`).
-		ReplaceAllString(normalizedRequestURL, "pack.local/builder/11111111111111111111")
-	normalizedRequestURL = regexp.MustCompile(`pack\.local%2Fbuilder%2F[0-9a-f]{20}`).
-		ReplaceAllString(normalizedRequestURL, "pack.local%2Fbuilder%2F11111111111111111111")
-
-	return normalizedRequestURL == escapedRecordedURL
+	return r.URL.String() == escapedRecordedURL
 }
 
 func unescapeDockerURL(i *cassette.Interaction) error {

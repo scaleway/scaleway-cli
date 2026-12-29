@@ -285,10 +285,7 @@ scw container deploy [arg=value ...]
 | Name             | Description                                                                 | Argument Specifications                                            |
 |------------------|-----------------------------------------------------------------------------|--------------------------------------------------------------------|
 | name             | Name of the application (defaults to build-source's directory name)         |                                                                    |
-| builder          | Builder image to use                                                        | Default: `paketobuildpacks/builder-jammy-base:latest`              |
-| run-image        | Run image to use in place of the builder's default image                    |                                                                    |
 | dockerfile       | Path to the Dockerfile                                                      | Default: `Dockerfile`                                              |
-| force-builder    | Force the use of the builder image (even if a Dockerfile is present)        | Default: `false`                                                   |
 | build-source     | Path to the build context                                                   | Default: `.`                                                       |
 | cache            | Use cache when building the image                                           | Default: `true`                                                    |
 | build-args.{key} | Build-time variables                                                        |                                                                    |

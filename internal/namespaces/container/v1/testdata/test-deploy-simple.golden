@@ -1,6 +1,73 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-Your application is now available at https://clitctnrdeploys08defe75-cli-t-ctnr-deploy-s.functions.fnc.fr-par.scw.cloud
-
+ID                                         53574e6b-aede-4b85-aea4-0ddff19d3069
+Srn                                        -
+Name                                       cli-t-ctnr-deploy-s
+NamespaceID                                08defe75-bc0c-4e3b-aeda-5acdce12392c
+Description                                -
+Status                                     ready
+ErrorMessage                               -
+CreatedAt                                  few seconds ago
+UpdatedAt                                  few seconds ago
+MinScale                                   0
+MaxScale                                   5
+MemoryLimitBytes                           2.0 GB
+MvcpuLimit                                 1000
+LocalStorageLimitBytes                     1.0 GB
+Timeout                                    5 minutes
+Privacy                                    public
+Image                                      rg.fr-par.scw.cloud/cli-t-ctnr-deploy-s/cli-t-ctnr-deploy-s:latest
+Protocol                                   http1
+Port                                       80
+HTTPSConnectionsOnly                       false
+Sandbox                                    v2
+ScalingOption.ConcurrentRequestsThreshold  50
+LivenessProbe.FailureThreshold             30
+LivenessProbe.Interval                     10 seconds
+LivenessProbe.Timeout                      1 seconds
+PublicEndpoint                             https://clitctnrdeploys08defe75-cli-t-ctnr-deploy-s.functions.fnc.fr-par.scw.cloud
+DefaultPublicEndpointEnabled               false
+Region                                     fr-par
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
-"Your application is now available at https://clitctnrdeploys08defe75-cli-t-ctnr-deploy-s.functions.fnc.fr-par.scw.cloud\n"
+{
+  "id": "53574e6b-aede-4b85-aea4-0ddff19d3069",
+  "srn": "",
+  "name": "cli-t-ctnr-deploy-s",
+  "namespace_id": "08defe75-bc0c-4e3b-aeda-5acdce12392c",
+  "description": "",
+  "status": "ready",
+  "error_message": "",
+  "created_at": "1970-01-01T00:00:00.0Z",
+  "updated_at": "2026-08-10T11:58:41Z",
+  "environment_variables": {},
+  "secret_environment_variables": {},
+  "min_scale": 0,
+  "max_scale": 5,
+  "memory_limit_bytes": 2048000000,
+  "mvcpu_limit": 1000,
+  "local_storage_limit_bytes": 1000000000,
+  "timeout": "300.000000000s",
+  "privacy": "public",
+  "image": "rg.fr-par.scw.cloud/cli-t-ctnr-deploy-s/cli-t-ctnr-deploy-s:latest",
+  "protocol": "http1",
+  "port": 80,
+  "https_connections_only": false,
+  "sandbox": "v2",
+  "scaling_option": {
+    "concurrent_requests_threshold": 50
+  },
+  "liveness_probe": {
+    "failure_threshold": 30,
+    "interval": "10.000000000s",
+    "timeout": "1.000000000s"
+  },
+  "startup_probe": null,
+  "tags": [],
+  "private_network_id": null,
+  "command": [],
+  "args": [],
+  "public_endpoint": "https://clitctnrdeploys08defe75-cli-t-ctnr-deploy-s.functions.fnc.fr-par.scw.cloud",
+  "private_endpoint": null,
+  "default_public_endpoint_enabled": false,
+  "region": "fr-par"
+}
