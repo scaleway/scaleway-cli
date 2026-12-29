@@ -7,6 +7,7 @@ import (
 	"io"
 	"os"
 	"reflect"
+	"strconv"
 	"sync"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
@@ -172,6 +173,36 @@ func (d *clusterConnectTemplateData) downloadCertificate() error {
 	return nil
 }
 
+// buildDefaultArgs builds the argv for the default redis-cli invocation. The
+// certificate path is placed directly in the argv, not rendered through a
+// template, so shlex does not consume its Windows backslashes.
+func (d *clusterConnectTemplateData) buildDefaultArgs() ([]string, error) {
+	endpoint, err := d.Endpoint()
+	if err != nil {
+		return nil, err
+	}
+	cluster, err := d.Cluster()
+	if err != nil {
+		return nil, err
+	}
+
+	args := []string{
+		"redis-cli",
+		"-h", endpoint.Host,
+		"-p", strconv.FormatUint(uint64(endpoint.Port), 10),
+	}
+	if cluster.TLSEnabled {
+		certPath, err := d.CACert()
+		if err != nil {
+			return nil, err
+		}
+		args = append(args, "--tls", "--cacert", certPath)
+	}
+	args = append(args, "--user", cluster.UserName)
+
+	return args, nil
+}
+
 func clusterConnectCommand() *core.Command {
 	return &core.Command{
 		Namespace: "redis",
@@ -258,7 +289,12 @@ function (e.g. {{shellquote .Cluster.Name}}) to keep each one a single argument.
 				}
 			}()
 
-			cmdArgs, err := connect.RenderCommand(args.Template, templateData)
+			cmdArgs, err := connect.CommandArgs(
+				args.Template,
+				defaultConnectTemplate,
+				templateData,
+				templateData.buildDefaultArgs,
+			)
 			if err != nil {
 				return nil, err
 			}
