@@ -155,6 +155,9 @@ func ParseImportBind(content, dnsZone string) ([]*domain.Record, error) {
 	zp := dns.NewZoneParser(strings.NewReader(content), origin, "")
 	var records []*domain.Record
 	for rr, ok := zp.Next(); ok; rr, ok = zp.Next() {
+		if rr == nil {
+			return nil, errors.New("parse BIND zone: parser returned a nil record")
+		}
 		recs, err := dnsRRToRecords(rr, dnsZone)
 		if err != nil {
 			return nil, err
