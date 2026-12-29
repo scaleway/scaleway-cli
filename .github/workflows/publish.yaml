@@ -22,7 +22,10 @@ jobs:
         with:
           cache: false
       - name: Login to DockerHub Registry
-        run: echo ${{ secrets.DOCKERHUB_PASSWORD }} | docker login -u ${{ secrets.DOCKERHUB_USERNAME }} --password-stdin
+        env:
+          DOCKERHUB_PASSWORD: ${{ secrets.DOCKERHUB_PASSWORD }}
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+        run: echo "$DOCKERHUB_PASSWORD" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
       - name: Push the packages (docker, mcp, winget)
         # Runs once the draft release is manually published. DISABLE_RELEASE
         # makes GoReleaser skip the now-immutable GitHub release: this run only
