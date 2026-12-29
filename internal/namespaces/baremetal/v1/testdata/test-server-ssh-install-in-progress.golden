@@ -1,0 +1,16 @@
+🎲🎲🎲 EXIT CODE: 1 🎲🎲🎲
+🟥🟥🟥 STDERR️️ 🟥🟥🟥️
+Server is not ready
+
+Details:
+Server 4b5ff5c8-8bd8-45c1-ae98-342142e80a0c installation is in to_install status
+
+Hint:
+Wait for the installation to complete with: scw baremetal server wait 4b5ff5c8-8bd8-45c1-ae98-342142e80a0c zone=nl-ams-2
+🟥🟥🟥 JSON STDERR 🟥🟥🟥
+{
+  "message": "server is not ready",
+  "error": {},
+  "details": "server 4b5ff5c8-8bd8-45c1-ae98-342142e80a0c installation is in to_install status",
+  "hint": "Wait for the installation to complete with: scw baremetal server wait 4b5ff5c8-8bd8-45c1-ae98-342142e80a0c zone=nl-ams-2"
+}

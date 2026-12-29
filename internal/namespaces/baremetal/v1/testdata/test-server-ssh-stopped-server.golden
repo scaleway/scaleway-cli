@@ -1,0 +1,16 @@
+🎲🎲🎲 EXIT CODE: 1 🎲🎲🎲
+🟥🟥🟥 STDERR️️ 🟥🟥🟥️
+Server is not ready
+
+Details:
+Server 7ac83213-cdfc-43f7-b622-06ea9bd4c3a3 is in stopped status
+
+Hint:
+Start the server with: scw baremetal server start 7ac83213-cdfc-43f7-b622-06ea9bd4c3a3 zone=fr-par-2 --wait
+🟥🟥🟥 JSON STDERR 🟥🟥🟥
+{
+  "message": "server is not ready",
+  "error": {},
+  "details": "server 7ac83213-cdfc-43f7-b622-06ea9bd4c3a3 is in stopped status",
+  "hint": "Start the server with: scw baremetal server start 7ac83213-cdfc-43f7-b622-06ea9bd4c3a3 zone=fr-par-2 --wait"
+}
