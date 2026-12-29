@@ -80,6 +80,24 @@ func Test_CorePrinter(t *testing.T) {
 	}))
 }
 
+func Test_JSONPrinter(t *testing.T) {
+	commands := core.NewCommands(
+		&core.Command{
+			Namespace: "nil-result",
+			ArgsType:  reflect.TypeOf(struct{}{}),
+			Run: func(_ context.Context, _ any) (any, error) {
+				return nil, nil
+			},
+		},
+	)
+
+	t.Run("nil-result", core.Test(&core.TestConfig{
+		Commands: commands,
+		Cmd:      "scw nil-result -o json",
+		Check:    core.TestCheckGolden(),
+	}))
+}
+
 func Test_YamlPrinter(t *testing.T) {
 	type Human struct {
 		ID   string `json:"id"`

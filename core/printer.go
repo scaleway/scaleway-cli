@@ -300,7 +300,9 @@ func (p *Printer) printJSON(data any) error {
 	}
 
 	// We handle special case to make sure that a nil slice is marshal as `[]`
-	if reflect.TypeOf(data).Kind() == reflect.Slice && reflect.ValueOf(data).IsNil() {
+	if data != nil &&
+		reflect.TypeOf(data).Kind() == reflect.Slice &&
+		reflect.ValueOf(data).IsNil() {
 		_, err := p.stdout.Write([]byte("[]\n"))
 
 		return err
