@@ -2,6 +2,7 @@ package cockpit
 
 import (
 	"context"
+	"fmt"
 	"net/url"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
@@ -36,7 +37,10 @@ func OpenDashboard(
 		return nil, err
 	}
 
-	u, _ := url.Parse(dash.URL)
+	u, err := url.Parse(dash.URL)
+	if err != nil {
+		return nil, fmt.Errorf("failed to parse dashboard URL %q: %w", dash.URL, err)
+	}
 	q := u.Query()
 	q.Set("from", "now-1h")
 	q.Set("to", "now")

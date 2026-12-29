@@ -123,6 +123,13 @@ func Test_cassetteMatcherBucketAddressing(t *testing.T) {
 			cassetteURL: "https://api.scaleway.com/account/v2/users",
 			expectMatch: false,
 		},
+		{
+			name:        "invalid cassette URL",
+			method:      http.MethodGet,
+			requestURL:  "https://api.scaleway.com/account/v2/projects",
+			cassetteURL: "http://[::1",
+			expectMatch: false,
+		},
 	}
 
 	for _, tc := range testCases {

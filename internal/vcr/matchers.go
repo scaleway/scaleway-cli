@@ -48,7 +48,7 @@ func unescapeDockerURL(i *cassette.Interaction) error {
 	return nil
 }
 
-func customS3BodyMatcher(r *http.Request, i cassette.Request) bool {
+func customS3BodyMatcher(r *http.Request, i cassette.Request, cassetteURL *url.URL) bool {
 	var buffer bytes.Buffer
 	if _, err := buffer.ReadFrom(r.Body); err != nil {
 		panic(fmt.Errorf("failed to read %s %s body: %w", r.Method, r.URL.String(), err))
@@ -66,7 +66,7 @@ func customS3BodyMatcher(r *http.Request, i cassette.Request) bool {
 	}
 
 	// Handle other data types (bucket policies)
-	requestBucket, cassetteBucket := extractGenericBucketNames(r, i)
+	requestBucket, cassetteBucket := extractGenericBucketNames(r, cassetteURL)
 	if requestBucket != cassetteBucket {
 		return false
 	}
@@ -96,7 +96,7 @@ func customS3BodyMatcher(r *http.Request, i cassette.Request) bool {
 }
 
 // cassetteBodyMatcher is a custom matcher that checks equivalence of request bodies
-func cassetteBodyMatcher(request *http.Request, cassette cassette.Request) bool {
+func cassetteBodyMatcher(request *http.Request, cassette cassette.Request, cassetteURL *url.URL) bool {
 	if request.Body == nil || request.ContentLength == 0 {
 		if cassette.Body == "" {
 			return true // Body match if both are empty
@@ -110,7 +110,7 @@ func cassetteBodyMatcher(request *http.Request, cassette cassette.Request) bool 
 	}
 
 	if strings.HasSuffix(request.URL.Host, "scw.cloud") {
-		return customS3BodyMatcher(request, cassette)
+		return customS3BodyMatcher(request, cassette, cassetteURL)
 	}
 
 	r, err := request.GetBody()
@@ -176,7 +176,10 @@ func cassetteBodyMatcher(request *http.Request, cassette cassette.Request) bool 
 // CassetteMatcher is a custom matcher that checks equivalence of a played request against a recorded one
 // It compares method, path and query but will remove unwanted values from query
 func CassetteMatcher(request *http.Request, cassette cassette.Request) bool {
-	cassetteURL, _ := url.Parse(cassette.URL)
+	cassetteURL, err := url.Parse(cassette.URL)
+	if err != nil {
+		return false
+	}
 	requestURL := request.URL
 
 	requestURLValues := requestURL.Query()
@@ -229,5 +232,5 @@ func CassetteMatcher(request *http.Request, cassette cassette.Request) bool {
 	return request.Method == cassette.Method &&
 		requestPath == cassettePath &&
 		requestURL.RawQuery == cassetteURL.RawQuery &&
-		cassetteBodyMatcher(request, cassette)
+		cassetteBodyMatcher(request, cassette, cassetteURL)
 }

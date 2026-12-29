@@ -8,8 +8,6 @@ import (
 	"sort"
 	"strconv"
 	"strings"
-
-	"gopkg.in/dnaeon/go-vcr.v4/pkg/cassette"
 )
 
 // BodyMatcherIgnore contains the list of json body keys that should be ignored when matching requests with cassettes
@@ -328,10 +326,8 @@ func extractGeneratedNamePrefix(name string) string {
 // virtual-hosted style (bucket in host) and path style (bucket in path) URLs.
 func extractGenericBucketNames(
 	request *http.Request,
-	cassette cassette.Request,
+	cassetteURL *url.URL,
 ) (requestBucket, cassetteBucket string) {
-	cassetteURL, _ := url.Parse(cassette.URL)
-
 	requestBucket, _ = extractS3BucketAndPath(request.URL.Host, request.URL.Path)
 	cassetteBucket, _ = extractS3BucketAndPath(cassetteURL.Host, cassetteURL.Path)
 
