@@ -10,7 +10,7 @@ import (
 func Test_RenderCommand(t *testing.T) {
 	data := map[string]any{
 		"Username":       "admin",
-		"Malicious":      `admin --eval "x\\y"`,
+		"Malicious":      `admin --eval "x\\y" 'quoted' $(id)`,
 		"Password":       "s3cr3t",
 		"Host":           "1.2.3.4",
 		"Port":           "5432",
@@ -47,7 +47,7 @@ func Test_RenderCommand(t *testing.T) {
 		{
 			name: "shellquote keeps value in one token",
 			tmpl: `mytool --user {{shellquote .Malicious}}`,
-			want: []string{"mytool", "--user", `admin --eval "x\\y"`},
+			want: []string{"mytool", "--user", `admin --eval "x\\y" 'quoted' $(id)`},
 		},
 		{name: "invalid template", tmpl: "{{.Host", wantErr: true},
 		{name: "missing key", tmpl: "{{.Missing}}", wantErr: true},

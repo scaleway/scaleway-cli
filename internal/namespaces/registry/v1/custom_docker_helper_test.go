@@ -27,7 +27,7 @@ func TestRegistryInstallDockerHelperCommand(t *testing.T) {
 			scriptPath := path.Join(ctx.Meta["HOME"].(string), "docker-credential-scw")
 			scriptContent, err := os.ReadFile(scriptPath)
 			require.NoError(t, err)
-			assert.Equal(t, "#!/bin/sh\nscw registry docker-helper \"$@\"\n", string(scriptContent))
+			assert.Equal(t, "#!/bin/sh\n'scw' registry docker-helper \"$@\"\n", string(scriptContent))
 			stats, err := os.Stat(scriptPath)
 			require.NoError(t, err)
 			assert.Equal(t, os.FileMode(0o755), stats.Mode())
@@ -60,7 +60,7 @@ func TestRegistryInstallDockerHelperCommand(t *testing.T) {
 			require.NoError(t, err)
 			assert.Equal(
 				t,
-				"#!/bin/sh\nPROFILE_NAME=\"profile01\"\nif [[ ! -z \"$SCW_PROFILE\" ]]\nthen \n\tPROFILE_NAME=\"$SCW_PROFILE\"\nfi\nscw --profile $PROFILE_NAME registry docker-helper \"$@\"\n",
+				"#!/bin/sh\nPROFILE_NAME='profile01'\nif [[ ! -z \"$SCW_PROFILE\" ]]\nthen \n\tPROFILE_NAME=\"$SCW_PROFILE\"\nfi\n'scw' --profile \"$PROFILE_NAME\" registry docker-helper \"$@\"\n",
 				string(scriptContent),
 			)
 		},
@@ -69,6 +69,47 @@ func TestRegistryInstallDockerHelperCommand(t *testing.T) {
 		OverrideEnv: nil,
 		PromptResponseMocks: []string{
 			"yes",
+		},
+	}))
+
+	t.Run("With profile containing shell metacharacters", core.Test(&core.TestConfig{
+		Commands:   registry.GetCommands(),
+		Cmd:        "scw registry install-docker-helper path={{ .HOME }}",
+		TmpHomeDir: true,
+		OverrideEnv: map[string]string{
+			"SCW_PROFILE": `profile'$(echo injected)`,
+		},
+		PromptResponseMocks: []string{
+			"yes",
+		},
+		Check: func(t *testing.T, ctx *core.CheckFuncCtx) {
+			t.Helper()
+			helperScriptPath := path.Join(ctx.Meta["HOME"].(string), "docker-credential-scw")
+			scriptContent, err := os.ReadFile(helperScriptPath)
+			require.NoError(t, err)
+			assert.Equal(t,
+				"#!/bin/sh\nPROFILE_NAME='profile'\\''$(echo injected)'\nif [[ ! -z \"$SCW_PROFILE\" ]]\nthen \n\tPROFILE_NAME=\"$SCW_PROFILE\"\nfi\n'scw' --profile \"$PROFILE_NAME\" registry docker-helper \"$@\"\n",
+				string(scriptContent),
+			)
+		},
+	}))
+
+	t.Run("With binary name containing shell metacharacters", core.Test(&core.TestConfig{
+		Commands:   registry.GetCommands(),
+		Cmd:        `'scw $(echo injected)' registry install-docker-helper path={{ .HOME }}`,
+		TmpHomeDir: true,
+		PromptResponseMocks: []string{
+			"yes",
+		},
+		Check: func(t *testing.T, ctx *core.CheckFuncCtx) {
+			t.Helper()
+			helperScriptPath := path.Join(ctx.Meta["HOME"].(string), "docker-credential-scw $(echo injected)")
+			scriptContent, err := os.ReadFile(helperScriptPath)
+			require.NoError(t, err)
+			assert.Equal(t,
+				"#!/bin/sh\n'scw $(echo injected)' registry docker-helper \"$@\"\n",
+				string(scriptContent),
+			)
 		},
 	}))
 }
