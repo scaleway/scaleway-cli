@@ -29,7 +29,7 @@ func Test_Server_Create_WithVolumes(t *testing.T) {
 			core.TestCheckExitCode(0),
 			testServerLocalVolumesSize(0, 20*scw.GB),
 		),
-		AfterFunc: deleteServer(t, "CmdResult"),
+		AfterFunc: deleteServer("CmdResult"),
 	}))
 
 	t.Run("valid single local snapshot", core.Test(&core.TestConfig{
@@ -53,8 +53,8 @@ func Test_Server_Create_WithVolumes(t *testing.T) {
 			testServerLocalVolumesSize(0, 20*scw.GB),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "Server"),
-			deleteServer(t, "CmdResult"),
+			deleteServer("Server"),
+			deleteServer("CmdResult"),
 			deleteSnapshot("Snapshot"),
 		),
 	}))
@@ -70,7 +70,7 @@ func Test_Server_Create_WithVolumes(t *testing.T) {
 			testServerLocalVolumesSize(0, 10*scw.GB),
 			testServerLocalVolumesSize(1, 10*scw.GB),
 		),
-		AfterFunc: deleteServer(t, "CmdResult"),
+		AfterFunc: deleteServer("CmdResult"),
 	}))
 
 	t.Run("valid double snapshot", core.Test(&core.TestConfig{
@@ -101,8 +101,8 @@ func Test_Server_Create_WithVolumes(t *testing.T) {
 			testServerBlockVolumesSize(1, 20*scw.GB),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "Server"),
-			deleteServer(t, "CmdResult"),
+			deleteServer("Server"),
+			deleteServer("CmdResult"),
 			deleteBlockSnapshot("Snapshot"),
 		),
 	}))
@@ -120,7 +120,7 @@ func Test_Server_Create_WithVolumes(t *testing.T) {
 			testServerBlockVolumesSize(2, 5*scw.GB),
 			testServerBlockVolumesSize(3, 10*scw.GB),
 		),
-		AfterFunc: deleteServer(t, "CmdResult"),
+		AfterFunc: deleteServer("CmdResult"),
 	}))
 
 	t.Run("sbs additional volumes from id", core.Test(&core.TestConfig{
@@ -149,7 +149,7 @@ func Test_Server_Create_WithVolumes(t *testing.T) {
 			core.TestCheckExitCode(0),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 
@@ -174,7 +174,7 @@ func Test_Server_Create_WithVolumes(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 
@@ -195,7 +195,7 @@ func Test_Server_Create_WithVolumes(t *testing.T) {
 			testServerBlockVolumesSize(0, 20*scw.GB),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 
@@ -236,7 +236,7 @@ func Test_Server_Create_WithVolumes(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 
@@ -302,9 +302,11 @@ func Test_Server_AttachVolume(t *testing.T) {
 				)
 				assert.Equal(t, volumeID, rootVolume.ID)
 			},
+			testServerLocalVolumesSize(0, 20*scw.GB),
+			testServerBlockVolumesSize(1, 10*scw.GB),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 
@@ -338,10 +340,24 @@ func Test_Server_AttachVolume(t *testing.T) {
 				)
 				assert.Equal(t, volumeID, rootVolume.ID)
 			},
+			testServerLocalVolumesSize(0, 20*scw.GB),
+			testServerLocalVolumesSize(1, 10*scw.GB),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "CmdResult"),
+			deleteServer("CmdResult"),
 		),
+	}))
+
+	t.Run("Invalid", core.Test(&core.TestConfig{
+		Commands:   instance.GetCommands(),
+		BeforeFunc: createServer("Server"),
+		Cmd: "scw instance server attach-volume server-id={{ .Server.ID }} volume-type=l_ssd " +
+			"volume-id=11111111-1111-1111-1111-111111111111",
+		Check: core.TestCheckCombine(
+			core.TestCheckGolden(),
+			core.TestCheckExitCode(1),
+		),
+		AfterFunc: deleteServer("Server"),
 	}))
 }
 
@@ -372,7 +388,7 @@ func Test_Server_DetachVolume(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 
@@ -402,8 +418,19 @@ func Test_Server_DetachVolume(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "CmdResult"),
+			deleteServer("CmdResult"),
 		),
+	}))
+
+	t.Run("Invalid", core.Test(&core.TestConfig{
+		Commands:   instance.GetCommands(),
+		BeforeFunc: createServer("Server"),
+		Cmd:        "scw instance server detach-volume volume-id=11111111-1111-1111-1111-111111111111 server-id={{ .Server.ID }}",
+		Check: core.TestCheckCombine(
+			core.TestCheckGolden(),
+			core.TestCheckExitCode(1),
+		),
+		AfterFunc: deleteServer("Server"),
 	}))
 }
 
@@ -442,7 +469,7 @@ func Test_Server_Filesystem(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "Server"),
+			deleteServer("Server"),
 			core.ExecAfterCmd(
 				"scw file filesystem delete {{ .FileSystem.ID }}",
 			),
@@ -485,7 +512,7 @@ func Test_Server_Filesystem(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "Server"),
+			deleteServer("Server"),
 			core.ExecAfterCmd(
 				"scw file filesystem delete {{ .FileSystem.ID }}",
 			),

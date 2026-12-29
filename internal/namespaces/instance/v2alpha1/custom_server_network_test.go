@@ -13,8 +13,6 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-const testZone = "fr-par-1"
-
 func Test_Server_Create_WithIPs(t *testing.T) {
 	cmds := instance.GetCommands()
 
@@ -37,7 +35,7 @@ func Test_Server_Create_WithIPs(t *testing.T) {
 			},
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteServer(t, "CmdResult"),
+		AfterFunc: deleteServer("CmdResult"),
 	}))
 
 	t.Run("existing IP", core.Test(&core.TestConfig{
@@ -71,7 +69,7 @@ func Test_Server_Create_WithIPs(t *testing.T) {
 			},
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteServer(t, "CmdResult"),
+		AfterFunc: deleteServer("CmdResult"),
 	}))
 
 	t.Run("existing IP ID", core.Test(&core.TestConfig{
@@ -97,7 +95,7 @@ func Test_Server_Create_WithIPs(t *testing.T) {
 			},
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteServer(t, "CmdResult"),
+		AfterFunc: deleteServer("CmdResult"),
 	}))
 
 	t.Run("with ipv6", core.Test(&core.TestConfig{
@@ -120,7 +118,7 @@ func Test_Server_Create_WithIPs(t *testing.T) {
 			},
 			core.TestCheckExitCode(0),
 		),
-		AfterFunc: deleteServer(t, "CmdResult"),
+		AfterFunc: deleteServer("CmdResult"),
 	}))
 
 	t.Run("with ipv6 and ipv4", core.Test(&core.TestConfig{
@@ -150,7 +148,7 @@ func Test_Server_Create_WithIPs(t *testing.T) {
 				assert.True(t, isIPAMIPv6(t, ctx, ipV6.ID, server.Zone))
 			},
 		),
-		AfterFunc: deleteServer(t, "CmdResult"),
+		AfterFunc: deleteServer("CmdResult"),
 	}))
 }
 
@@ -185,7 +183,7 @@ func Test_Server_AttachIP(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 
@@ -220,7 +218,7 @@ func Test_Server_AttachIP(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 }
@@ -271,7 +269,7 @@ func Test_Server_DetachIP(t *testing.T) {
 		),
 		AfterFunc: core.AfterFuncCombine(
 			ipam.DeleteIP("IPAMIP2"),
-			deleteServer(t, "CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 
@@ -319,7 +317,7 @@ func Test_Server_DetachIP(t *testing.T) {
 		),
 		AfterFunc: core.AfterFuncCombine(
 			ipam.DeleteIP("IPAMIP1"),
-			deleteServer(t, "CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 }
@@ -355,7 +353,7 @@ func Test_Server_PrivateNetworkInterface(t *testing.T) {
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 
@@ -371,14 +369,13 @@ func Test_Server_PrivateNetworkInterface(t *testing.T) {
 			core.TestCheckExitCode(0),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
-				assert.NotNil(t, ctx.Result)
+				assert.NoError(t, ctx.Err)
 				server := getServerFromMetaOrFail(t, ctx.Meta, "CmdResult")
-
 				assert.Empty(t, server.PrivateNetworkInterfaces)
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "CmdResult"),
+			deleteServer("CmdResult"),
 		),
 	}))
 }

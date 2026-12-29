@@ -28,6 +28,7 @@ ARGS:
   [public-network-interface.ips.{index}.ipam-ip-id]            ID of the IPAM IP to attach
   [public-network-interface.ips.{index}.new-ip.type]           Type of IP to book (unknown_ip_type | zonal_ipv4 | zonal_ipv6)
   [public-network-interface.ips.{index}.new-ip.tags.{index}]   Tags to associate with the IP
+  [cloud-init]                                                 The cloud-init script to use (Support file loading with @/path/to/file)
   [zone=fr-par-1]                                              Zone to target. If none is passed will use default zone from the config (fr-par-1 | fr-par-2 | fr-par-3 | nl-ams-1 | nl-ams-2 | nl-ams-3 | pl-waw-1 | pl-waw-2 | pl-waw-3 | it-mil-1 | it-mil-2 | it-mil-3)
 
 FLAGS:

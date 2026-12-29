@@ -1,8 +1,8 @@
 package instance_test
 
 import (
+	"os"
 	"testing"
-	"time"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/config"
@@ -19,7 +19,10 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-const testImageLabelLatest = "ubuntu_resolute"
+const (
+	testImageLabelLatest = "ubuntu_resolute"
+	testZone             = "fr-par-1"
+)
 
 func Test_Server_Create(t *testing.T) {
 	cmds := instance.GetCommands()
@@ -45,7 +48,7 @@ func Test_Server_Create(t *testing.T) {
 				assert.Equal(t, "server-create", server.Tags[1])
 			},
 		),
-		AfterFunc: deleteServer(t, "CmdResult"),
+		AfterFunc: deleteServer("CmdResult"),
 	}))
 
 	t.Run("Placement Group", core.Test(&core.TestConfig{
@@ -70,7 +73,7 @@ func Test_Server_Create(t *testing.T) {
 				assert.Equal(t, expectedPGID, *server.PlacementGroupID)
 			},
 		),
-		AfterFunc: deleteServer(t, "CmdResult"),
+		AfterFunc: deleteServer("CmdResult"),
 	}))
 
 	t.Run("Security Group", core.Test(&core.TestConfig{
@@ -95,7 +98,7 @@ func Test_Server_Create(t *testing.T) {
 				assert.Equal(t, expectedSGID, server.PublicNetworkInterface.SecurityGroupID)
 			},
 		),
-		AfterFunc: deleteServer(t, "CmdResult"),
+		AfterFunc: deleteServer("CmdResult"),
 	}))
 
 	t.Run("Rdp password", core.Test(&core.TestConfig{
@@ -126,42 +129,11 @@ func Test_Server_Create(t *testing.T) {
 				assert.Equal(t, "POP2-2C-8G-WIN", server.ServerType)
 				assert.NotNil(t, server.WindowsRdpPassword)
 				assert.Equal(t, expectedSSHKeyID, server.WindowsRdpPassword.RdpSSHKeyID)
-
-				api := instanceSDK.NewAPI(ctx.Client)
-
-				retryInterval := 20 * time.Second
-				if core.DefaultRetryInterval != nil {
-					retryInterval = *core.DefaultRetryInterval
-				}
-
-				timeout := time.NewTimer(5 * time.Minute)
-				defer timeout.Stop()
-
-				for {
-					var err error
-					server, err = api.GetServer(&instanceSDK.GetServerRequest{
-						Zone:     server.Zone,
-						ServerID: server.ID,
-					}, scw.WithContext(t.Context()))
-					require.NoError(t, err)
-
-					if server.WindowsRdpPassword != nil &&
-						server.WindowsRdpPassword.EncryptedPassword != "" {
-						break
-					}
-
-					select {
-					case <-timeout.C:
-						t.Fatalf("timed out waiting for RDP password of server %q", server.ID)
-					case <-time.After(retryInterval):
-					}
-				}
-
-				assert.NotEmpty(t, server.WindowsRdpPassword.EncryptedPassword)
+				waitAndAssertRdpPassword(t, instanceSDK.NewAPI(ctx.Client), server)
 			},
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "CmdResult"),
+			deleteServer("CmdResult"),
 			core.ExecAfterCmd("scw iam ssh-key delete {{ .SSHKey.ID }}"),
 		),
 		TmpHomeDir: true,
@@ -219,8 +191,8 @@ func Test_Server(t *testing.T) {
 			core.TestCheckExitCode(0),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "Server1"),
-			deleteServer(t, "Server2"),
+			deleteServer("Server1"),
+			deleteServer("Server2"),
 		),
 	}))
 }

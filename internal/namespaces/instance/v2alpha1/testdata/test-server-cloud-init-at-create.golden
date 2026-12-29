@@ -1,0 +1,80 @@
+🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
+🟩🟩🟩 STDOUT️ 🟩🟩🟩️
+ID                           d9b341b8-9992-467b-bb38-e9cc516d5b60
+Srn                          srn://instance.scw.eu/zones/fr-par-1/servers/d9b341b8-9992-467b-bb38-e9cc516d5b60
+Name                         cli-srv-confident-archimedes
+ProjectID                    fa1e3217-dc80-42ac-85c3-3f034b78b552
+ServerType                   DEV1-S
+Status                       stopped
+Architecture                 x86_64
+CreatedAt                    few seconds ago
+UpdatedAt                    few seconds ago
+RescueMode                   false
+StatusDetail                 -
+Zone                         fr-par-1
+MaintenanceInfo.Description  -
+
+Volumes:
+ID  VOLUME TYPE
+
+Public Network Interface:
+Status                    available
+MacAddress                de:00:00:f8:2e:6c
+SecurityGroupID           ff73465e-bfd3-4e9f-816e-f8138809a870
+IPs.0.ID                  8d986ffd-8e5a-4f47-9043-0acca65bb54c
+IPs.0.Dynamic             false
+IPs.0.Status              attached
+IPs.0.Default             true
+IPs.0.ProvisionedAddress  78.232.63.95/32
+DNS                       d9b341b8-9992-467b-bb38-e9cc516d5b60.pub.instances.scw.cloud
+
+Runtime Info:
+Spot            false
+PhysicalHostID  -
+🟩🟩🟩 JSON STDOUT 🟩🟩🟩
+{
+  "id": "d9b341b8-9992-467b-bb38-e9cc516d5b60",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/d9b341b8-9992-467b-bb38-e9cc516d5b60",
+  "name": "cli-srv-confident-archimedes",
+  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+  "tags": [],
+  "server_type": "DEV1-S",
+  "placement_group_id": null,
+  "dedicated_pool_id": null,
+  "status": "stopped",
+  "volumes": [],
+  "filesystems": [],
+  "architecture": "x86_64",
+  "created_at": "1970-01-01T00:00:00.0Z",
+  "updated_at": "1970-01-01T00:00:00.0Z",
+  "private_network_interfaces": [],
+  "rescue_mode": false,
+  "boot_volume_id": null,
+  "status_detail": "",
+  "windows_rdp_password": null,
+  "public_network_interface": {
+    "status": "available",
+    "mac_address": "de:00:00:f8:2e:6c",
+    "security_group_id": "ff73465e-bfd3-4e9f-816e-f8138809a870",
+    "ips": [
+      {
+        "id": "8d986ffd-8e5a-4f47-9043-0acca65bb54c",
+        "dynamic": false,
+        "status": "attached",
+        "default": true,
+        "provisioned_address": "78.232.63.95/32"
+      }
+    ],
+    "dns": "d9b341b8-9992-467b-bb38-e9cc516d5b60.pub.instances.scw.cloud"
+  },
+  "zone": "fr-par-1",
+  "runtime_info": {
+    "spot": false,
+    "physical_host_id": ""
+  },
+  "maintenance_info": {
+    "description": "",
+    "planned_start_at": null
+  },
+  "Warnings": null
+}

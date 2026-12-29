@@ -27,7 +27,7 @@ func Test_UserData(t *testing.T) {
 		),
 		Commands:  cmds,
 		Cmd:       "scw instance user-data get server-id={{.Server.ID}} key=happy",
-		AfterFunc: deleteServer(t, "Server"),
+		AfterFunc: deleteServer("Server"),
 		Check: core.TestCheckCombine(
 			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
@@ -41,7 +41,7 @@ func Test_UserData(t *testing.T) {
 		BeforeFunc: createServer("Server"),
 		Commands:   cmds,
 		Cmd:        "scw instance user-data get server-id={{.Server.ID}} key=happy",
-		AfterFunc:  deleteServer(t, "Server"),
+		AfterFunc:  deleteServer("Server"),
 		Check: core.TestCheckCombine(
 			core.TestCheckGolden(),
 			core.TestCheckExitCode(1),
@@ -63,7 +63,7 @@ func Test_UserData(t *testing.T) {
 		),
 		Commands:  cmds,
 		Cmd:       "scw instance user-data list server-id={{ .Server.ID }}",
-		AfterFunc: deleteServer(t, "Server"),
+		AfterFunc: deleteServer("Server"),
 		Check: core.TestCheckCombine(
 			core.TestCheckGolden(),
 			core.TestCheckExitCode(0),
@@ -100,7 +100,7 @@ func Test_UserData_SetUploadFile(t *testing.T) {
 			core.TestCheckGolden(),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
-				err = assertUserDataContentAtKey(t, ctx, "foobar", content)
+				err = assertUserDataContentAtKey(t, ctx, "Server", "foobar", content)
 				if err != nil {
 					t.Error(err)
 				}
@@ -110,7 +110,7 @@ func Test_UserData_SetUploadFile(t *testing.T) {
 			func(_ *core.AfterFuncCtx) error {
 				return deleteTmpFile(file)
 			},
-			deleteServer(t, "Server"),
+			deleteServer("Server"),
 		),
 	}))
 }
@@ -153,7 +153,7 @@ users:
 			core.TestCheckGolden(),
 			func(t *testing.T, ctx *core.CheckFuncCtx) {
 				t.Helper()
-				err = assertUserDataContentAtKey(t, ctx, "cloud-init", content)
+				err = assertUserDataContentAtKey(t, ctx, "Server", "cloud-init", content)
 				if err != nil {
 					t.Error(err)
 				}
@@ -163,22 +163,19 @@ users:
 			func(_ *core.AfterFuncCtx) error {
 				return deleteTmpFile(file)
 			},
-			deleteServer(t, "Server"),
+			deleteServer("Server"),
 		),
 	}))
 }
 
-func assertUserDataContentAtKey(t *testing.T,
-	ctx *core.CheckFuncCtx,
-	key, expected string,
-) error {
+func assertUserDataContentAtKey(t *testing.T, ctx *core.CheckFuncCtx, serverMetaKey, userDataKey, expected string) error {
 	t.Helper()
-	server := getServerFromMetaOrFail(t, ctx.Meta, "Server")
+	server := getServerFromMetaOrFail(t, ctx.Meta, serverMetaKey)
 
 	ud, err := instanceSDK.NewAPI(ctx.Client).GetUserData(&instanceSDK.GetUserDataRequest{
 		Zone:     testZone,
 		ServerID: server.ID,
-		Key:      key,
+		Key:      userDataKey,
 	}, scw.WithContext(t.Context()))
 	if err != nil {
 		return err

@@ -11,6 +11,7 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	instance "github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v2alpha1"
@@ -20,6 +21,7 @@ import (
 	ipamSDK "github.com/scaleway/scaleway-sdk-go/api/ipam/v1"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 	"golang.org/x/crypto/ssh"
 )
 
@@ -59,32 +61,6 @@ func getServerFromMetaOrFail(
 		return resp
 	case *instance.ServerWithWarningsResponse:
 		return resp.Server
-	// case *instance.customServer: // TODO: temporary
-	//	return &instanceSDK.Server{
-	//		ID:                       resp.ID,
-	//		Srn:                      resp.Srn,
-	//		Name:                     resp.Name,
-	//		ProjectID:                resp.ProjectID,
-	//		Tags:                     resp.Tags,
-	//		ServerType:               resp.ServerType,
-	//		PlacementGroupID:         resp.PlacementGroupID,
-	//		DedicatedPoolID:          resp.DedicatedPoolID,
-	//		Status:                   resp.Status,
-	//		Volumes:                  resp.Volumes,
-	//		Filesystems:              resp.Filesystems,
-	//		Architecture:             resp.Architecture,
-	//		CreatedAt:                resp.CreatedAt,
-	//		UpdatedAt:                resp.UpdatedAt,
-	//		PrivateNetworkInterfaces: resp.PrivateNetworkInterfaces,
-	//		RescueMode:               resp.RescueMode,
-	//		BootVolumeID:             resp.BootVolumeID,
-	//		StatusDetail:             resp.StatusDetail,
-	//		WindowsRdpPassword:       resp.WindowsRdpPassword,
-	//		PublicNetworkInterface:   resp.PublicNetworkInterface,
-	//		Zone:                     resp.Zone,
-	//		RuntimeInfo:              resp.RuntimeInfo,
-	//		// MaintenanceInfo:          resp.,
-	//	}
 	case nil:
 		t.Errorf("server in meta at %q is nil", metaKey)
 	default:
@@ -96,24 +72,25 @@ func getServerFromMetaOrFail(
 	return nil
 }
 
-// func getServerFromMeta(meta core.TestMetadata, metaKey string) *instanceSDK.Server {
-//	switch resp := meta[metaKey].(type) {
-//	case *instanceSDK.Server:
-//		return resp
-//	case *instance.ServerWithWarningsResponse:
-//		return resp.Server
-//	default:
-//		return nil
-//	}
-//}
+func getServerFromMeta(meta core.TestMetadata, metaKey string) *instanceSDK.Server {
+	switch resp := meta[metaKey].(type) {
+	case *instanceSDK.Server:
+		return resp
+	case *instance.ServerWithWarningsResponse:
+		return resp.Server
+	default:
+		return nil
+	}
+}
 
 // deleteServer deletes a server and all its attached resources (IPs, volumes, private-network-interfaces)
 // previously registered in the context Meta at metaKey.
-func deleteServer(t *testing.T, metaKey string) core.AfterFunc {
-	t.Helper()
-
+func deleteServer(metaKey string) core.AfterFunc {
 	return func(ctx *core.AfterFuncCtx) error {
-		server := getServerFromMetaOrFail(t, ctx.Meta, metaKey)
+		server := getServerFromMeta(ctx.Meta, metaKey)
+		if server == nil {
+			return fmt.Errorf("could not find any server at meta key %q", metaKey)
+		}
 
 		cmd := "scw instance server "
 		if server.Status == instanceSDK.ServerStatusStarted ||
@@ -229,6 +206,58 @@ func isIPAMIPv6(t *testing.T, ctx *core.CheckFuncCtx, ipID string, zone scw.Zone
 	}
 
 	return ipamIP.IsIPv6
+}
+
+// Server Windows RDP Password
+
+func waitAndAssertRdpPassword(t *testing.T, api *instanceSDK.API, server *instanceSDK.Server) {
+	retryInterval := 20 * time.Second
+	if core.DefaultRetryInterval != nil {
+		retryInterval = *core.DefaultRetryInterval
+	}
+
+	timeout := time.NewTimer(10 * time.Minute)
+	defer timeout.Stop()
+
+	for {
+		var err error
+		server, err = api.GetServer(&instanceSDK.GetServerRequest{
+			Zone:     server.Zone,
+			ServerID: server.ID,
+		}, scw.WithContext(t.Context()))
+		require.NoError(t, err)
+
+		if server.WindowsRdpPassword != nil &&
+			server.WindowsRdpPassword.EncryptedPassword != "" {
+			break
+		}
+
+		select {
+		case <-timeout.C:
+			t.Fatalf("timed out waiting for RDP password of server %q", server.ID)
+		case <-time.After(retryInterval):
+		}
+	}
+
+	assert.NotEmpty(t, server.WindowsRdpPassword.EncryptedPassword)
+}
+
+//
+// Placement Group
+//
+
+// createPlacementGroup creates a placement group and registers it in the context Meta at metaKey.
+func createPlacementGroup(metaKey string) core.BeforeFunc {
+	return core.ExecStoreBeforeCmd(
+		metaKey,
+		"scw instance placement-group create policy-type=max_availability",
+	)
+}
+
+func deletePlacementGroup(metaKey string) core.AfterFunc {
+	return core.ExecAfterCmd(
+		fmt.Sprintf("scw instance placement-group delete {{ .%s.ID }}", metaKey),
+	)
 }
 
 //

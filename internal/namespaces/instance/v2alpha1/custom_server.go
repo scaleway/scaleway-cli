@@ -9,6 +9,8 @@ import (
 
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
+	instanceSDK "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
+	"github.com/scaleway/scaleway-sdk-go/logger"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 )
 
@@ -23,7 +25,8 @@ type customCreateServerRequest struct {
 	AdditionalVolumes []string
 	Image             string
 	IP                *string
-	// CloudInit
+	Stopped           bool
+	CloudInit         string
 }
 
 func serverCreateBuilder(c *core.Command) *core.Command {
@@ -45,12 +48,21 @@ func serverCreateBuilder(c *core.Command) *core.Command {
 	c.ArgSpecs.AddBefore("public-network-interface.ips.{index}.ipam-ip-id", &core.ArgSpec{
 		Name:  "ip",
 		Short: `Either an IP, an IP ID, ('new', 'ipv4', 'ipv6' or 'both') to create new IPs, 'none' for no public IP (new | ipv4 | ipv6 | both | none | <ipam-id> | <ipam-reserved-address>)`,
-		// Default: core.DefaultValueSetter("new"),
+		// Default: core.DefaultValueSetter("new"), // TODO: does the default behavior change ?
+	})
+
+	c.ArgSpecs.AddBefore("zone", &core.ArgSpec{
+		Name:        "cloud-init",
+		Short:       "The cloud-init script to use",
+		CanLoadFile: true,
 	})
 
 	c.ArgsType = reflect.TypeFor[customCreateServerRequest]()
 
-	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
+	c.Run = func(ctx context.Context, argsI any) (any, error) {
+		//
+		// Parse the request
+		//
 		args := argsI.(*customCreateServerRequest)
 		req := args.CreateServerRequest
 
@@ -76,7 +88,55 @@ func serverCreateBuilder(c *core.Command) *core.Command {
 			req.PublicNetworkInterface.SecurityGroupID = args.SecurityGroupID
 		}
 
-		server, err := runner(ctx, req)
+		//
+		// Create the server
+		//
+		instanceAPI := instanceSDK.NewAPI(core.ExtractClient(ctx))
+		server, err := instanceAPI.CreateServer(req, scw.WithContext(ctx))
+		if err != nil {
+			return newServerWithWarningsResponse(nil, warnings...), err
+		}
+
+		//
+		// Set cloud-init
+		//
+		if args.CloudInit != "" {
+			err = instanceAPI.SetServerCloudInit(&instanceSDK.SetServerCloudInitRequest{
+				Zone:     args.Zone,
+				ServerID: server.ID,
+				Content:  []byte(args.CloudInit),
+			}, scw.WithContext(ctx))
+			if err != nil {
+				logger.Warningf(
+					"error while setting up your cloud-init metadata: %s. Note that the server is successfully created.",
+					err,
+				)
+			} else {
+				logger.Debugf("cloud-init set")
+			}
+		}
+
+		//
+		// Start server by default
+		//
+		if !args.Stopped {
+			logger.Debugf("starting server")
+			_, err := instanceAPI.StartServer(&instanceSDK.StartServerRequest{
+				Zone:     args.Zone,
+				ServerID: server.ID,
+			}, scw.WithContext(ctx))
+			if err != nil {
+				logger.Warningf(
+					"Cannot start the server: %s. Note that the server is successfully created.",
+					err,
+				)
+			} else {
+				logger.Debugf("server started")
+			}
+		}
+
+		// Display warning if server-type is deprecated
+		warnings = append(warnings, warnIfServerTypeIsDeprecated(ctx, server)...)
 
 		return newServerWithWarningsResponse(server, warnings...), err
 	}
@@ -126,20 +186,20 @@ func serverListBuilder(c *core.Command) *core.Command {
 	return c
 }
 
-type CustomGetServerResponse struct {
-	*instance.Server
-	Image                    customImage `json:"image"`
-	Volumes                  []*customVolume
-	PublicNetworkInterface   *customPubNetworkInterface    `json:"public_network_interface"`
-	PrivateNetworkInterfaces []*customPrivNetworkInterface `json:"private_network_interfaces"`
-	Warnings                 []string                      `json:"warnings"`
-}
-
 func serverGetBuilder(c *core.Command) *core.Command {
 	c.APIVersion = "v2alpha1"
 
 	c.ArgSpecs.GetByName("server-id").Positional = true
 	c.ArgSpecs.GetPositionalArg().AutoCompleteFunc = autocompleteServerID
+
+	type customGetServerResponse struct {
+		*instance.Server
+		Image                    customImage `json:"image"`
+		Volumes                  []*customVolume
+		PublicNetworkInterface   *customPubNetworkInterface    `json:"public_network_interface"`
+		PrivateNetworkInterfaces []*customPrivNetworkInterface `json:"private_network_interfaces"`
+		Warnings                 []string                      `json:"warnings"`
+	}
 
 	c.Interceptor = func(ctx context.Context, argsI any, runner core.CommandRunner) (any, error) {
 		rawResp, err := runner(ctx, argsI)
@@ -177,7 +237,7 @@ func serverGetBuilder(c *core.Command) *core.Command {
 			Name: strings.TrimSuffix(volumes[0].Name, "sbs_volume_0"),
 		}
 
-		return &CustomGetServerResponse{
+		return &customGetServerResponse{
 			server,
 			image,
 			volumes,

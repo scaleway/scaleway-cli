@@ -34,7 +34,7 @@ func Test_PrivateNetworkInterface_Create(t *testing.T) {
 			core.TestCheckGolden(),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "Server"),
+			deleteServer("Server"),
 			testhelpers.DeletePN(),
 		),
 	}))
@@ -74,7 +74,7 @@ func Test_PrivateNetworkInterface_Create(t *testing.T) {
 			core.TestCheckGolden(),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "Server"),
+			deleteServer("Server"),
 			ipam.DeleteIP("IPAMIP"),
 			testhelpers.DeletePN(),
 		),
@@ -149,7 +149,7 @@ func Test_PrivateNetworkInterface_Update(t *testing.T) {
 			core.TestCheckGolden(),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "Server"),
+			deleteServer("Server"),
 			testhelpers.DeletePN(),
 		),
 	}))
@@ -175,7 +175,7 @@ func Test_PrivateNetworkInterface_List(t *testing.T) {
 			core.TestCheckGolden(),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "Server"),
+			deleteServer("Server"),
 			testhelpers.DeletePN(),
 		),
 	}))
@@ -209,8 +209,8 @@ func Test_PrivateNetworkInterface_List(t *testing.T) {
 			core.TestCheckGolden(),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "ServerA"),
-			deleteServer(t, "ServerB"),
+			deleteServer("ServerA"),
+			deleteServer("ServerB"),
 			testhelpers.DeletePN(),
 		),
 	}))
@@ -236,7 +236,7 @@ func Test_PrivateNetworkInterface_Get(t *testing.T) {
 			core.TestCheckGolden(),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "Server"),
+			deleteServer("Server"),
 			testhelpers.DeletePN(),
 		),
 	}))
@@ -257,7 +257,7 @@ func Test_PrivateNetworkInterface_Get(t *testing.T) {
 			core.TestCheckGolden(),
 		),
 		AfterFunc: core.AfterFuncCombine(
-			deleteServer(t, "Server"),
+			deleteServer("Server"),
 			testhelpers.DeletePN(),
 		),
 	}))
