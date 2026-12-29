@@ -245,7 +245,7 @@ func createToken(
 ) (*cockpit.Token, bool, error) {
 	token, err := cockpitAPI.CreateToken(&cockpit.RegionalAPICreateTokenRequest{
 		Region: region,
-		Name:   "cli-generated-for-container-logs",
+		Name:   core.GetRandomName("cli-logs"),
 		TokenScopes: []cockpit.TokenScope{
 			scope,
 		},

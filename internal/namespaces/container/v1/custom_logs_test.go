@@ -18,7 +18,7 @@ func Test_ContainerLogs(t *testing.T) {
 			createNamespace("Namespace"),
 			core.ExecStoreBeforeCmd("Container", fmt.Sprintf(
 				"scw container container create namespace-id={{ .Namespace.ID }} name=%s image=%s -w",
-				core.GetRandomName("test-logs"),
+				core.GetRandomName("test"),
 				image,
 			)),
 		),
@@ -38,7 +38,7 @@ func Test_ContainerLogs(t *testing.T) {
 			createNamespace("Namespace"),
 			core.ExecStoreBeforeCmd("Container", fmt.Sprintf(
 				"scw container container create namespace-id={{ .Namespace.ID }} name=%s image=%s -w",
-				core.GetRandomName("test-logs"),
+				core.GetRandomName("test"),
 				image,
 			)),
 		),
