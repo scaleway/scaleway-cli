@@ -477,8 +477,6 @@ scw cockpit grafana-user reset-password [arg=value ...]
 
 Managed alerts management commands.
 
-Managed alerts management commands.
-
 **Usage:**
 
 ```shell

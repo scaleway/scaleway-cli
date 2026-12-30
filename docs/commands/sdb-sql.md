@@ -210,8 +210,6 @@ scw sdb-sql database update <database-id ...> [arg=value ...]
 
 
 
-
-
 **Usage:**
 
 ```shell

@@ -6,8 +6,6 @@ Send feedback to the Scaleway CLI Team!
 
 Send a bug-report to the Scaleway CLI team.
 
-Send a bug-report to the Scaleway CLI team.
-
 **Usage:**
 
 ```shell
@@ -17,8 +15,6 @@ scw feedback bug
 
 
 ## Send a feature request
-
-Send a feature request to the Scaleway CLI team.
 
 Send a feature request to the Scaleway CLI team.
 

@@ -271,8 +271,6 @@ scw container container update <container-id ...> [arg=value ...]
 
 Automatically build and deploy a container.
 
-Automatically build and deploy a container.
-
 **Usage:**
 
 ```shell

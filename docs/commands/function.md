@@ -119,8 +119,6 @@ scw function cron update <cron-id ...> [arg=value ...]
 
 Create or fetch, upload and deploy your function
 
-Create or fetch, upload and deploy your function
-
 **Usage:**
 
 ```shell
