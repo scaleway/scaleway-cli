@@ -70,37 +70,63 @@ type BootstrapConfig struct {
 	Platform platform.Platform
 }
 
-// Bootstrap is the main entry point. It is directly called from main.
-// BootstrapConfig.Args is usually os.Args
-// BootstrapConfig.Commands is a list of command available in CLI.
-func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, result any, err error) {
-	// Handles Flags
-	var debug bool
-	var betaFlag bool
-	var profileFlag string
-	var configPathFlag string
-	var outputFlag string
-	var noHeadersFlag bool
+type globalFlags struct {
+	debug      bool
+	beta       bool
+	profile    string
+	configPath string
+	output     string
+	noHeaders  bool
+}
 
-	flags := pflag.NewFlagSet(config.Args[0], pflag.ContinueOnError)
-	flags.StringVarP(&profileFlag, "profile", "p", "", "The config profile to use")
-	flags.StringVarP(&configPathFlag, "config", "c", "", "The path to the config file")
+func (g *globalFlags) register(flags *pflag.FlagSet) {
+	flags.StringVarP(&g.profile, "profile", "p", "", "The config profile to use")
+	flags.StringVarP(&g.configPath, "config", "c", "", "The path to the config file")
 	flags.StringVarP(
-		&outputFlag,
+		&g.output,
 		"output",
 		"o",
 		cliConfig.DefaultOutput,
 		"Output format: json or human",
 	)
-	flags.BoolVarP(&debug, "debug", "D", os.Getenv("SCW_DEBUG") == "true", "Enable debug mode")
-	flags.BoolVarP(&noHeadersFlag, "no-headers", "H", false, "Skip headers in human output")
+	flags.BoolVarP(&g.debug, "debug", "D", os.Getenv("SCW_DEBUG") == "true", "Enable debug mode")
+	flags.BoolVarP(&g.noHeaders, "no-headers", "H", false, "Skip headers in human output")
 	flags.BoolVarP(
-		&betaFlag,
+		&g.beta,
 		"beta",
 		"B",
 		os.Getenv(scw.ScwEnableBeta) == "true",
 		"Enable beta mode",
 	)
+}
+
+// IsShellCommand reports whether args (including argv[0]) invokes the shell command.
+// It parses only the leading global flags and rejects unknown flags before the command.
+func IsShellCommand(args []string) bool {
+	if len(args) == 0 {
+		return false
+	}
+
+	var ignored globalFlags
+	flags := pflag.NewFlagSet(args[0], pflag.ContinueOnError)
+	ignored.register(flags)
+	flags.SetInterspersed(false)
+	flags.Usage = func() {}
+	if err := flags.Parse(args[1:]); err != nil {
+		return false
+	}
+
+	return len(flags.Args()) > 0 && flags.Args()[0] == "shell"
+}
+
+// Bootstrap is the main entry point. It is directly called from main.
+// BootstrapConfig.Args is usually os.Args
+// BootstrapConfig.Commands is a list of command available in CLI.
+func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, result any, err error) {
+	// Handles Flags
+	var opts globalFlags
+	flags := pflag.NewFlagSet(config.Args[0], pflag.ContinueOnError)
+	opts.register(flags)
 	// Ignore unknown flag
 	flags.ParseErrorsAllowlist.UnknownFlags = true
 	// Make sure usage is never print by the parse method. (It should only be print by cobra)
@@ -118,17 +144,17 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 	// SCW_ENABLE_BETA environment variable when set. We keep config.BetaMode as
 	// is when the flag is not set so that callers (e.g. main.go) that already
 	// resolved beta mode before calling Bootstrap are respected.
-	if betaFlag {
+	if opts.beta {
 		config.BetaMode = true
 	}
 
 	// If debug flag is set enable debug mode in SDK logger
 	logLevel := logger.LogLevelWarning
-	if outputFlag != cliConfig.DefaultOutput {
+	if opts.output != cliConfig.DefaultOutput {
 		logLevel = logger.LogLevelError
 	}
 
-	if debug {
+	if opts.debug {
 		logLevel = logger.LogLevelDebug // enable debug mode
 	}
 
@@ -145,10 +171,10 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 
 	// The printer must be the first thing set in order to print errors
 	printer, err := NewPrinter(&PrinterConfig{
-		OutputFlag: outputFlag,
+		OutputFlag: opts.output,
 		Stdout:     config.Stdout,
 		Stderr:     config.Stderr,
-		NoHeaders:  noHeadersFlag,
+		NoHeaders:  opts.noHeaders,
 	})
 	if err != nil {
 		_, _ = fmt.Fprintln(config.Stderr, err)
@@ -185,14 +211,14 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 	// Meta store globally available variables like SDK client.
 	// Meta is injected in a context object that will be passed to all commands.
 	meta := &Meta{
-		ProfileFlag:    profileFlag,
+		ProfileFlag:    opts.profile,
 		BinaryName:     config.Args[0],
 		BuildInfo:      config.BuildInfo,
 		Client:         client,
 		Commands:       config.Commands,
 		OverrideEnv:    config.OverrideEnv,
 		OverrideExec:   config.OverrideExec,
-		ConfigPathFlag: configPathFlag,
+		ConfigPathFlag: opts.configPath,
 		Logger:         log,
 		Platform:       config.Platform,
 
@@ -231,12 +257,12 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 	}
 	meta.CliConfig = cliCfg
 	if cliCfg.Output != cliConfig.DefaultOutput {
-		outputFlag = cliCfg.Output
+		opts.output = cliCfg.Output
 		printer, err = NewPrinter(&PrinterConfig{
-			OutputFlag: outputFlag,
+			OutputFlag: opts.output,
 			Stdout:     config.Stdout,
 			Stderr:     config.Stderr,
-			NoHeaders:  noHeadersFlag,
+			NoHeaders:  opts.noHeaders,
 		})
 		if err != nil {
 			_, _ = fmt.Fprintln(config.Stderr, err)
@@ -267,7 +293,7 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 	setContextOnCommandAndChildren(rootCmd, ctx)
 
 	// ShellMode
-	if len(config.Args) >= 2 && config.Args[1] == "shell" {
+	if IsShellCommand(config.Args) {
 		RunShell(ctx, printer, meta, rootCmd, config.Args)
 
 		return 0, meta.result, nil
@@ -282,15 +308,15 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 	// These flag are already handle at the beginning of this function but we keep this
 	// declaration in order for them to be shown in the cobra usage documentation.
 	rootCmd.PersistentFlags().
-		StringVarP(&profileFlag, "profile", "p", "", "The config profile to use")
+		StringVarP(&opts.profile, "profile", "p", "", "The config profile to use")
 	rootCmd.PersistentFlags().
-		StringVarP(&configPathFlag, "config", "c", "", "The path to the config file")
+		StringVarP(&opts.configPath, "config", "c", "", "The path to the config file")
 	rootCmd.PersistentFlags().
-		StringVarP(&outputFlag, "output", "o", cliConfig.DefaultOutput, "Output format: json or human, see 'scw help output' for more info")
-	rootCmd.PersistentFlags().BoolVarP(&debug, "debug", "D", false, "Enable debug mode")
+		StringVarP(&opts.output, "output", "o", cliConfig.DefaultOutput, "Output format: json or human, see 'scw help output' for more info")
+	rootCmd.PersistentFlags().BoolVarP(&opts.debug, "debug", "D", false, "Enable debug mode")
 	rootCmd.PersistentFlags().
-		BoolVarP(&noHeadersFlag, "no-headers", "H", false, "Skip headers in human output")
-	rootCmd.PersistentFlags().BoolVarP(&betaFlag, "beta", "B", false, "Enable beta mode")
+		BoolVarP(&opts.noHeaders, "no-headers", "H", false, "Skip headers in human output")
+	rootCmd.PersistentFlags().BoolVarP(&opts.beta, "beta", "B", false, "Enable beta mode")
 	rootCmd.SetArgs(args)
 	rootCmd.SetHelpCommand(&cobra.Command{Hidden: true})
 	err = rootCmd.Execute()
