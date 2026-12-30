@@ -218,6 +218,29 @@ func Test_UpgradeInstance(t *testing.T) {
 		Check:     core.TestCheckGolden(),
 		AfterFunc: deleteInstance(),
 	}))
+
+	// Regression: an upgrade that only sets enable-encryption must reach the API
+	// instead of short-circuiting to "Nothing to do!" (see needsUpgrade).
+	t.Run("Enable encryption", core.Test(&core.TestConfig{
+		Commands: rdb.GetCommands(),
+		BeforeFunc: core.BeforeFuncCombine(
+			fetchLatestEngine("PostgreSQL"),
+			createInstance("{{.latestEngine}}"),
+		),
+		Cmd: "scw rdb instance upgrade {{ .Instance.ID }} enable-encryption=true --wait",
+		Check: core.TestCheckCombine(
+			core.TestCheckExitCode(0),
+			func(t *testing.T, ctx *core.CheckFuncCtx) {
+				t.Helper()
+				require.NoError(t, ctx.Err)
+				instance := requireInstanceResult(t, ctx)
+				require.NotNil(t, instance.Encryption)
+				assert.True(t, instance.Encryption.Enabled)
+			},
+			core.TestCheckGolden(),
+		),
+		AfterFunc: deleteInstance(),
+	}))
 }
 
 func Test_UpdateInstance(t *testing.T) {
