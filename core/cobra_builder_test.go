@@ -41,6 +41,63 @@ func Test_UnknownCommand(t *testing.T) {
 	}))
 }
 
+func Test_ParentCommand(t *testing.T) {
+	run := func(_ context.Context, _ any) (any, error) {
+		return "verb was run", nil
+	}
+
+	// A parent without its own Command must print its help, not run its first child.
+	t.Run("Unregistered", func(t *testing.T) {
+		cmds := core.NewCommands(
+			&core.Command{
+				Namespace: "test",
+				Resource:  "server",
+				Verb:      "delete",
+				Short:     "Delete a server",
+				Run:       run,
+			},
+		)
+
+		t.Run("Namespace", core.Test(&core.TestConfig{
+			Commands: cmds,
+			Cmd:      "scw test",
+			Check: core.TestCheckCombine(
+				core.TestCheckGolden(),
+				core.TestCheckExitCode(1),
+			),
+		}))
+
+		t.Run("Resource", core.Test(&core.TestConfig{
+			Commands: cmds,
+			Cmd:      "scw test server",
+			Check: core.TestCheckCombine(
+				core.TestCheckGolden(),
+				core.TestCheckExitCode(1),
+			),
+		}))
+	})
+
+	// A parent registered after its children still provides the metadata, and the first one wins.
+	t.Run("RegisteredAfterChild", core.Test(&core.TestConfig{
+		Commands: core.NewCommands(
+			&core.Command{
+				Namespace: "test",
+				Resource:  "server",
+				Verb:      "delete",
+				Short:     "Delete a server",
+				Run:       run,
+			},
+			&core.Command{Namespace: "test", Resource: "server", Short: "Manage servers"},
+			&core.Command{Namespace: "test", Long: "Test namespace"},
+		),
+		Cmd: "scw test -h",
+		Check: core.TestCheckCombine(
+			core.TestCheckGolden(),
+			core.TestCheckExitCode(0),
+		),
+	}))
+}
+
 func Test_DeprecatedCommand(t *testing.T) {
 	dummyNamespaceCommand := &core.Command{
 		Namespace: "instance",

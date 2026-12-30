@@ -26,6 +26,15 @@ type cobraBuilder struct {
 	meta     *Meta
 }
 
+// cobraNode pairs a cobra command with the Command that provides its metadata.
+type cobraNode struct {
+	cobraCmd *cobra.Command
+	cmd      *Command
+
+	// placeholder is true while cmd only stands in for a parent that has no Command of its own.
+	placeholder bool
+}
+
 // build creates the cobra root command.
 func (b *cobraBuilder) build() *cobra.Command {
 	groups := map[string]*cobra.Group{
@@ -36,8 +45,7 @@ func (b *cobraBuilder) build() *cobra.Command {
 
 	commands := b.commands.GetAll()
 
-	index := make(map[string]*cobra.Command, len(commands))
-	commandsIndex := make(map[string]*Command, len(commands))
+	index := make(map[string]*cobraNode, len(commands))
 
 	rootCmd := &cobra.Command{
 		Use: b.meta.BinaryName,
@@ -57,20 +65,23 @@ func (b *cobraBuilder) build() *cobra.Command {
 
 	for _, cmd := range commands {
 		// If namespace command has not yet been created. We create an empty cobra command to allow leaf to be attached.
-		if _, namespaceExist := index[cmd.Namespace]; !namespaceExist {
-			cobraCmd := &cobra.Command{Use: cmd.Namespace}
-			index[cmd.Namespace] = cobraCmd
-			commandsIndex[cmd.Namespace] = cmd
-			rootCmd.AddCommand(cobraCmd)
+		namespace, namespaceExist := index[cmd.Namespace]
+		if !namespaceExist {
+			namespace = &cobraNode{
+				cobraCmd:    &cobra.Command{Use: cmd.Namespace},
+				cmd:         &Command{Namespace: cmd.Namespace, Hidden: cmd.Hidden},
+				placeholder: true,
+			}
+			index[cmd.Namespace] = namespace
+			rootCmd.AddCommand(namespace.cobraCmd)
 		}
 
 		// If Resource is empty, the command represent a namespace directly.
 		// Prefer this command for namespace metadata, but only set it once (first root command wins).
 		if cmd.Resource == "" {
-			existing := commandsIndex[cmd.Namespace]
-			// Only update if the existing command is not already a root command
-			if existing.Resource != "" {
-				commandsIndex[cmd.Namespace] = cmd
+			if namespace.placeholder {
+				namespace.cmd = cmd
+				namespace.placeholder = false
 			}
 
 			continue
@@ -78,19 +89,27 @@ func (b *cobraBuilder) build() *cobra.Command {
 
 		// Same as namespace but with resource.
 		resourceKey := strings.Join([]string{cmd.Namespace, cmd.Resource}, indexCommandSeparator)
-		if _, resourceExist := index[resourceKey]; !resourceExist {
-			cobraCmd := &cobra.Command{Use: cmd.Resource}
-			index[resourceKey] = cobraCmd
-			commandsIndex[resourceKey] = cmd
-			index[cmd.Namespace].AddCommand(cobraCmd)
+		resource, resourceExist := index[resourceKey]
+		if !resourceExist {
+			resource = &cobraNode{
+				cobraCmd: &cobra.Command{Use: cmd.Resource},
+				cmd: &Command{
+					Namespace: cmd.Namespace,
+					Resource:  cmd.Resource,
+					Hidden:    cmd.Hidden,
+				},
+				placeholder: true,
+			}
+			index[resourceKey] = resource
+			namespace.cobraCmd.AddCommand(resource.cobraCmd)
 		}
 
 		// Prefer commands with no verb for the resource metadata (parent resource command).
-		// Only update if the existing command is not already a parent resource command.
+		// Only set it once (first parent resource command wins).
 		if cmd.Verb == "" {
-			existing := commandsIndex[resourceKey]
-			if existing.Verb != "" {
-				commandsIndex[resourceKey] = cmd
+			if resource.placeholder {
+				resource.cmd = cmd
+				resource.placeholder = false
 			}
 
 			continue
@@ -102,15 +121,14 @@ func (b *cobraBuilder) build() *cobra.Command {
 			indexCommandSeparator,
 		)
 		if _, verbExist := index[verbKey]; !verbExist {
-			cobraCmd := &cobra.Command{Use: cmd.Verb}
-			index[verbKey] = cobraCmd
-			commandsIndex[verbKey] = cmd
-			index[resourceKey].AddCommand(cobraCmd)
+			verb := &cobraNode{cobraCmd: &cobra.Command{Use: cmd.Verb}, cmd: cmd}
+			index[verbKey] = verb
+			resource.cobraCmd.AddCommand(verb.cobraCmd)
 		}
 	}
 
-	for k := range index {
-		b.hydrateCobra(index[k], commandsIndex[k], groups)
+	for _, node := range index {
+		b.hydrateCobra(node.cobraCmd, node.cmd, groups)
 	}
 
 	b.hydrateCobra(rootCmd, &Command{}, groups)
@@ -118,9 +136,6 @@ func (b *cobraBuilder) build() *cobra.Command {
 	return rootCmd
 }
 
-// hydrateCobra hydrates a cobra command from a *Command.
-// Field like Short, Long will be copied over.
-// More complex field like PreRun or Run will also be generated if needed.
 // printAllSubCommands prints all subcommands of a given cobra command in a hierarchical format
 func printAllSubCommands(cmd *cobra.Command, level int) {
 	indent := strings.Repeat("  ", level)
@@ -152,6 +167,9 @@ func printAllSubCommands(cmd *cobra.Command, level int) {
 	}
 }
 
+// hydrateCobra hydrates a cobra command from a *Command.
+// Field like Short, Long will be copied over.
+// More complex field like PreRun or Run will also be generated if needed.
 func (b *cobraBuilder) hydrateCobra(
 	cobraCmd *cobra.Command,
 	cmd *Command,
