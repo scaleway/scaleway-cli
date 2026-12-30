@@ -3,6 +3,7 @@ package core_test
 import (
 	"context"
 	"os"
+	"path/filepath"
 	"reflect"
 	"testing"
 	"time"
@@ -11,6 +12,7 @@ import (
 	"github.com/scaleway/scaleway-cli/v2/core"
 	"github.com/scaleway/scaleway-cli/v2/internal/args"
 	"github.com/scaleway/scaleway-sdk-go/scw"
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
@@ -75,6 +77,27 @@ func Test_CheckVersion(t *testing.T) {
 		},
 		Cmd:        "scw plop",
 		Check:      core.TestCheckGolden(),
+		TmpHomeDir: true,
+	}))
+
+	t.Run("JSON output from config", core.Test(&core.TestConfig{
+		Commands: core.NewCommands(fakeCommand),
+		BuildInfo: &core.BuildInfo{
+			Version: version.Must(version.NewSemver("v1.20")),
+		},
+		BeforeFunc: func(ctx *core.BeforeFuncCtx) error {
+			configPath := filepath.Join(ctx.OverrideEnv["HOME"], ".config", "scw", "cli.yaml")
+			if err := os.MkdirAll(filepath.Dir(configPath), 0o700); err != nil {
+				return err
+			}
+
+			return os.WriteFile(configPath, []byte("output: json\n"), 0o600)
+		},
+		Cmd: "scw plop",
+		Check: func(t *testing.T, ctx *core.CheckFuncCtx) {
+			t.Helper()
+			assert.NotContains(t, ctx.LogBuffer, "A new version of scw is available")
+		},
 		TmpHomeDir: true,
 	}))
 }
