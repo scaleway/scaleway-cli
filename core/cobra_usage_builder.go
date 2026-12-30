@@ -54,7 +54,7 @@ func BuildUsageArgs(ctx context.Context, cmd *Command, deprecated bool) string {
 	// Filter deprecated argSpecs.
 	argSpecs := cmd.ArgSpecs.GetDeprecated(deprecated)
 
-	err := _buildUsageArgs(ctx, tw, argSpecs)
+	err := _buildUsageArgs(ctx, tw, cmd, argSpecs)
 	if err != nil {
 		// TODO: decide how to handle this error
 		err = fmt.Errorf("building %v: %w", cmd.getPath(), err)
@@ -69,7 +69,7 @@ func BuildUsageArgs(ctx context.Context, cmd *Command, deprecated bool) string {
 
 // _buildUsageArgs builds the arg usage list.
 // This should not be called directly.
-func _buildUsageArgs(ctx context.Context, w io.Writer, argSpecs ArgSpecs) error {
+func _buildUsageArgs(ctx context.Context, w io.Writer, cmd *Command, argSpecs ArgSpecs) error {
 	inOneOfGroup := false
 	lastOneOfGroup := ""
 
@@ -94,6 +94,8 @@ func _buildUsageArgs(ctx context.Context, w io.Writer, argSpecs ArgSpecs) error 
 		if argSpec.Default != nil {
 			_, doc := argSpec.Default(ctx)
 			argSpecUsageLeftPart = fmt.Sprintf("%s=%s", argSpecUsageLeftPart, doc)
+		} else if argSpec.IsBool(cmd.ArgsType) {
+			argSpecUsageLeftPart += "=false"
 		}
 		if !argSpec.Required && !argSpec.Positional {
 			argSpecUsageLeftPart = fmt.Sprintf("[%s]", argSpecUsageLeftPart)

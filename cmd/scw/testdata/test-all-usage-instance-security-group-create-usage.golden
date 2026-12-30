@@ -27,7 +27,7 @@ ARGS:
   [disable-default-rules=false]      Whether to disable default rules
   [project-id]                       Project ID to use. If none is passed the default project ID will be used
   [tags.{index}]                     Tags for the security group
-  [project-default]                  Whether this should be the default security group for the project
+  [project-default=false]            Whether this should be the default security group for the project
   [inbound-default-action=accept]    Default action for inbound rules (unknown_action | accept | drop)
   [outbound-default-action=accept]   Default action for outbound rules (unknown_action | accept | drop)
   [stateless=false]                  Whether the security group should be stateless

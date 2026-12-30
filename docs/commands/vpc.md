@@ -91,7 +91,7 @@ scw vpc ingress-rule list [arg=value ...]
 | vpc-id                     | ID of the VPC to filter for                                                                                          |                                                                                                               |
 | nexthop-resource-ip        | Next hop IP to filter for                                                                                            |                                                                                                               |
 | nexthop-private-network-id | Next hop Private Network ID to filter for. Only ingress rules with this Private Network as next hop will be returned |                                                                                                               |
-| is-ipv6                    | Whether to return only IPv4 or IPv6 ingress rules                                                                    |                                                                                                               |
+| is-ipv6                    | Whether to return only IPv4 or IPv6 ingress rules                                                                    | Default: `false`                                                                                              |
 | tags.{index}               | Tags to filter for. Only ingress rules with one or more matching tags will be returned                               |                                                                                                               |
 | project-id                 | Project ID to filter for. Only ingress rules belonging to this Project will be returned                              |                                                                                                               |
 | organization-id            | Organization ID to filter for. Only ingress rules belonging to this Organization will be returned                    |                                                                                                               |
@@ -172,7 +172,7 @@ scw vpc private-network create [arg=value ...]
 | tags.{index}                      | Tags for the Private Network                                                     |                                                                       |
 | subnets.{index}                   | Private Network subnets CIDR                                                     |                                                                       |
 | vpc-id                            | VPC in which to create the Private Network                                       |                                                                       |
-| default-route-propagation-enabled | Defines whether default v4 and v6 routes are propagated for this Private Network |                                                                       |
+| default-route-propagation-enabled | Defines whether default v4 and v6 routes are propagated for this Private Network | Default: `false`                                                      |
 | region                            | Region to target. If none is passed will use default region from the config      | Default: `fr-par`<br />One of: `fr-par`, `it-mil`, `nl-ams`, `pl-waw` |
 
 
@@ -258,8 +258,8 @@ scw vpc private-network list [arg=value ...]
 | project-id                            | Project ID to filter for. Only Private Networks belonging to this Project will be returned                            |                                                                              |
 | private-network-ids.{index}           | Private Network IDs to filter for. Only Private Networks with one of these IDs will be returned                       |                                                                              |
 | vpc-id                                | VPC ID to filter for. Only Private Networks belonging to this VPC will be returned                                    |                                                                              |
-| dhcp-enabled                          | DHCP status to filter for. When true, only Private Networks with managed DHCP enabled will be returned                |                                                                              |
-| object-storage-private-access-enabled | Filter by whether Object Storage private access is enabled. When set, only matching Private Networks will be returned |                                                                              |
+| dhcp-enabled                          | DHCP status to filter for. When true, only Private Networks with managed DHCP enabled will be returned                | Default: `false`                                                             |
+| object-storage-private-access-enabled | Filter by whether Object Storage private access is enabled. When set, only matching Private Networks will be returned | Default: `false`                                                             |
 | organization-id                       | Organization ID to filter for. Only Private Networks belonging to this Organization will be returned                  |                                                                              |
 | region                                | Region to target. If none is passed will use default region from the config                                           | Default: `fr-par`<br />One of: `fr-par`, `it-mil`, `nl-ams`, `pl-waw`, `all` |
 
@@ -283,7 +283,7 @@ scw vpc private-network update <private-network-id ...> [arg=value ...]
 | private-network-id                | Private Network ID                                                               | Required                                                              |
 | name                              | Name for the Private Network                                                     |                                                                       |
 | tags.{index}                      | Tags for the Private Network                                                     |                                                                       |
-| default-route-propagation-enabled | Defines whether default v4 and v6 routes are propagated for this Private Network |                                                                       |
+| default-route-propagation-enabled | Defines whether default v4 and v6 routes are propagated for this Private Network | Default: `false`                                                      |
 | region                            | Region to target. If none is passed will use default region from the config      | Default: `fr-par`<br />One of: `fr-par`, `it-mil`, `nl-ams`, `pl-waw` |
 
 
@@ -402,7 +402,7 @@ scw vpc route list [arg=value ...]
 | nexthop-vpc-connector-id   | Next hop VPC connector ID to filter for. Only routes with a matching next hop VPC connector ID will be returned     |                                                                                                                                            |
 | contains                   | Only routes whose destination is contained in this subnet will be returned                                          |                                                                                                                                            |
 | tags.{index}               | Tags to filter for, only routes with one or more matching tags will be returned                                     |                                                                                                                                            |
-| is-ipv6                    | Only routes with an IPv6 destination will be returned                                                               |                                                                                                                                            |
+| is-ipv6                    | Only routes with an IPv6 destination will be returned                                                               | Default: `false`                                                                                                                           |
 | region                     | Region to target. If none is passed will use default region from the config                                         | Default: `fr-par`<br />One of: `all`                                                                                                       |
 
 
@@ -455,7 +455,7 @@ scw vpc rule edit [arg=value ...]
 | Name           | Description                                                                                                            | Argument Specifications                     |
 |----------------|------------------------------------------------------------------------------------------------------------------------|---------------------------------------------|
 | vpc-id         | ID of the Network ACL's VPC                                                                                            | Required                                    |
-| is-ipv6        | Defines whether this set of ACL rules is for IPv6 (false = IPv4). Each Network ACL can have rules for only one IP type |                                             |
+| is-ipv6        | Defines whether this set of ACL rules is for IPv6 (false = IPv4). Each Network ACL can have rules for only one IP type | Default: `false`                            |
 | default-policy | Action to take for packets which do not match any rules                                                                |                                             |
 | mode           | marshaling used when editing data                                                                                      | Default: `yaml`<br />One of: `yaml`, `json` |
 | region         | Region to target. If none is passed will use default region from the config                                            | Default: `fr-par`                           |
@@ -478,7 +478,7 @@ scw vpc rule get [arg=value ...]
 | Name    | Description                                                                                                             | Argument Specifications                                               |
 |---------|-------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
 | vpc-id  | ID of the Network ACL's VPC                                                                                             | Required                                                              |
-| is-ipv6 | Defines whether this set of ACL rules is for IPv6 (false = IPv4). Each Network ACL can have rules for only one IP type. | Required                                                              |
+| is-ipv6 | Defines whether this set of ACL rules is for IPv6 (false = IPv4). Each Network ACL can have rules for only one IP type. | Required<br />Default: `false`                                        |
 | region  | Region to target. If none is passed will use default region from the config                                             | Default: `fr-par`<br />One of: `fr-par`, `it-mil`, `nl-ams`, `pl-waw` |
 
 
@@ -508,7 +508,7 @@ scw vpc rule set [arg=value ...]
 | rules.{index}.dst-port-high | Ending port of the destination port range to which this rule applies (inclusive)                                        | Required                                                              |
 | rules.{index}.action        | Policy to apply to the packet                                                                                           | Required<br />One of: `unknown_action`, `accept`, `drop`              |
 | rules.{index}.description   | Rule description                                                                                                        | Required                                                              |
-| is-ipv6                     | Defines whether this set of ACL rules is for IPv6 (false = IPv4). Each Network ACL can have rules for only one IP type. | Required                                                              |
+| is-ipv6                     | Defines whether this set of ACL rules is for IPv6 (false = IPv4). Each Network ACL can have rules for only one IP type. | Required<br />Default: `false`                                        |
 | default-policy              | Action to take for packets which do not match any rules                                                                 | Required<br />One of: `unknown_action`, `accept`, `drop`              |
 | region                      | Region to target. If none is passed will use default region from the config                                             | Default: `fr-par`<br />One of: `fr-par`, `it-mil`, `nl-ams`, `pl-waw` |
 
@@ -539,8 +539,8 @@ scw vpc vpc create [arg=value ...]
 | name                | Name for the VPC                                                            | Required<br />Default: `<generated>`                                  |
 | project-id          | Project ID to use. If none is passed the default project ID will be used    |                                                                       |
 | tags.{index}        | Tags for the VPC                                                            |                                                                       |
-| enable-routing      | Enable routing between Private Networks in the VPC                          |                                                                       |
-| enable-transitivity | Enable packets from peered VPCs to transit through this VPC                 |                                                                       |
+| enable-routing      | Enable routing between Private Networks in the VPC                          | Default: `false`                                                      |
+| enable-transitivity | Enable packets from peered VPCs to transit through this VPC                 | Default: `false`                                                      |
 | region              | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `it-mil`, `nl-ams`, `pl-waw` |
 
 
@@ -604,9 +604,9 @@ scw vpc vpc list [arg=value ...]
 | name                                  | Name to filter for. Only VPCs with names containing this string will be returned           |                                                                              |
 | tags.{index}                          | Tags to filter for. Only VPCs with one or more matching tags will be returned              |                                                                              |
 | project-id                            | Project ID to filter for. Only VPCs belonging to this Project will be returned             |                                                                              |
-| is-default                            | Defines whether to filter only for VPCs which are the default one for their Project        |                                                                              |
-| routing-enabled                       | Defines whether to filter only for VPCs which route traffic between their Private Networks |                                                                              |
-| object-storage-private-access-enabled | Defines whether to filter only for VPCs with Object Storage private access enabled         |                                                                              |
+| is-default                            | Defines whether to filter only for VPCs which are the default one for their Project        | Default: `false`                                                             |
+| routing-enabled                       | Defines whether to filter only for VPCs which route traffic between their Private Networks | Default: `false`                                                             |
+| object-storage-private-access-enabled | Defines whether to filter only for VPCs with Object Storage private access enabled         | Default: `false`                                                             |
 | organization-id                       | Organization ID to filter for. Only VPCs belonging to this Organization will be returned   |                                                                              |
 | region                                | Region to target. If none is passed will use default region from the config                | Default: `fr-par`<br />One of: `fr-par`, `it-mil`, `nl-ams`, `pl-waw`, `all` |
 

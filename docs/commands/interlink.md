@@ -352,7 +352,7 @@ scw interlink partner list [arg=value ...]
 |-----------------|-----------------------------------------------------------------------------|------------------------------------------------------------------------------|
 | order-by        | Order in which to return results                                            | One of: `name_asc`, `name_desc`                                              |
 | pop-ids.{index} | Filter for partners present (offering a connection) in one of these PoPs    |                                                                              |
-| l3-connectivity | Filter for partners supporting L3 connectivity                              |                                                                              |
+| l3-connectivity | Filter for partners supporting L3 connectivity                              | Default: `false`                                                             |
 | region          | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `it-mil`, `nl-ams`, `pl-waw`, `all` |
 
 
@@ -402,8 +402,8 @@ scw interlink pop list [arg=value ...]
 | hosting-provider-name    | Hosting provider name to filter for                                                                                                            |                                                                              |
 | partner-id               | Filter for PoPs hosting an available shared connection from this partner                                                                       |                                                                              |
 | link-bandwidth-mbps      | Filter for PoPs with a connection allowing this bandwidth size. Note that we cannot guarantee that PoPs returned will have available capacity. |                                                                              |
-| dedicated-available      | Filter for PoPs with a dedicated connection available for self-hosted links.                                                                   |                                                                              |
-| l3-connectivity-partners | Filter for PoPs with a shared connection available from a partner supporting L3 connectivity                                                   |                                                                              |
+| dedicated-available      | Filter for PoPs with a dedicated connection available for self-hosted links.                                                                   | Default: `false`                                                             |
+| l3-connectivity-partners | Filter for PoPs with a shared connection available from a partner supporting L3 connectivity                                                   | Default: `false`                                                             |
 | region                   | Region to target. If none is passed will use default region from the config                                                                    | Default: `fr-par`<br />One of: `fr-par`, `it-mil`, `nl-ams`, `pl-waw`, `all` |
 
 
@@ -433,7 +433,7 @@ scw interlink routing-policy create [arg=value ...]
 | tags.{index}              | List of tags to apply to the routing policy                                   |                                                                       |
 | prefix-filter-in.{index}  | IP prefixes to accept from the peer (ranges of route announcements to accept) |                                                                       |
 | prefix-filter-out.{index} | IP prefix filters to advertise to the peer (ranges of routes to advertise)    |                                                                       |
-| is-ipv6                   | IP prefixes version of the routing policy                                     |                                                                       |
+| is-ipv6                   | IP prefixes version of the routing policy                                     | Default: `false`                                                      |
 | region                    | Region to target. If none is passed will use default region from the config   | Default: `fr-par`<br />One of: `fr-par`, `it-mil`, `nl-ams`, `pl-waw` |
 
 
@@ -497,7 +497,7 @@ scw interlink routing-policy list [arg=value ...]
 | project-id      | Project ID to filter for                                                    |                                                                              |
 | name            | Routing policy name to filter for                                           |                                                                              |
 | tags.{index}    | Tags to filter for                                                          |                                                                              |
-| ipv6            | Filter for the routing policies based on IP prefixes version                |                                                                              |
+| ipv6            | Filter for the routing policies based on IP prefixes version                | Default: `false`                                                             |
 | organization-id | Organization ID to filter for                                               |                                                                              |
 | region          | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `it-mil`, `nl-ams`, `pl-waw`, `all` |
 

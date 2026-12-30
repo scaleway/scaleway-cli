@@ -37,11 +37,11 @@ EXAMPLES:
     scw cockpit config get 11111111-1111-1111-1111-111111111111 type=alloy generate-token=true
 
 ARGS:
-  data-source-id     ID of the data source to generate the configuration for
-  type               Configuration template type (prometheus | fluent-bit | alloy)
-  [generate-token]   Create a new Cockpit token and inject it in the generated snippet
-  [token-name]       Name of the token to create when generate-token=true
-  [region=fr-par]    Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw)
+  data-source-id           ID of the data source to generate the configuration for
+  type                     Configuration template type (prometheus | fluent-bit | alloy)
+  [generate-token=false]   Create a new Cockpit token and inject it in the generated snippet
+  [token-name]             Name of the token to create when generate-token=true
+  [region=fr-par]          Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw)
 
 FLAGS:
   -h, --help[=true|false]                help for get

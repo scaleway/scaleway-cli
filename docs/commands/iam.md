@@ -97,8 +97,8 @@ scw iam api-key list [arg=value ...]
 | order-by            | Criteria for sorting results                                | Default: `created_at_asc`<br />One of: `created_at_asc`, `created_at_desc`, `updated_at_asc`, `updated_at_desc`, `expires_at_asc`, `expires_at_desc`, `access_key_asc`, `access_key_desc` |
 | ~~application-id~~  | ID of application that bears the API key                    | Deprecated                                                                                                                                                                                |
 | ~~user-id~~         | ID of user that bears the API key                           | Deprecated                                                                                                                                                                                |
-| editable            | Defines whether to filter out editable API keys or not      |                                                                                                                                                                                           |
-| expired             | Defines whether to filter out expired API keys or not       |                                                                                                                                                                                           |
+| editable            | Defines whether to filter out editable API keys or not      | Default: `false`                                                                                                                                                                          |
+| expired             | Defines whether to filter out expired API keys or not       | Default: `false`                                                                                                                                                                          |
 | ~~access-key~~      | Filter by access key (deprecated in favor of `access_keys`) | Deprecated                                                                                                                                                                                |
 | description         | Filter by description                                       |                                                                                                                                                                                           |
 | bearer-id           | Filter by bearer ID                                         |                                                                                                                                                                                           |
@@ -212,7 +212,7 @@ scw iam application list [arg=value ...]
 |-------------------------|------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
 | order-by                | Criteria for sorting results                                                       | Default: `created_at_asc`<br />One of: `created_at_asc`, `created_at_desc`, `updated_at_asc`, `updated_at_desc`, `name_asc`, `name_desc` |
 | name                    | Name of the application to filter                                                  |                                                                                                                                          |
-| editable                | Defines whether to filter out editable applications or not                         |                                                                                                                                          |
+| editable                | Defines whether to filter out editable applications or not                         | Default: `false`                                                                                                                         |
 | application-ids.{index} | Filter by list of IDs                                                              |                                                                                                                                          |
 | tag                     | Filter by tags containing a given string                                           |                                                                                                                                          |
 | organization-id         | Organization ID to use. If none is passed the default organization ID will be used | Default: `<retrieved from config>`                                                                                                       |
@@ -517,7 +517,7 @@ scw iam jwt list <audience-id ...> [arg=value ...]
 |-------------|--------------------------------|-----------------------------------------------------------------------------------------------------------------|
 | order-by    | Criteria for sorting results   | Default: `created_at_asc`<br />One of: `created_at_asc`, `created_at_desc`, `updated_at_asc`, `updated_at_desc` |
 | audience-id | ID of the user to search       | Required                                                                                                        |
-| expired     | Filter out expired JWTs or not |                                                                                                                 |
+| expired     | Filter out expired JWTs or not | Default: `false`                                                                                                |
 
 
 
@@ -720,13 +720,13 @@ scw iam policy create [arg=value ...]
 | rules.{index}.permission-set-names.{index} | Names of permission sets bound to the rule                                         |                                      |
 | rules.{index}.condition                    | Condition expression to evaluate                                                   |                                      |
 | rules.{index}.project-ids.{index}          | List of Project IDs the rule is scoped to                                          |                                      |
-| rules.{index}.deny                         | Select whether the rule should remove the permissions instead of granting them     |                                      |
+| rules.{index}.deny                         | Select whether the rule should remove the permissions instead of granting them     | Default: `false`                     |
 | rules.{index}.organization-id              | ID of Organization the rule is scoped to                                           |                                      |
 | tags.{index}                               | Tags associated with the policy (maximum of 10 tags)                               |                                      |
 | user-id                                    | ID of user attributed to the policy                                                |                                      |
 | group-id                                   | ID of group attributed to the policy                                               |                                      |
 | application-id                             | ID of application attributed to the policy                                         |                                      |
-| no-principal                               | Defines whether or not a policy is attributed to a principal                       |                                      |
+| no-principal                               | Defines whether or not a policy is attributed to a principal                       | Default: `false`                     |
 | organization-id                            | Organization ID to use. If none is passed the default organization ID will be used |                                      |
 
 
@@ -795,11 +795,11 @@ scw iam policy list [arg=value ...]
 | Name                    | Description                                                                        | Argument Specifications                                                                                           |
 |-------------------------|------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
 | order-by                | Criteria for sorting results                                                       | Default: `created_at_asc`<br />One of: `policy_name_asc`, `policy_name_desc`, `created_at_asc`, `created_at_desc` |
-| editable                | Defines whether or not filter out editable policies                                |                                                                                                                   |
+| editable                | Defines whether or not filter out editable policies                                | Default: `false`                                                                                                  |
 | user-ids.{index}        | Defines whether or not to filter by list of user IDs                               |                                                                                                                   |
 | group-ids.{index}       | Defines whether or not to filter by list of group IDs                              |                                                                                                                   |
 | application-ids.{index} | Filter by a list of application IDs                                                |                                                                                                                   |
-| no-principal            | Defines whether or not the policy is attributed to a principal                     |                                                                                                                   |
+| no-principal            | Defines whether or not the policy is attributed to a principal                     | Default: `false`                                                                                                  |
 | policy-name             | Name of the policy to fetch                                                        |                                                                                                                   |
 | tag                     | Filter by tags containing a given string                                           |                                                                                                                   |
 | policy-ids.{index}      | Filter by a list of IDs                                                            |                                                                                                                   |
@@ -829,7 +829,7 @@ scw iam policy update <policy-id ...> [arg=value ...]
 | user-id        | New ID of user attributed to the policy                        |                         |
 | group-id       | New ID of group attributed to the policy                       |                         |
 | application-id | New ID of application attributed to the policy                 |                         |
-| no-principal   | Defines whether or not the policy is attributed to a principal |                         |
+| no-principal   | Defines whether or not the policy is attributed to a principal | Default: `false`        |
 
 
 
@@ -918,7 +918,7 @@ scw iam rule update <policy-id ...> [arg=value ...]
 | rules.{index}.permission-set-names.{index} | Names of permission sets bound to the rule                                     |                         |
 | rules.{index}.condition                    | Condition expression to evaluate                                               |                         |
 | rules.{index}.project-ids.{index}          | List of Project IDs the rule is scoped to                                      |                         |
-| rules.{index}.deny                         | Select whether the rule should remove the permissions instead of granting them |                         |
+| rules.{index}.deny                         | Select whether the rule should remove the permissions instead of granting them | Default: `false`        |
 | rules.{index}.organization-id              | ID of Organization the rule is scoped to                                       |                         |
 
 
@@ -1158,7 +1158,7 @@ scw iam security-settings update [arg=value ...]
 
 | Name                            | Description                                                                                                           | Argument Specifications |
 |---------------------------------|-----------------------------------------------------------------------------------------------------------------------|-------------------------|
-| enforce-password-renewal        | Defines whether password renewal is enforced during first login                                                       |                         |
+| enforce-password-renewal        | Defines whether password renewal is enforced during first login                                                       | Default: `false`        |
 | grace-period-duration           | Duration of the grace period to renew password or enable MFA.                                                         |                         |
 | login-attempts-before-locked    | Number of login attempts before the account is locked                                                                 |                         |
 | max-login-session-duration      | Maximum duration a login session will stay active before needing to relogin.                                          |                         |
@@ -1281,7 +1281,7 @@ scw iam ssh-key list [arg=value ...]
 | order-by        | Sort order of the SSH keys                          | Default: `created_at_asc`<br />One of: `created_at_asc`, `created_at_desc`, `updated_at_asc`, `updated_at_desc`, `name_asc`, `name_desc` |
 | name            | Name of group to find                               |                                                                                                                                          |
 | project-id      | Filter by Project ID                                |                                                                                                                                          |
-| disabled        | Defines whether to include disabled SSH keys or not |                                                                                                                                          |
+| disabled        | Defines whether to include disabled SSH keys or not | Default: `false`                                                                                                                         |
 | organization-id | Filter by Organization ID                           | Default: `<retrieved from config>`                                                                                                       |
 
 
@@ -1303,7 +1303,7 @@ scw iam ssh-key update <ssh-key-id ...> [arg=value ...]
 |------------|-----------------------------------------|-------------------------|
 | ssh-key-id |                                         | Required                |
 | name       | Name of the SSH key. Max length is 1000 |                         |
-| disabled   | Enable or disable the SSH key           |                         |
+| disabled   | Enable or disable the SSH key           | Default: `false`        |
 
 
 
@@ -1330,8 +1330,8 @@ scw iam user create [arg=value ...]
 | email                      | Email of the user                                                                  |                         |
 | tags.{index}               | Tags associated with the user                                                      |                         |
 | member.email               | Email of the user to create                                                        |                         |
-| member.send-password-email | Whether or not to send an email containing the member's password.                  |                         |
-| member.send-welcome-email  | Whether or not to send a welcome email that includes onboarding information.       |                         |
+| member.send-password-email | Whether or not to send an email containing the member's password.                  | Default: `false`        |
+| member.send-welcome-email  | Whether or not to send a welcome email that includes onboarding information.       | Default: `false`        |
 | member.username            | The member's username                                                              |                         |
 | member.password            | The member's password                                                              |                         |
 | member.first-name          | The member's first name                                                            |                         |
@@ -1397,7 +1397,7 @@ scw iam user list [arg=value ...]
 |------------------|------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | order-by         | Criteria for sorting results             | Default: `created_at_asc`<br />One of: `created_at_asc`, `created_at_desc`, `updated_at_asc`, `updated_at_desc`, `email_asc`, `email_desc`, `last_login_asc`, `last_login_desc`, `username_asc`, `username_desc` |
 | user-ids.{index} | Filter by list of IDs                    |                                                                                                                                                                                                                  |
-| mfa              | Filter by MFA status                     |                                                                                                                                                                                                                  |
+| mfa              | Filter by MFA status                     | Default: `false`                                                                                                                                                                                                 |
 | tag              | Filter by tags containing a given string |                                                                                                                                                                                                                  |
 | type             | Filter by user type                      | One of: `unknown_type`, `owner`, `member`                                                                                                                                                                        |
 | organization-id  | ID of the Organization to filter         | Required<br />Default: `<retrieved from config>`                                                                                                                                                                 |

@@ -19,7 +19,7 @@ ARGS:
   [image]                                          Image reference (e.g. with sample image: "rg.fr-par.scw.cloud/serverless-catalog/sample-website:latest").
   [protocol]                                       Protocol the container uses. (unknown_protocol | http1 | h2c)
   [port]                                           Port the container listens on.
-  [https-connection-only]                          If true, it will allow only HTTPS connections to access your container to prevent it from being triggered by insecure connections (HTTP).
+  [https-connection-only=false]                    If true, it will allow only HTTPS connections to access your container to prevent it from being triggered by insecure connections (HTTP).
   [sandbox]                                        Execution environment of the container. (unknown_sandbox | v1 | v2)
   [local-storage-limit-bytes]                      Local storage limit of the container (in bytes).
   [scaling-option.concurrent-requests-threshold]   Scale depending on the number of concurrent requests being processed per container instance. The threshold value is the number of concurrent requests above which the container will be scaled up.
@@ -39,8 +39,8 @@ ARGS:
   [private-network-id]                             ID of the Private Network the container is connected to.
   [command.{index}]                                Container command
   [args.{index}]                                   Container arguments
-  [enable-private-endpoint]                        Whether to allow incoming traffic from the Private Networks within the VPC.
-  [enable-default-public-endpoint]                 Whether default public endpoint is enabled or not.
+  [enable-private-endpoint=false]                  Whether to allow incoming traffic from the Private Networks within the VPC.
+  [enable-default-public-endpoint=false]           Whether default public endpoint is enabled or not.
   [region=fr-par]                                  Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw | it-mil)
 
 FLAGS:

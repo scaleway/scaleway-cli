@@ -16,7 +16,7 @@ ARGS:
   [region=fr-par]                                Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw)
 
 DEPRECATED ARGS:
-  [activate-vpc-integration]   [DEPRECATED] By default, as of 2025/08/20, all namespaces are now compatible with VPC.
+  [activate-vpc-integration=false]   [DEPRECATED] By default, as of 2025/08/20, all namespaces are now compatible with VPC.
 
 FLAGS:
   -h, --help[=true|false]                help for create

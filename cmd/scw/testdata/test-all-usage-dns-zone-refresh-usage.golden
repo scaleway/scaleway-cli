@@ -7,9 +7,9 @@ USAGE:
   scw dns zone refresh <dns-zone ...> [arg=value ...]
 
 ARGS:
-  dns-zone                  DNS zone to refresh
-  [recreate-dns-zone]       Specifies whether or not to recreate the DNS zone
-  [recreate-sub-dns-zone]   Specifies whether or not to recreate the sub DNS zone
+  dns-zone                        DNS zone to refresh
+  [recreate-dns-zone=false]       Specifies whether or not to recreate the DNS zone
+  [recreate-sub-dns-zone=false]   Specifies whether or not to recreate the sub DNS zone
 
 FLAGS:
   -h, --help[=true|false]                help for refresh

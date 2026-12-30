@@ -210,7 +210,7 @@ scw mongodb instance list [arg=value ...]
 | name            | Lists Database Instances that match a name pattern                          |                                                                                                   |
 | order-by        | Criteria to use when ordering Database Instance listings                    | One of: `created_at_asc`, `created_at_desc`, `name_asc`, `name_desc`, `status_asc`, `status_desc` |
 | project-id      | Project ID to list the instances of                                         |                                                                                                   |
-| has-maintenance | Retrieve pending maintenances for the database instances if given           |                                                                                                   |
+| has-maintenance | Retrieve pending maintenances for the database instances if given           | Default: `false`                                                                                  |
 | organization-id | Organization ID of the Database Instance                                    |                                                                                                   |
 | region          | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `all`                                                    |
 
@@ -236,7 +236,7 @@ scw mongodb instance update <instance-id ...> [arg=value ...]
 | tags.{index}                      | Tags of a Database Instance                                                 |                                         |
 | snapshot-schedule-frequency-hours | In hours                                                                    |                                         |
 | snapshot-schedule-retention-days  | In days                                                                     |                                         |
-| is-snapshot-schedule-enabled      | Defines whether or not the snapshot schedule is enabled                     |                                         |
+| is-snapshot-schedule-enabled      | Defines whether or not the snapshot schedule is enabled                     | Default: `false`                        |
 | region                            | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par` |
 
 
@@ -383,7 +383,7 @@ scw mongodb node-type list [arg=value ...]
 
 | Name             | Description                                                                 | Argument Specifications                        |
 |------------------|-----------------------------------------------------------------------------|------------------------------------------------|
-| include-disabled | Defines whether or not to include disabled types                            |                                                |
+| include-disabled | Defines whether or not to include disabled types                            | Default: `false`                               |
 | project-id       | ID of a project to get a personalized view of the stock                     |                                                |
 | region           | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `all` |
 
@@ -615,7 +615,7 @@ scw mongodb user set-role [arg=value ...]
 | user-name                   | Name of the database user                                                   |                                                                  |
 | roles.{index}.role          | Name of the preset role                                                     | One of: `unknown_role`, `read`, `read_write`, `db_admin`, `sync` |
 | roles.{index}.database-name | Name of the database on which the preset role will be used                  |                                                                  |
-| roles.{index}.any-database  | Flag to enable the preset role in all databases                             |                                                                  |
+| roles.{index}.any-database  | Flag to enable the preset role in all databases                             | Default: `false`                                                 |
 | region                      | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`                          |
 
 

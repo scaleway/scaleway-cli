@@ -13,7 +13,7 @@ ARGS:
   [main.node-type]       
   [worker.node-type]     
   [worker.node-count]    
-  [has-notebook]         Select this option to include a notebook as part of the cluster.
+  [has-notebook=false]   Select this option to include a notebook as part of the cluster.
   [spark-version]        The version of Apache Spark™ running inside the cluster, available options can be viewed at ListClusterVersions.
   [total-storage.type]    (unknown_type | sbs_5k)
   [total-storage.size]   

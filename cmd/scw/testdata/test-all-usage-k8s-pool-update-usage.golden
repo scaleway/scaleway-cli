@@ -20,11 +20,11 @@ EXAMPLES:
 
 ARGS:
   pool-id                            ID of the pool to update
-  [autoscaling]                      New value for the pool autoscaling enablement
+  [autoscaling=false]                New value for the pool autoscaling enablement
   [size]                             New desired pool size
   [min-size]                         New minimum size for the pool
   [max-size]                         New maximum size for the pool
-  [autohealing]                      New value for the pool autohealing enablement
+  [autohealing=false]                New value for the pool autohealing enablement
   [tags.{index}]                     New tags associated with the pool
   [kubelet-args.{key}]               New Kubelet arguments to be used by this pool. Note that this feature is experimental
   [upgrade-policy.max-unavailable]   The maximum number of nodes that can be `upgrading` at the same time

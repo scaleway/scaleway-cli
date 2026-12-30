@@ -24,7 +24,7 @@ EXAMPLES:
 ARGS:
   [project-id]                List only Instances of this Project ID
   [name]                      Filter Instances by name (eg. "server1" will return "server100" and "server1" but not "foo")
-  [without-ip]                List Instances that are not attached to a public IP
+  [without-ip=false]          List Instances that are not attached to a public IP
   [with-ip]                   List Instances by IP (both private_ip and public_ip are supported)
   [commercial-type]           List Instances of this commercial type
   [state]                     List Instances in this state (running | stopped | stopped in place | starting | stopping | locked)

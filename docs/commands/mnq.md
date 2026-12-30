@@ -269,9 +269,9 @@ scw mnq sns create-credentials [arg=value ...]
 |-------------------------|------------------------------------------------------------------------------------------------------------------|---------------------------------------------------|
 | project-id              | Project ID to use. If none is passed the default project ID will be used                                         |                                                   |
 | name                    | Name of the credentials                                                                                          | Default: `<generated>`                            |
-| permissions.can-publish | Defines whether the credentials bearer can publish messages to the service (publish to Topics and Events topics) |                                                   |
-| permissions.can-receive | Defines whether the credentials bearer can receive messages from the service (configure subscriptions)           |                                                   |
-| permissions.can-manage  | Defines whether the credentials bearer can manage the associated Topics and Events topics or subscriptions       |                                                   |
+| permissions.can-publish | Defines whether the credentials bearer can publish messages to the service (publish to Topics and Events topics) | Default: `false`                                  |
+| permissions.can-receive | Defines whether the credentials bearer can receive messages from the service (configure subscriptions)           | Default: `false`                                  |
+| permissions.can-manage  | Defines whether the credentials bearer can manage the associated Topics and Events topics or subscriptions       | Default: `false`                                  |
 | region                  | Region to target. If none is passed will use default region from the config                                      | Default: `fr-par`<br />One of: `fr-par`, `nl-ams` |
 
 
@@ -394,9 +394,9 @@ scw mnq sns update-credentials <sns-credentials-id ...> [arg=value ...]
 |-------------------------|------------------------------------------------------------------------------------------------------------------|---------------------------------------------------|
 | sns-credentials-id      | ID of the Topics and Events credentials to update                                                                | Required                                          |
 | name                    | Name of the credentials                                                                                          |                                                   |
-| permissions.can-publish | Defines whether the credentials bearer can publish messages to the service (publish to Topics and Events topics) |                                                   |
-| permissions.can-receive | Defines whether the credentials bearer can receive messages from the service (configure subscriptions)           |                                                   |
-| permissions.can-manage  | Defines whether the credentials bearer can manage the associated Topics and Events topics or subscriptions       |                                                   |
+| permissions.can-publish | Defines whether the credentials bearer can publish messages to the service (publish to Topics and Events topics) | Default: `false`                                  |
+| permissions.can-receive | Defines whether the credentials bearer can receive messages from the service (configure subscriptions)           | Default: `false`                                  |
+| permissions.can-manage  | Defines whether the credentials bearer can manage the associated Topics and Events topics or subscriptions       | Default: `false`                                  |
 | region                  | Region to target. If none is passed will use default region from the config                                      | Default: `fr-par`<br />One of: `fr-par`, `nl-ams` |
 
 
@@ -443,9 +443,9 @@ scw mnq sqs create-credentials [arg=value ...]
 |-------------------------|-------------------------------------------------------------------------------------------------------------|---------------------------------------------------|
 | project-id              | Project ID to use. If none is passed the default project ID will be used                                    |                                                   |
 | name                    | Name of the credentials                                                                                     | Default: `<generated>`                            |
-| permissions.can-publish | Defines whether the credentials bearer can publish messages to the service (send messages to Queues queues) |                                                   |
-| permissions.can-receive | Defines whether the credentials bearer can receive messages from Queues queues                              |                                                   |
-| permissions.can-manage  | Defines whether the credentials bearer can manage the associated Queues queues                              |                                                   |
+| permissions.can-publish | Defines whether the credentials bearer can publish messages to the service (send messages to Queues queues) | Default: `false`                                  |
+| permissions.can-receive | Defines whether the credentials bearer can receive messages from Queues queues                              | Default: `false`                                  |
+| permissions.can-manage  | Defines whether the credentials bearer can manage the associated Queues queues                              | Default: `false`                                  |
 | region                  | Region to target. If none is passed will use default region from the config                                 | Default: `fr-par`<br />One of: `fr-par`, `nl-ams` |
 
 
@@ -568,9 +568,9 @@ scw mnq sqs update-credentials <sqs-credentials-id ...> [arg=value ...]
 |-------------------------|-------------------------------------------------------------------------------------------------------------|---------------------------------------------------|
 | sqs-credentials-id      | ID of the Queues credentials to update                                                                      | Required                                          |
 | name                    | Name of the credentials                                                                                     |                                                   |
-| permissions.can-publish | Defines whether the credentials bearer can publish messages to the service (send messages to Queues queues) |                                                   |
-| permissions.can-receive | Defines whether the credentials bearer can receive messages from Queues queues                              |                                                   |
-| permissions.can-manage  | Defines whether the credentials bearer can manage the associated Queues queues                              |                                                   |
+| permissions.can-publish | Defines whether the credentials bearer can publish messages to the service (send messages to Queues queues) | Default: `false`                                  |
+| permissions.can-receive | Defines whether the credentials bearer can receive messages from Queues queues                              | Default: `false`                                  |
+| permissions.can-manage  | Defines whether the credentials bearer can manage the associated Queues queues                              | Default: `false`                                  |
 | region                  | Region to target. If none is passed will use default region from the config                                 | Default: `fr-par`<br />One of: `fr-par`, `nl-ams` |
 
 

@@ -13,12 +13,12 @@ ARGS:
   [volume-type]                                    Change your Database Instance storage type (lssd | bssd | sbs_5k | sbs_15k)
   [upgradable-version-id]                          Update your database engine to a newer version
   [major-upgrade-workflow.upgradable-version-id]   Update your database engine to a newer version
-  [major-upgrade-workflow.with-endpoints]          Include endpoint during the migration
-  [enable-encryption]                              Defines whether or not encryption should be enabled on the Database Instance
+  [major-upgrade-workflow.with-endpoints=false]    Include endpoint during the migration
+  [enable-encryption=false]                        Defines whether or not encryption should be enabled on the Database Instance
   [region=fr-par]                                  Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw)
 
 DEPRECATED ARGS:
-  [enable-ha]   Defines whether or not high availability should be enabled on the Database Instance
+  [enable-ha=false]   Defines whether or not high availability should be enabled on the Database Instance
 
 FLAGS:
   -h, --help[=true|false]                help for upgrade

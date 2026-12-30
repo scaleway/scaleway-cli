@@ -15,13 +15,13 @@ ARGS:
   [rules.{index}.permission-set-names.{index}]   Names of permission sets bound to the rule
   [rules.{index}.condition]                      Condition expression to evaluate
   [rules.{index}.project-ids.{index}]            List of Project IDs the rule is scoped to
-  [rules.{index}.deny]                           Select whether the rule should remove the permissions instead of granting them
+  [rules.{index}.deny=false]                     Select whether the rule should remove the permissions instead of granting them
   [rules.{index}.organization-id]                ID of Organization the rule is scoped to
   [tags.{index}]                                 Tags associated with the policy (maximum of 10 tags)
   [user-id]                                      ID of user attributed to the policy
   [group-id]                                     ID of group attributed to the policy
   [application-id]                               ID of application attributed to the policy
-  [no-principal]                                 Defines whether or not a policy is attributed to a principal
+  [no-principal=false]                           Defines whether or not a policy is attributed to a principal
   [organization-id]                              Organization ID to use. If none is passed the default organization ID will be used
 
 FLAGS:

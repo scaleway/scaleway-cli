@@ -220,8 +220,8 @@ scw dns record bulk-update <dns-zone ...> [arg=value ...]
 | changes.{index}.delete.id-fields.data                                                |                                                                                                           |                                                                                                                                                                                 |
 | changes.{index}.delete.id-fields.ttl                                                 |                                                                                                           |                                                                                                                                                                                 |
 | changes.{index}.clear                                                                |                                                                                                           |                                                                                                                                                                                 |
-| return-all-records                                                                   | Specifies whether or not to return all the records                                                        |                                                                                                                                                                                 |
-| disallow-new-zone-creation                                                           | Disable the creation of the target zone if it does not exist. Target zone creation is disabled by default |                                                                                                                                                                                 |
+| return-all-records                                                                   | Specifies whether or not to return all the records                                                        | Default: `false`                                                                                                                                                                |
+| disallow-new-zone-creation                                                           | Disable the creation of the target zone if it does not exist. Target zone creation is disabled by default | Default: `false`                                                                                                                                                                |
 | serial                                                                               | Use the provided serial (0) instead of the auto-increment serial                                          |                                                                                                                                                                                 |
 
 
@@ -604,7 +604,7 @@ scw dns zone clone [arg=value ...]
 |---------------|-----------------------------------------------------------------------|-------------------------|
 | dns-zone      | DNS zone to clone                                                     | Required                |
 | dest-dns-zone | Destination DNS zone in which to clone the chosen DNS zone            | Required                |
-| overwrite     | Specifies whether or not the destination DNS zone will be overwritten |                         |
+| overwrite     | Specifies whether or not the destination DNS zone will be overwritten | Default: `false`        |
 | project-id    | Project ID of the destination DNS zone                                |                         |
 
 
@@ -742,8 +742,8 @@ scw dns zone refresh <dns-zone ...> [arg=value ...]
 | Name                  | Description                                           | Argument Specifications |
 |-----------------------|-------------------------------------------------------|-------------------------|
 | dns-zone              | DNS zone to refresh                                   | Required                |
-| recreate-dns-zone     | Specifies whether or not to recreate the DNS zone     |                         |
-| recreate-sub-dns-zone | Specifies whether or not to recreate the sub DNS zone |                         |
+| recreate-dns-zone     | Specifies whether or not to recreate the DNS zone     | Default: `false`        |
+| recreate-sub-dns-zone | Specifies whether or not to recreate the sub DNS zone | Default: `false`        |
 
 
 

@@ -9,7 +9,7 @@ ARGS:
   tls-stage-id                                         ID of the TLS stage to update
   [tls-secrets-config.tls-secrets.{index}.secret-id]   ID of the Secret
   [tls-secrets-config.tls-secrets.{index}.region]      Region of the Secret
-  [managed-certificate]                                True when Scaleway generates and manages a Let's Encrypt certificate for the TLS stage/custom endpoint
+  [managed-certificate=false]                          True when Scaleway generates and manages a Let's Encrypt certificate for the TLS stage/custom endpoint
   [cache-stage-id]                                     Cache stage ID the TLS stage will be linked to
   [backend-stage-id]                                   Backend stage ID the TLS stage will be linked to
   [route-stage-id]                                     

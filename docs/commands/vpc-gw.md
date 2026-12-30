@@ -27,8 +27,8 @@ scw vpc-gw gateway create [arg=value ...]
 | tags.{index}   | Tags for the gateway                                                     |                                                                                                                                             |
 | type           | Gateway type (commercial offer type)                                     | Default: `VPC-GW-S`                                                                                                                         |
 | ip-id          | Existing IP address to attach to the gateway                             |                                                                                                                                             |
-| enable-smtp    | Defines whether SMTP traffic should be allowed pass through the gateway  |                                                                                                                                             |
-| enable-bastion | Defines whether SSH bastion should be enabled the gateway                |                                                                                                                                             |
+| enable-smtp    | Defines whether SMTP traffic should be allowed pass through the gateway  | Default: `false`                                                                                                                            |
+| enable-bastion | Defines whether SSH bastion should be enabled the gateway                | Default: `false`                                                                                                                            |
 | bastion-port   | Port of the SSH bastion                                                  |                                                                                                                                             |
 | routing-type   | Routing method from resources in the VPC to the gateway                  | One of: `unknown_routing_type`, `local`, `vpc`                                                                                              |
 | zone           | Zone to target. If none is passed will use default zone from the config  | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `it-mil-1`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3` |
@@ -51,7 +51,7 @@ scw vpc-gw gateway delete <gateway-id ...> [arg=value ...]
 | Name       | Description                                                             | Argument Specifications                                                                                                                     |
 |------------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
 | gateway-id | ID of the gateway to delete                                             | Required                                                                                                                                    |
-| delete-ip  | Defines whether the PGW's IP should be deleted                          |                                                                                                                                             |
+| delete-ip  | Defines whether the PGW's IP should be deleted                          | Default: `false`                                                                                                                            |
 | zone       | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `it-mil-1`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3` |
 
 
@@ -98,7 +98,7 @@ scw vpc-gw gateway list [arg=value ...]
 | types.{index}               | Filter for gateways of these types                                           |                                                                                                                                                    |
 | status.{index}              | Filter for gateways with these status. Use `unknown` to include all statuses | One of: `unknown_status`, `stopped`, `allocating`, `configuring`, `running`, `stopping`, `failed`, `deleting`, `locked`                            |
 | private-network-ids.{index} | Filter for gateways attached to these Private Networks                       |                                                                                                                                                    |
-| include-legacy              | Include also legacy gateways                                                 |                                                                                                                                                    |
+| include-legacy              | Include also legacy gateways                                                 | Default: `false`                                                                                                                                   |
 | organization-id             | Include only gateways in this Organization                                   |                                                                                                                                                    |
 | zone                        | Zone to target. If none is passed will use default zone from the config      | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `it-mil-1`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `all` |
 
@@ -142,9 +142,9 @@ scw vpc-gw gateway update <gateway-id ...> [arg=value ...]
 | gateway-id     | ID of the gateway to update                                                | Required                                                                                                                                    |
 | name           | Name for the gateway                                                       |                                                                                                                                             |
 | tags.{index}   | Tags for the gateway                                                       |                                                                                                                                             |
-| enable-bastion | Defines whether SSH bastion should be enabled the gateway                  |                                                                                                                                             |
+| enable-bastion | Defines whether SSH bastion should be enabled the gateway                  | Default: `false`                                                                                                                            |
 | bastion-port   | Port of the SSH bastion                                                    |                                                                                                                                             |
-| enable-smtp    | Defines whether SMTP traffic should be allowed to pass through the gateway |                                                                                                                                             |
+| enable-smtp    | Defines whether SMTP traffic should be allowed to pass through the gateway | Default: `false`                                                                                                                            |
 | zone           | Zone to target. If none is passed will use default zone from the config    | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `it-mil-1`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3` |
 
 
@@ -192,8 +192,8 @@ scw vpc-gw gateway-network create [arg=value ...]
 |--------------------|---------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
 | gateway-id         | Public Gateway to connect                                                 |                                                                                                                                             |
 | private-network-id | Private Network to connect                                                |                                                                                                                                             |
-| enable-masquerade  | Defines whether to enable masquerade (dynamic NAT) on the GatewayNetwork. |                                                                                                                                             |
-| push-default-route | Enabling the default route also enables masquerading                      |                                                                                                                                             |
+| enable-masquerade  | Defines whether to enable masquerade (dynamic NAT) on the GatewayNetwork. | Default: `false`                                                                                                                            |
+| push-default-route | Enabling the default route also enables masquerading                      | Default: `false`                                                                                                                            |
 | ipam-ip-id         | Use this IPAM-booked IP ID as the Gateway's IP in this Private Network    |                                                                                                                                             |
 | zone               | Zone to target. If none is passed will use default zone from the config   | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `it-mil-1`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3` |
 
@@ -258,7 +258,7 @@ scw vpc-gw gateway-network list [arg=value ...]
 | status.{index}              | Filter for GatewayNetworks with these status. Use `unknown` to include all statuses | One of: `unknown_status`, `created`, `attaching`, `configuring`, `ready`, `detaching`                                                              |
 | gateway-ids.{index}         | Filter for GatewayNetworks connected to these gateways                              |                                                                                                                                                    |
 | private-network-ids.{index} | Filter for GatewayNetworks connected to these Private Networks                      |                                                                                                                                                    |
-| masquerade-enabled          | Filter for GatewayNetworks with this `enable_masquerade` setting                    |                                                                                                                                                    |
+| masquerade-enabled          | Filter for GatewayNetworks with this `enable_masquerade` setting                    | Default: `false`                                                                                                                                   |
 | zone                        | Zone to target. If none is passed will use default zone from the config             | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `it-mil-1`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `all` |
 
 
@@ -279,8 +279,8 @@ scw vpc-gw gateway-network update <gateway-network-id ...> [arg=value ...]
 | Name               | Description                                                               | Argument Specifications                                                                                                                     |
 |--------------------|---------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
 | gateway-network-id | ID of the GatewayNetwork to update                                        | Required                                                                                                                                    |
-| enable-masquerade  | Defines whether to enable masquerade (dynamic NAT) on the GatewayNetwork. |                                                                                                                                             |
-| push-default-route | Enabling the default route also enables masquerading                      |                                                                                                                                             |
+| enable-masquerade  | Defines whether to enable masquerade (dynamic NAT) on the GatewayNetwork. | Default: `false`                                                                                                                            |
+| push-default-route | Enabling the default route also enables masquerading                      | Default: `false`                                                                                                                            |
 | ipam-ip-id         | Use this IPAM-booked IP ID as the Gateway's IP in this Private Network    |                                                                                                                                             |
 | zone               | Zone to target. If none is passed will use default zone from the config   | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `it-mil-1`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3` |
 
@@ -395,7 +395,7 @@ scw vpc-gw ip list [arg=value ...]
 | project-id      | Filter for IP addresses in this Project                                 |                                                                                                                                                    |
 | tags.{index}    | Filter for IP addresses with these tags                                 |                                                                                                                                                    |
 | reverse         | Filter for IP addresses that have a reverse containing this string      |                                                                                                                                                    |
-| is-free         | Filter based on whether the IP is attached to a gateway or not          |                                                                                                                                                    |
+| is-free         | Filter based on whether the IP is attached to a gateway or not          | Default: `false`                                                                                                                                   |
 | organization-id | Include only gateways in this Organization                              |                                                                                                                                                    |
 | zone            | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `it-mil-1`, `nl-ams-1`, `nl-ams-2`, `nl-ams-3`, `pl-waw-1`, `pl-waw-2`, `pl-waw-3`, `all` |
 

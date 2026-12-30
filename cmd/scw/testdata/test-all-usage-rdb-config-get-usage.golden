@@ -35,12 +35,12 @@ EXAMPLES:
     scw rdb config get 11111111-1111-1111-1111-111111111111 type=rust
 
 ARGS:
-  instance-id         ID of the Database Instance
-  type                Configuration template type (php | node | typescript | python | go | rust)
-  [user]              Database user to connect as
-  [db]                Database name to connect to (defaults to rdb)
-  [private-network]   Use the Private Network endpoint instead of the public one
-  [region=fr-par]     Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw)
+  instance-id               ID of the Database Instance
+  type                      Configuration template type (php | node | typescript | python | go | rust)
+  [user]                    Database user to connect as
+  [db]                      Database name to connect to (defaults to rdb)
+  [private-network=false]   Use the Private Network endpoint instead of the public one
+  [region=fr-par]           Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw)
 
 FLAGS:
   -h, --help[=true|false]                help for get

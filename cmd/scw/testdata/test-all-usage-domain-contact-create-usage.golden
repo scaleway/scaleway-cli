@@ -24,10 +24,10 @@ ARGS:
   [vat-identification-code]                             VAT identification code of the contact.
   [company-identification-code]                         Company identification code of the contact (SIRET/SIREN for French contacts, any format for others).
   [lang]                                                Preferred language of the contact. (unknown_language_code | en_US | fr_FR | de_DE)
-  [resale]                                              Indicates whether the contact's information can be resold.
-  [whois-opt-in]                                        Indicates whether the contact's information is published in the WHOIS database.
+  [resale=false]                                        Indicates whether the contact's information can be resold.
+  [whois-opt-in=false]                                  Indicates whether the contact's information is published in the WHOIS database.
   [extension-fr.mode]                                    (mode_unknown | individual | company_identification_code | duns | local | association | trademark | code_auth_afnic)
-  [extension-fr.individual-info.whois-opt-in]           
+  [extension-fr.individual-info.whois-opt-in=false]     
   [extension-fr.duns-info.duns-id]                      
   [extension-fr.duns-info.local-id]                     
   [extension-fr.association-info.publication-jo]        

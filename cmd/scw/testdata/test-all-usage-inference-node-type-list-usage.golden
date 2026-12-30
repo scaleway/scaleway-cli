@@ -6,8 +6,8 @@ USAGE:
   scw inference node-type list [arg=value ...]
 
 ARGS:
-  [include-disabled-types]   Include disabled node types in the response
-  [region=fr-par]            Region to target. If none is passed will use default region from the config (fr-par | all)
+  [include-disabled-types=false]   Include disabled node types in the response
+  [region=fr-par]                  Region to target. If none is passed will use default region from the config (fr-par | all)
 
 FLAGS:
   -h, --help[=true|false]                help for list

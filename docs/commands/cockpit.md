@@ -99,7 +99,7 @@ scw cockpit config get <data-source-id ...> [arg=value ...]
 |----------------|-----------------------------------------------------------------------------|-------------------------------------------------------------|
 | data-source-id | ID of the data source to generate the configuration for                     | Required                                                    |
 | type           | Configuration template type                                                 | Required<br />One of: `prometheus`, `fluent-bit`, `alloy`   |
-| generate-token | Create a new Cockpit token and inject it in the generated snippet           |                                                             |
+| generate-token | Create a new Cockpit token and inject it in the generated snippet           | Default: `false`                                            |
 | token-name     | Name of the token to create when generate-token=true                        |                                                             |
 | region         | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw` |
 
@@ -169,7 +169,7 @@ scw cockpit contact-point create [arg=value ...]
 |-----------------------------|-----------------------------------------------------------------------------|-----------------------------------------------------------------------|
 | project-id                  | Project ID to use. If none is passed the default project ID will be used    |                                                                       |
 | email.to                    |                                                                             |                                                                       |
-| send-resolved-notifications | Send an email notification when an alert is marked as resolved              |                                                                       |
+| send-resolved-notifications | Send an email notification when an alert is marked as resolved              | Default: `false`                                                      |
 | region                      | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw`, `it-mil` |
 
 

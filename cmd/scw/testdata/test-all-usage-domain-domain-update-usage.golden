@@ -25,9 +25,9 @@ ARGS:
   [technical-contact.vat-identification-code]                                  VAT identification code of the contact.
   [technical-contact.company-identification-code]                              Company identification code of the contact (SIRET/SIREN for French contacts, any format for others).
   [technical-contact.lang]                                                     Preferred language of the contact. (unknown_language_code | en_US | fr_FR | de_DE)
-  [technical-contact.resale]                                                   Indicates whether the contact's information can be resold.
+  [technical-contact.resale=false]                                             Indicates whether the contact's information can be resold.
   [technical-contact.extension-fr.mode]                                         (mode_unknown | individual | company_identification_code | duns | local | association | trademark | code_auth_afnic)
-  [technical-contact.extension-fr.individual-info.whois-opt-in]                
+  [technical-contact.extension-fr.individual-info.whois-opt-in=false]          
   [technical-contact.extension-fr.duns-info.duns-id]                           
   [technical-contact.extension-fr.duns-info.local-id]                          
   [technical-contact.extension-fr.association-info.publication-jo]             
@@ -35,7 +35,7 @@ ARGS:
   [technical-contact.extension-fr.trademark-info.trademark-inpi]               
   [technical-contact.extension-fr.code-auth-afnic-info.code-auth-afnic]        
   [technical-contact.extension-eu.european-citizenship]                        
-  [technical-contact.whois-opt-in]                                             Indicates whether the contact's information is published in the WHOIS database.
+  [technical-contact.whois-opt-in=false]                                       Indicates whether the contact's information is published in the WHOIS database.
   [technical-contact.state]                                                    State or region of the contact.
   [technical-contact.extension-nl.legal-form]                                   (legal_form_unknown | other | non_dutch_eu_company | non_dutch_legal_form_enterprise_subsidiary | limited_company | limited_company_in_formation | cooperative | limited_partnership | sole_company | european_economic_interest_group | religious_entity | partnership | public_company | mutual_benefit_company | residential | shipping_company | foundation | association | trading_partnership | natural_person)
   [technical-contact.extension-nl.legal-form-registration-number]              
@@ -58,9 +58,9 @@ ARGS:
   [owner-contact.vat-identification-code]                                      VAT identification code of the contact.
   [owner-contact.company-identification-code]                                  Company identification code of the contact (SIRET/SIREN for French contacts, any format for others).
   [owner-contact.lang]                                                         Preferred language of the contact. (unknown_language_code | en_US | fr_FR | de_DE)
-  [owner-contact.resale]                                                       Indicates whether the contact's information can be resold.
+  [owner-contact.resale=false]                                                 Indicates whether the contact's information can be resold.
   [owner-contact.extension-fr.mode]                                             (mode_unknown | individual | company_identification_code | duns | local | association | trademark | code_auth_afnic)
-  [owner-contact.extension-fr.individual-info.whois-opt-in]                    
+  [owner-contact.extension-fr.individual-info.whois-opt-in=false]              
   [owner-contact.extension-fr.duns-info.duns-id]                               
   [owner-contact.extension-fr.duns-info.local-id]                              
   [owner-contact.extension-fr.association-info.publication-jo]                 
@@ -68,7 +68,7 @@ ARGS:
   [owner-contact.extension-fr.trademark-info.trademark-inpi]                   
   [owner-contact.extension-fr.code-auth-afnic-info.code-auth-afnic]            
   [owner-contact.extension-eu.european-citizenship]                            
-  [owner-contact.whois-opt-in]                                                 Indicates whether the contact's information is published in the WHOIS database.
+  [owner-contact.whois-opt-in=false]                                           Indicates whether the contact's information is published in the WHOIS database.
   [owner-contact.state]                                                        State or region of the contact.
   [owner-contact.extension-nl.legal-form]                                       (legal_form_unknown | other | non_dutch_eu_company | non_dutch_legal_form_enterprise_subsidiary | limited_company | limited_company_in_formation | cooperative | limited_partnership | sole_company | european_economic_interest_group | religious_entity | partnership | public_company | mutual_benefit_company | residential | shipping_company | foundation | association | trading_partnership | natural_person)
   [owner-contact.extension-nl.legal-form-registration-number]                  
@@ -92,9 +92,9 @@ ARGS:
   [administrative-contact.vat-identification-code]                             VAT identification code of the contact.
   [administrative-contact.company-identification-code]                         Company identification code of the contact (SIRET/SIREN for French contacts, any format for others).
   [administrative-contact.lang]                                                Preferred language of the contact. (unknown_language_code | en_US | fr_FR | de_DE)
-  [administrative-contact.resale]                                              Indicates whether the contact's information can be resold.
+  [administrative-contact.resale=false]                                        Indicates whether the contact's information can be resold.
   [administrative-contact.extension-fr.mode]                                    (mode_unknown | individual | company_identification_code | duns | local | association | trademark | code_auth_afnic)
-  [administrative-contact.extension-fr.individual-info.whois-opt-in]           
+  [administrative-contact.extension-fr.individual-info.whois-opt-in=false]     
   [administrative-contact.extension-fr.duns-info.duns-id]                      
   [administrative-contact.extension-fr.duns-info.local-id]                     
   [administrative-contact.extension-fr.association-info.publication-jo]        
@@ -102,7 +102,7 @@ ARGS:
   [administrative-contact.extension-fr.trademark-info.trademark-inpi]          
   [administrative-contact.extension-fr.code-auth-afnic-info.code-auth-afnic]   
   [administrative-contact.extension-eu.european-citizenship]                   
-  [administrative-contact.whois-opt-in]                                        Indicates whether the contact's information is published in the WHOIS database.
+  [administrative-contact.whois-opt-in=false]                                  Indicates whether the contact's information is published in the WHOIS database.
   [administrative-contact.state]                                               State or region of the contact.
   [administrative-contact.extension-nl.legal-form]                              (legal_form_unknown | other | non_dutch_eu_company | non_dutch_legal_form_enterprise_subsidiary | limited_company | limited_company_in_formation | cooperative | limited_partnership | sole_company | european_economic_interest_group | religious_entity | partnership | public_company | mutual_benefit_company | residential | shipping_company | foundation | association | trading_partnership | natural_person)
   [administrative-contact.extension-nl.legal-form-registration-number]         

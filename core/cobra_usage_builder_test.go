@@ -25,6 +25,7 @@ type instanceListServerArgs struct {
 	MultiWordArg      *string
 	RootVolume        *instanceListServerArgsVolume
 	AdditionalVolumes *[]instanceListServerArgsVolume
+	Enabled           *bool
 }
 
 type instanceListServerArgsVolume struct {
@@ -38,7 +39,8 @@ func Test_buildUsageArgs(t *testing.T) {
   [color=red]                         Filter by color (blue | red | pink | green)
   [multi-word-arg]                    Useless multi word argument
   [root-volume.name]                  Root volume name
-  [additional-volumes.{index}.name]   Additional volume name`
+  [additional-volumes.{index}.name]   Additional volume name
+  [enabled=false]                     Enable the server`
 
 	got := core.BuildUsageArgs(t.Context(), &core.Command{
 		ArgsType: reflect.TypeFor[instanceListServerArgs](),
@@ -79,6 +81,10 @@ func Test_buildUsageArgs(t *testing.T) {
 			{
 				Name:  "additional-volumes.{index}.name",
 				Short: "Additional volume name",
+			},
+			{
+				Name:  "enabled",
+				Short: "Enable the server",
 			},
 		},
 	}, false)

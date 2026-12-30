@@ -23,7 +23,7 @@ scw billing budget create [arg=value ...]
 | Name              | Description                                                                        | Argument Specifications |
 |-------------------|------------------------------------------------------------------------------------|-------------------------|
 | consumption-limit | Cost limit for the budget expressed in the invoiced currency (no cents allowed)    |                         |
-| enabled           | Whether the budget is enabled or not                                               |                         |
+| enabled           | Whether the budget is enabled or not                                               | Default: `false`        |
 | organization-id   | Organization ID to use. If none is passed the default organization ID will be used |                         |
 
 
@@ -102,7 +102,7 @@ scw billing budget update [arg=value ...]
 |-------------------|---------------------------------------------------------------------------------|-------------------------|
 | budget-id         | The ID of the budget to update                                                  | Required                |
 | consumption-limit | Cost limit for the budget expressed in the invoiced currency (no cents allowed) |                         |
-| enabled           | Whether the budget will be enabled or not                                       |                         |
+| enabled           | Whether the budget will be enabled or not                                       | Default: `false`        |
 
 
 
@@ -268,7 +268,7 @@ scw billing charge list [arg=value ...]
 | resource-ids.{index}   | Resource IDs to filter for, only charges for these resources will be returned            |                                             |
 | resource-names.{index} | Resource display names to filter for, only charges for these resources will be returned  |                                             |
 | skus.{index}           | SKU IDs to filter for, only charges for these SKUs will be returned                      |                                             |
-| clamp-to-time-range    | Clamp charges to the requested time range                                                |                                             |
+| clamp-to-time-range    | Clamp charges to the requested time range                                                | Default: `false`                            |
 | organization-id        | Organization ID to use. If none is passed the default organization ID will be used       |                                             |
 
 

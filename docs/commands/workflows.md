@@ -121,7 +121,7 @@ scw workflows definition start [arg=value ...]
 |-----------------------------|-------------------------------------------------------------------------------------------------|-----------------------------------------|
 | workflow-definition-id      | UUID of the workflow definition to start                                                        | Required                                |
 | environment-variables.{key} | Contextual environment variables for this specific workflow run                                 |                                         |
-| verbose                     | Defines whether to start the workflow run in verbose mode, exposing the input of every task run |                                         |
+| verbose                     | Defines whether to start the workflow run in verbose mode, exposing the input of every task run | Default: `false`                        |
 | region                      | Region to target. If none is passed will use default region from the config                     | Default: `fr-par`<br />One of: `fr-par` |
 
 

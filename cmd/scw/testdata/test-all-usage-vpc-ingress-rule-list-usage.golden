@@ -10,7 +10,7 @@ ARGS:
   [vpc-id]                       ID of the VPC to filter for
   [nexthop-resource-ip]          Next hop IP to filter for
   [nexthop-private-network-id]   Next hop Private Network ID to filter for. Only ingress rules with this Private Network as next hop will be returned
-  [is-ipv6]                      Whether to return only IPv4 or IPv6 ingress rules
+  [is-ipv6=false]                Whether to return only IPv4 or IPv6 ingress rules
   [tags.{index}]                 Tags to filter for. Only ingress rules with one or more matching tags will be returned
   [project-id]                   Project ID to filter for. Only ingress rules belonging to this Project will be returned
   [organization-id]              Organization ID to filter for. Only ingress rules belonging to this Organization will be returned

@@ -8,7 +8,7 @@ USAGE:
 ARGS:
   pipeline-id        Pipeline ID in which the purge request will be created
   [assets.{index}]   List of asserts to purge
-  [all]              Defines whether to purge all content
+  [all=false]        Defines whether to purge all content
 
 FLAGS:
   -h, --help[=true|false]                help for create
