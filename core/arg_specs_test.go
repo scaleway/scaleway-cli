@@ -37,3 +37,13 @@ func TestOneOf(t *testing.T) {
 	assert.False(t, a.ConflictWith(c))
 	assert.False(t, e.ConflictWith(e))
 }
+
+func TestArgSpecs_GetByName(t *testing.T) {
+	name := &core.ArgSpec{Name: "name"}
+	specs := core.ArgSpecs{name}
+
+	assert.Same(t, name, specs.GetByName("name"))
+	assert.PanicsWithError(t, "in GetByName: missing not found", func() {
+		specs.GetByName("missing")
+	})
+}

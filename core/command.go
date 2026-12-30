@@ -164,7 +164,15 @@ func (c *Command) MatchAlias(alias alias.Alias) bool {
 	}
 
 	for _, aliasArg := range alias.Args() {
-		if c.ArgSpecs.GetByName(aliasArg) == nil {
+		found := false
+		for _, spec := range c.ArgSpecs {
+			if spec.Name == aliasArg {
+				found = true
+
+				break
+			}
+		}
+		if !found {
 			return false
 		}
 	}

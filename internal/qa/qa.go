@@ -277,20 +277,25 @@ func testDifferentLocalizationForNamespaceError(commands *core.Commands) []error
 
 			sameNamespace := command1.Namespace == command2.Namespace
 
-			c1HasRegionOnly := command1.ArgSpecs.GetByName("region") != nil &&
-				command1.ArgSpecs.GetByName("zone") == nil
-			c2HasRegionOnly := command2.ArgSpecs.GetByName("region") != nil &&
-				command2.ArgSpecs.GetByName("zone") == nil
+			c1HasRegion, c1HasZone := false, false
+			for _, spec := range command1.ArgSpecs {
+				c1HasRegion = c1HasRegion || spec.Name == "region"
+				c1HasZone = c1HasZone || spec.Name == "zone"
+			}
+			c2HasRegion, c2HasZone := false, false
+			for _, spec := range command2.ArgSpecs {
+				c2HasRegion = c2HasRegion || spec.Name == "region"
+				c2HasZone = c2HasZone || spec.Name == "zone"
+			}
 
-			c1HasZoneOnly := command1.ArgSpecs.GetByName("region") == nil &&
-				command1.ArgSpecs.GetByName("zone") != nil
-			c2HasZoneOnly := command2.ArgSpecs.GetByName("region") == nil &&
-				command2.ArgSpecs.GetByName("zone") != nil
+			c1HasRegionOnly := c1HasRegion && !c1HasZone
+			c2HasRegionOnly := c2HasRegion && !c2HasZone
 
-			c1NoRegionNoZone := command1.ArgSpecs.GetByName("region") == nil &&
-				command1.ArgSpecs.GetByName("zone") == nil
-			c2NoRegionNoZone := command2.ArgSpecs.GetByName("region") == nil &&
-				command2.ArgSpecs.GetByName("zone") == nil
+			c1HasZoneOnly := !c1HasRegion && c1HasZone
+			c2HasZoneOnly := !c2HasRegion && c2HasZone
+
+			c1NoRegionNoZone := !c1HasRegion && !c1HasZone
+			c2NoRegionNoZone := !c2HasRegion && !c2HasZone
 
 			if !samePathLength {
 				continue

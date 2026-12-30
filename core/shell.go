@@ -173,9 +173,10 @@ func getSuggestDescription(meta *Meta, args []string, suggest string) string {
 	}
 
 	if ArgIsOption(suggest) {
-		option := command.ArgSpecs.GetByName(OptionToArgSpecName(suggest))
-		if option != nil {
-			return option.Short
+		for _, option := range command.ArgSpecs {
+			if option.Name == OptionToArgSpecName(suggest) {
+				return option.Short
+			}
 		}
 
 		return ""
@@ -203,7 +204,14 @@ func sortOptions(meta *Meta, args []string, toSuggest string, suggestions []stri
 
 	argSpecs := []ShellSuggestion(nil)
 	for _, suggest := range suggestions {
-		argSpec := command.ArgSpecs.GetByName(OptionToArgSpecName(suggest))
+		var argSpec *ArgSpec
+		for _, spec := range command.ArgSpecs {
+			if spec.Name == OptionToArgSpecName(suggest) {
+				argSpec = spec
+
+				break
+			}
+		}
 		argSpecs = append(argSpecs, ShellSuggestion{
 			Text: suggest,
 			Arg:  argSpec,

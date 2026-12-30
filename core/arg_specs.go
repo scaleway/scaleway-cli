@@ -49,6 +49,8 @@ func (s *ArgSpecs) GetDeprecated(deprecated bool) ArgSpecs {
 	return result
 }
 
+// GetByName returns the arg spec with the given name and never returns nil.
+// Panics when it is not found.
 func (s *ArgSpecs) GetByName(name string) *ArgSpec {
 	for _, spec := range *s {
 		if spec.Name == name {
@@ -56,7 +58,7 @@ func (s *ArgSpecs) GetByName(name string) *ArgSpec {
 		}
 	}
 
-	return nil
+	panic(fmt.Errorf("in GetByName: %s not found", name))
 }
 
 func (s *ArgSpecs) DeleteByName(name string) {
