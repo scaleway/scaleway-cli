@@ -60,6 +60,7 @@ func (l *Logger) Error(args ...any) {
 	}
 }
 
+// ShouldLog is false on a nil Logger, so ExtractLogger results are safe to use without Meta.
 func (l *Logger) ShouldLog(level logger.LogLevel) bool {
-	return l.level <= level
+	return l != nil && l.level <= level
 }
