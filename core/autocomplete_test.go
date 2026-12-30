@@ -144,6 +144,7 @@ func TestAutocomplete(t *testing.T) {
 			Suggestions:         core.AutocompleteSuggestions{{Value: "test"}},
 		}),
 	)
+	t.Run("scw tset ", run(&testCase{Suggestions: nil})) // unknown command
 	t.Run(
 		"scw test ",
 		run(&testCase{Suggestions: core.AutocompleteSuggestions{{Value: "flower"}}}),

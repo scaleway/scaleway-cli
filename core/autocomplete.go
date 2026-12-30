@@ -273,28 +273,28 @@ func AutoComplete(
 	leftWords = leftWords[1:]
 
 	for i, word := range leftWords {
-		children, childrenExists := node.Children[word]
-		if !childrenExists {
-			children, childrenExists = node.Children[positionalValueNodeID]
+		child := node.Children[word]
+		if child == nil {
+			child = node.Children[positionalValueNodeID]
 		}
 
 		switch {
-		case !childrenExists && node.isLeafCommand():
+		case child == nil && node.isLeafCommand():
 			// word is probably an unknown argument
 			// Just skip it
 
-		case !childrenExists:
+		case child == nil:
 			// We did not find a child matching exactly the word
 			// We did not reach a leaf command, and word is unknown
 			return &AutocompleteResponse{}
 
-		case children.Type == AutoCompleteNodeTypeArgument:
+		case child.Type == AutoCompleteNodeTypeArgument:
 			// Do nothing
 			// Arguments do not have children: they are not used to go deeper into the tree
 
 		default:
 			// word is a namespace or verb or resource or flag or flag value
-			node = children
+			node = child
 			nodeIndexInWords = i
 		}
 	}
