@@ -16,8 +16,8 @@ go = "1.27.5"
 golangci-lint = "2.15"
 goreleaser = "2.18"
 hadolint = "2.15"
+lychee = "0.24.2"
 node = "24.22.3"
-"npm:markdown-link-check" = "3.15"
 "npm:oxfmt" = "0.75"
 "npm:oxlint" = "1.90"
 pnpm = "12.20.0"
@@ -322,11 +322,11 @@ test_args+=("${usage_packages?}")
 gotestsum "${gotestsum_args[@]}" -- "${test_args[@]}"
 '''
 
-# [tasks.'test:doc']
-# description = "test the documentation"
-# run = '''
-# markdown-link-check -c ./.markdownlinkcheck.json -q ./docs
-# '''
+[tasks.'check:doc-links']
+description = "check the documentation for dead links"
+run = '''
+lychee --config ./lychee.toml --no-progress ./docs
+'''
 
 [tasks.'check:doc']
 description = "check that the documentation is up to date"

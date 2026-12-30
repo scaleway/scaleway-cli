@@ -1840,7 +1840,7 @@ scw instance server detach-volume [arg=value ...]
 
 Enable routed IP for this server and migrate the nat public IP to routed
 Server will reboot !
-https://www.scaleway.com/en/docs/compute/instances/api-cli/using-ip-mobility/
+https://www.scaleway.com/en/docs/instances/how-to/use-flexips/
 
 
 **Usage:**

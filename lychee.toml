@@ -1,0 +1,32 @@
+# Lychee configuration for checking links in the documentation
+
+# Several referenced sites (scaleway.com, the console, Slack, ...) reject bot
+# user agents, so use a generic browser user agent.
+user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+
+timeout = 20
+max_retries = 3
+retry_wait_time = 2
+max_concurrency = 16
+host_concurrency = 4
+host_request_interval = "500ms"
+# 403 means forbidden, not gone: several referenced hosts block automated
+# requests. This keeps dead links (404, 410, 5xx, ...) detectable without
+# failing on bot protection.
+accept = ["200..=299", "403"]
+
+exclude = [
+  # Metadata API, only reachable from inside an Instance
+  "^http://169\\.254\\.42\\.42",
+  # API base URLs and SQS endpoints are not browsable web pages
+  "^https://api\\.scaleway\\.com/",
+  "^https://sqs\\.mnq\\.fr-par\\.scaleway\\.com",
+  # Copied next to the generated pages by the documentation website build
+  "docs/commands/cli-artwork\\.png$",
+]
+
+# The Scaleway website throttles concurrent requests; keep it slow so dead links
+# return 404 instead of being masked by a rate-limit 403.
+[hosts."www.scaleway.com"]
+concurrency = 1
+request_interval = "1s"
