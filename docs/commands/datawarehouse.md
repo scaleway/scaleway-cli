@@ -239,6 +239,37 @@ scw datawarehouse deployment update <deployment-id ...> [arg=value ...]
 
 
 
+### Wait for a deployment to reach a stable state
+
+Wait for a deployment to reach a stable state. This is similar to using the --wait flag.
+
+**Usage:**
+
+```shell
+scw datawarehouse deployment wait <deployment-id ...> [arg=value ...]
+```
+
+
+**Arguments:**
+
+| Name          | Description                                                                 | Argument Specifications                 |
+|---------------|-----------------------------------------------------------------------------|-----------------------------------------|
+| deployment-id | ID of the deployment you want to wait for                                   | Required                                |
+| region        | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par` |
+| timeout       | Timeout of the wait                                                         | Default: `20m0s`                        |
+
+
+**Examples:**
+
+
+Wait for a deployment to reach a stable state
+```shell
+scw datawarehouse deployment wait 11111111-1111-1111-1111-111111111111
+```
+
+
+
+
 ## Endpoint management commands
 
 Manage endpoints associated with a deployment.

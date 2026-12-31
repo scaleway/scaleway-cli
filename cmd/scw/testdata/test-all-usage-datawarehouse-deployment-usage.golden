@@ -13,6 +13,7 @@ AVAILABLE COMMANDS:
   get-certificate Get deployment TLS certificate
   list            List deployments
   update          Update a deployment
+  wait            Wait for a deployment to reach a stable state
 
 FLAGS:
   -h, --help[=true|false]                help for deployment
