@@ -14,6 +14,26 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func Test_IsRelease(t *testing.T) {
+	tests := []struct {
+		name    string
+		version *version.Version
+		want    bool
+	}{
+		{"nil version", nil, false},
+		{"stable release", version.Must(version.NewSemver("v2.69.0")), true},
+		{"dev build", version.Must(version.NewSemver("v2+dev")), false},
+		{"dev prerelease", version.Must(version.NewSemver("v2.69.0-dev")), false},
+		{"go install pseudo-version", version.Must(version.NewSemver("v2.69.1-0.20261229120000-abcdef123456")), false},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			buildInfo := &core.BuildInfo{Version: test.version}
+			require.Equal(t, test.want, buildInfo.IsRelease())
+		})
+	}
+}
+
 var fakeCommand = &core.Command{
 	Namespace:            "plop",
 	ArgsType:             reflect.TypeFor[args.RawArgs](),
