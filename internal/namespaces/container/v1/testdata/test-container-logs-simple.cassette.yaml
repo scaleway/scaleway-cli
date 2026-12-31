@@ -6,36 +6,42 @@ interactions:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 161
+        content_length: 162
         host: api.scaleway.com
-        body: '{"project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-ns-tender-hellman","environment_variables":null,"secret_environment_variables":null,"tags":null}'
+        body: '{"project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","name":"cli-ns-sleepy-bhaskara","environment_variables":null,"secret_environment_variables":null,"tags":null}'
         headers:
             Content-Type:
                 - application/json
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/containers/v1/regions/fr-par/namespaces
         method: POST
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 408
-        body: '{"id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "name":"cli-ns-tender-hellman", "organization_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "description":"", "status":"creating", "environment_variables":{}, "secret_environment_variables":{}, "tags":[], "created_at":"2026-08-07T16:32:25.702518Z", "updated_at":"2026-08-07T16:32:25.702518Z", "region":"fr-par"}'
+        content_length: 505
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/namespaces/e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "name":"cli-ns-sleepy-bhaskara", "organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da", "project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da", "description":"", "status":"creating", "environment_variables":{}, "secret_environment_variables":{}, "tags":[], "created_at":"2026-12-29T13:26:07.405282Z", "updated_at":"2026-12-29T13:26:07.405282Z", "region":"fr-par"}'
         headers:
             Content-Length:
-                - "408"
+                - "505"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:32:26 GMT
+                - Tue, 29 Dec 2026 13:26:08 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 285de6b0-3d07-447c-bef9-45a7587178b8
+                - a23b534d-0587-4dd8-80ae-f67eae655636
         status: 200 OK
         code: 200
-        duration: 1.387097856s
+        duration: 3.503601197s
     - id: 1
       request:
         proto: HTTP/1.1
@@ -45,29 +51,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/namespaces/47002ad0-6b74-4d41-bb3e-63499bdb638d
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/namespaces/e2eb4419-d9d2-481c-a2ff-40fe7b183e08
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 408
-        body: '{"id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "name":"cli-ns-tender-hellman", "organization_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "description":"", "status":"creating", "environment_variables":{}, "secret_environment_variables":{}, "tags":[], "created_at":"2026-08-07T16:32:25.702518Z", "updated_at":"2026-08-07T16:32:25.702518Z", "region":"fr-par"}'
+        content_length: 505
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/namespaces/e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "name":"cli-ns-sleepy-bhaskara", "organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da", "project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da", "description":"", "status":"creating", "environment_variables":{}, "secret_environment_variables":{}, "tags":[], "created_at":"2026-12-29T13:26:07.405282Z", "updated_at":"2026-12-29T13:26:07.405282Z", "region":"fr-par"}'
         headers:
             Content-Length:
-                - "408"
+                - "505"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:32:26 GMT
+                - Tue, 29 Dec 2026 13:26:08 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 5fb71b5b-4f44-4d68-92b3-03a181ec9c2d
+                - 5623f10a-be76-474e-b1e6-7b4d9bdd1c72
         status: 200 OK
         code: 200
-        duration: 38.283327ms
+        duration: 47.154609ms
     - id: 2
       request:
         proto: HTTP/1.1
@@ -77,64 +89,76 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/namespaces/47002ad0-6b74-4d41-bb3e-63499bdb638d
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/namespaces/e2eb4419-d9d2-481c-a2ff-40fe7b183e08
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 405
-        body: '{"id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "name":"cli-ns-tender-hellman", "organization_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "description":"", "status":"ready", "environment_variables":{}, "secret_environment_variables":{}, "tags":[], "created_at":"2026-08-07T16:32:25.702518Z", "updated_at":"2026-08-07T16:32:25.702518Z", "region":"fr-par"}'
+        content_length: 502
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/namespaces/e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "name":"cli-ns-sleepy-bhaskara", "organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da", "project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da", "description":"", "status":"ready", "environment_variables":{}, "secret_environment_variables":{}, "tags":[], "created_at":"2026-12-29T13:26:07.405282Z", "updated_at":"2026-12-29T13:26:07.405282Z", "region":"fr-par"}'
         headers:
             Content-Length:
-                - "405"
+                - "502"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:32:41 GMT
+                - Tue, 29 Dec 2026 13:26:23 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - c2b1ebea-cc27-460b-9fbd-78bb14b8370f
+                - 2982f506-324d-4686-984d-38396c655fb1
         status: 200 OK
         code: 200
-        duration: 42.192381ms
+        duration: 56.595685ms
     - id: 3
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 325
+        content_length: 313
         host: api.scaleway.com
-        body: '{"namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d","name":"cli-test-logs-relaxed-engelbart","environment_variables":null,"secret_environment_variables":null,"privacy":"public","image":"hello-world:latest","protocol":"http1","port":8080,"https_connections_only":false,"sandbox":"v2","tags":null,"command":null,"args":null}'
+        body: '{"namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08","name":"cli-test-busy-raman","environment_variables":null,"secret_environment_variables":null,"privacy":"public","image":"hello-world:latest","protocol":"http1","port":8080,"https_connections_only":false,"sandbox":"v2","tags":null,"command":null,"args":null}'
         headers:
             Content-Type:
                 - application/json
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/containers/v1/regions/fr-par/containers
         method: POST
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:32:41 GMT
+                - Tue, 29 Dec 2026 13:26:24 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 154ee6f8-13e0-4746-a0fc-647b6ce7e398
+                - 7fe8c6bf-b21d-4e73-ab26-d157d2543463
         status: 200 OK
         code: 200
-        duration: 207.596761ms
+        duration: 301.405402ms
     - id: 4
       request:
         proto: HTTP/1.1
@@ -144,29 +168,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:32:41 GMT
+                - Tue, 29 Dec 2026 13:26:24 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - f94e91dd-3ed7-4597-85e6-e3b76eb39cbf
+                - f35f18e9-cf2b-4af1-b1b3-2f2a1396e9d9
         status: 200 OK
         code: 200
-        duration: 37.960058ms
+        duration: 33.826247ms
     - id: 5
       request:
         proto: HTTP/1.1
@@ -176,29 +206,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:32:56 GMT
+                - Tue, 29 Dec 2026 13:26:39 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 5a1faca0-ec4f-42a6-9aab-4b10ad36e4b2
+                - 002429af-069f-4627-890a-32174517d221
         status: 200 OK
         code: 200
-        duration: 53.519708ms
+        duration: 444.701366ms
     - id: 6
       request:
         proto: HTTP/1.1
@@ -208,29 +244,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:33:11 GMT
+                - Tue, 29 Dec 2026 13:26:54 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 669273a9-7298-40c6-a702-4bc3dec886ad
+                - 93d4902b-6d76-4930-ac5e-5a600e914d75
         status: 200 OK
         code: 200
-        duration: 38.925655ms
+        duration: 55.983693ms
     - id: 7
       request:
         proto: HTTP/1.1
@@ -240,29 +282,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:33:26 GMT
+                - Tue, 29 Dec 2026 13:27:09 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 0115a59f-3427-4343-ad0a-88ea19b5b58b
+                - f56679a5-d13f-4996-a099-fcb7ea7329a1
         status: 200 OK
         code: 200
-        duration: 58.291935ms
+        duration: 69.949593ms
     - id: 8
       request:
         proto: HTTP/1.1
@@ -272,29 +320,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:33:41 GMT
+                - Tue, 29 Dec 2026 13:27:24 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 2bdbe10a-14c6-4221-80ed-4359376e7a43
+                - 92a35c0b-f6d1-4811-a0a8-c46fb0815c15
         status: 200 OK
         code: 200
-        duration: 41.244836ms
+        duration: 109.354169ms
     - id: 9
       request:
         proto: HTTP/1.1
@@ -304,29 +358,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:33:56 GMT
+                - Tue, 29 Dec 2026 13:27:39 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - da0551bc-d129-42e6-9e62-f77f460dd3d5
+                - 0151fb0a-15b0-40c6-be03-9789e263a434
         status: 200 OK
         code: 200
-        duration: 48.540338ms
+        duration: 33.487916ms
     - id: 10
       request:
         proto: HTTP/1.1
@@ -336,29 +396,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:34:12 GMT
+                - Tue, 29 Dec 2026 13:27:54 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 641e654c-0958-465a-beaa-37f628d0eaaf
+                - 6f7c2053-dac8-4dd3-bd04-2ef23a60d997
         status: 200 OK
         code: 200
-        duration: 60.444451ms
+        duration: 62.598716ms
     - id: 11
       request:
         proto: HTTP/1.1
@@ -368,29 +434,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:34:27 GMT
+                - Tue, 29 Dec 2026 13:28:09 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - e90fa8b2-f69c-44ed-821f-556475b0989d
+                - f5592463-f684-46c2-a7ed-3c48eb0048fc
         status: 200 OK
         code: 200
-        duration: 36.411774ms
+        duration: 74.753506ms
     - id: 12
       request:
         proto: HTTP/1.1
@@ -400,29 +472,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:34:42 GMT
+                - Tue, 29 Dec 2026 13:28:24 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 4025bdba-628e-4301-98c2-62ffe4361a6d
+                - a56b66ef-0340-464f-b617-ae5d9342a7a3
         status: 200 OK
         code: 200
-        duration: 41.774861ms
+        duration: 41.213121ms
     - id: 13
       request:
         proto: HTTP/1.1
@@ -432,29 +510,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:34:57 GMT
+                - Tue, 29 Dec 2026 13:28:40 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 968ac4c6-5fd0-4be5-bc59-18878b2a05de
+                - 4765eb24-54fe-4e16-8d88-7a208f3aceb4
         status: 200 OK
         code: 200
-        duration: 52.123587ms
+        duration: 35.957075ms
     - id: 14
       request:
         proto: HTTP/1.1
@@ -464,29 +548,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:35:12 GMT
+                - Tue, 29 Dec 2026 13:28:55 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 8df8053e-ad1c-46b7-9fd0-e49711a90b8d
+                - 9a7002d2-7dd1-40eb-a843-a26f6a18d152
         status: 200 OK
         code: 200
-        duration: 50.66381ms
+        duration: 37.867229ms
     - id: 15
       request:
         proto: HTTP/1.1
@@ -496,29 +586,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:35:27 GMT
+                - Tue, 29 Dec 2026 13:29:10 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 8b220f4c-01c4-49bf-990d-b2ddd7e84315
+                - 084d9dc8-f49a-4f86-8e10-3bdd274aa8ae
         status: 200 OK
         code: 200
-        duration: 42.564696ms
+        duration: 63.87101ms
     - id: 16
       request:
         proto: HTTP/1.1
@@ -528,29 +624,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:35:42 GMT
+                - Tue, 29 Dec 2026 13:29:25 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 7a4fea1b-87a5-4aa8-87d8-81ab19c6a748
+                - 2a0c4f82-6d79-439d-8a9f-8ac54ac71259
         status: 200 OK
         code: 200
-        duration: 45.46486ms
+        duration: 115.946358ms
     - id: 17
       request:
         proto: HTTP/1.1
@@ -560,29 +662,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:35:57 GMT
+                - Tue, 29 Dec 2026 13:29:40 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 14d24856-746d-4377-a9e1-1ab7d5bb2d23
+                - e03fa620-779c-4116-9ab1-2021821060e2
         status: 200 OK
         code: 200
-        duration: 44.296022ms
+        duration: 256.562284ms
     - id: 18
       request:
         proto: HTTP/1.1
@@ -592,29 +700,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:36:12 GMT
+                - Tue, 29 Dec 2026 13:29:55 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - e2930e28-475e-4354-9a3b-798d25529d03
+                - 57917ec3-2de9-45ca-87cd-4b02867d6215
         status: 200 OK
         code: 200
-        duration: 132.520192ms
+        duration: 44.100445ms
     - id: 19
       request:
         proto: HTTP/1.1
@@ -624,29 +738,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:36:27 GMT
+                - Tue, 29 Dec 2026 13:30:10 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 199093c2-bfe5-4e27-b351-6d505a3d7f45
+                - ab033a14-1be4-40f6-bdc0-62adbed97af3
         status: 200 OK
         code: 200
-        duration: 39.736685ms
+        duration: 36.211434ms
     - id: 20
       request:
         proto: HTTP/1.1
@@ -656,29 +776,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:36:42 GMT
+                - Tue, 29 Dec 2026 13:30:25 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 8994b20f-bda1-4be5-9995-12a6588656dd
+                - 4edb356a-0edb-4414-a3a3-f52985898cfb
         status: 200 OK
         code: 200
-        duration: 206.978155ms
+        duration: 40.466101ms
     - id: 21
       request:
         proto: HTTP/1.1
@@ -688,29 +814,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:36:57 GMT
+                - Tue, 29 Dec 2026 13:30:40 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 00deed02-8756-406f-8cb3-62d3cc30e635
+                - b0b2a6d5-badd-449b-91c4-1e39759d2097
         status: 200 OK
         code: 200
-        duration: 43.642843ms
+        duration: 35.936889ms
     - id: 22
       request:
         proto: HTTP/1.1
@@ -720,29 +852,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:37:12 GMT
+                - Tue, 29 Dec 2026 13:30:56 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 93f85c94-161e-4d87-9f1b-4b48536cab2c
+                - 6b55a4ec-8d09-46cf-ab47-cbcb81d66e16
         status: 200 OK
         code: 200
-        duration: 30.071073ms
+        duration: 654.249318ms
     - id: 23
       request:
         proto: HTTP/1.1
@@ -752,29 +890,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 942
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"creating", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:32:41.447197Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1055
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"creating", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:26:23.766654Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "942"
+                - "1055"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:37:28 GMT
+                - Tue, 29 Dec 2026 13:31:11 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 1334fd16-007e-469b-947d-851326fe41f0
+                - 72c66f84-dd13-40ac-a3a2-7a38677723c7
         status: 200 OK
         code: 200
-        duration: 66.728004ms
+        duration: 39.97222ms
     - id: 24
       request:
         proto: HTTP/1.1
@@ -784,29 +928,35 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/ec41deb3-5024-4f27-8588-721ec26b6faa
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 1013
-        body: '{"id":"ec41deb3-5024-4f27-8588-721ec26b6faa", "name":"cli-test-logs-relaxed-engelbart", "namespace_id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "description":"", "status":"error", "error_message":"Container is unable to start OR is not listening on port 8080", "created_at":"2026-08-07T16:32:41.447197Z", "updated_at":"2026-08-07T16:37:42Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "region":"fr-par"}'
+        content_length: 1126
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/containers/0df506f9-a51f-41fa-aecd-a549ef76d865", "id":"0df506f9-a51f-41fa-aecd-a549ef76d865", "name":"cli-test-busy-raman", "namespace_id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "description":"", "status":"error", "error_message":"Container is unable to start OR is not listening on port 8080", "created_at":"2026-12-29T13:26:23.766654Z", "updated_at":"2026-12-29T13:31:25Z", "min_scale":0, "max_scale":5, "memory_limit_bytes":2048000000, "mvcpu_limit":1000, "timeout":"300s", "privacy":"public", "image":"hello-world:latest", "protocol":"http1", "port":8080, "https_connections_only":false, "sandbox":"v2", "local_storage_limit_bytes":1000000000, "scaling_option":{"concurrent_requests_threshold":50}, "tags":[], "command":[], "args":[], "environment_variables":{}, "public_endpoint":"https://clinssleepybhaskarae2eb4419-cli-test-busy-raman.functions.fnc.fr-par.scw.cloud", "liveness_probe":{"failure_threshold":30, "interval":"10s", "timeout":"1s", "tcp":{}}, "startup_probe":null, "secret_environment_variables":{}, "default_public_endpoint_enabled":true, "region":"fr-par"}'
         headers:
             Content-Length:
-                - "1013"
+                - "1126"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:37:43 GMT
+                - Tue, 29 Dec 2026 13:31:26 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 70ad6902-ba0e-4b2e-903e-edd22a25692a
+                - 8f5093bc-f612-441b-8f2c-e9fbec0cda15
         status: 200 OK
         code: 200
-        duration: 51.110617ms
+        duration: 85.702161ms
     - id: 25
       request:
         proto: HTTP/1.1
@@ -822,85 +972,96 @@ interactions:
             page:
                 - "1"
             project_id:
-                - fa1e3217-dc80-42ac-85c3-3f034b78b552
+                - de2b260d-2c2e-4be9-baa0-99d8ed17f1da
             types:
                 - logs
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/cockpit/v1/regions/fr-par/data-sources?order_by=created_at_asc&origin=scaleway&page=1&project_id=fa1e3217-dc80-42ac-85c3-3f034b78b552&types=logs
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/cockpit/v1/regions/fr-par/data-sources?order_by=created_at_asc&origin=scaleway&page=1&project_id=de2b260d-2c2e-4be9-baa0-99d8ed17f1da&types=logs
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 470
-        body: '{"total_count":1, "data_sources":[{"id":"70f266df-eee2-4689-9c46-3284861909c9", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "name":"Scaleway Logs", "url":"https://70f266df-eee2-4689-9c46-3284861909c9.logs.cockpit.fr-par.scw.cloud", "type":"logs", "origin":"scaleway", "created_at":"2024-04-17T14:54:47.534704Z", "updated_at":"2024-04-17T14:54:47.534704Z", "synchronized_with_grafana":true, "retention_days":7, "current_month_usage":4874094, "region":"fr-par"}]}'
+        content_length: 630
+        body: '{"total_count":1, "data_sources":[{"id":"ae6415f1-73e7-41ec-925f-edb112e7828c", "project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da", "name":"Scaleway Logs", "url":"https://ae6415f1-73e7-41ec-925f-edb112e7828c.logs.cockpit.fr-par.scw.cloud", "type":"logs", "origin":"scaleway", "created_at":"2026-09-21T12:01:33.319841Z", "updated_at":"2026-09-21T12:01:33.319841Z", "synchronized_with_grafana":false, "retention_days":7, "current_month_usage":429739, "srn":"srn://cockpit.scw.eu/regions/fr-par/data-sources/ae6415f1-73e7-41ec-925f-edb112e7828c", "logs_limits":{"ingestion_rate_limit_bytes_per_second":4194304}, "region":"fr-par"}]}'
         headers:
             Content-Length:
-                - "470"
+                - "630"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:37:43 GMT
+                - Tue, 29 Dec 2026 13:31:26 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - a7cf99b7-33c0-44a0-b124-8f145e16566c
+                - 733da82f-d5db-4eca-a744-998e91a7344b
         status: 200 OK
         code: 200
-        duration: 49.150461ms
+        duration: 47.276381ms
     - id: 26
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 129
+        content_length: 125
         host: api.scaleway.com
-        body: '{"project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","name":"cli-generated-for-container-logs","token_scopes":["read_only_logs"]}'
+        body: '{"project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","name":"cli-cli-logs-stupefied-knuth","token_scopes":["read_only_logs"]}'
         headers:
             Content-Type:
                 - application/json
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
         url: https://api.scaleway.com/cockpit/v1/regions/fr-par/tokens
         method: POST
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 358
-        body: '{"id":"ad9a3fde-9860-40ea-bb55-3521ec13289e", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "name":"cli-generated-for-container-logs", "created_at":"2026-08-07T16:37:43.168927Z", "updated_at":"2026-08-07T16:37:43.168927Z", "scopes":["read_only_logs"], "secret_key":"3tKMQ_QK2kPZpihZ1KF0a4KOqkj1sCfYCWO95j6yVrOWCy1NFFwwxQeLZ9fEUFzN", "region":"fr-par"}'
+        content_length: 354
+        body: '{"id":"ec59c39f-519a-4301-aa62-0efcc9e101c2", "project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da", "name":"cli-cli-logs-stupefied-knuth", "created_at":"2026-12-29T13:31:26.526639Z", "updated_at":"2026-12-29T13:31:26.526639Z", "scopes":["read_only_logs"], "secret_key":"jZI8FyuFMTzEYZvNJjaqceutyk1fVYUiJGFphjTAKNrFsGhVVV963OzPF-u4FSWO", "region":"fr-par"}'
         headers:
             Content-Length:
-                - "358"
+                - "354"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:37:43 GMT
+                - Tue, 29 Dec 2026 13:31:26 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "49"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - d7e7d882-1d19-41b4-b9d2-5db6e8e34c8c
+                - 51fe6dac-55a9-4181-9b0a-0bf90e27ddec
         status: 200 OK
         code: 200
-        duration: 66.703727ms
+        duration: 45.353442ms
     - id: 27
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         content_length: 0
-        host: 70f266df-eee2-4689-9c46-3284861909c9.logs.cockpit.fr-par.scw.cloud
+        host: ae6415f1-73e7-41ec-925f-edb112e7828c.logs.cockpit.fr-par.scw.cloud
         form:
             end:
-                - "2026-08-07T18:37:43+02:00"
+                - "2026-12-29T14:31:26+01:00"
             query:
-                - '{resource_type="serverless_container", resource_id="ec41deb3-5024-4f27-8588-721ec26b6faa"}'
+                - '{resource_type="serverless_container", resource_id="0df506f9-a51f-41fa-aecd-a549ef76d865"}'
             start:
-                - "2026-08-07T16:37:43+02:00"
-        headers: {}
-        url: https://70f266df-eee2-4689-9c46-3284861909c9.logs.cockpit.fr-par.scw.cloud/loki/api/v1/query_range?end=2026-08-07T18%3A37%3A43%2B02%3A00&query=%7Bresource_type%3D%22serverless_container%22%2C+resource_id%3D%22ec41deb3-5024-4f27-8588-721ec26b6faa%22%7D&start=2026-08-07T16%3A37%3A43%2B02%3A00
+                - "2026-12-29T12:31:26+01:00"
+        url: https://ae6415f1-73e7-41ec-925f-edb112e7828c.logs.cockpit.fr-par.scw.cloud/loki/api/v1/query_range?end=2026-12-29T14%3A31%3A26%2B01%3A00&query=%7Bresource_type%3D%22serverless_container%22%2C+resource_id%3D%220df506f9-a51f-41fa-aecd-a549ef76d865%22%7D&start=2026-12-29T12%3A31%3A26%2B01%3A00
         method: GET
       response:
         proto: HTTP/2.0
@@ -908,17 +1069,17 @@ interactions:
         proto_minor: 0
         content_length: -1
         body: |
-            {"status":"success","data":{"resultType":"streams","result":[{"stream":{"detected_level":"unknown","project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552","project_name":"default","region":"fr-par","resource_id":"ec41deb3-5024-4f27-8588-721ec26b6faa","resource_name":"clinstenderhellman47002ad0-cli-test-logs-relaxed-engelbart","resource_type":"serverless_container","service_name":"serverless_container"},"values":[["1786120531317474182","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120531317472459","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" https://docs.docker.com/get-started/\"}"],["1786120531317470586","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"For more examples and ideas, visit:\"}"],["1786120531317467489","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120531317465796","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" https://hub.docker.com/\"}"],["1786120531317463952","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"Share images, automate workflows, and more with a free Docker ID:\"}"],["1786120531317462129","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120531317460385","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" $ docker run -it ubuntu bash\"}"],["1786120531317457831","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"To try something more ambitious, you can run an Ubuntu container with:\"}"],["1786120531317455907","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120531317454184","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"    to your terminal.\"}"],["1786120531317452360","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" 4. The Docker daemon streamed that output to the Docker client, which sent it\"}"],["1786120531317450567","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"    executable that produces the output you are currently reading.\"}"],["1786120531317448613","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" 3. The Docker daemon created a new container from that image which runs the\"}"],["1786120531317446479","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"    (amd64)\"}"],["1786120531317444626","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" 2. The Docker daemon pulled the \\\"hello-world\\\" image from the Docker Hub.\"}"],["1786120531317442672","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" 1. The Docker client contacted the Docker daemon.\"}"],["1786120531317440789","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"To generate this message, Docker took the following steps:\"}"],["1786120531317438775","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120531317435629","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"This message shows that your installation appears to be working correctly.\"}"],["1786120531317432042","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"Hello from Docker!\"}"],["1786120531317395363","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120450213219824","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120450213218101","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" https://docs.docker.com/get-started/\"}"],["1786120450213216167","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"For more examples and ideas, visit:\"}"],["1786120450213209934","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120450213191830","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" https://hub.docker.com/\"}"],["1786120450213189466","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"Share images, automate workflows, and more with a free Docker ID:\"}"],["1786120450213187111","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120450213184847","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" $ docker run -it ubuntu bash\"}"],["1786120450213182373","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"To try something more ambitious, you can run an Ubuntu container with:\"}"],["1786120450213179677","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120450213177283","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"    to your terminal.\"}"],["1786120450213174498","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" 4. The Docker daemon streamed that output to the Docker client, which sent it\"}"],["1786120450213171853","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"    executable that produces the output you are currently reading.\"}"],["1786120450213169198","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" 3. The Docker daemon created a new container from that image which runs the\"}"],["1786120450213166743","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"    (amd64)\"}"],["1786120450213164349","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" 2. The Docker daemon pulled the \\\"hello-world\\\" image from the Docker Hub.\"}"],["1786120450213161543","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" 1. The Docker client contacted the Docker daemon.\"}"],["1786120450213159109","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"To generate this message, Docker took the following steps:\"}"],["1786120450213156664","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120450213153458","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"This message shows that your installation appears to be working correctly.\"}"],["1786120450213149992","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"Hello from Docker!\"}"],["1786120450213115286","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120409347034348","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120409347032615","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" https://docs.docker.com/get-started/\"}"],["1786120409347030731","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"For more examples and ideas, visit:\"}"],["1786120409347028587","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120409347026864","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" https://hub.docker.com/\"}"],["1786120409347025031","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"Share images, automate workflows, and more with a free Docker ID:\"}"],["1786120409347023247","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120409347021504","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" $ docker run -it ubuntu bash\"}"],["1786120409347019160","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"To try something more ambitious, you can run an Ubuntu container with:\"}"],["1786120409347017225","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120409347015442","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"    to your terminal.\"}"],["1786120409347013308","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" 4. The Docker daemon streamed that output to the Docker client, which sent it\"}"],["1786120409347010913","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"    executable that produces the output you are currently reading.\"}"],["1786120409347009080","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" 3. The Docker daemon created a new container from that image which runs the\"}"],["1786120409347007126","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"    (amd64)\"}"],["1786120409347005273","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" 2. The Docker daemon pulled the \\\"hello-world\\\" image from the Docker Hub.\"}"],["1786120409347003299","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" 1. The Docker client contacted the Docker daemon.\"}"],["1786120409347001005","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"To generate this message, Docker took the following steps:\"}"],["1786120409346999061","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120409346996065","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"This message shows that your installation appears to be working correctly.\"}"],["1786120409346992779","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"Hello from Docker!\"}"],["1786120409346967432","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120381216044656","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120381216042482","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" https://docs.docker.com/get-started/\"}"],["1786120381216039887","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"For more examples and ideas, visit:\"}"],["1786120381216036951","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120381216034837","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" https://hub.docker.com/\"}"],["1786120381216032393","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"Share images, automate workflows, and more with a free Docker ID:\"}"],["1786120381216029708","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120381216027233","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" $ docker run -it ubuntu bash\"}"],["1786120381216024328","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"To try something more ambitious, you can run an Ubuntu container with:\"}"],["1786120381216021643","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120381216019248","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"    to your terminal.\"}"],["1786120381216016633","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" 4. The Docker daemon streamed that output to the Docker client, which sent it\"}"],["1786120381216013748","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"    executable that produces the output you are currently reading.\"}"],["1786120381216011083","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" 3. The Docker daemon created a new container from that image which runs the\"}"],["1786120381216008508","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"    (amd64)\"}"],["1786120381216005973","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" 2. The Docker daemon pulled the \\\"hello-world\\\" image from the Docker Hub.\"}"],["1786120381216003388","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" 1. The Docker client contacted the Docker daemon.\"}"],["1786120381216000844","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"To generate this message, Docker took the following steps:\"}"],["1786120381215997557","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120381215993450","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"This message shows that your installation appears to be working correctly.\"}"],["1786120381215989643","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"Hello from Docker!\"}"],["1786120381215953364","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120364966992860","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120364966991116","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" https://docs.docker.com/get-started/\"}"],["1786120364966989223","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"For more examples and ideas, visit:\"}"],["1786120364966986538","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120364966984805","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" https://hub.docker.com/\"}"],["1786120364966982871","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"Share images, automate workflows, and more with a free Docker ID:\"}"],["1786120364966980977","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120364966979184","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" $ docker run -it ubuntu bash\"}"],["1786120364966976569","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"To try something more ambitious, you can run an Ubuntu container with:\"}"],["1786120364966974676","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"\"}"],["1786120364966972912","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\"    to your terminal.\"}"],["1786120364966970347","{\"stream\":\"stdout\",\"resource_instance\":\"clinstenderhellman47a76c388c39fe53c520cbd525505d8dbe-deplozdtzp\",\"message\":\" 4. The Docker daemon streamed that output to the Docker client, which sent it\"}"]]}],"stats":{"summary":{"bytesProcessedPerSecond":277793,"linesProcessedPerSecond":1717,"totalBytesProcessed":35590,"totalLinesProcessed":220,"execTime":0.128117,"queueTime":0.000221,"subqueries":0,"totalEntriesReturned":100,"splits":1,"shards":1,"totalPostFilterLines":220,"totalStructuredMetadataBytesProcessed":1760},"querier":{"store":{"totalChunksRef":0,"totalChunksDownloaded":0,"chunksDownloadTime":0,"queryReferencedStructuredMetadata":false,"queryUsedV2Engine":false,"chunk":{"headChunkBytes":0,"headChunkLines":0,"decompressedBytes":0,"decompressedLines":0,"compressedBytes":0,"totalDuplicates":100,"postFilterLines":0,"headChunkStructuredMetadataBytes":0,"decompressedStructuredMetadataBytes":0},"chunkRefsFetchTime":58681783,"congestionControlLatency":0,"pipelineWrapperFilteredLines":0,"dataobj":{"prePredicateDecompressedRows":0,"prePredicateDecompressedBytes":0,"prePredicateDecompressedStructuredMetadataBytes":0,"postPredicateRows":0,"postPredicateDecompressedBytes":0,"postPredicateStructuredMetadataBytes":0,"postFilterRows":0,"pagesScanned":0,"pagesDownloaded":0,"pagesDownloadedBytes":0,"pageBatches":0,"totalRowsAvailable":0,"totalPageDownloadTime":0}},"querierExecTime":0.132361},"ingester":{"totalReached":30,"totalChunksMatched":2,"totalBatches":20,"totalLinesSent":200,"store":{"totalChunksRef":0,"totalChunksDownloaded":0,"chunksDownloadTime":0,"queryReferencedStructuredMetadata":false,"queryUsedV2Engine":false,"chunk":{"headChunkBytes":35590,"headChunkLines":220,"decompressedBytes":0,"decompressedLines":0,"compressedBytes":0,"totalDuplicates":0,"postFilterLines":220,"headChunkStructuredMetadataBytes":1760,"decompressedStructuredMetadataBytes":0},"chunkRefsFetchTime":0,"congestionControlLatency":0,"pipelineWrapperFilteredLines":0,"dataobj":{"prePredicateDecompressedRows":0,"prePredicateDecompressedBytes":0,"prePredicateDecompressedStructuredMetadataBytes":0,"postPredicateRows":0,"postPredicateDecompressedBytes":0,"postPredicateStructuredMetadataBytes":0,"postFilterRows":0,"pagesScanned":0,"pagesDownloaded":0,"pagesDownloadedBytes":0,"pageBatches":0,"totalRowsAvailable":0,"totalPageDownloadTime":0}},"recvWaitTime":0.000517},"cache":{"chunk":{"entriesFound":0,"entriesRequested":0,"entriesStored":0,"bytesReceived":0,"bytesSent":0,"requests":0,"downloadTime":0,"queryLengthServed":0},"index":{"entriesFound":0,"entriesRequested":0,"entriesStored":0,"bytesReceived":0,"bytesSent":0,"requests":0,"downloadTime":0,"queryLengthServed":0},"result":{"entriesFound":0,"entriesRequested":0,"entriesStored":0,"bytesReceived":0,"bytesSent":0,"requests":0,"downloadTime":0,"queryLengthServed":0},"statsResult":{"entriesFound":0,"entriesRequested":0,"entriesStored":0,"bytesReceived":0,"bytesSent":0,"requests":0,"downloadTime":0,"queryLengthServed":0},"volumeResult":{"entriesFound":0,"entriesRequested":0,"entriesStored":0,"bytesReceived":0,"bytesSent":0,"requests":0,"downloadTime":0,"queryLengthServed":0},"seriesResult":{"entriesFound":0,"entriesRequested":0,"entriesStored":0,"bytesReceived":0,"bytesSent":0,"requests":0,"downloadTime":0,"queryLengthServed":0},"labelResult":{"entriesFound":0,"entriesRequested":0,"entriesStored":0,"bytesReceived":0,"bytesSent":0,"requests":0,"downloadTime":0,"queryLengthServed":0},"instantMetricResult":{"entriesFound":0,"entriesRequested":0,"entriesStored":0,"bytesReceived":0,"bytesSent":0,"requests":0,"downloadTime":0,"queryLengthServed":0}},"index":{"totalChunks":0,"postFilterChunks":0,"shardsDuration":0,"usedBloomFilters":false,"totalStreams":0,"chunkRefsLookupTime":0.053998,"bloomFilterTime":0}}}}
+            {"status":"success","data":{"resultType":"streams","result":[{"stream":{"detected_level":"unknown","project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da","project_name":"default","region":"fr-par","resource_id":"0df506f9-a51f-41fa-aecd-a549ef76d865","resource_name":"clinssleepybhaskarae2eb4419-cli-test-busy-raman","resource_type":"serverless_container","service_name":"serverless_container"},"values":[["1798550957785386382","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550957785383286","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" https://docs.docker.com/get-started/\",\"stream\":\"stdout\"}"],["1798550957785379840","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"For more examples and ideas, visit:\",\"stream\":\"stdout\"}"],["1798550957785375471","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550957785372185","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" https://hub.docker.com/\",\"stream\":\"stdout\"}"],["1798550957785368818","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"Share images, automate workflows, and more with a free Docker ID:\",\"stream\":\"stdout\"}"],["1798550957785364891","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550957785361394","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" $ docker run -it ubuntu bash\",\"stream\":\"stdout\"}"],["1798550957785356886","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"To try something more ambitious, you can run an Ubuntu container with:\",\"stream\":\"stdout\"}"],["1798550957785353509","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550957785350403","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"    to your terminal.\",\"stream\":\"stdout\"}"],["1798550957785346957","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" 4. The Docker daemon streamed that output to the Docker client, which sent it\",\"stream\":\"stdout\"}"],["1798550957785343440","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"    executable that produces the output you are currently reading.\",\"stream\":\"stdout\"}"],["1798550957785339593","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" 3. The Docker daemon created a new container from that image which runs the\",\"stream\":\"stdout\"}"],["1798550957785335616","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"    (amd64)\",\"stream\":\"stdout\"}"],["1798550957785331949","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" 2. The Docker daemon pulled the \\\"hello-world\\\" image from the Docker Hub.\",\"stream\":\"stdout\"}"],["1798550957785328061","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" 1. The Docker client contacted the Docker daemon.\",\"stream\":\"stdout\"}"],["1798550957785323934","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"To generate this message, Docker took the following steps:\",\"stream\":\"stdout\"}"],["1798550957785320117","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550957785315007","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"This message shows that your installation appears to be working correctly.\",\"stream\":\"stdout\"}"],["1798550957785307513","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"Hello from Docker!\",\"stream\":\"stdout\"}"],["1798550957785179332","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550876774877355","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550876774875331","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" https://docs.docker.com/get-started/\",\"stream\":\"stdout\"}"],["1798550876774873027","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"For more examples and ideas, visit:\",\"stream\":\"stdout\"}"],["1798550876774869170","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550876774867155","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" https://hub.docker.com/\",\"stream\":\"stdout\"}"],["1798550876774864911","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"Share images, automate workflows, and more with a free Docker ID:\",\"stream\":\"stdout\"}"],["1798550876774862456","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550876774860442","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" $ docker run -it ubuntu bash\",\"stream\":\"stdout\"}"],["1798550876774856776","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"To try something more ambitious, you can run an Ubuntu container with:\",\"stream\":\"stdout\"}"],["1798550876774854271","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550876774852257","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"    to your terminal.\",\"stream\":\"stdout\"}"],["1798550876774849272","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" 4. The Docker daemon streamed that output to the Docker client, which sent it\",\"stream\":\"stdout\"}"],["1798550876774846416","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"    executable that produces the output you are currently reading.\",\"stream\":\"stdout\"}"],["1798550876774843751","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" 3. The Docker daemon created a new container from that image which runs the\",\"stream\":\"stdout\"}"],["1798550876774840836","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"    (amd64)\",\"stream\":\"stdout\"}"],["1798550876774838010","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" 2. The Docker daemon pulled the \\\"hello-world\\\" image from the Docker Hub.\",\"stream\":\"stdout\"}"],["1798550876774834965","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" 1. The Docker client contacted the Docker daemon.\",\"stream\":\"stdout\"}"],["1798550876774832430","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"To generate this message, Docker took the following steps:\",\"stream\":\"stdout\"}"],["1798550876774829665","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550876774822752","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"This message shows that your installation appears to be working correctly.\",\"stream\":\"stdout\"}"],["1798550876774798226","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"Hello from Docker!\",\"stream\":\"stdout\"}"],["1798550876774711953","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550827773148293","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550827773146018","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" https://docs.docker.com/get-started/\",\"stream\":\"stdout\"}"],["1798550827773143644","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"For more examples and ideas, visit:\",\"stream\":\"stdout\"}"],["1798550827773140889","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550827773138745","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" https://hub.docker.com/\",\"stream\":\"stdout\"}"],["1798550827773136360","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"Share images, automate workflows, and more with a free Docker ID:\",\"stream\":\"stdout\"}"],["1798550827773133234","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550827773129988","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" $ docker run -it ubuntu bash\",\"stream\":\"stdout\"}"],["1798550827773126512","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"To try something more ambitious, you can run an Ubuntu container with:\",\"stream\":\"stdout\"}"],["1798550827773124217","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550827773121341","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"    to your terminal.\",\"stream\":\"stdout\"}"],["1798550827773119137","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" 4. The Docker daemon streamed that output to the Docker client, which sent it\",\"stream\":\"stdout\"}"],["1798550827773116682","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"    executable that produces the output you are currently reading.\",\"stream\":\"stdout\"}"],["1798550827773114338","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" 3. The Docker daemon created a new container from that image which runs the\",\"stream\":\"stdout\"}"],["1798550827773111863","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"    (amd64)\",\"stream\":\"stdout\"}"],["1798550827773109308","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" 2. The Docker daemon pulled the \\\"hello-world\\\" image from the Docker Hub.\",\"stream\":\"stdout\"}"],["1798550827773106363","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" 1. The Docker client contacted the Docker daemon.\",\"stream\":\"stdout\"}"],["1798550827773103578","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"To generate this message, Docker took the following steps:\",\"stream\":\"stdout\"}"],["1798550827773099801","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550827773094901","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"This message shows that your installation appears to be working correctly.\",\"stream\":\"stdout\"}"],["1798550827773087237","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"Hello from Docker!\",\"stream\":\"stdout\"}"],["1798550827773011485","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550801770667752","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550801770665678","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" https://docs.docker.com/get-started/\",\"stream\":\"stdout\"}"],["1798550801770663184","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"For more examples and ideas, visit:\",\"stream\":\"stdout\"}"],["1798550801770660218","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550801770658084","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" https://hub.docker.com/\",\"stream\":\"stdout\"}"],["1798550801770655700","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"Share images, automate workflows, and more with a free Docker ID:\",\"stream\":\"stdout\"}"],["1798550801770652834","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550801770650700","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" $ docker run -it ubuntu bash\",\"stream\":\"stdout\"}"],["1798550801770646993","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"To try something more ambitious, you can run an Ubuntu container with:\",\"stream\":\"stdout\"}"],["1798550801770644579","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550801770642264","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"    to your terminal.\",\"stream\":\"stdout\"}"],["1798550801770639860","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" 4. The Docker daemon streamed that output to the Docker client, which sent it\",\"stream\":\"stdout\"}"],["1798550801770637536","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"    executable that produces the output you are currently reading.\",\"stream\":\"stdout\"}"],["1798550801770635191","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" 3. The Docker daemon created a new container from that image which runs the\",\"stream\":\"stdout\"}"],["1798550801770632596","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"    (amd64)\",\"stream\":\"stdout\"}"],["1798550801770630152","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" 2. The Docker daemon pulled the \\\"hello-world\\\" image from the Docker Hub.\",\"stream\":\"stdout\"}"],["1798550801770627747","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" 1. The Docker client contacted the Docker daemon.\",\"stream\":\"stdout\"}"],["1798550801770625232","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"To generate this message, Docker took the following steps:\",\"stream\":\"stdout\"}"],["1798550801770622618","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550801770618750","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"This message shows that your installation appears to be working correctly.\",\"stream\":\"stdout\"}"],["1798550801770613120","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"Hello from Docker!\",\"stream\":\"stdout\"}"],["1798550801770540983","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550786695899912","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550786695897788","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" https://docs.docker.com/get-started/\",\"stream\":\"stdout\"}"],["1798550786695895484","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"For more examples and ideas, visit:\",\"stream\":\"stdout\"}"],["1798550786695892238","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550786695890044","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" https://hub.docker.com/\",\"stream\":\"stdout\"}"],["1798550786695887449","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"Share images, automate workflows, and more with a free Docker ID:\",\"stream\":\"stdout\"}"],["1798550786695884994","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550786695882620","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" $ docker run -it ubuntu bash\",\"stream\":\"stdout\"}"],["1798550786695868163","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"To try something more ambitious, you can run an Ubuntu container with:\",\"stream\":\"stdout\"}"],["1798550786695741735","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"\",\"stream\":\"stdout\"}"],["1798550786695739611","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\"    to your terminal.\",\"stream\":\"stdout\"}"],["1798550786695737346","{\"resource_instance\":\"clinssleepybhaskaraece211672223094018807f0d4aacc81bd-deplo2p4h9\",\"message\":\" 4. The Docker daemon streamed that output to the Docker client, which sent it\",\"stream\":\"stdout\"}"]]}],"stats":{"summary":{"bytesProcessedPerSecond":1897620,"linesProcessedPerSecond":11730,"totalBytesProcessed":42708,"totalLinesProcessed":264,"execTime":0.022506,"queueTime":0.00028,"subqueries":0,"totalEntriesReturned":100,"splits":1,"shards":1,"totalPostFilterLines":264,"totalStructuredMetadataBytesProcessed":2112},"querier":{"store":{"totalChunksRef":0,"totalChunksDownloaded":0,"chunksDownloadTime":0,"queryReferencedStructuredMetadata":false,"queryUsedV2Engine":false,"chunk":{"headChunkBytes":0,"headChunkLines":0,"decompressedBytes":0,"decompressedLines":0,"compressedBytes":0,"totalDuplicates":100,"postFilterLines":0,"headChunkStructuredMetadataBytes":0,"decompressedStructuredMetadataBytes":0},"chunkRefsFetchTime":4112397,"congestionControlLatency":0,"pipelineWrapperFilteredLines":0,"dataobj":{"prePredicateDecompressedRows":0,"prePredicateDecompressedBytes":0,"prePredicateDecompressedStructuredMetadataBytes":0,"postPredicateRows":0,"postPredicateDecompressedBytes":0,"postPredicateStructuredMetadataBytes":0,"postFilterRows":0,"pagesScanned":0,"pagesDownloaded":0,"pagesDownloadedBytes":0,"pageBatches":0,"totalRowsAvailable":0,"totalPageDownloadTime":0}},"querierExecTime":0.017601},"ingester":{"totalReached":9,"totalChunksMatched":2,"totalBatches":6,"totalLinesSent":200,"store":{"totalChunksRef":0,"totalChunksDownloaded":0,"chunksDownloadTime":0,"queryReferencedStructuredMetadata":false,"queryUsedV2Engine":false,"chunk":{"headChunkBytes":42708,"headChunkLines":264,"decompressedBytes":0,"decompressedLines":0,"compressedBytes":0,"totalDuplicates":0,"postFilterLines":264,"headChunkStructuredMetadataBytes":2112,"decompressedStructuredMetadataBytes":0},"chunkRefsFetchTime":0,"congestionControlLatency":0,"pipelineWrapperFilteredLines":0,"dataobj":{"prePredicateDecompressedRows":0,"prePredicateDecompressedBytes":0,"prePredicateDecompressedStructuredMetadataBytes":0,"postPredicateRows":0,"postPredicateDecompressedBytes":0,"postPredicateStructuredMetadataBytes":0,"postFilterRows":0,"pagesScanned":0,"pagesDownloaded":0,"pagesDownloadedBytes":0,"pageBatches":0,"totalRowsAvailable":0,"totalPageDownloadTime":0}},"recvWaitTime":0.000179},"cache":{"chunk":{"entriesFound":0,"entriesRequested":0,"entriesStored":0,"bytesReceived":0,"bytesSent":0,"requests":0,"downloadTime":0,"queryLengthServed":0},"index":{"entriesFound":0,"entriesRequested":0,"entriesStored":0,"bytesReceived":0,"bytesSent":0,"requests":0,"downloadTime":0,"queryLengthServed":0},"result":{"entriesFound":0,"entriesRequested":0,"entriesStored":0,"bytesReceived":0,"bytesSent":0,"requests":0,"downloadTime":0,"queryLengthServed":0},"statsResult":{"entriesFound":0,"entriesRequested":0,"entriesStored":0,"bytesReceived":0,"bytesSent":0,"requests":0,"downloadTime":0,"queryLengthServed":0},"volumeResult":{"entriesFound":0,"entriesRequested":0,"entriesStored":0,"bytesReceived":0,"bytesSent":0,"requests":0,"downloadTime":0,"queryLengthServed":0},"seriesResult":{"entriesFound":0,"entriesRequested":0,"entriesStored":0,"bytesReceived":0,"bytesSent":0,"requests":0,"downloadTime":0,"queryLengthServed":0},"labelResult":{"entriesFound":0,"entriesRequested":0,"entriesStored":0,"bytesReceived":0,"bytesSent":0,"requests":0,"downloadTime":0,"queryLengthServed":0},"instantMetricResult":{"entriesFound":0,"entriesRequested":0,"entriesStored":0,"bytesReceived":0,"bytesSent":0,"requests":0,"downloadTime":0,"queryLengthServed":0}},"index":{"totalChunks":0,"postFilterChunks":0,"shardsDuration":0,"usedBloomFilters":false,"totalStreams":0,"chunkRefsLookupTime":0.000153,"bloomFilterTime":0}}}}
         headers:
             Content-Type:
                 - application/json; charset=UTF-8
             Date:
-                - Fri, 07 Aug 2026 16:37:43 GMT
+                - Tue, 29 Dec 2026 13:31:26 GMT
             Via:
                 - 1.1 Caddy
         status: 200 OK
         code: 200
-        duration: 215.564501ms
+        duration: 399.24003ms
     - id: 28
       request:
         proto: HTTP/1.1
@@ -928,8 +1089,8 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/cockpit/v1/regions/fr-par/tokens/ad9a3fde-9860-40ea-bb55-3521ec13289e
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/cockpit/v1/regions/fr-par/tokens/ec59c39f-519a-4301-aa62-0efcc9e101c2
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -941,14 +1102,20 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:37:43 GMT
+                - Tue, 29 Dec 2026 13:31:28 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "48"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 12a5790f-64c3-4a11-a8a4-8ed8062065b6
+                - a4ba3551-f3a8-4f80-9e32-975b6995ea6f
         status: 204 No Content
         code: 204
-        duration: 58.261277ms
+        duration: 76.319646ms
     - id: 29
       request:
         proto: HTTP/1.1
@@ -958,26 +1125,32 @@ interactions:
         host: api.scaleway.com
         headers:
             User-Agent:
-                - scaleway-sdk-go/v1.0.0-beta.7+dev (go1.26.3; linux; amd64) cli-e2e-test
-        url: https://api.scaleway.com/containers/v1/regions/fr-par/namespaces/47002ad0-6b74-4d41-bb3e-63499bdb638d
+                - scaleway-sdk-go/v1.44.0 (go1.27.5; linux; amd64) cli-e2e-test
+        url: https://api.scaleway.com/containers/v1/regions/fr-par/namespaces/e2eb4419-d9d2-481c-a2ff-40fe7b183e08
         method: DELETE
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: 408
-        body: '{"id":"47002ad0-6b74-4d41-bb3e-63499bdb638d", "name":"cli-ns-tender-hellman", "organization_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "project_id":"fa1e3217-dc80-42ac-85c3-3f034b78b552", "description":"", "status":"deleting", "environment_variables":{}, "secret_environment_variables":{}, "tags":[], "created_at":"2026-08-07T16:32:25.702518Z", "updated_at":"2026-08-07T16:37:43.536503Z", "region":"fr-par"}'
+        content_length: 505
+        body: '{"srn":"srn://containers.scw.eu/regions/fr-par/namespaces/e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "id":"e2eb4419-d9d2-481c-a2ff-40fe7b183e08", "name":"cli-ns-sleepy-bhaskara", "organization_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da", "project_id":"de2b260d-2c2e-4be9-baa0-99d8ed17f1da", "description":"", "status":"deleting", "environment_variables":{}, "secret_environment_variables":{}, "tags":[], "created_at":"2026-12-29T13:26:07.405282Z", "updated_at":"2026-12-29T13:31:28.631381Z", "region":"fr-par"}'
         headers:
             Content-Length:
-                - "408"
+                - "505"
             Content-Type:
                 - application/json
             Date:
-                - Fri, 07 Aug 2026 16:37:43 GMT
+                - Tue, 29 Dec 2026 13:31:28 GMT
             Server:
-                - Scaleway API Gateway (fr-par-1;edge03)
+                - Scaleway API Gateway (fr-par-1;edge01)
+            X-Ratelimit-Limit:
+                - 50, 50;w=1
+            X-Ratelimit-Remaining:
+                - "47"
+            X-Ratelimit-Reset:
+                - "1"
             X-Request-Id:
-                - 477a3901-170c-47a3-923c-02aee0407d19
+                - 3d0e7a4b-0fc6-4875-b1cd-1deb5e2ac7f5
         status: 200 OK
         code: 200
-        duration: 97.915506ms
+        duration: 57.131036ms
