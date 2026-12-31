@@ -43,7 +43,7 @@ func (e *Example) GetCommandLine(binaryName string, cmd *Command) string {
 				if !strings.HasPrefix(cmdArg, positionalArg.Prefix()) {
 					continue
 				}
-				cmdArgsAsStrings[i] = strings.TrimLeft(cmdArg, positionalArg.Prefix())
+				cmdArgsAsStrings[i] = strings.TrimPrefix(cmdArg, positionalArg.Prefix())
 				// Switch the positional args with args at position 0 to make sure it is always at the beginning
 				cmdArgsAsStrings[0], cmdArgsAsStrings[i] = cmdArgsAsStrings[i], cmdArgsAsStrings[0]
 
