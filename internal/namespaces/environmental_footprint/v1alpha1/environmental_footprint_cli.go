@@ -220,6 +220,7 @@ func environmentalFootprintDataGet() *core.Command {
 					"serverless_functions",
 					"serverless_containers",
 					"serverless_jobs",
+					"file_storage",
 				},
 			},
 			core.OrganizationIDArgSpec(),
