@@ -203,6 +203,7 @@ func auditTrailEventList() *core.Command {
 					"serverless_jobs_secret",
 					"serverless_jobs_trigger",
 					"kafka_cluster",
+					"account_folder",
 				},
 			},
 			{
