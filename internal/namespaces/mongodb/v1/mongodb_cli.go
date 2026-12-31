@@ -405,6 +405,7 @@ func mongodbInstanceCreate() *core.Command {
 				Required:   true,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "volume.type",
@@ -1000,6 +1001,7 @@ func mongodbUserCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			core.RegionArgSpec(scw.RegionFrPar),
 		},
@@ -1044,6 +1046,7 @@ func mongodbUserUpdate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			core.RegionArgSpec(scw.RegionFrPar),
 		},

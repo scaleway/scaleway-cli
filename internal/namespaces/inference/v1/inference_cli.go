@@ -687,6 +687,7 @@ func inferenceModelImport() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			core.RegionArgSpec(scw.RegionFrPar),
 		},

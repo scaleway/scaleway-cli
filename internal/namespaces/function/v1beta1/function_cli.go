@@ -296,6 +296,7 @@ func functionNamespaceCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			core.ProjectIDArgSpec(),
 			{
@@ -316,6 +317,7 @@ func functionNamespaceCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "tags.{index}",
@@ -371,6 +373,7 @@ func functionNamespaceUpdate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "description",
@@ -390,6 +393,7 @@ func functionNamespaceUpdate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "tags.{index}",
@@ -592,6 +596,7 @@ func functionFunctionCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "min-scale",
@@ -709,6 +714,7 @@ func functionFunctionCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "http-option",
@@ -792,6 +798,7 @@ This behavior can be changed by setting the ` + "`" + `redeploy` + "`" + ` field
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "min-scale",
@@ -916,6 +923,7 @@ This behavior can be changed by setting the ` + "`" + `redeploy` + "`" + ` field
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "http-option",

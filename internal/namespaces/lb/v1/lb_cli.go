@@ -3363,6 +3363,7 @@ func lbCertificateCreate() *core.Command {
 				Required:   true,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			core.ZoneArgSpec(
 				scw.ZoneFrPar1,

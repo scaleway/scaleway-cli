@@ -235,6 +235,7 @@ func appleSiliconServerCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "runner-configuration.provider",
@@ -697,6 +698,7 @@ func appleSiliconRunnerCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "runner-configuration.github-configuration.labels.{index}",
@@ -715,6 +717,7 @@ func appleSiliconRunnerCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			core.ZoneArgSpec(scw.ZoneFrPar3),
 		},
@@ -860,6 +863,7 @@ func appleSiliconRunnerUpdate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "runner-configuration.github-configuration.labels.{index}",
@@ -878,6 +882,7 @@ func appleSiliconRunnerUpdate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			core.ZoneArgSpec(scw.ZoneFrPar3),
 		},
