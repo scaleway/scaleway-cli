@@ -490,8 +490,6 @@ scw tem project-consumption get [arg=value ...]
 
 Project settings allow you to manage the configuration of your projects.
 
-Project settings allow you to manage the configuration of your projects.
-
 **Usage:**
 
 ```shell

@@ -79,8 +79,6 @@ scw baremetal bmc stop [arg=value ...]
 
 Allows to manage the commitment of your servers.
 
-Allows to manage the commitment of your servers.
-
 **Usage:**
 
 ```shell

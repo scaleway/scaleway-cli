@@ -32,8 +32,6 @@ Read more about the config management engine at https://github.com/scaleway/scal
 
 
 
-
-
 **Usage:**
 
 ```shell
@@ -43,8 +41,6 @@ scw config destroy
 
 
 ## Dump the config file
-
-
 
 
 
@@ -60,8 +56,6 @@ scw config dump
 
 Edit the configuration file with the default editor
 
-Edit the configuration file with the default editor
-
 **Usage:**
 
 ```shell
@@ -71,8 +65,6 @@ scw config edit
 
 
 ## Get a value from the config file
-
-
 
 
 
@@ -110,8 +102,6 @@ scw -p prod config get default_region
 
 
 
-
-
 **Usage:**
 
 ```shell
@@ -128,8 +118,6 @@ scw config import <file ...> [arg=value ...]
 
 
 ## Get config values from the config file for the current profile
-
-
 
 
 
@@ -222,8 +210,6 @@ scw config profile list
 
 
 
-
-
 **Usage:**
 
 ```shell
@@ -233,9 +219,6 @@ scw config reset
 
 
 ## Set a line from the config file
-
-This commands overwrites the configuration file parameters with user input.
-The only allowed attributes are access_key, secret_key, default_organization_id, default_region, default_zone, api_url, insecure
 
 This commands overwrites the configuration file parameters with user input.
 The only allowed attributes are access_key, secret_key, default_organization_id, default_region, default_zone, api_url, insecure
@@ -282,8 +265,6 @@ scw -p prod config set default_region=nl-ams
 
 
 
-
-
 **Usage:**
 
 ```shell
@@ -300,16 +281,6 @@ scw config unset <key ...> [arg=value ...]
 
 
 ## Validate the config
-
-This command validates the configuration of your Scaleway CLI tool.
-
-It performs the following checks:
-
-	- YAML syntax correctness: It checks whether your config file is a valid YAML file.
-	- Field validity: It checks whether the fields present in the config file are valid and expected fields. This includes fields like AccessKey, SecretKey, DefaultOrganizationID, DefaultProjectID, DefaultRegion, DefaultZone, and APIURL.
-	- Field values: For each of the fields mentioned above, it checks whether the value assigned to it is valid. For example, it checks if the AccessKey and SecretKey are non-empty and meet the format expectations.
-
-The command goes through each profile present in the config file and validates it.
 
 This command validates the configuration of your Scaleway CLI tool.
 

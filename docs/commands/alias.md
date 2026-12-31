@@ -19,8 +19,6 @@ aliases in your commands are evaluated and you get completion
 
 This command help you create aliases and save it to your config
 
-This command help you create aliases and save it to your config
-
 **Usage:**
 
 ```shell
@@ -56,8 +54,6 @@ scw alias create c command=create
 
 
 
-
-
 **Usage:**
 
 ```shell
@@ -74,8 +70,6 @@ scw alias delete <alias ...> [arg=value ...]
 
 
 ## List aliases and their commands
-
-
 
 
 

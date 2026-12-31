@@ -6,9 +6,9 @@
 {{ range $resourceName, $resource := .Resources -}}
 ## {{ $resource.Cmd.Short }}
 
+{{ if $resource.Verbs | len -}}
 {{ $resource.Cmd.Long }}
 
-{{ if $resource.Verbs | len -}}
 {{ range $verbName, $cmd := $resource.Verbs }}
 ### {{ $cmd.Short }}
 

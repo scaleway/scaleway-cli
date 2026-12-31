@@ -103,13 +103,6 @@ This script will be called each time Docker needs the credentials and will retur
 It avoid running docker login commands.
 
 
-This command will install the Docker credential helper for your account.
-
-It will create a new script named docker-credential-scw. 
-This script will be called each time Docker needs the credentials and will return the correct credentials.
-It avoid running docker login commands.
-
-
 **Usage:**
 
 ```shell
@@ -126,9 +119,6 @@ scw registry install-docker-helper [arg=value ...]
 
 
 ## Login to a registry
-
-This command will run the correct command in order to log you in on the registry with the chosen program.
-You will need to have the chosen binary installed on your system and in your PATH.
 
 This command will run the correct command in order to log you in on the registry with the chosen program.
 You will need to have the chosen binary installed on your system and in your PATH.
@@ -150,9 +140,6 @@ scw registry login [arg=value ...]
 
 
 ## Logout of a registry
-
-This command will run the correct command in order to log you out of the registry with the chosen program.
-You will need to have the chosen binary installed on your system and in your PATH.
 
 This command will run the correct command in order to log you out of the registry with the chosen program.
 You will need to have the chosen binary installed on your system and in your PATH.
