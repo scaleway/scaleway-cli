@@ -356,6 +356,8 @@ func RunShell(
 
 	shellCobraCommand := getShellCommand(rootCmd)
 	shellCobraCommand.InitDefaultHelpFlag()
+	// args still contain global flags from the command line, so ignore unknown flags here.
+	shellCobraCommand.FParseErrWhitelist.UnknownFlags = true
 	_ = shellCobraCommand.ParseFlags(args)
 	if isHelp, _ := shellCobraCommand.Flags().GetBool("help"); isHelp {
 		shellCobraCommand.HelpFunc()(shellCobraCommand, args)
