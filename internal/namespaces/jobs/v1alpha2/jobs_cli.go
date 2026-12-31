@@ -164,6 +164,7 @@ func jobsDefinitionCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "description",
@@ -387,6 +388,7 @@ func jobsDefinitionUpdate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "description",
@@ -522,6 +524,7 @@ func jobsDefinitionStart() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "replicas",

@@ -984,6 +984,7 @@ func rdbInstanceCreate() *core.Command {
 				Required:   true,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "node-type",
@@ -2313,6 +2314,7 @@ func rdbUserCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "is-admin",
@@ -2368,6 +2370,7 @@ func rdbUserUpdate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "is-admin",

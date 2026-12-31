@@ -124,6 +124,7 @@ func containerNamespaceCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "secret-environment-variables.{key}",
@@ -131,6 +132,7 @@ func containerNamespaceCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "tags.{index}",
@@ -292,6 +294,7 @@ func containerNamespaceUpdate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "secret-environment-variables.{key}",
@@ -299,6 +302,7 @@ func containerNamespaceUpdate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "tags.{index}",
@@ -392,6 +396,7 @@ func containerContainerCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "secret-environment-variables.{key}",
@@ -399,6 +404,7 @@ func containerContainerCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "min-scale",
@@ -796,6 +802,7 @@ func containerContainerUpdate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "secret-environment-variables.{key}",
@@ -803,6 +810,7 @@ func containerContainerUpdate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "min-scale",
@@ -1475,6 +1483,7 @@ func containerTriggerCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "cron-config.headers.{key}",
@@ -1482,6 +1491,7 @@ func containerTriggerCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "sqs-config.region",
@@ -1503,6 +1513,7 @@ func containerTriggerCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "sqs-config.secret-access-key",
@@ -1510,6 +1521,7 @@ func containerTriggerCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "sqs-config.queue-url",
@@ -1538,6 +1550,7 @@ func containerTriggerCreate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			core.RegionArgSpec(
 				scw.RegionFrPar,
@@ -1725,6 +1738,7 @@ Only fields present in the request are updated; others are left untouched.`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "destination-config.http-method",
@@ -1761,6 +1775,7 @@ Only fields present in the request are updated; others are left untouched.`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "cron-config.headers.{key}",
@@ -1768,6 +1783,7 @@ Only fields present in the request are updated; others are left untouched.`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "sqs-config.region",
@@ -1789,6 +1805,7 @@ Only fields present in the request are updated; others are left untouched.`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "sqs-config.secret-access-key",
@@ -1796,6 +1813,7 @@ Only fields present in the request are updated; others are left untouched.`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			{
 				Name:       "sqs-config.queue-url",
@@ -1824,6 +1842,7 @@ Only fields present in the request are updated; others are left untouched.`,
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+				Sensitive:  true,
 			},
 			core.RegionArgSpec(
 				scw.RegionFrPar,
