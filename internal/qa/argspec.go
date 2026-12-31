@@ -68,7 +68,15 @@ func testArgSpecMissingError(commands *core.Commands) []error {
 		supposedArgSpecs := args.ListArgTypeFields(command.ArgsType)
 
 		for _, argSpecName := range supposedArgSpecs {
-			if command.ArgSpecs.GetByName(argSpecName) == nil {
+			found := false
+			for _, spec := range command.ArgSpecs {
+				if spec.Name == argSpecName {
+					found = true
+
+					break
+				}
+			}
+			if !found {
 				errors = append(
 					errors,
 					&ArgSpecMissingError{Command: command, argName: argSpecName},

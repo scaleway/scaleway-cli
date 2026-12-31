@@ -213,28 +213,45 @@ func AutocompleteGetArg(
 func listRawArgsFromCompletedArgs(completedArgs map[string]string, cmd *Command) []string {
 	listRawArgs := []string(nil)
 	specs := cmd.ArgSpecs
+	hasRegion, hasZone := false, false
+	for _, spec := range specs {
+		switch spec.Name {
+		case "region":
+			hasRegion = true
+		case "zone":
+			hasZone = true
+		}
+	}
 	for arg, value := range completedArgs {
 		argName := strings.TrimSuffix(arg, "=")
 
 		if strings.HasPrefix(arg, "zone") {
-			if specs.GetByName("region") != nil {
+			if hasRegion {
 				zone, _ := scw.ParseZone(value)
 				region, _ := zone.Region()
 				listRawArgs = append(listRawArgs, "region="+region.String())
 			}
-			if specs.GetByName("zone") != nil {
+			if hasZone {
 				listRawArgs = append(listRawArgs, arg+value)
 			}
 
 			continue
 		}
-		if strings.HasPrefix(arg, "region") && specs.GetByName("region") != nil {
+		if strings.HasPrefix(arg, "region") && hasRegion {
 			listRawArgs = append(listRawArgs, arg+value)
 
 			continue
 		}
 
-		if spec := specs.GetByName(argName); spec != nil && spec.Required {
+		var spec *ArgSpec
+		for _, s := range specs {
+			if s.Name == argName {
+				spec = s
+
+				break
+			}
+		}
+		if spec != nil && spec.Required {
 			listRawArgs = append(listRawArgs, arg+value)
 		}
 	}
