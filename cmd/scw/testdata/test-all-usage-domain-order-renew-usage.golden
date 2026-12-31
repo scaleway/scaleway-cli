@@ -6,9 +6,9 @@ USAGE:
   scw domain order renew [arg=value ...]
 
 ARGS:
-  domains.{index}        List of domains to renew.
-  [duration-in-years]    Duration in years for the domain renewal. Subject to TLD-specific minimum and maximum constraints.
-  [force-late-renewal]   Confirm the late renewal (incurs extra fees).
+  domains.{index}              List of domains to renew.
+  [duration-in-years]          Duration in years for the domain renewal. Subject to TLD-specific minimum and maximum constraints.
+  [force-late-renewal=false]   Confirm the late renewal (incurs extra fees).
 
 FLAGS:
   -h, --help[=true|false]                help for renew

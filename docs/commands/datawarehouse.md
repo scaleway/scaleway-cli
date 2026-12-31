@@ -333,7 +333,7 @@ scw datawarehouse user create [arg=value ...]
 | deployment-id | UUID of the deployment                                                      | Required                                |
 | name          | Name of the user                                                            |                                         |
 | password      | Password for the user. Leave empty to generate a password.                  |                                         |
-| is-admin      | Indicates if the user is an administrator                                   |                                         |
+| is-admin      | Indicates if the user is an administrator                                   | Default: `false`                        |
 | region        | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par` |
 
 
@@ -399,7 +399,7 @@ scw datawarehouse user update [arg=value ...]
 | deployment-id | UUID of the deployment                                                      | Required                                |
 | name          | Name of the user                                                            | Required                                |
 | password      | New password for the user. Leave unset to keep the current password.        |                                         |
-| is-admin      | Updates the user administrator permissions                                  |                                         |
+| is-admin      | Updates the user administrator permissions                                  | Default: `false`                        |
 | region        | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par` |
 
 

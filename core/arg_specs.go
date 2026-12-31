@@ -3,10 +3,12 @@ package core
 import (
 	"context"
 	"fmt"
+	"reflect"
 	"slices"
 	"strings"
 	"time"
 
+	"github.com/scaleway/scaleway-cli/v2/internal/args"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 	"github.com/scaleway/scaleway-sdk-go/validation"
 )
@@ -130,6 +132,16 @@ func (a *ArgSpec) Prefix() string {
 
 func (a *ArgSpec) IsPartOfMapOrSlice() bool {
 	return strings.Contains(a.Name, sliceSchema) || strings.Contains(a.Name, mapSchema)
+}
+
+// IsBool returns true when the argument maps to a bool field in argsType.
+func (a *ArgSpec) IsBool(argsType reflect.Type) bool {
+	if argsType == nil {
+		return false
+	}
+	fieldType, err := args.GetArgType(argsType, a.Name)
+
+	return err == nil && fieldType.Kind() == reflect.Bool
 }
 
 func (a *ArgSpec) ConflictWith(b *ArgSpec) bool {

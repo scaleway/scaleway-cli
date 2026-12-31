@@ -24,13 +24,13 @@ scw edge-services backend-stage create [arg=value ...]
 |--------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------|
 | scaleway-s3.bucket-name                    | Name of the Bucket                                                                                                                                                                                                                                                   |                                              |
 | scaleway-s3.bucket-region                  | Region of the Bucket                                                                                                                                                                                                                                                 |                                              |
-| scaleway-s3.is-website                     | Defines whether the bucket website feature is enabled                                                                                                                                                                                                                |                                              |
+| scaleway-s3.is-website                     | Defines whether the bucket website feature is enabled                                                                                                                                                                                                                | Default: `false`                             |
 | scaleway-lb.lbs.{index}.id                 | ID of the Load Balancer                                                                                                                                                                                                                                              |                                              |
 | scaleway-lb.lbs.{index}.zone               | Zone of the Load Balancer                                                                                                                                                                                                                                            |                                              |
 | scaleway-lb.lbs.{index}.frontend-id        | ID of the frontend linked to the Load Balancer                                                                                                                                                                                                                       |                                              |
-| scaleway-lb.lbs.{index}.is-ssl             | Defines whether the Load Balancer's frontend handles SSL connections                                                                                                                                                                                                 |                                              |
+| scaleway-lb.lbs.{index}.is-ssl             | Defines whether the Load Balancer's frontend handles SSL connections                                                                                                                                                                                                 | Default: `false`                             |
 | scaleway-lb.lbs.{index}.domain-name        | Fully Qualified Domain Name (in the format subdomain.example.com) to use in HTTP requests sent towards your Load Balancer                                                                                                                                            |                                              |
-| scaleway-lb.lbs.{index}.has-websocket      | Defines whether to forward websocket requests to the load balancer                                                                                                                                                                                                   |                                              |
+| scaleway-lb.lbs.{index}.has-websocket      | Defines whether to forward websocket requests to the load balancer                                                                                                                                                                                                   | Default: `false`                             |
 | scaleway-lb.health-check-mode              | Health check mode used to probe the Load Balancer to determine whether it is reachable (`tcp` or `http`). By default (`tcp`), health checks establish a TCP connection to the Load Balancer. In `http` mode, health checks send an HTTP request to the Load Balancer | One of: `unknown_healthcheck`, `tcp`, `http` |
 | pipeline-id                                | Pipeline ID the Backend stage belongs to                                                                                                                                                                                                                             | Required                                     |
 | scaleway-serverless-container.region       |                                                                                                                                                                                                                                                                      |                                              |
@@ -119,13 +119,13 @@ scw edge-services backend-stage update <backend-stage-id ...> [arg=value ...]
 | backend-stage-id                           | ID of the backend stage to update                                                                                                                                                                                                                                    | Required                                     |
 | scaleway-s3.bucket-name                    | Name of the Bucket                                                                                                                                                                                                                                                   |                                              |
 | scaleway-s3.bucket-region                  | Region of the Bucket                                                                                                                                                                                                                                                 |                                              |
-| scaleway-s3.is-website                     | Defines whether the bucket website feature is enabled                                                                                                                                                                                                                |                                              |
+| scaleway-s3.is-website                     | Defines whether the bucket website feature is enabled                                                                                                                                                                                                                | Default: `false`                             |
 | scaleway-lb.lbs.{index}.id                 | ID of the Load Balancer                                                                                                                                                                                                                                              |                                              |
 | scaleway-lb.lbs.{index}.zone               | Zone of the Load Balancer                                                                                                                                                                                                                                            |                                              |
 | scaleway-lb.lbs.{index}.frontend-id        | ID of the frontend linked to the Load Balancer                                                                                                                                                                                                                       |                                              |
-| scaleway-lb.lbs.{index}.is-ssl             | Defines whether the Load Balancer's frontend handles SSL connections                                                                                                                                                                                                 |                                              |
+| scaleway-lb.lbs.{index}.is-ssl             | Defines whether the Load Balancer's frontend handles SSL connections                                                                                                                                                                                                 | Default: `false`                             |
 | scaleway-lb.lbs.{index}.domain-name        | Fully Qualified Domain Name (in the format subdomain.example.com) to use in HTTP requests sent towards your Load Balancer                                                                                                                                            |                                              |
-| scaleway-lb.lbs.{index}.has-websocket      | Defines whether to forward websocket requests to the load balancer                                                                                                                                                                                                   |                                              |
+| scaleway-lb.lbs.{index}.has-websocket      | Defines whether to forward websocket requests to the load balancer                                                                                                                                                                                                   | Default: `false`                             |
 | scaleway-lb.health-check-mode              | Health check mode used to probe the Load Balancer to determine whether it is reachable (`tcp` or `http`). By default (`tcp`), health checks establish a TCP connection to the Load Balancer. In `http` mode, health checks send an HTTP request to the Load Balancer | One of: `unknown_healthcheck`, `tcp`, `http` |
 | scaleway-serverless-container.region       |                                                                                                                                                                                                                                                                      |                                              |
 | scaleway-serverless-container.container-id |                                                                                                                                                                                                                                                                      |                                              |
@@ -156,7 +156,7 @@ scw edge-services cache-stage create [arg=value ...]
 | Name             | Description                                                                    | Argument Specifications |
 |------------------|--------------------------------------------------------------------------------|-------------------------|
 | fallback-ttl     | Time To Live (TTL) in seconds. Defines how long content is cached              | Default: `3600s`        |
-| include-cookies  | Defines whether responses to requests with cookies must be stored in the cache |                         |
+| include-cookies  | Defines whether responses to requests with cookies must be stored in the cache | Default: `false`        |
 | backend-stage-id | Backend stage ID the cache stage will be linked to                             |                         |
 | pipeline-id      | Pipeline ID the Cache stage belongs to                                         | Required                |
 | waf-stage-id     |                                                                                |                         |
@@ -239,7 +239,7 @@ scw edge-services cache-stage update <cache-stage-id ...> [arg=value ...]
 |------------------|--------------------------------------------------------------------------------|-------------------------|
 | cache-stage-id   | ID of the cache stage to update                                                | Required                |
 | fallback-ttl     | Time To Live (TTL) in seconds. Defines how long content is cached              |                         |
-| include-cookies  | Defines whether responses to requests with cookies must be stored in the cache |                         |
+| include-cookies  | Defines whether responses to requests with cookies must be stored in the cache | Default: `false`        |
 | backend-stage-id | Backend stage ID the cache stage will be linked to                             |                         |
 | waf-stage-id     |                                                                                |                         |
 | route-stage-id   |                                                                                |                         |
@@ -271,7 +271,7 @@ scw edge-services dns-stage create [arg=value ...]
 | cache-stage-id   | Cache stage ID the DNS stage will be linked to                                                                                                    |                         |
 | backend-stage-id | Backend stage ID the DNS stage will be linked to                                                                                                  |                         |
 | pipeline-id      | Pipeline ID the DNS stage belongs to                                                                                                              | Required                |
-| wildcard-domain  | Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above |                         |
+| wildcard-domain  | Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above | Default: `false`        |
 
 
 
@@ -354,7 +354,7 @@ scw edge-services dns-stage update <dns-stage-id ...> [arg=value ...]
 | tls-stage-id     | TLS stage ID the DNS stage will be linked to                                                                                                      |                         |
 | cache-stage-id   | Cache stage ID the DNS stage will be linked to                                                                                                    |                         |
 | backend-stage-id | Backend stage ID the DNS stage will be linked to                                                                                                  |                         |
-| wildcard-domain  | Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above |                         |
+| wildcard-domain  | Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above | Default: `false`        |
 
 
 
@@ -440,7 +440,7 @@ scw edge-services pipeline list [arg=value ...]
 | order-by             | Sort order of pipelines in the response                                                         | One of: `created_at_asc`, `created_at_desc`, `name_asc`, `name_desc` |
 | name                 | Pipeline name to filter for. Only pipelines with this string within their name will be returned |                                                                      |
 | project-id           | Project ID to filter for. Only pipelines from this Project will be returned                     |                                                                      |
-| has-backend-stage-lb | Filter on backend stage. Only pipelines with a Load Balancer origin will be returned            |                                                                      |
+| has-backend-stage-lb | Filter on backend stage. Only pipelines with a Load Balancer origin will be returned            | Default: `false`                                                     |
 | organization-id      | Organization ID to filter for. Only pipelines from this Organization will be returned           |                                                                      |
 
 
@@ -605,7 +605,7 @@ scw edge-services purge-request create [arg=value ...]
 |----------------|--------------------------------------------------------|-------------------------|
 | pipeline-id    | Pipeline ID in which the purge request will be created | Required                |
 | assets.{index} | List of asserts to purge                               |                         |
-| all            | Defines whether to purge all content                   |                         |
+| all            | Defines whether to purge all content                   | Default: `false`        |
 
 
 
@@ -879,7 +879,7 @@ scw edge-services tls-stage create [arg=value ...]
 |---------------------------|--------------------------------------------------------------------------------------------------------|-------------------------|
 | secrets.{index}.secret-id | ID of the Secret                                                                                       |                         |
 | secrets.{index}.region    | Region of the Secret                                                                                   |                         |
-| managed-certificate       | True when Scaleway generates and manages a Let's Encrypt certificate for the TLS stage/custom endpoint |                         |
+| managed-certificate       | True when Scaleway generates and manages a Let's Encrypt certificate for the TLS stage/custom endpoint | Default: `false`        |
 | cache-stage-id            | Cache stage ID the TLS stage will be linked to                                                         |                         |
 | backend-stage-id          | Backend stage ID the TLS stage will be linked to                                                       |                         |
 | pipeline-id               | Pipeline ID the TLS stage belongs to                                                                   | Required                |
@@ -966,7 +966,7 @@ scw edge-services tls-stage update <tls-stage-id ...> [arg=value ...]
 | tls-stage-id                                     | ID of the TLS stage to update                                                                          | Required                |
 | tls-secrets-config.tls-secrets.{index}.secret-id | ID of the Secret                                                                                       |                         |
 | tls-secrets-config.tls-secrets.{index}.region    | Region of the Secret                                                                                   |                         |
-| managed-certificate                              | True when Scaleway generates and manages a Let's Encrypt certificate for the TLS stage/custom endpoint |                         |
+| managed-certificate                              | True when Scaleway generates and manages a Let's Encrypt certificate for the TLS stage/custom endpoint | Default: `false`        |
 | cache-stage-id                                   | Cache stage ID the TLS stage will be linked to                                                         |                         |
 | backend-stage-id                                 | Backend stage ID the TLS stage will be linked to                                                       |                         |
 | route-stage-id                                   |                                                                                                        |                         |

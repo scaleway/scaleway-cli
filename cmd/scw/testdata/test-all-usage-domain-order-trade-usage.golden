@@ -28,9 +28,9 @@ ARGS:
   [new-owner-contact.vat-identification-code]                             VAT identification code of the contact.
   [new-owner-contact.company-identification-code]                         Company identification code of the contact (SIRET/SIREN for French contacts, any format for others).
   [new-owner-contact.lang]                                                Preferred language of the contact. (unknown_language_code | en_US | fr_FR | de_DE)
-  [new-owner-contact.resale]                                              Indicates whether the contact's information can be resold.
+  [new-owner-contact.resale=false]                                        Indicates whether the contact's information can be resold.
   [new-owner-contact.extension-fr.mode]                                    (mode_unknown | individual | company_identification_code | duns | local | association | trademark | code_auth_afnic)
-  [new-owner-contact.extension-fr.individual-info.whois-opt-in]           
+  [new-owner-contact.extension-fr.individual-info.whois-opt-in=false]     
   [new-owner-contact.extension-fr.duns-info.duns-id]                      
   [new-owner-contact.extension-fr.duns-info.local-id]                     
   [new-owner-contact.extension-fr.association-info.publication-jo]        
@@ -38,7 +38,7 @@ ARGS:
   [new-owner-contact.extension-fr.trademark-info.trademark-inpi]          
   [new-owner-contact.extension-fr.code-auth-afnic-info.code-auth-afnic]   
   [new-owner-contact.extension-eu.european-citizenship]                   
-  [new-owner-contact.whois-opt-in]                                        Indicates whether the contact's information is published in the WHOIS database.
+  [new-owner-contact.whois-opt-in=false]                                  Indicates whether the contact's information is published in the WHOIS database.
   [new-owner-contact.state]                                               State or region of the contact.
   [new-owner-contact.extension-nl.legal-form]                              (legal_form_unknown | other | non_dutch_eu_company | non_dutch_legal_form_enterprise_subsidiary | limited_company | limited_company_in_formation | cooperative | limited_partnership | sole_company | european_economic_interest_group | religious_entity | partnership | public_company | mutual_benefit_company | residential | shipping_company | foundation | association | trading_partnership | natural_person)
   [new-owner-contact.extension-nl.legal-form-registration-number]         

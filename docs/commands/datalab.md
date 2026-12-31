@@ -54,7 +54,7 @@ scw datalab datalab create [arg=value ...]
 | main.node-type     |                                                                                                                  |                                                   |
 | worker.node-type   |                                                                                                                  |                                                   |
 | worker.node-count  |                                                                                                                  |                                                   |
-| has-notebook       | Select this option to include a notebook as part of the cluster.                                                 |                                                   |
+| has-notebook       | Select this option to include a notebook as part of the cluster.                                                 | Default: `false`                                  |
 | spark-version      | The version of Apache Spark™ running inside the cluster, available options can be viewed at ListClusterVersions. |                                                   |
 | total-storage.type |                                                                                                                  | One of: `unknown_type`, `sbs_5k`                  |
 | total-storage.size |                                                                                                                  |                                                   |

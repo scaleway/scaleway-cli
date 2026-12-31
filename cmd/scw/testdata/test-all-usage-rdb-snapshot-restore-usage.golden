@@ -13,7 +13,7 @@ ARGS:
   [region=fr-par]            Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw)
 
 DEPRECATED ARGS:
-  [is-ha-cluster]   Defines whether or not High-Availability is enabled on the new Database Instance
+  [is-ha-cluster=false]   Defines whether or not High-Availability is enabled on the new Database Instance
 
 FLAGS:
   -h, --help[=true|false]                help for restore

@@ -258,7 +258,7 @@ scw kafka node-type list [arg=value ...]
 
 | Name                   | Description                                                                 | Argument Specifications                        |
 |------------------------|-----------------------------------------------------------------------------|------------------------------------------------|
-| include-disabled-types | Defines whether or not to include disabled types                            |                                                |
+| include-disabled-types | Defines whether or not to include disabled types                            | Default: `false`                               |
 | region                 | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `all` |
 
 

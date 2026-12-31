@@ -6,8 +6,8 @@ USAGE:
   scw rdb node-type list [arg=value ...]
 
 ARGS:
-  [include-disabled-types]   Defines whether or not to include disabled types
-  [region=fr-par]            Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw | all)
+  [include-disabled-types=false]   Defines whether or not to include disabled types
+  [region=fr-par]                  Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw | all)
 
 FLAGS:
   -h, --help[=true|false]                help for list

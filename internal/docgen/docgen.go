@@ -153,7 +153,7 @@ func newTemplate() *template.Template {
 			return re.ReplaceAllString(s, "")
 		},
 		"escape_table_cell": EscapeTableCell,
-		"arg_spec_flag": func(arg *core.ArgSpec) string {
+		"arg_spec_flag": func(arg *core.ArgSpec, cmd *core.Command) string {
 			parts := []string(nil)
 			if arg.Deprecated {
 				parts = append(parts, "Deprecated")
@@ -164,6 +164,8 @@ func newTemplate() *template.Template {
 			if arg.Default != nil {
 				_, doc := arg.Default(core.GetDocGenContext())
 				parts = append(parts, fmt.Sprintf("Default: `%s`", doc))
+			} else if arg.IsBool(cmd.ArgsType) {
+				parts = append(parts, "Default: `false`")
 			}
 			if len(arg.EnumValues) > 0 {
 				parts = append(

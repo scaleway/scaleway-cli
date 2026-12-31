@@ -11,7 +11,7 @@ ARGS:
   check-timeout                  Maximum time a backend server has to reply to the health check
   check-max-retries              Number of consecutive unsuccessful health checks after which the server will be considered dead
   backend-id                     Backend ID
-  [check-send-proxy]             Defines whether proxy protocol should be activated for the health check
+  [check-send-proxy=false]       Defines whether proxy protocol should be activated for the health check
   [tcp-config]                   Object to configure a basic TCP health check
   [mysql-config.user]            MySQL user to use for the health check
   [pgsql-config.user]            PostgreSQL user to use for the health check

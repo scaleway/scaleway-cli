@@ -8,7 +8,7 @@ USAGE:
 ARGS:
   [order-by=created_at_asc]   Criteria for sorting results (created_at_asc | created_at_desc | updated_at_asc | updated_at_desc)
   audience-id                 ID of the user to search
-  [expired]                   Filter out expired JWTs or not
+  [expired=false]             Filter out expired JWTs or not
 
 FLAGS:
   -h, --help[=true|false]                help for list

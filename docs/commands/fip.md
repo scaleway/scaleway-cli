@@ -49,7 +49,7 @@ scw fip ip create [arg=value ...]
 | tags.{index} | Tags to associate to the flexible IP                                      |                                                                                                         |
 | server-id    | ID of the server to which the newly created flexible IP will be attached. |                                                                                                         |
 | reverse      | Value of the reverse DNS                                                  |                                                                                                         |
-| is-ipv6      | Defines whether the flexible IP has an IPv6 address.                      |                                                                                                         |
+| is-ipv6      | Defines whether the flexible IP has an IPv6 address.                      | Default: `false`                                                                                        |
 | zone         | Zone to target. If none is passed will use default zone from the config   | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `nl-ams-1`, `nl-ams-2`, `pl-waw-2`, `pl-waw-3` |
 
 

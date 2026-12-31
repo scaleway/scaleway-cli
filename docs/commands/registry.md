@@ -187,7 +187,7 @@ scw registry namespace create [arg=value ...]
 | name            | Name of the namespace                                                              | Required<br />Default: `<generated>`                                  |
 | description     | Description of the namespace                                                       |                                                                       |
 | project-id      | Project ID to use. If none is passed the default project ID will be used           |                                                                       |
-| is-public       | Defines whether or not namespace is public                                         |                                                                       |
+| is-public       | Defines whether or not namespace is public                                         | Default: `false`                                                      |
 | organization-id | Organization ID to use. If none is passed the default organization ID will be used |                                                                       |
 | region          | Region to target. If none is passed will use default region from the config        | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw`, `it-mil` |
 
@@ -273,7 +273,7 @@ scw registry namespace update <namespace-id ...> [arg=value ...]
 |--------------|-----------------------------------------------------------------------------|-----------------------------------------------------------------------|
 | namespace-id | ID of the namespace to update                                               | Required                                                              |
 | description  | Namespace description                                                       |                                                                       |
-| is-public    | Defines whether or not the namespace is public                              |                                                                       |
+| is-public    | Defines whether or not the namespace is public                              | Default: `false`                                                      |
 | region       | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw`, `it-mil` |
 
 
@@ -300,7 +300,7 @@ scw registry tag delete <tag-id ...> [arg=value ...]
 |-----------|------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
 | tag-id    | UUID of the tag                                                                                            | Required                                                              |
 | timeout   | Maximum time to handle the request                                                                         |                                                                       |
-| ~~force~~ | If two tags share the same digest the deletion will fail unless this parameter is set to true (deprecated) | Deprecated                                                            |
+| ~~force~~ | If two tags share the same digest the deletion will fail unless this parameter is set to true (deprecated) | Deprecated<br />Default: `false`                                      |
 | region    | Region to target. If none is passed will use default region from the config                                | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw`, `it-mil` |
 
 

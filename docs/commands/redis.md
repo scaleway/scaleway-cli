@@ -222,7 +222,7 @@ scw redis cluster create [arg=value ...]
 | endpoints.{index}.private-network.service-ips.{index} | Endpoint IPv4 address with a CIDR notation. You must provide at least one IPv4 per node. |                                                                                                         |
 | endpoints.{index}.private-network.ipam-config         | Automated configuration of your Private Network endpoint with Scaleway IPAM service.     |                                                                                                         |
 | endpoints.{index}.public-network                      | Public network specification details                                                     |                                                                                                         |
-| tls-enabled                                           | Defines whether or not TLS is enabled                                                    |                                                                                                         |
+| tls-enabled                                           | Defines whether or not TLS is enabled                                                    | Default: `false`                                                                                        |
 | cluster-settings.{index}.value                        | Value of the setting                                                                     |                                                                                                         |
 | cluster-settings.{index}.name                         | Name of the setting                                                                      |                                                                                                         |
 | zone                                                  | Zone to target. If none is passed will use default zone from the config                  | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `nl-ams-1`, `nl-ams-2`, `pl-waw-1`, `pl-waw-2` |
@@ -572,7 +572,7 @@ scw redis node-type list [arg=value ...]
 
 | Name                   | Description                                                             | Argument Specifications                                                                                        |
 |------------------------|-------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
-| include-disabled-types | Defines whether or not to include disabled types                        |                                                                                                                |
+| include-disabled-types | Defines whether or not to include disabled types                        | Default: `false`                                                                                               |
 | zone                   | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `nl-ams-1`, `nl-ams-2`, `pl-waw-1`, `pl-waw-2`, `all` |
 
 
@@ -669,9 +669,9 @@ scw redis version list [arg=value ...]
 
 | Name               | Description                                                             | Argument Specifications                                                                                        |
 |--------------------|-------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
-| include-disabled   | Defines whether or not to include disabled Redis™ engine versions       |                                                                                                                |
-| include-beta       | Defines whether or not to include beta Redis™ engine versions           |                                                                                                                |
-| include-deprecated | Defines whether or not to include deprecated Redis™ engine versions     |                                                                                                                |
+| include-disabled   | Defines whether or not to include disabled Redis™ engine versions       | Default: `false`                                                                                               |
+| include-beta       | Defines whether or not to include beta Redis™ engine versions           | Default: `false`                                                                                               |
+| include-deprecated | Defines whether or not to include deprecated Redis™ engine versions     | Default: `false`                                                                                               |
 | version            | List Redis™ engine versions that match a given name pattern             |                                                                                                                |
 | zone               | Zone to target. If none is passed will use default zone from the config | Default: `fr-par-1`<br />One of: `fr-par-1`, `fr-par-2`, `nl-ams-1`, `nl-ams-2`, `pl-waw-1`, `pl-waw-2`, `all` |
 

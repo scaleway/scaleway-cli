@@ -6,9 +6,9 @@ USAGE:
   scw tem domain update <domain-id ...> [arg=value ...]
 
 ARGS:
-  domain-id         ID of the domain to update
-  [autoconfig]      (Optional) If set to true, activate auto-configuration of the domain's DNS zone
-  [region=fr-par]   Region to target. If none is passed will use default region from the config (fr-par)
+  domain-id            ID of the domain to update
+  [autoconfig=false]   (Optional) If set to true, activate auto-configuration of the domain's DNS zone
+  [region=fr-par]      Region to target. If none is passed will use default region from the config (fr-par)
 
 FLAGS:
   -h, --help[=true|false]                help for update

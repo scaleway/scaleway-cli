@@ -14,7 +14,7 @@ ARGS:
   [nexthop-vpc-connector-id]     Next hop VPC connector ID to filter for. Only routes with a matching next hop VPC connector ID will be returned
   [contains]                     Only routes whose destination is contained in this subnet will be returned
   [tags.{index}]                 Tags to filter for, only routes with one or more matching tags will be returned
-  [is-ipv6]                      Only routes with an IPv6 destination will be returned
+  [is-ipv6=false]                Only routes with an IPv6 destination will be returned
   [region=fr-par]                Region to target. If none is passed will use default region from the config (all)
 
 FLAGS:

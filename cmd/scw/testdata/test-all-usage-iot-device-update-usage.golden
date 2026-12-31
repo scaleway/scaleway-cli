@@ -8,8 +8,8 @@ USAGE:
 ARGS:
   device-id                                    Device ID
   [description]                                Description for the device
-  [allow-insecure]                             Defines whether to allow plain and server-authenticated SSL connections in addition to mutually-authenticated ones
-  [allow-multiple-connections]                 Defines whether to allow multiple physical devices to connect with this device's credentials
+  [allow-insecure=false]                       Defines whether to allow plain and server-authenticated SSL connections in addition to mutually-authenticated ones
+  [allow-multiple-connections=false]           Defines whether to allow multiple physical devices to connect with this device's credentials
   [message-filters.publish.policy]             How to use the topic list (unknown | accept | reject)
   [message-filters.publish.topics.{index}]     List of topics to accept or reject. It must be valid MQTT topics and up to 65535 characters
   [message-filters.subscribe.policy]           How to use the topic list (unknown | accept | reject)

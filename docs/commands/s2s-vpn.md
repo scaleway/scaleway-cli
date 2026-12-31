@@ -25,7 +25,7 @@ scw s2s-vpn connection create [arg=value ...]
 | project-id                        | Project ID to use. If none is passed the default project ID will be used    |                                                                                                                                                 |
 | name                              | Name of the connection                                                      | Required                                                                                                                                        |
 | tags.{index}                      | List of tags to apply to the connection                                     |                                                                                                                                                 |
-| is-ipv6                           | Defines IP version of the IPSec Tunnel                                      |                                                                                                                                                 |
+| is-ipv6                           | Defines IP version of the IPSec Tunnel                                      | Default: `false`                                                                                                                                |
 | initiation-policy                 | Who initiates the IPsec tunnel                                              | Required<br />One of: `unknown_initiation_policy`, `vpn_gateway`, `customer_gateway`                                                            |
 | ikev2-ciphers.{index}.encryption  |                                                                             | One of: `unknown_encryption`, `aes128`, `aes192`, `aes256`, `aes128gcm`, `aes192gcm`, `aes256gcm`, `aes128ccm`, `aes256ccm`, `chacha20poly1305` |
 | ikev2-ciphers.{index}.integrity   |                                                                             | One of: `unknown_integrity`, `sha256`, `sha384`, `sha512`                                                                                       |
@@ -33,7 +33,7 @@ scw s2s-vpn connection create [arg=value ...]
 | esp-ciphers.{index}.encryption    |                                                                             | One of: `unknown_encryption`, `aes128`, `aes192`, `aes256`, `aes128gcm`, `aes192gcm`, `aes256gcm`, `aes128ccm`, `aes256ccm`, `chacha20poly1305` |
 | esp-ciphers.{index}.integrity     |                                                                             | One of: `unknown_integrity`, `sha256`, `sha384`, `sha512`                                                                                       |
 | esp-ciphers.{index}.dh-group      |                                                                             | One of: `unknown_dhgroup`, `modp2048`, `modp3072`, `modp4096`, `ecp256`, `ecp384`, `ecp521`, `curve25519`                                       |
-| enable-route-propagation          | Defines whether route propagation is enabled or not.                        |                                                                                                                                                 |
+| enable-route-propagation          | Defines whether route propagation is enabled or not.                        | Default: `false`                                                                                                                                |
 | secret.id                         |                                                                             |                                                                                                                                                 |
 | secret.revision                   |                                                                             |                                                                                                                                                 |
 | vpn-gateway-id                    | ID of the VPN gateway to attach to the connection                           | Required                                                                                                                                        |
@@ -170,9 +170,9 @@ scw s2s-vpn connection list [arg=value ...]
 | name                         | Connection name to filter for                                               |                                                                                                   |
 | tags.{index}                 | Tags to filter for                                                          |                                                                                                   |
 | statuses.{index}             | Connection statuses to filter for                                           | One of: `unknown_status`, `active`, `limited_connectivity`, `down`, `locked`                      |
-| is-ipv6                      | Filter connections with IP version of IPSec tunnel                          |                                                                                                   |
+| is-ipv6                      | Filter connections with IP version of IPSec tunnel                          | Default: `false`                                                                                  |
 | routing-policy-ids.{index}   | Filter for connections using these routing policies                         |                                                                                                   |
-| route-propagation-enabled    | Filter for connections with route propagation enabled                       |                                                                                                   |
+| route-propagation-enabled    | Filter for connections with route propagation enabled                       | Default: `false`                                                                                  |
 | vpn-gateway-ids.{index}      | Filter for connections attached to these VPN gateways                       |                                                                                                   |
 | customer-gateway-ids.{index} | Filter for connections attached to these customer gateways                  |                                                                                                   |
 | organization-id              | Organization ID to filter for                                               |                                                                                                   |
@@ -396,7 +396,7 @@ scw s2s-vpn routing-policy create [arg=value ...]
 | project-id                | Project ID to use. If none is passed the default project ID will be used      |                                                                       |
 | name                      | Name of the routing policy                                                    | Required                                                              |
 | tags.{index}              | List of tags to apply to the routing policy                                   |                                                                       |
-| is-ipv6                   | IP prefixes version of the routing policy                                     |                                                                       |
+| is-ipv6                   | IP prefixes version of the routing policy                                     | Default: `false`                                                      |
 | prefix-filter-in.{index}  | IP prefixes to accept from the peer (ranges of route announcements to accept) |                                                                       |
 | prefix-filter-out.{index} | IP prefix filters to advertise to the peer (ranges of routes to advertise)    |                                                                       |
 | region                    | Region to target. If none is passed will use default region from the config   | Default: `fr-par`<br />One of: `fr-par`, `it-mil`, `nl-ams`, `pl-waw` |
@@ -462,7 +462,7 @@ scw s2s-vpn routing-policy list [arg=value ...]
 | project-id      | Project ID to filter for                                                    |                                                                              |
 | name            | Routing policy name to filter for                                           |                                                                              |
 | tags.{index}    | Tags to filter for                                                          |                                                                              |
-| ipv6            | Filter for the routing policies based on IP prefixes version                |                                                                              |
+| ipv6            | Filter for the routing policies based on IP prefixes version                | Default: `false`                                                             |
 | organization-id | Organization ID to filter for                                               |                                                                              |
 | region          | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `it-mil`, `nl-ams`, `pl-waw`, `all` |
 

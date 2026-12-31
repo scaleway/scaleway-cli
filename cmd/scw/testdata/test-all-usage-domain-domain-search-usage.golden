@@ -8,10 +8,10 @@ USAGE:
   scw domain domain search [arg=value ...]
 
 ARGS:
-  domains.{index}         A list of domain to search, TLD is optional
-  [tlds.{index}]          Array of tlds to search on
-  [strict-search]         Search exact match
-  [include-exact-match]   If an exact match is found, include it in response as a separate element
+  domains.{index}               A list of domain to search, TLD is optional
+  [tlds.{index}]                Array of tlds to search on
+  [strict-search=false]         Search exact match
+  [include-exact-match=false]   If an exact match is found, include it in response as a separate element
 
 FLAGS:
   -h, --help[=true|false]                help for search

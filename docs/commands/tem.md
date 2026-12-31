@@ -69,7 +69,7 @@ scw tem blocklists list [arg=value ...]
 | domain-id | (Optional) Filter by a domain ID                                                                |                                                                            |
 | email     | (Optional) Filter by an email address                                                           |                                                                            |
 | type      | (Optional) Filter by a blocklist type                                                           | One of: `unknown_type`, `mailbox_full`, `mailbox_not_found`                |
-| custom    | (Optional) Filter by custom blocklist (true) or automatic Transactional Email blocklist (false) |                                                                            |
+| custom    | (Optional) Filter by custom blocklist (true) or automatic Transactional Email blocklist (false) | Default: `false`                                                           |
 | region    | Region to target. If none is passed will use default region from the config                     | Default: `fr-par`<br />One of: `fr-par`, `all`                             |
 
 
@@ -116,8 +116,8 @@ scw tem domain create [arg=value ...]
 |----------------|-----------------------------------------------------------------------------|-----------------------------------------|
 | project-id     | Project ID to use. If none is passed the default project ID will be used    |                                         |
 | domain-name    | Fully qualified domain dame                                                 |                                         |
-| ~~accept-tos~~ | Deprecated. Accept Scaleway's Terms of Service                              | Deprecated                              |
-| autoconfig     | Activate auto-configuration of the domain's DNS zone                        |                                         |
+| ~~accept-tos~~ | Deprecated. Accept Scaleway's Terms of Service                              | Deprecated<br />Default: `false`        |
+| autoconfig     | Activate auto-configuration of the domain's DNS zone                        | Default: `false`                        |
 | region         | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par` |
 
 
@@ -221,7 +221,7 @@ scw tem domain update <domain-id ...> [arg=value ...]
 | Name       | Description                                                                     | Argument Specifications                 |
 |------------|---------------------------------------------------------------------------------|-----------------------------------------|
 | domain-id  | ID of the domain to update                                                      | Required                                |
-| autoconfig | (Optional) If set to true, activate auto-configuration of the domain's DNS zone |                                         |
+| autoconfig | (Optional) If set to true, activate auto-configuration of the domain's DNS zone | Default: `false`                        |
 | region     | Region to target. If none is passed will use default region from the config     | Default: `fr-par`<br />One of: `fr-par` |
 
 

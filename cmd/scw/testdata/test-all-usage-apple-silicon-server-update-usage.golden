@@ -8,8 +8,8 @@ USAGE:
 ARGS:
   server-id                                                          UUID of the server you want to update
   [name]                                                             Updated name for your server
-  [schedule-deletion]                                                Specify whether the server should be flagged for automatic deletion
-  [enable-vpc]                                                       Activate or deactivate Private Network support for this server
+  [schedule-deletion=false]                                          Specify whether the server should be flagged for automatic deletion
+  [enable-vpc=false]                                                 Activate or deactivate Private Network support for this server
   [commitment-type.commitment-type]                                   (duration_24h | renewed_monthly | none)
   [public-bandwidth-bps]                                             Public bandwidth configured for this server
   [applied-runner-configurations.runner-configuration-ids.{index}]   

@@ -10,7 +10,7 @@ ARGS:
   [domain-id]       (Optional) Filter by a domain ID
   [email]           (Optional) Filter by an email address
   [type]            (Optional) Filter by a blocklist type (unknown_type | mailbox_full | mailbox_not_found)
-  [custom]          (Optional) Filter by custom blocklist (true) or automatic Transactional Email blocklist (false)
+  [custom=false]    (Optional) Filter by custom blocklist (true) or automatic Transactional Email blocklist (false)
   [region=fr-par]   Region to target. If none is passed will use default region from the config (fr-par | all)
 
 FLAGS:

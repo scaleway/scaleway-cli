@@ -80,7 +80,7 @@ scw marketplace image list [arg=value ...]
 | order-by    | Ordering to use                                        | One of: `name_asc`, `name_desc`, `created_at_asc`, `created_at_desc`, `updated_at_asc`, `updated_at_desc` |
 | arch        | Choose for which machine architecture to return images |                                                                                                           |
 | category    | Choose the category of images to get                   |                                                                                                           |
-| include-eol | Choose to include end-of-life images                   |                                                                                                           |
+| include-eol | Choose to include end-of-life images                   | Default: `false`                                                                                          |
 
 
 

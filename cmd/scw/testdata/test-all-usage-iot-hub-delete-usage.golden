@@ -6,9 +6,9 @@ USAGE:
   scw iot hub delete <hub-id ...> [arg=value ...]
 
 ARGS:
-  hub-id             Hub ID
-  [delete-devices]   Defines whether to force the deletion of devices added to this Hub or reject the operation
-  [region=fr-par]    Region to target. If none is passed will use default region from the config (fr-par)
+  hub-id                   Hub ID
+  [delete-devices=false]   Defines whether to force the deletion of devices added to this Hub or reject the operation
+  [region=fr-par]          Region to target. If none is passed will use default region from the config (fr-par)
 
 FLAGS:
   -h, --help[=true|false]                help for delete

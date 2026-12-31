@@ -70,9 +70,9 @@ scw secret secret create [arg=value ...]
 | type                                   | Type of the secret                                                                            | One of: `unknown_type`, `opaque`, `certificate`, `key_value`, `basic_credentials`, `database_credentials`, `ssh_key` |
 | path                                   | Path of the secret                                                                            |                                                                                                                      |
 | ephemeral-policy.time-to-live          | Time frame, from one second and up to one year, during which the secret's versions are valid. |                                                                                                                      |
-| ephemeral-policy.expires-once-accessed | Returns `true` if the version expires after a single user access.                             |                                                                                                                      |
+| ephemeral-policy.expires-once-accessed | Returns `true` if the version expires after a single user access.                             | Default: `false`                                                                                                     |
 | ephemeral-policy.action                | Action to perform when the version of a secret expires                                        | One of: `unknown_action`, `delete`, `disable`                                                                        |
-| protected                              | Returns `true` if secret protection is applied to a given secret                              |                                                                                                                      |
+| protected                              | Returns `true` if secret protection is applied to a given secret                              | Default: `false`                                                                                                     |
 | key-id                                 | ID of the Scaleway Key Manager key                                                            |                                                                                                                      |
 | region                                 | Region to target. If none is passed will use default region from the config                   | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw`                                                          |
 
@@ -161,9 +161,9 @@ scw secret secret list [arg=value ...]
 | tags.{index}           | List of tags to filter on (optional)                                                                                                                       |                                                                                                                      |
 | name                   | Filter by secret name (optional)                                                                                                                           |                                                                                                                      |
 | path                   | Filter by exact path (optional)                                                                                                                            |                                                                                                                      |
-| ephemeral              | Filter by ephemeral / not ephemeral (optional)                                                                                                             |                                                                                                                      |
+| ephemeral              | Filter by ephemeral / not ephemeral (optional)                                                                                                             | Default: `false`                                                                                                     |
 | type                   | Filter by secret type (optional)                                                                                                                           | One of: `unknown_type`, `opaque`, `certificate`, `key_value`, `basic_credentials`, `database_credentials`, `ssh_key` |
-| scheduled-for-deletion | Filter by whether the secret was scheduled for deletion / not scheduled for deletion. By default, it will display only not scheduled for deletion secrets. |                                                                                                                      |
+| scheduled-for-deletion | Filter by whether the secret was scheduled for deletion / not scheduled for deletion. By default, it will display only not scheduled for deletion secrets. | Default: `false`                                                                                                     |
 | organization-id        | Filter by Organization ID (optional)                                                                                                                       |                                                                                                                      |
 | region                 | Region to target. If none is passed will use default region from the config                                                                                | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw`, `all`                                                   |
 
@@ -250,7 +250,7 @@ scw secret secret update <secret-id ...> [arg=value ...]
 | description                            | Description of the secret                                                                     |                                                             |
 | path                                   | Path of the folder                                                                            |                                                             |
 | ephemeral-policy.time-to-live          | Time frame, from one second and up to one year, during which the secret's versions are valid. |                                                             |
-| ephemeral-policy.expires-once-accessed | Returns `true` if the version expires after a single user access.                             |                                                             |
+| ephemeral-policy.expires-once-accessed | Returns `true` if the version expires after a single user access.                             | Default: `false`                                            |
 | ephemeral-policy.action                | Action to perform when the version of a secret expires                                        | One of: `unknown_action`, `delete`, `disable`               |
 | region                                 | Region to target. If none is passed will use default region from the config                   | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw` |
 
@@ -279,7 +279,7 @@ scw secret version access <secret-id ...> [arg=value ...]
 | secret-id | ID of the secret                                                            | Required                                                    |
 | revision  | Version number                                                              | Required                                                    |
 | field     | Return only the JSON field of the given name                                |                                                             |
-| raw       | Return only the raw payload                                                 |                                                             |
+| raw       | Return only the raw payload                                                 | Default: `false`                                            |
 | region    | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw` |
 
 
@@ -335,7 +335,7 @@ scw secret version create <secret-id ...> [arg=value ...]
 | secret-id        | ID of the secret                                                            | Required                                                    |
 | data             | Content of the secret version.                                              | Required                                                    |
 | description      | Description of the version                                                  |                                                             |
-| disable-previous | Disable the previous secret version                                         |                                                             |
+| disable-previous | Disable the previous secret version                                         | Default: `false`                                            |
 | data-crc32       | (Optional.) The CRC32 checksum of the data as a base-10 integer             |                                                             |
 | region           | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw` |
 
@@ -485,7 +485,7 @@ scw secret version update <secret-id ...> [arg=value ...]
 | revision                                   | Version number                                                              | Required                                                    |
 | description                                | Description of the version                                                  |                                                             |
 | ephemeral-properties.expires-at            | The version's expiration date                                               |                                                             |
-| ephemeral-properties.expires-once-accessed | Returns `true` if the version expires after a single user access.           |                                                             |
+| ephemeral-properties.expires-once-accessed | Returns `true` if the version expires after a single user access.           | Default: `false`                                            |
 | ephemeral-properties.action                | Action to perform when the version of a secret expires                      | One of: `unknown_action`, `delete`, `disable`               |
 | region                                     | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw` |
 

@@ -7,7 +7,7 @@ USAGE:
 
 ARGS:
   [consumption-limit]   Cost limit for the budget expressed in the invoiced currency (no cents allowed)
-  [enabled]             Whether the budget is enabled or not
+  [enabled=false]       Whether the budget is enabled or not
   [organization-id]     Organization ID to use. If none is passed the default organization ID will be used
 
 FLAGS:

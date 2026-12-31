@@ -13,10 +13,10 @@ EXAMPLES:
     scw k8s cluster upgrade 11111111-1111-1111-1111-111111111111 version=1.31.2 upgrade-pools=true
 
 ARGS:
-  cluster-id        ID of the cluster to upgrade
-  version           New Kubernetes version of the cluster. Note that the version should either be a higher patch version of the same minor version or the direct minor version after the current one
-  [upgrade-pools]   Defines whether pools will also be upgraded once the control plane is upgraded
-  [region=fr-par]   Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw | it-mil)
+  cluster-id              ID of the cluster to upgrade
+  version                 New Kubernetes version of the cluster. Note that the version should either be a higher patch version of the same minor version or the direct minor version after the current one
+  [upgrade-pools=false]   Defines whether pools will also be upgraded once the control plane is upgraded
+  [region=fr-par]         Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw | it-mil)
 
 FLAGS:
   -h, --help[=true|false]                help for upgrade

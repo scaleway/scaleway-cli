@@ -6,9 +6,9 @@ USAGE:
   scw inference endpoint update <endpoint-id ...> [arg=value ...]
 
 ARGS:
-  endpoint-id       ID of the endpoint to update
-  [disable-auth]    Disable the authentication on the endpoint.
-  [region=fr-par]   Region to target. If none is passed will use default region from the config (fr-par)
+  endpoint-id            ID of the endpoint to update
+  [disable-auth=false]   Disable the authentication on the endpoint.
+  [region=fr-par]        Region to target. If none is passed will use default region from the config (fr-par)
 
 FLAGS:
   -h, --help[=true|false]                help for update

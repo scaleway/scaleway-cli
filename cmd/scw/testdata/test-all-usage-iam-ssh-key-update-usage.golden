@@ -6,9 +6,9 @@ USAGE:
   scw iam ssh-key update <ssh-key-id ...> [arg=value ...]
 
 ARGS:
-  ssh-key-id   
-  [name]       Name of the SSH key. Max length is 1000
-  [disabled]   Enable or disable the SSH key
+  ssh-key-id         
+  [name]             Name of the SSH key. Max length is 1000
+  [disabled=false]   Enable or disable the SSH key
 
 FLAGS:
   -h, --help[=true|false]                help for update

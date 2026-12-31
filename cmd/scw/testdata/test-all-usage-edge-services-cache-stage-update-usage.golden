@@ -6,12 +6,12 @@ USAGE:
   scw edge-services cache-stage update <cache-stage-id ...> [arg=value ...]
 
 ARGS:
-  cache-stage-id       ID of the cache stage to update
-  [fallback-ttl]       Time To Live (TTL) in seconds. Defines how long content is cached
-  [include-cookies]    Defines whether responses to requests with cookies must be stored in the cache
-  [backend-stage-id]   Backend stage ID the cache stage will be linked to
-  [waf-stage-id]       
-  [route-stage-id]     
+  cache-stage-id            ID of the cache stage to update
+  [fallback-ttl]            Time To Live (TTL) in seconds. Defines how long content is cached
+  [include-cookies=false]   Defines whether responses to requests with cookies must be stored in the cache
+  [backend-stage-id]        Backend stage ID the cache stage will be linked to
+  [waf-stage-id]            
+  [route-stage-id]          
 
 FLAGS:
   -h, --help[=true|false]                help for update

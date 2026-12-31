@@ -6,18 +6,18 @@ USAGE:
   scw iam user create [arg=value ...]
 
 ARGS:
-  [email]                        Email of the user
-  [tags.{index}]                 Tags associated with the user
-  [member.email]                 Email of the user to create
-  [member.send-password-email]   Whether or not to send an email containing the member's password.
-  [member.send-welcome-email]    Whether or not to send a welcome email that includes onboarding information.
-  [member.username]              The member's username
-  [member.password]              The member's password
-  [member.first-name]            The member's first name
-  [member.last-name]             The member's last name
-  [member.phone-number]          The member's phone number
-  [member.locale]                The member's locale
-  [organization-id]              Organization ID to use. If none is passed the default organization ID will be used
+  [email]                              Email of the user
+  [tags.{index}]                       Tags associated with the user
+  [member.email]                       Email of the user to create
+  [member.send-password-email=false]   Whether or not to send an email containing the member's password.
+  [member.send-welcome-email=false]    Whether or not to send a welcome email that includes onboarding information.
+  [member.username]                    The member's username
+  [member.password]                    The member's password
+  [member.first-name]                  The member's first name
+  [member.last-name]                   The member's last name
+  [member.phone-number]                The member's phone number
+  [member.locale]                      The member's locale
+  [organization-id]                    Organization ID to use. If none is passed the default organization ID will be used
 
 FLAGS:
   -h, --help[=true|false]                help for create

@@ -25,7 +25,7 @@ scw inference deployment create [arg=value ...]
 | name                                                 | Name of the deployment                                                                                                        | Required<br />Default: `<generated>`    |
 | project-id                                           | Project ID to use. If none is passed the default project ID will be used                                                      |                                         |
 | model-id                                             | ID of the model to use                                                                                                        | Required                                |
-| accept-eula                                          | Accept the model's End User License Agreement (EULA).                                                                         |                                         |
+| accept-eula                                          | Accept the model's End User License Agreement (EULA).                                                                         | Default: `false`                        |
 | node-type-name                                       | Name of the node type to use                                                                                                  | Required                                |
 | tags.{index}                                         | List of tags to apply to the deployment                                                                                       |                                         |
 | min-size                                             | Defines the minimum size of the pool                                                                                          |                                         |
@@ -214,7 +214,7 @@ scw inference endpoint update <endpoint-id ...> [arg=value ...]
 | Name         | Description                                                                 | Argument Specifications                 |
 |--------------|-----------------------------------------------------------------------------|-----------------------------------------|
 | endpoint-id  | ID of the endpoint to update                                                | Required                                |
-| disable-auth | Disable the authentication on the endpoint.                                 |                                         |
+| disable-auth | Disable the authentication on the endpoint.                                 | Default: `false`                        |
 | region       | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par` |
 
 
@@ -343,7 +343,7 @@ scw inference node-type list [arg=value ...]
 
 | Name                   | Description                                                                 | Argument Specifications                        |
 |------------------------|-----------------------------------------------------------------------------|------------------------------------------------|
-| include-disabled-types | Include disabled node types in the response                                 |                                                |
+| include-disabled-types | Include disabled node types in the response                                 | Default: `false`                               |
 | region                 | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `all` |
 
 

@@ -8,10 +8,10 @@ USAGE:
   scw keymanager key generate-data-key <key-id ...> [arg=value ...]
 
 ARGS:
-  key-id                    ID of the key
-  [algorithm=aes_256_gcm]   Algorithm with which the data encryption key will be used to encrypt and decrypt arbitrary payloads (unknown_symmetric_encryption | aes_256_gcm)
-  [without-plaintext]       (Optional) Defines whether to return the data encryption key's plaintext in the response object
-  [region=fr-par]           Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw)
+  key-id                      ID of the key
+  [algorithm=aes_256_gcm]     Algorithm with which the data encryption key will be used to encrypt and decrypt arbitrary payloads (unknown_symmetric_encryption | aes_256_gcm)
+  [without-plaintext=false]   (Optional) Defines whether to return the data encryption key's plaintext in the response object
+  [region=fr-par]             Region to target. If none is passed will use default region from the config (fr-par | nl-ams | pl-waw)
 
 FLAGS:
   -h, --help[=true|false]                help for generate-data-key

@@ -9,7 +9,7 @@ ARGS:
   [project-id]                          Project ID to use. If none is passed the default project ID will be used
   name                                  Name of the connection
   [tags.{index}]                        List of tags to apply to the connection
-  [is-ipv6]                             Defines IP version of the IPSec Tunnel
+  [is-ipv6=false]                       Defines IP version of the IPSec Tunnel
   initiation-policy                     Who initiates the IPsec tunnel (unknown_initiation_policy | vpn_gateway | customer_gateway)
   [ikev2-ciphers.{index}.encryption]     (unknown_encryption | aes128 | aes192 | aes256 | aes128gcm | aes192gcm | aes256gcm | aes128ccm | aes256ccm | chacha20poly1305)
   [ikev2-ciphers.{index}.integrity]      (unknown_integrity | sha256 | sha384 | sha512)
@@ -17,7 +17,7 @@ ARGS:
   [esp-ciphers.{index}.encryption]       (unknown_encryption | aes128 | aes192 | aes256 | aes128gcm | aes192gcm | aes256gcm | aes128ccm | aes256ccm | chacha20poly1305)
   [esp-ciphers.{index}.integrity]        (unknown_integrity | sha256 | sha384 | sha512)
   [esp-ciphers.{index}.dh-group]         (unknown_dhgroup | modp2048 | modp3072 | modp4096 | ecp256 | ecp384 | ecp521 | curve25519)
-  [enable-route-propagation]            Defines whether route propagation is enabled or not.
+  [enable-route-propagation=false]      Defines whether route propagation is enabled or not.
   [secret.id]                           
   [secret.revision]                     
   vpn-gateway-id                        ID of the VPN gateway to attach to the connection
