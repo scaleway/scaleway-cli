@@ -69,7 +69,9 @@ func registrySetupDockerHelperRun(ctx context.Context, argsI any) (i any, e erro
 	binaryName := core.ExtractBinaryName(ctx)
 	scriptDirArg := argsI.(*registrySetupDockerHelperArgs).Path
 
-	tpl, err := template.New("script").Parse(helperScriptTemplate)
+	tpl, err := template.New("script").
+		Funcs(template.FuncMap{"shellquote": connect.ShellQuote}).
+		Parse(helperScriptTemplate)
 	if err != nil {
 		return nil, err
 	}
@@ -156,13 +158,13 @@ func registrySetupDockerHelperRun(ctx context.Context, argsI any) (i any, e erro
 
 const helperScriptTemplate = `#!/bin/sh
 {{ if .ProfileName -}}
-PROFILE_NAME="{{ .ProfileName }}"
+PROFILE_NAME={{ shellquote .ProfileName }}
 if [[ ! -z "$SCW_PROFILE" ]]
 then 
 	PROFILE_NAME="$SCW_PROFILE"
 fi
 {{ end -}}
-{{ .BinaryName }}{{ if .ProfileName }} --profile $PROFILE_NAME{{ end }} registry docker-helper "$@"
+{{ shellquote .BinaryName }}{{ if .ProfileName }} --profile "$PROFILE_NAME"{{ end }} registry docker-helper "$@"
 `
 
 type registryDockerHelperGetResponse struct {

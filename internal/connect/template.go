@@ -46,11 +46,11 @@ func RenderCommand(tmpl string, data any) ([]string, error) {
 	return fields, nil
 }
 
-// ShellQuote quotes s as a single shlex word, so an API-provided value cannot
-// split into extra command arguments. Backslashes and double quotes are
-// escaped; shlex treats every escaped rune inside double quotes as literal.
+// ShellQuote quotes s as a single POSIX shell word, so a value cannot split
+// into extra arguments or expand inside a shell. Single quotes disable all
+// expansion, and shlex parses the same form back to s.
 func ShellQuote(s string) string {
-	return `"` + strings.NewReplacer(`\`, `\\`, `"`, `\"`).Replace(s) + `"`
+	return "'" + strings.ReplaceAll(s, "'", `'\''`) + "'"
 }
 
 // TemplateData is the base template data for connect commands, embedded by
