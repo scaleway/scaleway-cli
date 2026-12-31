@@ -612,6 +612,19 @@ func instanceServerCreate() *core.Command {
 				Deprecated: false,
 				Positional: false,
 			},
+			{
+				Name:       "cdrom-option",
+				Short:      `The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the ` + "`" + `default` + "`" + ` value is used.`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+				EnumValues: []string{
+					"unknown_cdrom_option",
+					"default",
+					"enabled",
+					"disabled",
+				},
+			},
 			core.ZoneArgSpec(
 				scw.ZoneFrPar1,
 				scw.ZoneFrPar2,
@@ -773,6 +786,19 @@ func instanceServerUpdate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+			},
+			{
+				Name:       "cdrom-option",
+				Short:      `The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+				EnumValues: []string{
+					"unknown_cdrom_option",
+					"default",
+					"enabled",
+					"disabled",
+				},
 			},
 			core.ZoneArgSpec(
 				scw.ZoneFrPar1,
@@ -3956,6 +3982,19 @@ func instanceTemplateCreate() *core.Command {
 				Deprecated: false,
 				Positional: false,
 			},
+			{
+				Name:       "cdrom-option",
+				Short:      `The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the ` + "`" + `default` + "`" + ` value is used.`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+				EnumValues: []string{
+					"unknown_cdrom_option",
+					"default",
+					"enabled",
+					"disabled",
+				},
+			},
 			core.ZoneArgSpec(
 				scw.ZoneFrPar1,
 				scw.ZoneFrPar2,
@@ -4180,6 +4219,19 @@ func instanceTemplateUpdate() *core.Command {
 				Required:   false,
 				Deprecated: false,
 				Positional: false,
+			},
+			{
+				Name:       "cdrom-option",
+				Short:      `The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.`,
+				Required:   false,
+				Deprecated: false,
+				Positional: false,
+				EnumValues: []string{
+					"unknown_cdrom_option",
+					"default",
+					"enabled",
+					"disabled",
+				},
 			},
 			core.ZoneArgSpec(
 				scw.ZoneFrPar1,
