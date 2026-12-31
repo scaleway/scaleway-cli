@@ -8,26 +8,26 @@ import (
 
 const rdbPasswordPlaceholder = "YOUR_PASSWORD"
 
-type rdbConfigType string
+type ConfigType string
 
 const (
-	rdbConfigTypePHP        rdbConfigType = "php"
-	rdbConfigTypeNode       rdbConfigType = "node"
-	rdbConfigTypeTypeScript rdbConfigType = "typescript"
-	rdbConfigTypePython     rdbConfigType = "python"
-	rdbConfigTypeGo         rdbConfigType = "go"
-	rdbConfigTypeRust       rdbConfigType = "rust"
+	ConfigTypePHP        ConfigType = "php"
+	ConfigTypeNode       ConfigType = "node"
+	ConfigTypeTypeScript ConfigType = "typescript"
+	ConfigTypePython     ConfigType = "python"
+	ConfigTypeGo         ConfigType = "go"
+	ConfigTypeRust       ConfigType = "rust"
 )
 
-func renderRDBConfig(configType rdbConfigType, info *ConnectionInfo) (core.RawResult, error) {
+func renderRDBConfig(configType ConfigType, info *ConnectionInfo) (core.RawResult, error) {
 	switch configType {
-	case rdbConfigTypePHP,
-		rdbConfigTypeNode,
-		rdbConfigTypeTypeScript,
-		rdbConfigTypePython,
-		rdbConfigTypeGo,
-		rdbConfigTypeRust:
-		return renderConfigTemplate(configType, info)
+	case ConfigTypePHP,
+		ConfigTypeNode,
+		ConfigTypeTypeScript,
+		ConfigTypePython,
+		ConfigTypeGo,
+		ConfigTypeRust:
+		return RenderConfigTemplate(configType, info)
 	default:
 		return core.RawResult(""), fmt.Errorf("unsupported config type %q", configType)
 	}

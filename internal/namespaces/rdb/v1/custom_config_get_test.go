@@ -30,7 +30,7 @@ func sampleMySQLConnectionInfo() *rdb.ConnectionInfo {
 
 func Test_RenderPHPConfig(t *testing.T) {
 	t.Run("postgresql", func(t *testing.T) {
-		got, err := rdb.RenderPHPConfig(samplePostgresConnectionInfo())
+		got, err := rdb.RenderConfigTemplate(rdb.ConfigTypePHP, samplePostgresConnectionInfo())
 		require.NoError(t, err)
 		assert.Contains(
 			t,
@@ -40,7 +40,7 @@ func Test_RenderPHPConfig(t *testing.T) {
 	})
 
 	t.Run("mysql", func(t *testing.T) {
-		got, err := rdb.RenderPHPConfig(sampleMySQLConnectionInfo())
+		got, err := rdb.RenderConfigTemplate(rdb.ConfigTypePHP, sampleMySQLConnectionInfo())
 		require.NoError(t, err)
 		assert.Contains(t, string(got), `mysql:host=163.172.166.66;port=3306;dbname=mydb`)
 		assert.Contains(t, string(got), `new PDO($dsn, "myuser", "YOUR_PASSWORD")`)
@@ -49,14 +49,14 @@ func Test_RenderPHPConfig(t *testing.T) {
 	t.Run("private network comment", func(t *testing.T) {
 		info := samplePostgresConnectionInfo()
 		info.PrivateNetworkID = "11111111-1111-1111-1111-111111111111"
-		got, err := rdb.RenderPHPConfig(info)
+		got, err := rdb.RenderConfigTemplate(rdb.ConfigTypePHP, info)
 		require.NoError(t, err)
 		assert.Contains(t, string(got), "private network 11111111-1111-1111-1111-111111111111")
 	})
 }
 
 func Test_RenderNodeConfig(t *testing.T) {
-	got, err := rdb.RenderNodeConfig(samplePostgresConnectionInfo())
+	got, err := rdb.RenderConfigTemplate(rdb.ConfigTypeNode, samplePostgresConnectionInfo())
 	require.NoError(t, err)
 	assert.Contains(t, string(got), `require("pg")`)
 	assert.Contains(t, string(got), `host: "163.172.166.66"`)
@@ -64,7 +64,7 @@ func Test_RenderNodeConfig(t *testing.T) {
 }
 
 func Test_RenderTypeScriptConfig(t *testing.T) {
-	got, err := rdb.RenderTypeScriptConfig(samplePostgresConnectionInfo())
+	got, err := rdb.RenderConfigTemplate(rdb.ConfigTypeTypeScript, samplePostgresConnectionInfo())
 	require.NoError(t, err)
 	assert.Contains(t, string(got), `import { Pool } from "pg"`)
 	assert.Contains(t, string(got), `database: "mydb"`)
@@ -72,14 +72,14 @@ func Test_RenderTypeScriptConfig(t *testing.T) {
 
 func Test_RenderPythonConfig(t *testing.T) {
 	t.Run("postgresql", func(t *testing.T) {
-		got, err := rdb.RenderPythonConfig(samplePostgresConnectionInfo())
+		got, err := rdb.RenderConfigTemplate(rdb.ConfigTypePython, samplePostgresConnectionInfo())
 		require.NoError(t, err)
 		assert.Contains(t, string(got), "import psycopg2")
 		assert.Contains(t, string(got), `sslmode="require"`)
 	})
 
 	t.Run("mysql", func(t *testing.T) {
-		got, err := rdb.RenderPythonConfig(sampleMySQLConnectionInfo())
+		got, err := rdb.RenderConfigTemplate(rdb.ConfigTypePython, sampleMySQLConnectionInfo())
 		require.NoError(t, err)
 		assert.Contains(t, string(got), "import mysql.connector")
 	})
@@ -87,21 +87,21 @@ func Test_RenderPythonConfig(t *testing.T) {
 
 func Test_RenderGoConfig(t *testing.T) {
 	t.Run("postgresql", func(t *testing.T) {
-		got, err := rdb.RenderGoConfig(samplePostgresConnectionInfo())
+		got, err := rdb.RenderConfigTemplate(rdb.ConfigTypeGo, samplePostgresConnectionInfo())
 		require.NoError(t, err)
 		assert.Contains(t, string(got), `github.com/jackc/pgx/v5/stdlib`)
 		assert.Contains(t, string(got), "sslmode=require")
 	})
 
 	t.Run("mysql", func(t *testing.T) {
-		got, err := rdb.RenderGoConfig(sampleMySQLConnectionInfo())
+		got, err := rdb.RenderConfigTemplate(rdb.ConfigTypeGo, sampleMySQLConnectionInfo())
 		require.NoError(t, err)
 		assert.Contains(t, string(got), `github.com/go-sql-driver/mysql`)
 	})
 }
 
 func Test_RenderRustConfig(t *testing.T) {
-	got, err := rdb.RenderRustConfig(samplePostgresConnectionInfo())
+	got, err := rdb.RenderConfigTemplate(rdb.ConfigTypeRust, samplePostgresConnectionInfo())
 	require.NoError(t, err)
 	assert.Contains(t, string(got), "sqlx::postgres::PgPoolOptions")
 	require.Contains(
