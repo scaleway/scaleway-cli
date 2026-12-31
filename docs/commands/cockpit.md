@@ -234,17 +234,17 @@ scw cockpit data-source create [arg=value ...]
 
 **Arguments:**
 
-| Name                                                   | Description                                                                 | Argument Specifications                                               |
-|--------------------------------------------------------|-----------------------------------------------------------------------------|-----------------------------------------------------------------------|
-| project-id                                             | Project ID to use. If none is passed the default project ID will be used    |                                                                       |
-| name                                                   | Data source name                                                            | Required                                                              |
-| type                                                   | Data source type                                                            | Required<br />One of: `unknown_type`, `metrics`, `logs`, `traces`     |
-| retention-days                                         | Duration for which the data will be retained in the data source             |                                                                       |
-| metrics-limits.ingestion-rate-limit-samples-per-second | Maximum number of samples ingested per second                               |                                                                       |
-| metrics-limits.max-series                              | Maximum number of active series                                             |                                                                       |
-| logs-limits.ingestion-rate-limit-bytes-per-second      | Maximum number of bytes ingested per second                                 |                                                                       |
-| traces-limits.ingestion-rate-limit-bytes-per-second    | Maximum number of bytes ingested per second                                 |                                                                       |
-| region                                                 | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw`, `it-mil` |
+| Name                                                   | Description                                                                                                                                                | Argument Specifications                                               |
+|--------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
+| project-id                                             | Project ID to use. If none is passed the default project ID will be used                                                                                   |                                                                       |
+| name                                                   | Data source name                                                                                                                                           | Required                                                              |
+| type                                                   | Data source type                                                                                                                                           | Required<br />One of: `unknown_type`, `metrics`, `logs`, `traces`     |
+| retention-days                                         | Duration for which the data will be retained in the data source                                                                                            |                                                                       |
+| metrics-limits.ingestion-rate-limit-samples-per-second | Ingestion rate limit in samples per second. Value must be between 10000 and 1000000. Defaults to 25000 at creation                                         |                                                                       |
+| metrics-limits.max-series                              | Maximum number of active series. Value must be between 100000 and 10000000. Defaults to 1000000 at creation                                                |                                                                       |
+| logs-limits.ingestion-rate-limit-bytes-per-second      | Ingestion rate limit in bytes per second. Value must be between 1000000 (1 MB/s) and 64000000 (64 MB/s). Defaults to 4194304 (about 4.19 MB/s) at creation |                                                                       |
+| traces-limits.ingestion-rate-limit-bytes-per-second    | Ingestion rate limit in bytes per second. Value must be between 1000000 (1 MB/s) and 64000000 (64 MB/s). Defaults to 15000000 (15 MB/s) at creation        |                                                                       |
+| region                                                 | Region to target. If none is passed will use default region from the config                                                                                | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw`, `it-mil` |
 
 
 
@@ -324,16 +324,16 @@ scw cockpit data-source update <data-source-id ...> [arg=value ...]
 
 **Arguments:**
 
-| Name                                                   | Description                                                                 | Argument Specifications                                               |
-|--------------------------------------------------------|-----------------------------------------------------------------------------|-----------------------------------------------------------------------|
-| data-source-id                                         | ID of the data source to update                                             | Required                                                              |
-| name                                                   | Updated name of the data source                                             |                                                                       |
-| retention-days                                         | Duration for which the data will be retained in the data source             |                                                                       |
-| metrics-limits.ingestion-rate-limit-samples-per-second | Maximum number of samples ingested per second                               |                                                                       |
-| metrics-limits.max-series                              | Maximum number of active series                                             |                                                                       |
-| logs-limits.ingestion-rate-limit-bytes-per-second      | Maximum number of bytes ingested per second                                 |                                                                       |
-| traces-limits.ingestion-rate-limit-bytes-per-second    | Maximum number of bytes ingested per second                                 |                                                                       |
-| region                                                 | Region to target. If none is passed will use default region from the config | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw`, `it-mil` |
+| Name                                                   | Description                                                                                                                                                | Argument Specifications                                               |
+|--------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
+| data-source-id                                         | ID of the data source to update                                                                                                                            | Required                                                              |
+| name                                                   | Updated name of the data source                                                                                                                            |                                                                       |
+| retention-days                                         | Duration for which the data will be retained in the data source                                                                                            |                                                                       |
+| metrics-limits.ingestion-rate-limit-samples-per-second | Ingestion rate limit in samples per second. Value must be between 10000 and 1000000. Defaults to 25000 at creation                                         |                                                                       |
+| metrics-limits.max-series                              | Maximum number of active series. Value must be between 100000 and 10000000. Defaults to 1000000 at creation                                                |                                                                       |
+| logs-limits.ingestion-rate-limit-bytes-per-second      | Ingestion rate limit in bytes per second. Value must be between 1000000 (1 MB/s) and 64000000 (64 MB/s). Defaults to 4194304 (about 4.19 MB/s) at creation |                                                                       |
+| traces-limits.ingestion-rate-limit-bytes-per-second    | Ingestion rate limit in bytes per second. Value must be between 1000000 (1 MB/s) and 64000000 (64 MB/s). Defaults to 15000000 (15 MB/s) at creation        |                                                                       |
+| region                                                 | Region to target. If none is passed will use default region from the config                                                                                | Default: `fr-par`<br />One of: `fr-par`, `nl-ams`, `pl-waw`, `it-mil` |
 
 
 
