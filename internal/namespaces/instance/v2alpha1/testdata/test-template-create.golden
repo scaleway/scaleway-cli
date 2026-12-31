@@ -1,9 +1,9 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ProjectID        5ebc0159-7cb7-406c-9521-9347d1987fb2
-ID               2c8d0fe2-4cbb-4f67-b253-ab71e8f2b2e0
-Srn              srn://instance.scw.eu/zones/fr-par-1/templates/2c8d0fe2-4cbb-4f67-b253-ab71e8f2b2e0
-Name             cli-tmpl-kind-bassi
+ProjectID        fa1e3217-dc80-42ac-85c3-3f034b78b552
+ID               3675883d-9452-4862-88a9-d0de22a33e3d
+Srn              srn://instance.scw.eu/zones/fr-par-1/templates/3675883d-9452-4862-88a9-d0de22a33e3d
+Name             cli-tmpl-infallible-sammet
 ServerType       BASIC2-A2C-4G
 PublicIPV4Count  2
 PublicIPV6Count  4
@@ -18,10 +18,10 @@ Server Tags:
 [server-tag]
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
-  "id": "2c8d0fe2-4cbb-4f67-b253-ab71e8f2b2e0",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/templates/2c8d0fe2-4cbb-4f67-b253-ab71e8f2b2e0",
-  "name": "cli-tmpl-kind-bassi",
+  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+  "id": "3675883d-9452-4862-88a9-d0de22a33e3d",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/templates/3675883d-9452-4862-88a9-d0de22a33e3d",
+  "name": "cli-tmpl-infallible-sammet",
   "tags": [
     "tmpl-tag"
   ],

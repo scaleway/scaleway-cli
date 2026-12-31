@@ -1,10 +1,10 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                     99d8a090-13c4-489d-82eb-4f3785257c3f
-Srn                    srn://instance.scw.eu/zones/fr-par-1/security-groups/99d8a090-13c4-489d-82eb-4f3785257c3f
+ID                     6753f0da-4919-482e-9970-2aa02c947da3
+Srn                    srn://instance.scw.eu/zones/fr-par-1/security-groups/6753f0da-4919-482e-9970-2aa02c947da3
 Name                   cli-test-sg-create
 Description            Add desc here.
-ProjectID              5ebc0159-7cb7-406c-9521-9347d1987fb2
+ProjectID              fa1e3217-dc80-42ac-85c3-3f034b78b552
 DisableDefaultRules    false
 ProjectDefault         false
 InboundDefaultAction   accept
@@ -30,11 +30,11 @@ ID                                    PROTOCOL  DIRECTION  ACTION  SOURCE IP RAN
 11111111-2222-4333-8444-000000000006  tcp       outbound   drop    ::/0             1-65535       -              587
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "99d8a090-13c4-489d-82eb-4f3785257c3f",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/security-groups/99d8a090-13c4-489d-82eb-4f3785257c3f",
+  "id": "6753f0da-4919-482e-9970-2aa02c947da3",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/security-groups/6753f0da-4919-482e-9970-2aa02c947da3",
   "name": "cli-test-sg-create",
   "description": "Add desc here.",
-  "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
   "tags": [
     "cli-test",
     "instance-sg",

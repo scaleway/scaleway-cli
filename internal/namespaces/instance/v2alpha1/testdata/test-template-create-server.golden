@@ -1,9 +1,9 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID                           d4cab815-a4ca-481a-b00f-e9091372f6ed
-Srn                          srn://instance.scw.eu/zones/fr-par-1/servers/d4cab815-a4ca-481a-b00f-e9091372f6ed
-Name                         cli-tmpl-reverent-hermann
-ProjectID                    5ebc0159-7cb7-406c-9521-9347d1987fb2
+ID                           3e4f4ee2-9d3a-456c-91ef-032795f0f677
+Srn                          srn://instance.scw.eu/zones/fr-par-1/servers/3e4f4ee2-9d3a-456c-91ef-032795f0f677
+Name                         cli-tmpl-hungry-elgamal
+ProjectID                    fa1e3217-dc80-42ac-85c3-3f034b78b552
 ServerType                   DEV1-L
 Status                       stopped
 Architecture                 x86_64
@@ -16,18 +16,18 @@ MaintenanceInfo.Description  -
 
 Volumes:
 ID                                    VOLUME TYPE
-7b700c87-7d7e-4fd4-915f-402e75d3ae87  l_ssd
+000e6ee0-3f04-4483-943d-b07daeb163a9  l_ssd
 
 Public Network Interface:
 Status                    available
-MacAddress                de:00:00:c0:b5:32
-SecurityGroupID           5bad66e4-7e6a-4959-9c6e-2a618e529b32
-IPs.0.ID                  7c721026-7eb2-4d0c-ae30-ff0b3474d8f3
+MacAddress                de:00:00:ad:7e:a2
+SecurityGroupID           ff73465e-bfd3-4e9f-816e-f8138809a870
+IPs.0.ID                  ab7d0cc8-a366-4014-bd4c-fc0fe87a84a4
 IPs.0.Dynamic             false
 IPs.0.Status              attached
 IPs.0.Default             true
-IPs.0.ProvisionedAddress  51.15.136.140/32
-DNS                       d4cab815-a4ca-481a-b00f-e9091372f6ed.pub.instances.scw.cloud
+IPs.0.ProvisionedAddress  51.158.64.236/32
+DNS                       3e4f4ee2-9d3a-456c-91ef-032795f0f677.pub.instances.scw.cloud
 
 Tags:
 [cli-tpl]
@@ -37,10 +37,10 @@ Spot            false
 PhysicalHostID  -
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "d4cab815-a4ca-481a-b00f-e9091372f6ed",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/d4cab815-a4ca-481a-b00f-e9091372f6ed",
-  "name": "cli-tmpl-reverent-hermann",
-  "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+  "id": "3e4f4ee2-9d3a-456c-91ef-032795f0f677",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/3e4f4ee2-9d3a-456c-91ef-032795f0f677",
+  "name": "cli-tmpl-hungry-elgamal",
+  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
   "tags": [
     "cli-tpl"
   ],
@@ -50,7 +50,7 @@ PhysicalHostID  -
   "status": "stopped",
   "volumes": [
     {
-      "id": "7b700c87-7d7e-4fd4-915f-402e75d3ae87",
+      "id": "000e6ee0-3f04-4483-943d-b07daeb163a9",
       "volume_type": "l_ssd"
     }
   ],
@@ -65,18 +65,18 @@ PhysicalHostID  -
   "windows_rdp_password": null,
   "public_network_interface": {
     "status": "available",
-    "mac_address": "de:00:00:c0:b5:32",
-    "security_group_id": "5bad66e4-7e6a-4959-9c6e-2a618e529b32",
+    "mac_address": "de:00:00:ad:7e:a2",
+    "security_group_id": "ff73465e-bfd3-4e9f-816e-f8138809a870",
     "ips": [
       {
-        "id": "7c721026-7eb2-4d0c-ae30-ff0b3474d8f3",
+        "id": "ab7d0cc8-a366-4014-bd4c-fc0fe87a84a4",
         "dynamic": false,
         "status": "attached",
         "default": true,
-        "provisioned_address": "51.15.136.140/32"
+        "provisioned_address": "51.158.64.236/32"
       }
     ],
-    "dns": "d4cab815-a4ca-481a-b00f-e9091372f6ed.pub.instances.scw.cloud"
+    "dns": "3e4f4ee2-9d3a-456c-91ef-032795f0f677.pub.instances.scw.cloud"
   },
   "zone": "fr-par-1",
   "runtime_info": {

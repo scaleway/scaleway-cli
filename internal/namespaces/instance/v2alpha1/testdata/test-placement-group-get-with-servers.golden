@@ -1,9 +1,9 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID               3ddc18bc-acff-4a5e-8193-29ed77382812
-Srn              srn://instance.scw.eu/zones/fr-par-1/placement-groups/3ddc18bc-acff-4a5e-8193-29ed77382812
-ProjectID        5ebc0159-7cb7-406c-9521-9347d1987fb2
-Name             cli-pg-stoic-leavitt
+ID               b4545c2a-591e-4c0b-b8b7-e82065ee7ad4
+Srn              srn://instance.scw.eu/zones/fr-par-1/placement-groups/b4545c2a-591e-4c0b-b8b7-e82065ee7ad4
+ProjectID        fa1e3217-dc80-42ac-85c3-3f034b78b552
+Name             cli-pg-xenodochial-hermann
 PolicyType       max_availability
 PolicyRespected  true
 CreatedAt        few seconds ago
@@ -11,14 +11,14 @@ UpdatedAt        few seconds ago
 Zone             fr-par-1
 
 Servers:
-ID                                    SRN                                                                                NAME                      PROJECT ID                            TAGS  SERVER TYPE  PLACEMENT GROUP ID                    STATUS   ARCHITECTURE  CREATED AT       UPDATED AT       RESCUE MODE  ZONE
-e0c51e5b-6a35-4477-a365-0bcb4d7fdba5  srn://instance.scw.eu/zones/fr-par-1/servers/e0c51e5b-6a35-4477-a365-0bcb4d7fdba5  cli-srv-vigorous-mclaren  5ebc0159-7cb7-406c-9521-9347d1987fb2  []    DEV1-S       3ddc18bc-acff-4a5e-8193-29ed77382812  stopped  x86_64        few seconds ago  few seconds ago  false        fr-par-1
+ID                                    SRN                                                                                NAME                       PROJECT ID                            TAGS  SERVER TYPE  PLACEMENT GROUP ID                    STATUS   ARCHITECTURE  CREATED AT       UPDATED AT       RESCUE MODE  ZONE
+d9836665-dc32-4a6c-b548-54008aa79e30  srn://instance.scw.eu/zones/fr-par-1/servers/d9836665-dc32-4a6c-b548-54008aa79e30  cli-srv-sleepy-mirzakhani  fa1e3217-dc80-42ac-85c3-3f034b78b552  []    DEV1-S       b4545c2a-591e-4c0b-b8b7-e82065ee7ad4  stopped  x86_64        few seconds ago  few seconds ago  false        fr-par-1
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "3ddc18bc-acff-4a5e-8193-29ed77382812",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/placement-groups/3ddc18bc-acff-4a5e-8193-29ed77382812",
-  "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
-  "name": "cli-pg-stoic-leavitt",
+  "id": "b4545c2a-591e-4c0b-b8b7-e82065ee7ad4",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/placement-groups/b4545c2a-591e-4c0b-b8b7-e82065ee7ad4",
+  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+  "name": "cli-pg-xenodochial-hermann",
   "policy_type": "max_availability",
   "policy_respected": true,
   "tags": [],
@@ -27,13 +27,13 @@ e0c51e5b-6a35-4477-a365-0bcb4d7fdba5  srn://instance.scw.eu/zones/fr-par-1/serve
   "zone": "fr-par-1",
   "servers": [
     {
-      "id": "e0c51e5b-6a35-4477-a365-0bcb4d7fdba5",
-      "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/e0c51e5b-6a35-4477-a365-0bcb4d7fdba5",
-      "name": "cli-srv-vigorous-mclaren",
-      "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
+      "id": "d9836665-dc32-4a6c-b548-54008aa79e30",
+      "srn": "srn://instance.scw.eu/zones/fr-par-1/servers/d9836665-dc32-4a6c-b548-54008aa79e30",
+      "name": "cli-srv-sleepy-mirzakhani",
+      "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
       "tags": [],
       "server_type": "DEV1-S",
-      "placement_group_id": "3ddc18bc-acff-4a5e-8193-29ed77382812",
+      "placement_group_id": "b4545c2a-591e-4c0b-b8b7-e82065ee7ad4",
       "status": "stopped",
       "architecture": "x86_64",
       "created_at": "1970-01-01T00:00:00.0Z",

@@ -6,7 +6,6 @@ import (
 	"testing"
 
 	"github.com/scaleway/scaleway-cli/v2/core"
-	instanceCLIV1 "github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v1"
 	instanceCLIV2 "github.com/scaleway/scaleway-cli/v2/internal/namespaces/instance/v2alpha1"
 	"github.com/scaleway/scaleway-cli/v2/internal/testhelpers"
 	instanceSDK "github.com/scaleway/scaleway-sdk-go/api/instance/v2alpha1"
@@ -101,7 +100,6 @@ func Test_Template(t *testing.T) {
 	}))
 
 	serverType3 := "DEV1-L"
-	cmds.Merge(instanceCLIV1.GetCommands())
 
 	t.Run("Create Server", core.Test(&core.TestConfig{
 		Commands: cmds,
@@ -130,21 +128,7 @@ func Test_Template(t *testing.T) {
 		),
 		AfterFunc: core.AfterFuncCombine(
 			testhelpers.DeleteTemplate("Template"),
-			func(ctx *core.AfterFuncCtx) error {
-				server := ctx.CmdResult.(*instanceSDK.Server)
-				if server.Status == instanceSDK.ServerStatusStarted {
-					err := core.ExecAfterCmd("scw instance server stop -w " + server.ID)(ctx)
-					if err != nil {
-						return err
-					}
-				}
-
-				return core.ExecAfterCmd(
-					"scw instance server delete " + server.ID + " with-ip=true with-volumes=all",
-				)(
-					ctx,
-				)
-			},
+			deleteServer("CmdResult"),
 		),
 	}))
 }

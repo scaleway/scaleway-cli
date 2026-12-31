@@ -85,7 +85,7 @@ func serverStopAndDeleteBuilder(c *core.Command) *core.Command {
 	c.WaitFunc = func(ctx context.Context, argsI, _ any) (any, error) {
 		req := argsI.(*instance.StopAndDeleteServerRequest)
 
-		server, err := waitForServer(ctx, req.ServerID, req.Zone, nil, nil)
+		server, err := waitForServer(ctx, req.ServerID, req.Zone, nil, core.DefaultRetryInterval)
 		if err != nil {
 			if _, ok := errors.AsType[*scw.ResourceNotFoundError](err); !ok {
 				return nil, err
@@ -104,6 +104,21 @@ func serverStopAndDeleteBuilder(c *core.Command) *core.Command {
 			ArgsJSON: `{"zone":"fr-par-1", "server_id": "11111111-1111-1111-1111-111111111111"}`,
 		},
 	}...)
+
+	return c
+}
+
+func serverStartSpotBuilder(c *core.Command) *core.Command {
+	c.ArgSpecs.GetByName("server-id").Positional = true
+	c.WaitFunc = func(ctx context.Context, _, respI any) (any, error) {
+		return instance.NewAPI(core.ExtractClient(ctx)).
+			WaitForServer(&instance.WaitForServerRequest{
+				Zone:          respI.(*instance.Server).Zone,
+				ServerID:      respI.(*instance.Server).ID,
+				Timeout:       new(serverActionTimeout),
+				RetryInterval: core.DefaultRetryInterval,
+			})
+	}
 
 	return c
 }

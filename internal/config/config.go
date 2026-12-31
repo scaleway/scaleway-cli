@@ -14,7 +14,8 @@ import (
 )
 
 const (
-	ScwConfigPathEnv = "SCW_CLI_CONFIG_PATH"
+	ScwConfigPathEnv       = "SCW_CLI_CONFIG_PATH"
+	ScwEnableInstanceV2Env = "SCW_ENABLE_INSTANCE_V2"
 
 	DefaultConfigFileName   = "cli.yaml"
 	defaultConfigPermission = 0o644

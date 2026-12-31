@@ -1,6 +1,10 @@
 package ipam
 
-import "github.com/scaleway/scaleway-cli/v2/core"
+import (
+	"fmt"
+
+	"github.com/scaleway/scaleway-cli/v2/core"
+)
 
 func CreateIPFromPrivateNetwork() core.BeforeFunc {
 	return core.ExecStoreBeforeCmd(
@@ -9,6 +13,6 @@ func CreateIPFromPrivateNetwork() core.BeforeFunc {
 	)
 }
 
-func DeleteIP() core.AfterFunc {
-	return core.ExecAfterCmd("scw ipam ip delete {{ .IPAMIP.ID }}")
+func DeleteIP(metaKey string) core.AfterFunc {
+	return core.ExecAfterCmd(fmt.Sprintf("scw ipam ip delete {{ .%s.ID }}", metaKey))
 }

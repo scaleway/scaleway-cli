@@ -42,7 +42,7 @@ func Test_ListLBPrivateNetwork(t *testing.T) {
 					return nil
 				},
 			),
-			ipam.DeleteIP(),
+			ipam.DeleteIP("IPAMIP"),
 			deletePN(),
 			deleteLBFlexibleIP(),
 		),

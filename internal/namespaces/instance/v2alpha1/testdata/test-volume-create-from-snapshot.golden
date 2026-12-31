@@ -1,11 +1,11 @@
 🎲🎲🎲 EXIT CODE: 0 🎲🎲🎲
 🟩🟩🟩 STDOUT️ 🟩🟩🟩️
-ID              6a10dc32-e943-4eb2-982f-6b51a1442a99
-Srn             srn://instance.scw.eu/zones/fr-par-1/volumes/6a10dc32-e943-4eb2-982f-6b51a1442a99
-ProjectID       5ebc0159-7cb7-406c-9521-9347d1987fb2
-Name            cli-vol-kind-dewdney
+ID              76cf1471-cfc8-4e27-af67-908193cdb8dd
+Srn             srn://instance.scw.eu/zones/fr-par-1/volumes/76cf1471-cfc8-4e27-af67-908193cdb8dd
+ProjectID       fa1e3217-dc80-42ac-85c3-3f034b78b552
+Name            cli-vol-laughing-meitner
 Size            25 GB
-BaseSnapshotID  36f19eee-8b4d-4d94-8de4-8644ff1607bb
+BaseSnapshotID  81b7bdd4-0518-4d32-b914-4a2df4c65ecb
 Status          available
 VolumeType      l_ssd
 CreatedAt       few seconds ago
@@ -13,13 +13,13 @@ UpdatedAt       few seconds ago
 Zone            fr-par-1
 🟩🟩🟩 JSON STDOUT 🟩🟩🟩
 {
-  "id": "6a10dc32-e943-4eb2-982f-6b51a1442a99",
-  "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/6a10dc32-e943-4eb2-982f-6b51a1442a99",
-  "project_id": "5ebc0159-7cb7-406c-9521-9347d1987fb2",
-  "name": "cli-vol-kind-dewdney",
+  "id": "76cf1471-cfc8-4e27-af67-908193cdb8dd",
+  "srn": "srn://instance.scw.eu/zones/fr-par-1/volumes/76cf1471-cfc8-4e27-af67-908193cdb8dd",
+  "project_id": "fa1e3217-dc80-42ac-85c3-3f034b78b552",
+  "name": "cli-vol-laughing-meitner",
   "tags": [],
   "size": 25000000000,
-  "base_snapshot_id": "36f19eee-8b4d-4d94-8de4-8644ff1607bb",
+  "base_snapshot_id": "81b7bdd4-0518-4d32-b914-4a2df4c65ecb",
   "status": "available",
   "volume_type": "l_ssd",
   "created_at": "1970-01-01T00:00:00.0Z",
