@@ -70,6 +70,18 @@ type BootstrapConfig struct {
 	Platform platform.Platform
 }
 
+func logLevelFor(outputFlag string, debug bool) logger.LogLevel {
+	logLevel := logger.LogLevelWarning
+	if outputFlag != cliConfig.DefaultOutput {
+		logLevel = logger.LogLevelError
+	}
+	if debug {
+		logLevel = logger.LogLevelDebug
+	}
+
+	return logLevel
+}
+
 // Bootstrap is the main entry point. It is directly called from main.
 // BootstrapConfig.Args is usually os.Args
 // BootstrapConfig.Commands is a list of command available in CLI.
@@ -123,14 +135,7 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 	}
 
 	// If debug flag is set enable debug mode in SDK logger
-	logLevel := logger.LogLevelWarning
-	if outputFlag != cliConfig.DefaultOutput {
-		logLevel = logger.LogLevelError
-	}
-
-	if debug {
-		logLevel = logger.LogLevelDebug // enable debug mode
-	}
+	logLevel := logLevelFor(outputFlag, debug)
 
 	// We force log to os.Stderr because we don't have a scoped logger feature, and it creates
 	// concurrency situation with golden files
@@ -244,6 +249,7 @@ func Bootstrap(ctx context.Context, config *BootstrapConfig) (exitCode int, resu
 			return 1, nil, err
 		}
 	}
+	log.level = logLevelFor(outputFlag, debug)
 
 	// Run checks after command has been executed
 	defer func() { // if we plan to remove defer, do not forget logger is not set until cobra pre init func

@@ -60,7 +60,7 @@ When you are developing tests, you can also use the `Logger` field that is avail
 
 ## Checking the version
 
-When you are running CLI commands the version check is made in every action. You can avoid these output setting `SCW_DISABLE_CHECK_VERSION` to false.
+When you are running CLI commands the version check is made in every action. You can avoid these output setting `SCW_DISABLE_CHECK_VERSION` to true.
 
 ## Targeting specific tests
 
