@@ -408,27 +408,33 @@ func countBucketObjects(
 	}
 
 	// count parts
-	multipartUploads, err := client.ListMultipartUploads(ctx, &s3.ListMultipartUploadsInput{
+	uploadsPaginator := s3.NewListMultipartUploadsPaginator(client, &s3.ListMultipartUploadsInput{
 		Bucket: &name,
 	})
-	if err != nil {
-		return nbObjects, nbParts, totalSize, fmt.Errorf(
-			"could not list multipart uploads: %w",
-			err,
-		)
-	}
-	for _, upload := range multipartUploads.Uploads {
-		partsList, err := client.ListParts(ctx, &s3.ListPartsInput{
-			Bucket:   &name,
-			Key:      upload.Key,
-			UploadId: upload.UploadId,
-		})
+	for uploadsPaginator.HasMorePages() {
+		uploadsPage, err := uploadsPaginator.NextPage(ctx)
 		if err != nil {
-			return nbObjects, nbParts, totalSize, fmt.Errorf("could not list parts: %w", err)
+			return nbObjects, nbParts, totalSize, fmt.Errorf(
+				"could not list multipart uploads: %w",
+				err,
+			)
 		}
-		for _, part := range partsList.Parts {
-			nbParts++
-			size += *part.Size
+		for _, upload := range uploadsPage.Uploads {
+			partsPaginator := s3.NewListPartsPaginator(client, &s3.ListPartsInput{
+				Bucket:   &name,
+				Key:      upload.Key,
+				UploadId: upload.UploadId,
+			})
+			for partsPaginator.HasMorePages() {
+				partsPage, err := partsPaginator.NextPage(ctx)
+				if err != nil {
+					return nbObjects, nbParts, totalSize, fmt.Errorf("could not list parts: %w", err)
+				}
+				for _, part := range partsPage.Parts {
+					nbParts++
+					size += *part.Size
+				}
+			}
 		}
 	}
 
